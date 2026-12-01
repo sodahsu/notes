@@ -37,7 +37,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 ### 線上體驗
 
-- **[1 分鐘互動體驗首頁](https://sodahsu.github.io/notes/)**：選擇工作情境、檢視前後成果並複製第一句 Prompt
+- **[Orca 情境入門](https://sodahsu.github.io/notes/)**：選擇工作情境、檢視前後成果並複製第一句 Prompt
 - **[完整進階操作手冊](https://sodahsu.github.io/notes/guide.html)**：收錄 [12 大職能 Prompt](https://sodahsu.github.io/notes/guide.html#crossroles)、[13 步互動實戰教學](https://sodahsu.github.io/notes/guide.html#tutorialLab) 與 [心跳／故障恢復指引](https://sodahsu.github.io/notes/guide.html#watchdog)
 
 
@@ -94,9 +94,12 @@ python -m http.server 8080
 node --test tests/*.test.mjs
 # 安裝既有 CI 指定的 Playwright 版本與 Chromium 後：
 node --test tests/browser-smoke.mjs
+node --test tests/browser-readability.mjs
 ```
 
-CI 同時驗證網站契約與 Chromium 桌面／手機流程。字體真實載入、窄視窗、完整互動及人工視覺驗收仍依 Issue #15 的測試矩陣逐項確認。
+CI 同時驗證網站契約與 Chromium 桌面／手機流程，並將窄視窗、200% 縮放與實際字體診斷保存為 `readability-evidence` 附件。字體或縮放未能確認時會在報告標明 BLOCKED／NOT_RUN，不能只看測試程序通過就視為驗收完成。完整互動及人工試讀仍依 Issue #15、#17 逐項確認。
+
+本輪文案的原句、修改理由與未驗收範圍見 [閱讀性變更對照](docs/readability-review-17.md)。
 
 ## 檔案結構
 

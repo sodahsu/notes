@@ -61,8 +61,13 @@ for (const page of pages) {
 
   test(page + ": user-first hero and practical task examples are present", () => {
     const html = readFileSync(page, "utf8");
-    assert.ok(html.includes("不要先學 Orca。先選一件想完成的工作。"));
     const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf("</section>", html.indexOf('<section class="hero">')));
+    const headings = [...hero.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
+    assert.equal(headings.length, 1, "hero needs one main heading");
+    assert.ok(headings[0][1].replace(/<[^>]*>/g, "").trim(), "hero heading must be readable text");
+    for (const target of ["role-pm", "role-ux", "role-frontend", "watchdog", "journey", "quickstart"]) {
+      assert.ok(hero.includes('href="#' + target + '"'), "hero missing first action: #" + target);
+    }
     for (const label of ["把需求變清楚", "把畫面做出來", "讓 AI 工作可管理"]) {
       assert.ok(hero.includes(label), "hero missing value proposition: " + label);
     }
