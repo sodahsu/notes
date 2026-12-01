@@ -1,4 +1,15 @@
-# Orca × OpenSpec 實戰手冊與互動指南 📘
+# AI Learning Hub｜AI 實務學習中心 📘
+
+四個獨立專題：**[學習中心入口](https://sodahsu.github.io/notes/learning.html)**。
+
+- [Claude App｜行政、財務、人資引導式自學](https://sodahsu.github.io/notes/claude-guide.html)
+- [Orca × OpenSpec｜互動體驗](https://sodahsu.github.io/notes/)
+- [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html)
+- [Luna × UltraCode 派工](https://sodahsu.github.io/notes/luna-ultracode-guide.html)
+
+各教材保留單頁／原有手冊架構，內容與互動皆在瀏覽器端；模型派工屬建議，操作需由人驗收。
+
+## Orca × OpenSpec 實戰手冊與互動指南
 
 > **不背厚厚理論，從你今天最卡手的一個工作難題開始！**  
 > 專為 PM／PO／SA、設計師、工程師與團隊主管整理的 AI Agent 協同開發入門與實戰手冊。
@@ -72,8 +83,11 @@ node --test tests/browser-smoke.mjs
 
 ### 檔案結構說明
 - `index.html`：極簡入門互動首頁（與 `orca-openspec-designer-guide-with-ui.html` 逐字鏡像一致）
+- `learning.html`：四專題索引與共同視覺入口
+- `claude-guide.html`：Claude 引導式單頁自學
+- `codex-models.html`：模型／推理／Ultra／成本比較
 - `guide.html`：完整操作手冊（含 15 章節、12 職能 Prompt、6 種痛點切換與 13 步互動教學）
-- `luna-ultracode-guide.html`：獨立模型派工補充教材（不改變原有首頁與完整手冊）
+- `luna-ultracode-guide.html`：獨立模型派工補充教材（保留原有首頁與完整手冊內容）
 - `SPEC.md`：本指南內容、架構分層與互動行為的真相來源（驗收契約）
 - `AGENTS.md`：AI 代理人與維護者的協同編輯規則
 - `tests/`：包含 Node 契約測試（`tests/*.test.mjs`）與 Chromium 跨裝置端對端測試（`tests/browser-smoke.mjs`）

@@ -1,8 +1,10 @@
 # AGENTS.md — Orca 使用指南維護規範
 
-此 repo 是 GitHub Pages「短首頁 + 完整手冊」兩層教學。先讀 `SPEC.md`，再修改任何內容。規格有影響時，同一 PR 同步修改規格、網站與測試。第一層用短情境激發探索意願，第二層才放完整技術知識；不得把長文章再塞回首頁。
+此 repo 是 GitHub Pages 教學網站。`learning.html` 是跨專題學習中心；Orca 部分仍是「短首頁 + 完整手冊」兩層教學。先讀 `SPEC.md`，再修改任何內容。規格有影響時，同一 PR 同步修改規格、網站與測試。第一層用短情境激發探索意願，第二層才放完整技術知識；不得把長文章再塞回首頁。
 
 ## 真相來源
+
+- `learning.html`：Claude、Orca、Codex、Luna × UltraCode 四專題入口；見 SPEC 的 hub-topic-contract。各補充教材單獨 HTML，不改動 Orca 原有教學契約。
 
 - `SPEC.md`：landing-mission-contract、完整手冊各種契約及安全規範。
 - `index.html`：極短的 3 情境入門頁；`orca-openspec-designer-guide-with-ui.html`：相同的相容入口鏡像。

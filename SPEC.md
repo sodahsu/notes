@@ -222,3 +222,22 @@
 8. 未通過驗證或未經核准，不可宣告完成、部署或合併。
 
 本檔是手冊維護契約，不保證 AI 或 Git 自動更新規格；每次修改仍須由作者與 CI 驗證。
+
+
+## 9. AI Learning Hub 補充教材入口（2026-12-01）
+
+`learning.html` 是跨專題索引，不取代既有 Orca 兩層教學契約；首頁／相容入口在全站導覽新增一個學習中心連結，三個工作困境與完整手冊維持原樣。
+
+<!-- hub-topic-contract:start -->
+| 路徑 | 專題 |
+| --- | --- |
+| claude-guide.html | Claude App 行政、財務、人資引導式自學 |
+| index.html | Orca × OpenSpec |
+| codex-models.html | Codex 模型與推理程度 |
+| luna-ultracode-guide.html | Luna × UltraCode 派工 |
+<!-- hub-topic-contract:end -->
+
+- **HUB-01**：四個獨立專題可從學習中心進入；不新增前端框架、後端或會員。共用靛藍、淺灰、白色卡片、系統字體和返回入口；各頁仍可獨立使用。
+- **HUB-02**：Claude 保留原 v3.0 單頁內容、15 張內嵌操作示意、三職務、引導式流程、內嵌下載素材與測驗；僅調整視覺及站內導覽。進度只在瀏覽器端保存，非公司系統。操作示意不是實機截圖，學員自行確認成果。
+- **HUB-03**：Codex 頁根據 2026-12-01 五頁教材整理；模型、推理、Ultra、速度及編排分開，官方舊版稽核數據標為特定實測、非通用額度比例；預設/可用性依版本，派工設定是建議。Luna × UltraCode 不是新的模型或保證原生 Ultra，評級為暫定內部建議。
+- **HUB-04**：四頁與入口同步維護 README、規格及 Node/Chromium 測試；仍須走 PR、測試與核准，不能宣稱未經驗證的 Pages 已部署。原 Orca 首頁與鏡像逐字一致，`guide.html` 不改動。

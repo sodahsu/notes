@@ -302,3 +302,41 @@ for (const device of viewports) {
     }
   });
 }
+
+
+// Learning Hub: keep the original Orca browser tests and exercise supplemental entry points.
+for (const device of viewports) {
+  test('learning hub and standalone guides '+device.name, async () => {
+    const browser=await chromium.launch({headless:true});
+    try {
+      const context=await browser.newContext({viewport:device.viewport,isMobile:Boolean(device.isMobile),hasTouch:Boolean(device.isMobile)});
+      const page=await context.newPage();
+      const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      const local=pathToFileURL(resolve('learning.html')).href;
+      await page.goto(local,{waitUntil:'domcontentloaded'});
+      const paths=['claude-guide.html','index.html','codex-models.html','luna-ultracode-guide.html'];
+      assert.equal(await page.locator('.card-link').count(),paths.length);
+      for(const path of paths){
+        await page.goto(local,{waitUntil:'domcontentloaded'});
+        await page.locator('.card-link[href="'+path+'"]').click();
+        await page.waitForURL(url=>url.pathname.endsWith('/'+path));
+        const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+        assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
+        if(path==='claude-guide.html'){
+          await page.locator('#step-title').waitFor({state:'visible'});
+          assert.ok((await page.locator('#step-title').innerText()).trim());
+          assert.ok(await page.locator('#guide-next').isDisabled());
+          await page.locator('#guide-check').check();
+          assert.equal(await page.locator('#guide-next').isEnabled(),true);
+          const before=await page.locator('#step-title').innerText();
+          await page.locator('#guide-next').click();
+          assert.notEqual(await page.locator('#step-title').innerText(),before);
+          await page.locator('#guide-back').click();
+          assert.equal(await page.locator('#step-title').innerText(),before);
+        }
+        assert.ok(await page.locator('a[href="learning.html"]').count());
+      }
+      assert.deepEqual(errors,[]);await context.close();
+    } finally {await browser.close();}
+  });
+}
