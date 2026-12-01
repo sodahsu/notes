@@ -306,6 +306,20 @@ for (const device of viewports) {
 }
 
 
+// Verify general typography separately from technical text, including the CDN-offline scenario.
+async function assertReadableTypography(page, path) {
+  const families=await page.evaluate(()=>{
+    const font=el=>getComputedStyle(el).fontFamily;
+    const technical=document.querySelector('#guide-prompt-text, #missionPrompt, .tutorial-prompt textarea, code, pre');
+    return {body:font(document.body),heading:font(document.querySelector('h1')),technical:technical?font(technical):null};
+  });
+  for(const key of ['body','heading']){
+    assert.ok(families[key].includes('Noto Sans TC'),path+' '+key+' needs a Traditional Chinese sans-serif stack: '+families[key]);
+    assert.ok(!families[key].includes('Maple Mono'),path+' '+key+' must not use monospace');
+  }
+  if(families.technical)assert.ok(families.technical.includes('Maple Mono NF CN'),path+' technical text retains monospace');
+}
+
 // Learning Hub: keep the original Orca browser tests and exercise supplemental entry points.
 for (const device of viewports) {
   test('learning hub and standalone guides '+device.name, async () => {
@@ -319,13 +333,14 @@ for (const device of viewports) {
       await page.goto(local,{waitUntil:'domcontentloaded'});
       const paths=['claude-guide.html','index.html','codex-models.html','luna-ultracode-guide.html'];
       assert.equal(await page.locator('.card-link').count(),paths.length);
+      await assertReadableTypography(page,'learning.html');
       for(const path of paths){
         await page.goto(local,{waitUntil:'domcontentloaded'});
         await page.locator('.card-link[href="'+path+'"]').click();
         await page.waitForURL(url=>url.pathname.endsWith('/'+path));
         const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,ink:getComputedStyle(document.body).color,font:getComputedStyle(document.body).fontFamily}));
         assert.equal(size.ink,'rgb(23, 59, 57)',path+' primary text');
-        assert.ok(size.font.includes('Maple Mono NF CN'),path+' declared fallback stack');
+        await assertReadableTypography(page,path);
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){
           await page.locator('#step-title').waitFor({state:'visible'});
@@ -340,6 +355,10 @@ for (const device of viewports) {
           assert.equal(await page.locator('#step-title').innerText(),before);
         }
         assert.ok(await page.locator('a[href="learning.html"]').count());
+      }
+      for(const path of ['guide.html','orca-openspec-designer-guide-with-ui.html']){
+        await page.goto(pathToFileURL(resolve(path)).href,{waitUntil:'domcontentloaded'});
+        await assertReadableTypography(page,path);
       }
       assert.deepEqual(errors,[]);await context.close();
     } finally {await browser.close();}

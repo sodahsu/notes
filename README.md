@@ -25,7 +25,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 ## 視覺與字體
 
-全站採 Claude 原始教材的薄荷綠色系（主色 `#087B70`、文字 `#173B39`、背景 `#F4FAF7`、輔助 `#A8DFD3`），使用 [Maple Mono](https://font.subf.dev/en/) 的繁中版本 Maple Mono NF CN，授權 SIL OFL-1.1，來源為[原始專案推薦的 ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)。
+全站採 Claude 原始教材的薄荷綠色系（主色 `#087B70`、文字 `#173B39`、背景 `#F4FAF7`、輔助 `#A8DFD3`）。標題、正文、表格及操作控制項採 Noto Sans TC、PingFang TC、Microsoft JhengHei 或系統無襯線字體，依裝置可用字體選擇，無須另行下載或安裝。程式碼、指令及 Prompt 文字區保留 [Maple Mono](https://font.subf.dev/en/) 的繁中版本 Maple Mono NF CN，授權 SIL OFL-1.1，來源為[原始專案推薦的 ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)。
 
 線上字體會向第三方靜態資源服務提出請求（可能包含一般連線資訊），不傳送教材輸入或練習資料；沒有額外的第三方 JavaScript。字體無法載入或離線時回退至本機／系統字體，核心教材與互動仍可使用。
 

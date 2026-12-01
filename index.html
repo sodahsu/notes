@@ -61,10 +61,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12px;color
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mission-tab{transition:none}.mission-tab:hover{transform:none}}
 @media(max-width:520px){.site-head{flex-wrap:wrap;gap:9px}.links{flex-wrap:wrap;justify-content:flex-start}}
 
-/* notes: Claude visual identity and optional Maple Mono web font */
-:root{--notes-accent:#087b70;--notes-ink:#173b39;--notes-muted:#506b68;--notes-paper:#f4faf7;--notes-line:#d8e8e3;--notes-mint:#a8dfd3;--notes-font:"Maple Mono NF CN","Maple Mono CN","Maple Mono","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+/* notes: Claude visual identity; readable sans-serif UI and optional technical monospace */
+:root{--notes-accent:#087b70;--notes-ink:#173b39;--notes-muted:#506b68;--notes-paper:#f4faf7;--notes-line:#d8e8e3;--notes-mint:#a8dfd3;--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;--notes-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}
 body,button,input,textarea,select{font-family:var(--notes-font)}
-code,pre,kbd,samp{font-family:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Microsoft JhengHei",monospace}
+code,pre,kbd,samp,#missionPrompt{font-family:var(--notes-mono)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #087b70;outline-offset:3px}
 
 @media(max-width:540px){.site-head .links{gap:7px 10px}.hero h1{font-size:clamp(32px,10vw,40px)}.hero-visual{overflow-wrap:anywhere}}
