@@ -125,17 +125,17 @@
 | tutorial-engineering | Engineering：多 Agent 交付 | 前端／後端、QA、主管 | Worktree／Task 分工、Worker 狀態、測試證據與整合 Gate |
 <!-- tutorial-contract:end -->
 
-- **TUTORIAL-01**：完整手冊 `guide.html#journey` 中，三個案例以可切換的教學面板呈現；一次聚焦一個案例，顯示目前案例名稱與進度。
+- **TUTORIAL-01**：完整手冊 `guide.html#journey` 中，三個案例以可切換的教學面板呈現；一次聚焦一個案例，顯示目前案例名稱與步驟位置，不記錄完成進度。
 - **TUTORIAL-02**：每個案例至少包含 4 個有順序的步驟；每步需提供「輸入資料／前置條件、在 Orca 中做什麼、可複製 Prompt、預期輸出、人工檢查點」。
 - **TUTORIAL-03**：每個步驟可獨立複製 Prompt；複製失敗或 Clipboard API 不可用時，畫面仍提供可選取的完整文字，不得假裝已複製。
-- **TUTORIAL-04**：可前進、返回步驟及切換案例；切換案例後步驟回到第一步；步驟狀態可由使用者自行勾選，不可宣稱 AI 已執行。
+- **TUTORIAL-04**：可前進、返回步驟及切換案例；切換案例後步驟回到第一步；不需完成勾選即可前後切換，不可宣稱 AI 已執行。
 - **TUTORIAL-05**：明確標示 Orca／Agent 執行動作與人工核准責任。PM／SA 的唯讀分析不要求 Worktree；工程案例才使用 Worktree／Orchestration。
 - **TUTORIAL-06**：工程案例必須包含 Task／Dispatch 身分、Worker heartbeat、Coordinator review、QA 測試及人工整合 Gate；不宣稱自動 Watchdog 可保證恢復。
 - **TUTORIAL-07**：教學只使用虛構示範內容；不得要求貼入政府客戶個資、正式 Token、機敏檔案或生產資料。
 - **TUTORIAL-08**：桌面及手機均可操作；鍵盤可切換案例與步驟；切換後焦點與 aria-selected／aria-current 等可及性狀態正確。
-- **TUTORIAL-09**：Node 測試須將 tutorial-contract 與實際面板、步驟、Prompt 數量及必要欄位對照；Chromium E2E 驗證切換、前後步、複製回退、步驟勾選、手機版及無 JS 例外。
+- **TUTORIAL-09**：Node 測試須將 tutorial-contract 與實際面板、步驟、Prompt 數量及必要欄位對照；Chromium E2E 驗證切換、前後步、複製回退、無完成勾選、手機版及無 JS 例外。
 - **TUTORIAL-10**：修改教學步驟、案例或 Prompt 時，同一 PR 同步更新 SPEC、兩份 HTML、README（若影響入口）、Node 與 Chromium 測試。
-- **TUTORIAL-11**：切換教學案例重置該案例目前步驟至第一步；本頁載入後的完成勾選可在切換案例與返回步驟時保留，但不得持久化到瀏覽器儲存空間或傳送給伺服器。
+- **TUTORIAL-11**：切換教學案例重置該案例目前步驟至第一步；不得記錄完成勾選，不得儲存或傳送學習進度。
 
 ## 3. 角色情境契約
 

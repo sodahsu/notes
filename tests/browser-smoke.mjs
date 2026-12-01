@@ -95,16 +95,13 @@ for (const device of viewports) {
       assert.ok((await page.locator("#tutorialPrompt").inputValue()).length > 30);
       assert.equal(await page.locator("#tutorialPrev").isDisabled(), true);
 
-      // User completion is a local checklist, not evidence of an Orca execution.
-      await page.locator("#tutorialComplete").check();
-      assert.equal(await page.locator("#tutorialProgress").evaluate(el => el.value), 1);
-      assert.ok((await page.locator("#tutorialProgressText").innerText()).includes("1 / 4"));
+      // Free reading: no completion tracking or prerequisite to advance.
+      assert.equal(await page.locator("#tutorialComplete, #tutorialProgress, #tutorialProgressText").count(), 0);
+      assert.equal(await page.locator("#tutorialNext").isEnabled(), true);
       const firstPrompt = await page.locator("#tutorialPrompt").inputValue();
       await page.locator("#tutorialNext").click();
       assert.ok((await page.locator("#tutorialStepIndex").innerText()).includes("2 / 4"));
-      assert.equal(await page.locator("#tutorialComplete").isChecked(), false);
       await page.locator("#tutorialPrev").click();
-      assert.equal(await page.locator("#tutorialComplete").isChecked(), true);
       assert.equal(await page.locator("#tutorialPrompt").inputValue(), firstPrompt);
 
       // Missing clipboard support must be honest and leave selectable text.
@@ -117,7 +114,7 @@ for (const device of viewports) {
         el.selectionEnd - el.selectionStart === el.value.length);
       assert.equal(selected, true);
 
-      // Switching cases resets the step but retains in-page manual checkmarks.
+      // Switching cases resets the displayed step without tracking completion.
       await tabs.nth(1).click();
       assert.equal(await tabs.nth(1).getAttribute("aria-selected"), "true");
       assert.equal(await tabs.nth(0).getAttribute("aria-selected"), "false");
@@ -153,7 +150,6 @@ for (const device of viewports) {
       assert.ok((await page.locator("#tutorialReview").innerText()).includes("人工"));
       await tabs.nth(0).click();
       assert.ok((await page.locator("#tutorialStepIndex").innerText()).includes("1 / 4"));
-      assert.equal(await page.locator("#tutorialComplete").isChecked(), true);
 
       const quickstart = page.locator('#quickstart');
       assert.ok((await quickstart.innerText()).includes('PATH A · PM / PO / SA'));
