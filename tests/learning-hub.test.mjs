@@ -12,6 +12,6 @@ test("shared Claude palette, optional font and unified introduction",()=>{
     const html=read(path);assert.match(html,/--notes-accent:#087b70/);assert.match(html,/--notes-ink:#173b39/);assert.match(html,/--notes-paper:#f4faf7/);assert.ok(html.includes('"Maple Mono NF CN"'));assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=/i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
-  assert.match(hub,/你今天想完成/);assert.equal((hub.match(/學完可以：/g)||[]).length,4);assert.match(hub,/第一次來？/);
+  assert.match(hub,/AI 實務學習<br><em>與應用指南/);assert.equal((hub.match(/學習成果：/g)||[]).length,4);assert.match(hub,/教材使用說明/);
   const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/Maple Mono NF CN/);assert.match(readme,/dev/);assert.match(readme,/第三方靜態資源/);
 });

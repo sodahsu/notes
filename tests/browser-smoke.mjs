@@ -224,7 +224,7 @@ for (const device of viewports) {
       await page.goto(homeUrl, {waitUntil: 'domcontentloaded'});
 
       assert.equal(await page.locator('h1').count(), 1);
-      assert.ok((await page.locator('h1').innerText()).includes('AI 幫你動起來'));
+      assert.ok((await page.locator('h1').innerText()).includes('與工作流程'));
       assert.equal(await page.locator('section#journey').count(), 1);
       assert.equal(await page.locator('#missionPanel').getAttribute('role'), 'tabpanel');
       const tabs = page.locator('.mission-tab');
