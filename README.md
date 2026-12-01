@@ -1,22 +1,42 @@
-# AI Learning Hub｜AI 實務學習中心 📘
+# AI Learning Hub｜AI 實務學習中心
 
-四個獨立專題：**[學習中心入口](https://sodahsu.github.io/notes/learning.html)**。
+你今天想完成什麼工作？這裡整理四套繁體中文 AI 教材，從行政、財務、人資的日常辦公，到軟體需求、設計、開發及多代理協作。
 
-- [Claude App｜行政、財務、人資引導式自學](https://sodahsu.github.io/notes/claude-guide.html)
-- [Orca × OpenSpec｜互動體驗](https://sodahsu.github.io/notes/)
-- [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html)
-- [Luna × UltraCode 派工](https://sodahsu.github.io/notes/luna-ultracode-guide.html)
+**[進入 AI 學習中心](https://sodahsu.github.io/notes/learning.html)**
 
-各教材保留單頁／原有手冊架構，內容與互動皆在瀏覽器端；模型派工屬建議，操作需由人驗收。
+## 選擇適合你的學習路徑
 
-## Orca × OpenSpec 實戰手冊與互動指南
+| 專題 | 適合誰 | 學習內容與成果 |
+| --- | --- | --- |
+| [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 跟著引導完成第一次對話、模型／額度設定及職務練習；再依需求選學 Cowork、Projects、Skills、代理人、排程、MCP、Claude Code |
+| [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計、工程 | 從需求整理、介面修改、多 Agent 協作情境開始，學習規格對齊、Worktree 與驗收；另有完整操作手冊 |
+| [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者 | 比較模型能力、推理投入、Max／Ultra 與成本，依任務選型 |
+| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 理解較輕量 Worker 的工作範圍、分工策略、驗收界線與成本；暫定評級非官方 benchmark |
+
+以上是正式站規劃路徑；開發中的新頁需在對應分支合併及 GitHub Pages 發布後才可使用。原 Orca 入口仍保留。
+
+## 第一次使用
+
+1. 選擇手上的工作需求，不必把四套教材全部學完。
+2. 將教材與 AI 工具並排，跟著操作示意、提示詞與練習素材實作。
+3. 核對來源、成果、權限與安全限制，再決定是否採用結果。
+
+Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練習資料留在同頁。Orca 提供短情境體驗與完整手冊兩層；Codex 及 Luna 頁面可獨立查閱。教材不會直接操作 AI 帳號或公司系統，學習勾選是自行確認，模型、額度及權限依實際版本與公司規範。
+
+## 視覺與字體
+
+全站採 Claude 原始教材的薄荷綠色系（主色 `#087B70`、文字 `#173B39`、背景 `#F4FAF7`、輔助 `#A8DFD3`），使用 [Maple Mono](https://font.subf.dev/en/) 的繁中版本 Maple Mono NF CN，授權 SIL OFL-1.1，來源為[原始專案推薦的 ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)。
+
+線上字體會向第三方靜態資源服務提出請求（可能包含一般連線資訊），不傳送教材輸入或練習資料；沒有額外的第三方 JavaScript。字體無法載入或離線時回退至本機／系統字體，核心教材與互動仍可使用。
+
+## Orca 專題｜實戰手冊與互動指南
 
 > **不背厚厚理論，從你今天最卡手的一個工作難題開始！**  
 > 專為 PM／PO／SA、設計師、工程師與團隊主管整理的 AI Agent 協同開發入門與實戰手冊。
 
 ---
 
-## 🚀 線上即刻體驗
+### 線上體驗
 
 - 🎯 **[1 分鐘互動體驗首頁](https://sodahsu.github.io/notes/)**：選一個常見卡關情境 → 看前後成果對比 → 一鍵複製第一句 Prompt
 - 📖 **[完整進階操作手冊](https://sodahsu.github.io/notes/guide.html)**：收錄 [12 大職能 Prompt](https://sodahsu.github.io/notes/guide.html#crossroles)、[13 步互動實戰教學](https://sodahsu.github.io/notes/guide.html#tutorialLab) 與 [心跳／故障恢復指引](https://sodahsu.github.io/notes/guide.html#watchdog)
@@ -28,7 +48,7 @@
 
 ---
 
-## 💡 為什麼需要這份指南？
+### 為什麼需要這份指南？
 
 帶團隊用 AI Coding Agents（如 Claude Code、Codex、Gemini）寫程式或整需求時，最常卡在這三件事：
 1. 🤯 **PM／SA 覺得「需求越聊越亂」**：一句話就想叫 AI 開工，功能越長越散，誰說的才算完全沒共識。
@@ -40,7 +60,7 @@
 
 ---
 
-## 🎯 首頁精選：三大常見痛點直接對照
+### 三大常見痛點直接對照
 
 打開 [互動體驗首頁](https://sodahsu.github.io/notes/)，只要做 3 個動作：**選情境 → 看看整理後的成果 → 帶走第一句 Prompt**。下表幫你快速對應到完整手冊的實戰練習：
 
@@ -54,7 +74,7 @@
 
 ---
 
-## 📖 完整操作手冊裡還有什麼？
+### 完整操作手冊
 
 準備好套用到真實工作流程時，直接前往 [完整操作手冊 (`guide.html`)](https://sodahsu.github.io/notes/guide.html)：
 - 🛠️ **[12 種跨職能 Prompt 範本 (`#crossroles`)](https://sodahsu.github.io/notes/guide.html#crossroles)**：涵蓋 PM、PO、SA、UX/UI 設計師、前端設計師、前端工程師、後端工程師、QA、資安／個資、DevOps／維運、系統管理／客服、主管／協調者，點開即複製。
@@ -65,36 +85,33 @@
 
 ---
 
-## 🛠️ 本地預覽與自動化測試
 
-本站為純靜態網頁（HTML／CSS／JavaScript），無需編譯打包，在本機啟動靜態伺服器即可預覽：
+## 本機預覽與測試
+
+純靜態 HTML／CSS／JavaScript，無需建置或後端服務。在功能分支執行：
 
 ```bash
-# 1. 本地靜態預覽（任選一種靜態伺服器，例如 Python）
 python -m http.server 8080
-# 開啟瀏覽器前往 http://localhost:8080/（首頁）或 http://localhost:8080/guide.html（完整手冊）
-
-# 2. 執行 Node.js 契約與互動邏輯測試（共 25 項）
+# 瀏覽器開啟 http://localhost:8080/learning.html
 node --test tests/*.test.mjs
-
-# 3. （選用）執行 Chromium 跨裝置端對端測試（需先安裝 Playwright 與 Chromium）
+# 安裝既有 CI 指定的 Playwright 版本與 Chromium 後：
 node --test tests/browser-smoke.mjs
 ```
 
-### 檔案結構說明
-- `index.html`：極簡入門互動首頁（與 `orca-openspec-designer-guide-with-ui.html` 逐字鏡像一致）
-- `learning.html`：四專題索引與共同視覺入口
-- `claude-guide.html`：Claude 引導式單頁自學
-- `codex-models.html`：模型／推理／Ultra／成本比較
-- `guide.html`：完整操作手冊（含 15 章節、12 職能 Prompt、6 種痛點切換與 13 步互動教學）
-- `luna-ultracode-guide.html`：獨立模型派工補充教材（保留原有首頁與完整手冊內容）
-- `SPEC.md`：本指南內容、架構分層與互動行為的真相來源（驗收契約）
-- `AGENTS.md`：AI 代理人與維護者的協同編輯規則
-- `tests/`：包含 Node 契約測試（`tests/*.test.mjs`）與 Chromium 跨裝置端對端測試（`tests/browser-smoke.mjs`）
+CI 同時驗證網站契約與 Chromium 桌面／手機流程。字體真實載入、窄視窗、完整互動及人工視覺驗收仍依 Issue #15 的測試矩陣逐項確認。
 
----
+## 檔案結構
 
-## 🔗 相關資源
+- `learning.html`：四專題共同入口。
+- `claude-guide.html`：Claude 引導式單頁教材。
+- `index.html`、`orca-openspec-designer-guide-with-ui.html`：Orca 短情境首頁，逐字一致。
+- `guide.html`：Orca 完整操作手冊。
+- `codex-models.html`：模型與推理程度比較。
+- `luna-ultracode-guide.html`：Luna 與多代理派工。
+- `SPEC.md`：網站資訊架構、內容與互動契約；`AGENTS.md`：維護規範；`tests/`：驗證。
 
-- 官方產品文件：[Orca Documentation](https://www.onorca.dev/docs)
-- 規範方法工具：[OpenSpec (Fission-AI)](https://github.com/Fission-AI/OpenSpec)
+## 維護與發布
+
+功能修改先開 Issue，使用功能分支及 PR 至 `dev`；通過測試與人工驗收後，才依正式核准流程發布至 `main`。不要直接推送正式站，也不要將尚未驗證的項目標為完成。
+
+官方資源：[Claude](https://claude.com/) · [Orca](https://www.onorca.dev/docs) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [OpenAI 開發文件](https://developers.openai.com/).

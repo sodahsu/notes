@@ -6,3 +6,12 @@ const spec=read("SPEC.md"), hub=read("learning.html"), home=read("index.html"), 
 const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x?.endsWith(".html"));
 test("four topics follow contract and preserve original entry",()=>{assert.equal(rows.length,4);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(path).length>1000);assert.ok(read("README.md").includes(path)||path==="index.html");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab"/g)||[]).length,3);});
 test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html","luna-ultracode-guide.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=/i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}assert.equal((claude.match(/data:image\//g)||[]).length,15);for(const id of ["guide","guide-next","guide-back","guide-check","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);for(const section of ["models","effort","ultra","cost","dispatch","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(luna,/不是官方 benchmark/);});
+
+test("shared Claude palette, optional font and unified introduction",()=>{
+  for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html"]){
+    const html=read(path);assert.match(html,/--notes-accent:#087b70/);assert.match(html,/--notes-ink:#173b39/);assert.match(html,/--notes-paper:#f4faf7/);assert.ok(html.includes('"Maple Mono NF CN"'));assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=/i);
+    if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
+  }
+  assert.match(hub,/你今天想完成/);assert.equal((hub.match(/學完可以：/g)||[]).length,4);assert.match(hub,/第一次來？/);
+  const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/Maple Mono NF CN/);assert.match(readme,/dev/);assert.match(readme,/第三方靜態資源/);
+});

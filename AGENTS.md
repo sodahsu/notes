@@ -49,3 +49,5 @@
 3. 同時驗證短首頁與完整手冊：3 個短情境的切換、鍵盤、成果展開、Prompt 複製成功與失敗回退、導至正確的完整案例；完整手冊的 13 步教學、12 職能、6 痛點、Watchdog、舊錨點轉址、手機版、JS 例外與非預期水平溢出。
 4. PR 使用 `.github/pull_request_template.md` 並提供 CI 證據。
 5. 未執行的測試標 NOT_RUN；不可宣稱完成。
+
+- AI Learning Hub 文案、README、各頁導覽與共用 Claude 色票／Maple Mono 字體契約依 SPEC HUB-05～07。功能 PR 先進 dev；正式發布仍需人工核准，不直接改 main。字體測試須區分實際載入與 fallback；不可宣稱無網路請求。

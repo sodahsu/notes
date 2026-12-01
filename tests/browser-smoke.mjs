@@ -35,6 +35,7 @@ for (const device of viewports) {
         isMobile: Boolean(device.isMobile),
         hasTouch: Boolean(device.isMobile),
       });
+      await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());
       const page = await context.newPage();
       const exceptions = [];
       page.on('pageerror', error => exceptions.push(error.message));
@@ -216,6 +217,7 @@ for (const device of viewports) {
         isMobile: Boolean(device.isMobile),
         hasTouch: Boolean(device.isMobile),
       });
+      await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());
       const page = await context.newPage();
       const exceptions = [];
       page.on('pageerror', error => exceptions.push(error.message));
@@ -310,6 +312,7 @@ for (const device of viewports) {
     const browser=await chromium.launch({headless:true});
     try {
       const context=await browser.newContext({viewport:device.viewport,isMobile:Boolean(device.isMobile),hasTouch:Boolean(device.isMobile)});
+      await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());
       const page=await context.newPage();
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       const local=pathToFileURL(resolve('learning.html')).href;
@@ -320,7 +323,9 @@ for (const device of viewports) {
         await page.goto(local,{waitUntil:'domcontentloaded'});
         await page.locator('.card-link[href="'+path+'"]').click();
         await page.waitForURL(url=>url.pathname.endsWith('/'+path));
-        const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+        const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,ink:getComputedStyle(document.body).color,font:getComputedStyle(document.body).fontFamily}));
+        assert.equal(size.ink,'rgb(23, 59, 57)',path+' primary text');
+        assert.ok(size.font.includes('Maple Mono NF CN'),path+' declared fallback stack');
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){
           await page.locator('#step-title').waitFor({state:'visible'});
