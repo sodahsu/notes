@@ -12,6 +12,10 @@ on:
       - 'index.html'
       - 'orca-openspec-designer-guide-with-ui.html'
       - 'guide.html'
+      - 'learning.html'
+      - 'claude-guide.html'
+      - 'codex-models.html'
+      - 'luna-ultracode-guide.html'
       - 'tests/**'
       - '.github/workflows/verify-guide.yml'
     branches-ignore:
@@ -73,7 +77,7 @@ jobs:
   browser:
     needs: [changes]
     if: ${{ !cancelled() && (needs.changes.outputs.classification_ok != 'true' || needs.changes.outputs.docs_only != 'true') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - name: Checkout

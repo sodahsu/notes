@@ -24,7 +24,7 @@ test("short homepage preserves detailed guide and legacy alias", () => {
   assert.ok(home.length < 32_000, "landing should be dramatically shorter than the original guide");
   assert.ok(home.length * 4 < guide.length, "home should not repeat a long technical article");
   assert.ok(home.includes('href="guide.html"'), "full guide should be one click away");
-  assert.match(home, /你負責想清楚/);
+  assert.match(home, /AI 開發協作<em>與工作流程/);
   assert.ok(!home.includes('id="watchdog"'), "watchdog belongs in the second level");
   assert.ok(guide.includes('id="watchdog"'), "watchdog guide remains accessible");
   assert.ok(guide.includes('id="tutorialLab"'), "deep interactive tutorial remains accessible");
@@ -34,8 +34,8 @@ test("short homepage preserves detailed guide and legacy alias", () => {
 test("pages expose canonical and text Open Graph metadata", () => {
   for (const page of [home, alias]) {
     assert.match(page, /<link rel="canonical" href="https:\/\/sodahsu\.github\.io\/notes\/">/);
-    assert.match(page, /<meta property="og:title" content="Orca｜不用先學功能，先試一件事">/);
-    assert.match(page, /<meta property="og:description" content="不用先讀技術文章。用三個日常工作情境，30 秒認識 Orca 如何幫你整理需求、改善介面、管理 AI 協作。">/);
+    assert.match(page, /<meta property="og:title" content="Orca｜AI 開發協作入門">/);
+    assert.match(page, /<meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。">/);
     assert.match(page, /<meta property="og:url" content="https:\/\/sodahsu\.github\.io\/notes\/">/);
     assert.match(page, /<meta property="og:type" content="website">/);
   }
