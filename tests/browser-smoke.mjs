@@ -347,8 +347,7 @@ for (const device of viewports) {
         if(path==='claude-guide.html'){
           await page.locator('#step-title').waitFor({state:'visible'});
           assert.ok((await page.locator('#step-title').innerText()).trim());
-          assert.ok(await page.locator('#guide-next').isDisabled());
-          await page.locator('#guide-check').check();
+          assert.equal(await page.locator('#guide-check, #case-done, #reset-progress, [data-done], [role="progressbar"]').count(),0);
           assert.equal(await page.locator('#guide-next').isEnabled(),true);
           const before=await page.locator('#step-title').innerText();
           await page.locator('#guide-next').click();
