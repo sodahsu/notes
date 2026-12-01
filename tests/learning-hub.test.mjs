@@ -33,3 +33,10 @@ test("model and orchestration guides provide a first-use example",()=>{
   assert.match(codex,/第一次選模型/);
   assert.match(luna,/第一次試用/);
 });
+
+test("Claude entrance and practice explain the first action and manual verification",()=>{
+  assert.match(claude,/從第一次操作開始/);
+  assert.match(claude,/查看參考答案（先完成練習）/);
+  assert.match(claude,/實際完成操作並核對結果後，請自行勾選/);
+  assert.match(claude,/依工作需要選學進階功能/);
+});
