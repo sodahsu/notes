@@ -60,7 +60,7 @@ jobs:
   browser:
     needs: [changes]
     if: ${{ !cancelled() && (needs.changes.outputs.classification_ok != 'true' || needs.changes.outputs.docs_only != 'true') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - name: Checkout
@@ -77,5 +77,21 @@ jobs:
         run: npm install --no-save --no-audit --no-fund playwright@1.56.1
       - name: Install Chromium
         run: npx playwright install chromium
+      - name: Install Traditional Chinese fallback font
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
+          fc-match 'sans-serif:lang=zh-tw'
       - name: Check real browser interaction
         run: node --test tests/browser-smoke.mjs
+      - name: Check reading layout, zoom and font evidence
+        env:
+          READABILITY_ARTIFACT_DIR: artifacts/readability
+        run: node --test tests/browser-readability.mjs
+      - name: Upload reading verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: readability-evidence
+          path: artifacts/readability
+          retention-days: 14

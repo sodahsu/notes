@@ -10,10 +10,10 @@
   <meta property="og:url" content="https://sodahsu.github.io/notes/guide.html">
   <meta property="og:type" content="website">
   <title>Orca 完整操作手冊｜角色、教學與 AI 協作</title>
-  <style>
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><style>
     :root{
-      --bg:#f6f7f9;--surface:#fff;--subtle:#f0f2f5;--text:#17191d;--muted:#69707d;
-      --border:#dfe3e8;--accent:#155eef;--accent-soft:#eaf1ff;--green:#137a42;
+      --bg:#f4faf7;--surface:#fff;--subtle:#edf7f3;--text:#173b39;--muted:#506b68;
+      --border:#d8e8e3;--accent:#087b70;--accent-soft:#e6f2ed;--green:#137a42;
       --orange:#b54708;--shadow:0 12px 32px rgba(16,24,40,.07);--code:#171a20;
     }
     *{box-sizing:border-box}
@@ -23,10 +23,10 @@
     button{font:inherit}
     code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
     code{font-size:.92em}
-    .wrap{width:min(1180px,calc(100% - 28px));margin:28px auto 64px}
+    .wrap{width:min(1440px,calc(100% - 28px));margin:28px auto 64px}
     .topnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
     .topnav a{padding:8px 11px;border:1px solid var(--border);border-radius:999px;background:#fff;text-decoration:none;font-size:12px;font-weight:750}
-    .topnav a[aria-current="location"]{border-color:var(--accent);background:var(--accent-soft);color:#1746a2}
+    .topnav a[aria-current="location"]{border-color:var(--accent);background:var(--accent-soft);color:#07584f}
     .topnav a:focus-visible,.entry:focus-visible,.problem-btn:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .hero,.section-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
     .hero{padding:30px}
@@ -49,14 +49,14 @@
     .card strong{display:block;margin-bottom:7px}
     .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
     .entry{cursor:pointer;text-decoration:none;transition:.15s ease}
-    .entry:hover{border-color:#aeb7c3;transform:translateY(-1px)}
+    .entry:hover{border-color:#b0c9bf;transform:translateY(-1px)}
     .entry small{display:block;margin-top:7px;color:var(--muted);line-height:1.5}
     .dual-flow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;margin-top:22px}
     .dual-label{padding:10px 0;font-size:12px;font-weight:850;color:var(--muted)}
     .flow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
     .pill{padding:9px 11px;border:1px solid var(--border);border-radius:999px;background:#fff;font-size:13px;font-weight:750}
     .pill.spec{border-color:var(--accent);background:var(--accent-soft)}
-    .arrow{color:#9aa1ad}
+    .arrow{color:#6b857c}
     .callout{margin-top:16px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;line-height:1.7;font-size:14px}
     .cta-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1px solid var(--border);border-radius:11px;background:#fff;text-decoration:none;cursor:pointer;font-size:14px;font-weight:750}
@@ -67,19 +67,19 @@
     .firstday{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
     .priority{padding:13px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-soft)}
     .priority strong{display:block;margin-bottom:5px}
-    .priority span{font-size:13px;color:#42526b;line-height:1.55}
+    .priority span{font-size:13px;color:#365653;line-height:1.55}
     .problem-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
     .problem-nav{display:grid;gap:9px;position:sticky;top:14px}
     .problem-btn{min-height:58px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--text);text-align:left;cursor:pointer}
     .problem-btn[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
     .problem-btn small{display:block;color:var(--muted);margin-top:3px}
     .problem-main{border:1px solid var(--border);border-radius:18px;background:#fff;padding:20px;scroll-margin-top:16px}
-    .badge{display:inline-flex;padding:6px 9px;border:1px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:#1746a2;font-size:12px;font-weight:800}
+    .badge{display:inline-flex;padding:6px 9px;border:1px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:#07584f;font-size:12px;font-weight:800}
     .plain-tech{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
     .label{font-size:11px;color:var(--muted);font-weight:850;letter-spacing:.04em;margin-bottom:6px}
     .box{padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--subtle);font-size:14px;line-height:1.7}
     .box.tech{background:#fff}
-    .location{margin-top:12px;padding:11px 12px;border-radius:12px;background:#f8fafc;border:1px dashed #cfd5dd;font-size:13px;line-height:1.65}
+    .location{margin-top:12px;padding:11px 12px;border-radius:12px;background:#f4faf7;border:1px dashed #d8e8e3;font-size:13px;line-height:1.65}
     .problem-media{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:14px;margin-top:14px}
     .shot{overflow:hidden;border:1px solid var(--border);border-radius:14px;background:#15181d}
     .shot-head{padding:9px 11px;background:#20242b;color:#cbd1d8;font-size:11px}
@@ -124,7 +124,7 @@
       .glossary{grid-template-columns:repeat(2,1fr)}
     }
     @media(max-width:680px){
-      .wrap{width:min(100% - 18px,1180px);margin:14px auto 40px}
+      .wrap{width:calc(100% - 18px);margin:14px auto 40px}
       .hero,.section-card{padding:17px}
       .grid.two,.grid.three,.grid.four,.plain-tech,.firstday,.glossary{grid-template-columns:1fr}
       .problem-nav{grid-template-columns:1fr}
@@ -139,7 +139,7 @@
     .tutorial-heading p:last-child{max-width:480px;margin:0;color:var(--muted);font-size:13px;line-height:1.75}
     .tutorial-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
     .tutorial-tab{min-height:48px;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);font:inherit;font-weight:750;cursor:pointer;text-align:center}
-    .tutorial-tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:#1746a2}
+    .tutorial-tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:#07584f}
     .tutorial-tab:focus-visible,.tutorial-controls button:focus-visible,.tutorial-copy-line button:focus-visible,.tutorial-check input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .tutorial-panel{min-width:0;margin-top:12px;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}
     .tutorial-case-label{margin:0;font-weight:850;color:var(--accent)}
@@ -170,11 +170,19 @@
       .tutorial-fields{grid-template-columns:1fr}
     }
 
-  </style>
+  
+/* notes: Claude visual identity; readable sans-serif UI and optional technical monospace */
+:root{--notes-accent:#087b70;--notes-ink:#173b39;--notes-muted:#506b68;--notes-paper:#f4faf7;--notes-line:#d8e8e3;--notes-mint:#a8dfd3;--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;--notes-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}
+body,button,input,textarea,select{font-family:var(--notes-font)}
+code,pre,kbd,samp{font-family:var(--notes-mono)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #087b70;outline-offset:3px}
+
+body{background:var(--notes-paper)}.tutorial-prompt textarea{font-family:var(--notes-mono)}.hero{background:linear-gradient(120deg,#fff,#edf9f4)}
+</style>
 </head>
 <body>
 <main class="wrap">
-    <p class="note" style="margin:0 0 14px;"><a href="./" style="color:#1746a2;font-weight:800;">← 返回 30 秒體驗首頁</a>　｜　這一頁保留完整操作、技術細節與職能 Prompt。</p>
+    <p class="note" style="margin:0 0 14px;"><a href="./" style="color:#07584f;font-weight:800;">← 返回 Orca 入門頁</a>　｜　<a href="learning.html" style="color:#07584f;font-weight:800;">AI 學習中心</a>　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。</p>
 <nav class="topnav" aria-label="快速導覽">
     <a href="#why">Orca 能幫什麼</a>
     <a href="#journey">看實際案例</a>
@@ -190,13 +198,13 @@
 
 <section class="hero">
     <p class="eyebrow">ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL</p>
-    <h1>不要先學 Orca。先選一件想完成的工作。</h1>
-    <p class="lead">把需求整理、畫面修改、功能開發與多 AI 協作，放進同一條可追蹤的工作流程。你不需要一次學會所有功能，只要從自己的工作開始。</p>
+    <h1>從一件你想完成的工作開始</h1>
+    <p class="lead">先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。</p>
 
     <div class="grid three" style="margin-top:22px;">
       <div class="card accent"><strong>把需求變清楚</strong><p>從會議紀錄、訪談或既有系統，整理出流程、角色、待確認問題與驗收條件。</p></div>
-      <div class="card"><strong>把畫面做出來</strong><p>直接在 Browser 指出畫面問題，讓 Agent 修改，再檢查桌機、手機與 Diff。</p></div>
-      <div class="card"><strong>讓 AI 工作可管理</strong><p>用 Worktree 隔離功能，用 Orchestration 分工，透過狀態、心跳與驗收證據監督。</p></div>
+      <div class="card"><strong>把畫面做出來</strong><p>在 Orca 的瀏覽器（Browser）指出畫面問題，請 AI 代理（Agent）修改，再檢查桌機、手機及程式差異（Diff）。</p></div>
+      <div class="card"><strong>讓 AI 工作可管理</strong><p>用 Git Worktree 分開各功能的工作目錄，透過 Orchestration 分派任務，再檢查工作狀態、心跳與驗收證據。</p></div>
     </div>
 
     <h3 style="margin:24px 0 12px;">你現在最想完成哪件事？</h3>
@@ -217,7 +225,7 @@
 <section id="why" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">01 · WHY / 為什麼值得用</p><h2>當 AI 工作開始變多、變長、變複雜，Orca 才真正有價值</h2></div>
+        <div><p class="eyebrow">01 · WHY / 為什麼值得用</p><h2>什麼時候值得使用 Orca？</h2></div>
         <p>如果你只偶爾問 AI 一個問題，普通聊天視窗可能就夠了。當你要同時跑多個 coding agents、管理多個功能、檢查程式差異，Orca 才能減少切換與失控。</p>
       </div>
       <div class="grid three">
@@ -240,7 +248,7 @@
 <section id="journey" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">02 · SEE THE RESULT / 看實際案例</p><h2>Orca 不是多一個聊天視窗，而是讓工作從問題走到可交付成果</h2></div>
+        <div><p class="eyebrow">02 · SEE THE RESULT / 看實際案例</p><h2>從需求、畫面到程式：三個實際工作案例</h2></div>
         <p>先看你熟悉的工作，再理解背後用了哪些 Orca 功能。每個案例都標出 Agent 能做的事，以及仍需由人決定的部分。</p>
       </div>
 
@@ -610,7 +618,7 @@ API 未確認時不得自行新增業務規則。
 <section id="quickstart" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">05 · START / 第一次開始</p><h2>第一次使用，不要先學全部功能；先選一條適合你的路徑</h2></div>
+        <div><p class="eyebrow">05 · START / 第一次開始</p><h2>第一次使用：選擇需求整理或程式開發</h2></div>
         <p>共通前提是 Orca 與你要使用的 Agent CLI／帳號已安裝並完成登入。第一次設定可能超過五分鐘，先完成一個小任務即可。</p>
       </div>
 

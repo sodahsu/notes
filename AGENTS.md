@@ -1,8 +1,10 @@
 # AGENTS.md — Orca 使用指南維護規範
 
-此 repo 是 GitHub Pages「短首頁 + 完整手冊」兩層教學。先讀 `SPEC.md`，再修改任何內容。規格有影響時，同一 PR 同步修改規格、網站與測試。第一層用短情境激發探索意願，第二層才放完整技術知識；不得把長文章再塞回首頁。
+此 repo 是 GitHub Pages 教學網站。`learning.html` 是跨專題學習中心；Orca 部分仍是「短首頁 + 完整手冊」兩層教學。先讀 `SPEC.md`，再修改任何內容。規格有影響時，同一 PR 同步修改規格、網站與測試。第一層用短情境激發探索意願，第二層才放完整技術知識；不得把長文章再塞回首頁。
 
 ## 真相來源
+
+- `learning.html`：Claude、Orca、Codex、Luna × UltraCode 四專題入口；見 SPEC 的 hub-topic-contract。各補充教材單獨 HTML，不改動 Orca 原有教學契約。
 
 - `SPEC.md`：landing-mission-contract、完整手冊各種契約及安全規範。
 - `index.html`：極短的 3 情境入門頁；`orca-openspec-designer-guide-with-ui.html`：相同的相容入口鏡像。
@@ -47,3 +49,6 @@
 3. 同時驗證短首頁與完整手冊：3 個短情境的切換、鍵盤、成果展開、Prompt 複製成功與失敗回退、導至正確的完整案例；完整手冊的 13 步教學、12 職能、6 痛點、Watchdog、舊錨點轉址、手機版、JS 例外與非預期水平溢出。
 4. PR 使用 `.github/pull_request_template.md` 並提供 CI 證據。
 5. 未執行的測試標 NOT_RUN；不可宣稱完成。
+6. `node --test tests/browser-readability.mjs` 補充 320／375／390／768／1280px、真正瀏覽器 200% 縮放與 HTTP 字體診斷。查看 `readability-results.json` 各項狀態與截圖，不能把測試程序完成等同字體載入或縮放 PASS；代表讀者試讀仍需人工執行。
+
+- AI Learning Hub 文案、README、各頁導覽與共用 Claude 色票／正文無襯線及技術文字 Maple Mono 字體契約依 SPEC HUB-05～07。功能 PR 先進 dev；正式發布仍需人工核准，不直接改 main。字體測試須區分實際載入與 fallback；不可宣稱無網路請求。閱讀性依 SPEC HUB-08；實際字體、RWD 與人工試讀不能由 CI 或編輯評分取代。
