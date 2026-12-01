@@ -94,6 +94,11 @@ jobs:
         run: npm install --no-save --no-audit --no-fund playwright@1.56.1
       - name: Install Chromium
         run: npx playwright install chromium
+      - name: Install Traditional Chinese fallback font
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
+          fc-match 'sans-serif:lang=zh-tw'
       - name: Check real browser interaction
         run: node --test tests/browser-smoke.mjs
       - name: Check reading layout, zoom and font evidence

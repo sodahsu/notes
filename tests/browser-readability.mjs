@@ -39,6 +39,25 @@ async function saveScreen(page, file, timeout = 5000) {
   await page.screenshot({ path: join(output, file), animations: 'disabled', timeout });
 }
 
+async function chineseBodyFonts(page, context) {
+  const sample = await page.evaluate(() => {
+    const element = [...document.querySelectorAll('main p, .hero p')].find(el =>
+      el.getClientRects().length && [...el.childNodes].some(node =>
+        node.nodeType === Node.TEXT_NODE && /[\u3400-\u9fff]/.test(node.textContent)));
+    if (!element) return null;
+    element.setAttribute('data-reading-font-sample', '');
+    return element.textContent.trim().slice(0, 80);
+  });
+  assert.ok(sample, 'A visible Chinese paragraph is required for font evidence');
+  const cdp = await context.newCDPSession(page);
+  try {
+    await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+    const root = (await cdp.send('DOM.getDocument')).root.nodeId;
+    const nodeId = (await cdp.send('DOM.querySelector', { nodeId: root, selector: '[data-reading-font-sample]' })).nodeId;
+    return { sample, fonts: (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts };
+  } finally { await cdp.detach(); }
+}
+
 test('readability: six pages at five widths with font CDN unavailable', { timeout: 180000 }, async () => {
   const browser = await chromium.launch({ headless: true });
   report.browser = browser.version();
@@ -58,6 +77,10 @@ test('readability: six pages at five widths with font CDN unavailable', { timeou
           await page.goto(pathToFileURL(resolve(path)).href, { waitUntil: 'domcontentloaded', timeout: 5000 });
           await page.evaluate(() => document.fonts.ready);
           Object.assign(result, await measurements(page));
+          result.chineseText = await chineseBodyFonts(page, context);
+          assert.ok(result.chineseText.fonts.some(font =>
+            /CJK|Noto Sans TC|PingFang|JhengHei|Heiti|Hiragino|WenQuanYi/i.test(font.familyName) && font.glyphCount > 0),
+          `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
           assert.ok(await page.locator('h1').isVisible(), `${path}: heading must be readable`);
           // Trial click checks visibility, enabled state and whether the first entry can receive input.
@@ -96,12 +119,12 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
   mkdirSync(join(profile, 'Default'));
   // Chrome's browser preference: no CSS zoom, device-scale override or emulated viewport.
   writeFileSync(join(profile, 'Default', 'Preferences'), JSON.stringify({
-    partition: { default_zoom_level: Math.log(2) / Math.log(1.2) },
+    partition: { default_zoom_level: { x: Math.log(2) / Math.log(1.2) } },
   }));
   let context;
   try {
     context = await chromium.launchPersistentContext(profile, {
-      headless: true, viewport: null, args: ['--window-size=1280,900'],
+      channel: 'chromium', headless: true, viewport: null, args: ['--window-size=1280,900'],
     });
     await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     const page = context.pages()[0] || await context.newPage();
