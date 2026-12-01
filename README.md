@@ -97,6 +97,8 @@ node --test tests/browser-smoke.mjs
 node --test tests/browser-readability.mjs
 ```
 
+桌機主要版心上限為 1440px；Claude 操作區及比較表可使用較寬的畫面，保留既有手機排版與長文閱讀行長。
+
 CI 同時驗證網站契約與 Chromium 桌面／手機流程，並將窄視窗、200% 縮放與實際字體診斷保存為 `readability-evidence` 附件。字體或縮放未能確認時會在報告標明 BLOCKED／NOT_RUN，不能只看測試程序通過就視為驗收完成。完整互動及人工試讀仍依 Issue #15、#17 逐項確認。
 
 本輪文案的原句、修改理由與未驗收範圍見 [閱讀性變更對照](docs/readability-review-17.md)。
