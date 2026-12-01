@@ -15,10 +15,10 @@
 /* notes shared visual system */
 :root{--ink:#173b39;--muted:#506b68;--paper:#f4faf7;--line:#d8e8e3;--navy:#173b39;--teal:#087b70;--blue:#087b70;--blue-bg:#e6f2ed}.top{background:#f4faf7;color:#173b39;border-color:#d8e8e3}.top .date{color:#506b68}.top .wrap{flex-wrap:wrap}.top a{color:#173b39;font-size:13px;font-weight:800}.hero{background:linear-gradient(125deg,#fff,#e6f2ed);color:#173b39}.eyebrow,.hero h1 span{color:#087b70}.dot{background:#087b70}.hero .desc,.hero-bottom span,.grade .note,.grade .kicker{color:#506b68}.grade{background:#fff;border-color:#d8e8e3}.grade .big{color:#087b70}.grade .role,.hero-bottom b{color:#173b39}.hero-bottom{border-color:#d8e8e3}.hero-bottom div+div{border-color:#d8e8e3}.section{box-shadow:0 10px 28px rgba(18,85,75,.075)}.definition .tag,.fleet-stage .step,.num{color:#087b70}
 
-/* notes: Claude visual identity and optional Maple Mono web font */
-:root{--notes-accent:#087b70;--notes-ink:#173b39;--notes-muted:#506b68;--notes-paper:#f4faf7;--notes-line:#d8e8e3;--notes-mint:#a8dfd3;--notes-font:"Maple Mono NF CN","Maple Mono CN","Maple Mono","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+/* notes: Claude visual identity; readable sans-serif UI and optional technical monospace */
+:root{--notes-accent:#087b70;--notes-ink:#173b39;--notes-muted:#506b68;--notes-paper:#f4faf7;--notes-line:#d8e8e3;--notes-mint:#a8dfd3;--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;--notes-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}
 body,button,input,textarea,select{font-family:var(--notes-font)}
-code,pre,kbd,samp{font-family:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Microsoft JhengHei",monospace}
+code,pre,kbd,samp{font-family:var(--notes-mono)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #087b70;outline-offset:3px}
 
 .top .date,.top .wrap{color:#506b68}.hero{background:linear-gradient(120deg,#fff,#edf9f4)}.section{border-color:#d8e8e3}.grade{background:#fff}
