@@ -63,8 +63,8 @@ for (const file of pages) {
     assert.ok(html.includes('id="tutorialPrompt"'));
     assert.ok(html.includes('id="tutorialPrompt" rows="6" readonly'), "prompt must remain selectable");
     assert.ok(html.includes('id="tutorialCopyStatus" role="status" aria-live="polite"'));
-    assert.ok(html.includes('id="tutorialComplete" type="checkbox"'));
-    for (const control of ["tutorialPrev", "tutorialNext", "tutorialCopy", "tutorialProgress"]) {
+    assert.doesNotMatch(html, /id="tutorial(?:Complete|Progress|ProgressText)"/, "no learning completion tracking");
+    for (const control of ["tutorialPrev", "tutorialNext", "tutorialCopy"]) {
       assert.ok(html.includes('id="' + control + '"'), "missing control " + control);
     }
     for (const id of contractIds) {
