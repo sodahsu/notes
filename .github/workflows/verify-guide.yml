@@ -2,20 +2,7 @@ name: Verify Orca Guide & Specs
 
 on:
   push:
-    branches:
-      - '**'
-  pull_request:
-    paths:
-      - 'SPEC.md'
-      - 'AGENTS.md'
-      - 'README.md'
-      - 'index.html'
-      - 'orca-openspec-designer-guide-with-ui.html'
-      - 'guide.html'
-      - 'tests/**'
-      - '.github/workflows/verify-guide.yml'
-    branches-ignore:
-      - 'dependabot/**'
+    branches: [main]
 
 concurrency:
   group: verify-guide-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
