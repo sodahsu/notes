@@ -149,26 +149,36 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
       await page.locator(action).first().click({ trial: true, timeout: 5000 });
       await page.evaluate(() => new Promise(resolve => {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-        requestAnimationFrame(resolve);
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
       }));
       const cdp = await context.newCDPSession(page);
       try {
         // Playwright's CSS-sized clip crops the physical viewport at real browser zoom.
         // Omitting clip captures the complete viewport without changing its zoom.
+        const dpr = await page.evaluate(() => devicePixelRatio);
+        const before = (await cdp.send('Page.getLayoutMetrics')).cssVisualViewport;
         const { data } = await cdp.send('Page.captureScreenshot', {
           format: 'png', fromSurface: true, captureBeyondViewport: false,
         });
+        const after = (await cdp.send('Page.getLayoutMetrics')).cssVisualViewport;
         const png = Buffer.from(data, 'base64');
         const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
         const file = `${path.replace('.html', '')}-zoom200.png`;
         writeFileSync(join(output, file), png);
-        result.screenshot = { file, width, height, scope: 'viewport', method: 'CDP capture without clip' };
-        assert.equal(width, Math.round(result.innerWidth * result.dpr), `${path}: zoom screenshot must include the full viewport width`);
-        assert.equal(height, Math.round(result.innerHeight * result.dpr), `${path}: zoom screenshot must include the full viewport height`);
+        result.screenshot = { file, width, height, dpr, before, after, scope: 'viewport', method: 'CDP capture without clip' };
+        assert.ok(Math.abs(before.clientWidth - after.clientWidth) <= 0.5 && Math.abs(before.clientHeight - after.clientHeight) <= 0.5,
+          `${path}: viewport changed while capturing zoom evidence`);
+        // CDP retains fractional CSS pixels; window.innerHeight rounds them to integers.
+        assert.ok(Math.abs(width - Math.round(before.clientWidth * dpr)) <= 1, `${path}: zoom screenshot must include the full viewport width`);
+        assert.ok(Math.abs(height - Math.round(before.clientHeight * dpr)) <= 1, `${path}: zoom screenshot must include the full viewport height`);
       } finally { await cdp.detach(); }
       result.status = 'PASS';
     }
     report.zoom.status = 'PASS';
+  } catch (error) {
+    report.zoom.status = 'FAIL';
+    report.zoom.reason = error.message;
+    throw error;
   } finally {
     if (context) await context.close();
     rmSync(profile, { recursive: true, force: true });

@@ -159,5 +159,5 @@ Issue #17 應維持 Open，直到既定的全站閱讀性及人工試讀驗收�
 - CI 安裝 Noto CJK 無襯線系統字型，並記錄正文實際使用的中文字形。缺字方框下的尺寸量測不能用來通過繁中閱讀驗收；字體 CDN 封鎖測試仍須有可閱讀的系統備援字型。
 - CI 的 `readability-evidence` 附件包含 `readability-results.json` 與截圖。以報告內的提交識別、瀏覽器版本、量測值和各項狀態為準；同次 PR 的 Checks 提供 Node 與 Chromium 結果。
 - `zoom.status` 只有在 DPR、CSS viewport、visualViewport 與 CSS zoom 共同證明真正瀏覽器縮放時才會是 PASS；未能確認則 NOT_RUN。字體診斷須同時看到 loaded FontFace 與 CDP 回報的實際 Maple Mono 字形，否則是 BLOCKED。測試程序結束不代表這兩項自動通過。
-- 200% 截圖使用 CDP 擷取完整視窗，不傳入會裁切放大畫面的 CSS 尺寸範圍；另比對 PNG 寬高與 CSS viewport × DPR，將截圖尺寸寫入報告。縮放量測通過與完整畫面的目視檢查須分別確認。
+- 200% 截圖使用 CDP 擷取完整視窗，不傳入會裁切放大畫面的 CSS 尺寸範圍；確認擷取前後的視窗尺寸穩定，再比對 PNG 寬高與當下 CSS viewport × DPR（允許 1 像素取整差異），將尺寸及前後量測寫入報告。縮放量測通過與完整畫面的目視檢查須分別確認。
 - 程式測試、AI 編輯審查與截圖都不能代替代表讀者試讀。實際試讀仍依上表維持 NOT_RUN，#17 保持 Open。
