@@ -28,3 +28,8 @@ test("learning entry supports task-first reading and next actions",()=>{
   }
   assert.match(spec,/HUB-08/);
 });
+
+test("model and orchestration guides provide a first-use example",()=>{
+  assert.match(codex,/第一次選模型/);
+  assert.match(luna,/第一次試用/);
+});

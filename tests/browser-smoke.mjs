@@ -334,6 +334,12 @@ for (const device of viewports) {
       const paths=['claude-guide.html','index.html','codex-models.html','luna-ultracode-guide.html'];
       assert.equal(await page.locator('.card-link').count(),paths.length);
       await assertReadableTypography(page,'learning.html');
+      for (const card of await page.locator('.card').all()) {
+        assert.ok(await card.locator('.question').isVisible());
+        assert.ok(await card.locator('.audience').isVisible());
+        assert.ok(await card.locator('.outcome').isVisible());
+        assert.ok(await card.locator('.card-link').isVisible());
+      }
       for(const path of paths){
         await page.goto(local,{waitUntil:'domcontentloaded'});
         await page.locator('.card-link[href="'+path+'"]').click();
