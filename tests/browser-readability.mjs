@@ -1,0 +1,270 @@
+import assert from 'node:assert/strict';
+import { after, test } from 'node:test';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright';
+
+// Additional #15/#17 evidence. Full tutorial interactions stay in browser-smoke.mjs.
+const output = resolve(process.env.READABILITY_ARTIFACT_DIR || join(tmpdir(), 'notes-readability'));
+mkdirSync(output, { recursive: true });
+const pages = [
+  ['learning.html', '.hero-start'],
+  ['claude-guide.html', '.actions a[href="#guide"]'],
+  ['index.html', '.hero .actions a[href="#journey"]'],
+  ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
+  ['codex-models.html', '.nav a[href="learning.html"]'],
+  ['luna-ultracode-guide.html', 'header a[href="learning.html"]'],
+];
+// Check usable width (border box minus horizontal padding), not just absence of overflow.
+const wideContainers = {
+  'learning.html': ['main.shell'],
+  'claude-guide.html': ['main.shell', '#guide', '#advanced', '#library', '#quiz-panel'],
+  'index.html': ['section.hero.shell', 'section.next.shell'],
+  'guide.html': ['main.wrap'],
+  'codex-models.html': ['main.shell'],
+  'luna-ultracode-guide.html': ['main.wrap'],
+};
+const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
+after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringify(report, null, 2) + '\n'));
+
+async function measurements(page) {
+  return page.evaluate(() => ({
+    innerWidth, innerHeight, outerWidth, dpr: devicePixelRatio,
+    width: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    visualScale: visualViewport.scale,
+    cssZoom: getComputedStyle(document.documentElement).zoom,
+    bodyFont: getComputedStyle(document.body).fontFamily,
+    headingFont: getComputedStyle(document.querySelector('h1')).fontFamily,
+  }));
+}
+
+async function saveScreen(page, file, timeout = 5000) {
+  await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+  await page.screenshot({ path: join(output, file), animations: 'disabled', timeout });
+}
+
+async function chineseBodyFonts(page, context) {
+  const sample = await page.evaluate(() => {
+    const element = [...document.querySelectorAll('main p, .hero p')].find(el =>
+      el.getClientRects().length && [...el.childNodes].some(node =>
+        node.nodeType === Node.TEXT_NODE && /[\u3400-\u9fff]/.test(node.textContent)));
+    if (!element) return null;
+    element.setAttribute('data-reading-font-sample', '');
+    return element.textContent.trim().slice(0, 80);
+  });
+  assert.ok(sample, 'A visible Chinese paragraph is required for font evidence');
+  const cdp = await context.newCDPSession(page);
+  try {
+    await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+    const root = (await cdp.send('DOM.getDocument')).root.nodeId;
+    const nodeId = (await cdp.send('DOM.querySelector', { nodeId: root, selector: '[data-reading-font-sample]' })).nodeId;
+    return { sample, fonts: (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts };
+  } finally { await cdp.detach(); }
+}
+
+test('readability: six pages at seven widths with font CDN unavailable', { timeout: 180000 }, async () => {
+  const browser = await chromium.launch({ headless: true });
+  report.browser = browser.version();
+  try {
+    const context = await browser.newContext();
+    await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    for (const width of [320, 375, 390, 768, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+      for (const [path, action] of pages) {
+        errors.length = 0;
+        const result = { path, requestedWidth: width, status: 'NOT_RUN' };
+        report.layout.push(result);
+        try {
+          await page.goto(pathToFileURL(resolve(path)).href, { waitUntil: 'domcontentloaded', timeout: 5000 });
+          await page.evaluate(() => document.fonts.ready);
+          Object.assign(result, await measurements(page));
+          result.chineseText = await chineseBodyFonts(page, context);
+          assert.ok(result.chineseText.fonts.some(font =>
+            /CJK|Noto Sans TC|PingFang|JhengHei|Heiti|Hiragino|WenQuanYi/i.test(font.familyName) && font.glyphCount > 0),
+          `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
+          assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
+          if (width >= 1440) {
+            result.contentWidths = await page.evaluate(selectors => selectors.map(selector => {
+              const el = document.querySelector(selector);
+              if (!el) throw new Error('Missing desktop container: ' + selector);
+              const css = getComputedStyle(el);
+              const usableWidth = el.getBoundingClientRect().width - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+              return { selector, usableWidth };
+            }), wideContainers[path]);
+            for (const container of result.contentWidths) {
+              assert.ok(container.usableWidth >= (width === 1920 ? 1436 : 1320) && container.usableWidth <= 1442,
+                `${path}: ${container.selector} usable width ${container.usableWidth} at ${width}px`);
+            }
+          }
+          assert.ok(await page.locator('h1').isVisible(), `${path}: heading must be readable`);
+          // Trial click checks visibility, enabled state and whether the first entry can receive input.
+          await page.locator(action).first().click({ trial: true, timeout: 3000 });
+          assert.deepEqual(errors, [], `${path} at ${width}px: JavaScript errors`);
+          result.status = 'PASS';
+        } catch (error) {
+          result.status = 'FAIL';
+          result.reason = error.message;
+        } finally {
+          result.errors = [...errors];
+          if (result.status === 'FAIL' || width === 390 || width === 1280 || width === 1920) {
+            const file = `${path.replace('.html', '')}-${width}.png`;
+            try {
+              await saveScreen(page, file, 3000);
+              result.screenshot = file;
+              if (path === 'claude-guide.html' && (width === 390 || width === 1280 || width === 1920)) {
+                result.firstStepScreenshot = `claude-first-step-${width}.png`;
+                await page.locator('#guide-card').screenshot({ path: join(output, result.firstStepScreenshot), animations: 'disabled', timeout: 3000 });
+              }
+            } catch (error) {
+              result.screenshot = { status: 'NOT_RUN', reason: error.message };
+            }
+          }
+        }
+      }
+    }
+    await context.close();
+    const failures = report.layout.filter(result => result.status !== 'PASS');
+    assert.deepEqual(failures, [], 'Readability matrix has failures; see JSON and screenshots.');
+  } finally { await browser.close(); }
+});
+
+test('readability: actual Chromium browser zoom at 200 percent', { timeout: 60000 }, async t => {
+  const profile = mkdtempSync(join(tmpdir(), 'notes-zoom-'));
+  mkdirSync(join(profile, 'Default'));
+  // Chrome's browser preference: no CSS zoom, device-scale override or emulated viewport.
+  writeFileSync(join(profile, 'Default', 'Preferences'), JSON.stringify({
+    partition: { default_zoom_level: { x: Math.log(2) / Math.log(1.2) } },
+  }));
+  let context;
+  try {
+    context = await chromium.launchPersistentContext(profile, {
+      channel: 'chromium', headless: true, viewport: null, args: ['--window-size=1280,900'],
+    });
+    await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+    const page = context.pages()[0] || await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    report.zoom = { status: 'NOT_RUN', method: 'Chromium default_zoom_level preference; 1280px window, viewport:null', pages: [] };
+    for (const [path, action] of pages) {
+      errors.length = 0;
+      await page.goto(pathToFileURL(resolve(path)).href, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(() => document.fonts.ready);
+      const result = { path, ...await measurements(page), errors: [...errors] };
+      report.zoom.pages.push(result);
+      const realZoom = result.dpr > 1.95 && result.dpr < 2.05 && result.innerWidth > 620 && result.innerWidth < 660
+        && result.visualScale === 1 && result.cssZoom === '1';
+      if (!realZoom) {
+        report.zoom.reason = 'Runtime did not expose the expected real browser zoom metrics; no zoom PASS claimed.';
+        t.skip(report.zoom.reason);
+        return;
+      }
+      assert.ok(result.scrollWidth <= result.width + 2, `${path} at browser zoom 200%: page overflows`);
+      assert.deepEqual(result.errors, [], `${path} at browser zoom 200%: JavaScript errors`);
+      await page.locator(action).first().click({ trial: true, timeout: 5000 });
+      await page.evaluate(() => new Promise(resolve => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      }));
+      const cdp = await context.newCDPSession(page);
+      try {
+        // Playwright's CSS-sized clip crops the physical viewport at real browser zoom.
+        // Omitting clip captures the complete viewport without changing its zoom.
+        const dpr = await page.evaluate(() => devicePixelRatio);
+        const before = (await cdp.send('Page.getLayoutMetrics')).cssVisualViewport;
+        const { data } = await cdp.send('Page.captureScreenshot', {
+          format: 'png', fromSurface: true, captureBeyondViewport: false,
+        });
+        const after = (await cdp.send('Page.getLayoutMetrics')).cssVisualViewport;
+        const png = Buffer.from(data, 'base64');
+        const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
+        const file = `${path.replace('.html', '')}-zoom200.png`;
+        writeFileSync(join(output, file), png);
+        result.screenshot = { file, width, height, dpr, before, after, scope: 'viewport', method: 'CDP capture without clip' };
+        assert.ok(Math.abs(before.clientWidth - after.clientWidth) <= 0.5 && Math.abs(before.clientHeight - after.clientHeight) <= 0.5,
+          `${path}: viewport changed while capturing zoom evidence`);
+        // CDP retains fractional CSS pixels; window.innerHeight rounds them to integers.
+        assert.ok(Math.abs(width - Math.round(before.clientWidth * dpr)) <= 1, `${path}: zoom screenshot must include the full viewport width`);
+        assert.ok(Math.abs(height - Math.round(before.clientHeight * dpr)) <= 1, `${path}: zoom screenshot must include the full viewport height`);
+      } finally { await cdp.detach(); }
+      result.status = 'PASS';
+    }
+    report.zoom.status = 'PASS';
+  } catch (error) {
+    report.zoom.status = 'FAIL';
+    report.zoom.reason = error.message;
+    throw error;
+  } finally {
+    if (context) await context.close();
+    rmSync(profile, { recursive: true, force: true });
+  }
+});
+
+test('readability: report real HTTP font loading separately from fallback', { timeout: 35000 }, async t => {
+  const html = readFileSync('guide.html');
+  const server = createServer((_request, response) => {
+    response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    response.end(html);
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  let browser;
+  const result = report.font = { status: 'BLOCKED', requests: [], responses: [], failures: [], fontFaces: [], actualFonts: [] };
+  const started = Date.now();
+  try {
+    browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    page.on('request', r => { if (/fontsapi\.zeoseven\.com/.test(r.url())) result.requests.push(r.url()); });
+    page.on('response', r => { if (/fontsapi\.zeoseven\.com/.test(r.url())) result.responses.push({ url: r.url(), status: r.status() }); });
+    page.on('requestfailed', r => result.failures.push({ url: r.url(), error: r.failure()?.errorText }));
+    const url = `http://127.0.0.1:${server.address().port}/guide.html`;
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 8000 });
+    // Wait for the imported stylesheet to register Maple before requesting its glyphs.
+    // An empty FontFaceSet before CSS arrives must not be mistaken for a font failure.
+    await page.waitForFunction(() => [...document.fonts].some(f => /Maple Mono/i.test(f.family)), null, { timeout: 5000 });
+    const prompt = page.locator('pre.code').first();
+    await prompt.waitFor({ state: 'attached', timeout: 8000 });
+    result.sample = (await prompt.evaluate(el => {
+      for (let p = el.parentElement; p; p = p.parentElement) if (p.matches('details')) p.open = true;
+      return el.textContent;
+    })).slice(0, 80);
+    result.load = await page.evaluate(async () => {
+      try {
+        return await Promise.race([
+          document.fonts.load('16px "Maple Mono NF CN"', '繁體中文 ABC 123').then(faces => ({ faces: faces.map(f => ({ family: f.family, status: f.status })) })),
+          new Promise(resolve => setTimeout(() => resolve({ timeout: true }), 7000)),
+        ]);
+      } catch (error) { return { error: String(error) }; }
+    });
+    result.fontFaces = await page.evaluate(() => [...document.fonts].map(f => ({ family: f.family, status: f.status })));
+    // CDP reports fonts that actually produced glyphs, unlike computed font-family declarations.
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+    const root = (await cdp.send('DOM.getDocument')).root.nodeId;
+    const nodeId = (await cdp.send('DOM.querySelector', { nodeId: root, selector: 'pre.code' })).nodeId;
+    result.actualFonts = (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts;
+    await cdp.detach();
+    const usedMaple = result.actualFonts.some(f => /Maple Mono/i.test(f.familyName) && f.glyphCount > 0 && f.isCustomFont);
+    const loadedMaple = result.fontFaces.some(f => /Maple Mono/i.test(f.family) && f.status === 'loaded');
+    result.status = usedMaple && loadedMaple ? 'PASS' : 'BLOCKED';
+    result.reason = result.status === 'PASS' ? 'Loaded Maple Mono FontFace and actual custom-font glyphs confirmed.' : 'Maple Mono actual rendering was not confirmed; inspect network/font evidence. Fallback matrix remains separate.';
+    try { await prompt.screenshot({ path: join(output, 'font-http-prompt.png'), timeout: 3000 }); }
+    catch (error) { result.screenshot = { status: 'NOT_RUN', reason: error.message }; }
+    await context.close();
+  } catch (error) {
+    result.reason = error.message;
+  } finally {
+    result.elapsedMs = Date.now() - started;
+    if (browser) await browser.close();
+    server.close(); await once(server, 'close');
+  }
+  t.diagnostic(`Maple Mono actual rendering: ${result.status}. See readability-results.json; diagnostic completion is not font PASS.`);
+});
