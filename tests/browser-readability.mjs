@@ -33,7 +33,7 @@ after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringi
 
 async function measurements(page) {
   return page.evaluate(() => ({
-    innerWidth, outerWidth, dpr: devicePixelRatio,
+    innerWidth, innerHeight, outerWidth, dpr: devicePixelRatio,
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
     visualScale: visualViewport.scale,
@@ -46,6 +46,25 @@ async function measurements(page) {
 async function saveScreen(page, file, timeout = 5000) {
   await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
   await page.screenshot({ path: join(output, file), animations: 'disabled', timeout });
+}
+
+async function chineseBodyFonts(page, context) {
+  const sample = await page.evaluate(() => {
+    const element = [...document.querySelectorAll('main p, .hero p')].find(el =>
+      el.getClientRects().length && [...el.childNodes].some(node =>
+        node.nodeType === Node.TEXT_NODE && /[\u3400-\u9fff]/.test(node.textContent)));
+    if (!element) return null;
+    element.setAttribute('data-reading-font-sample', '');
+    return element.textContent.trim().slice(0, 80);
+  });
+  assert.ok(sample, 'A visible Chinese paragraph is required for font evidence');
+  const cdp = await context.newCDPSession(page);
+  try {
+    await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+    const root = (await cdp.send('DOM.getDocument')).root.nodeId;
+    const nodeId = (await cdp.send('DOM.querySelector', { nodeId: root, selector: '[data-reading-font-sample]' })).nodeId;
+    return { sample, fonts: (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts };
+  } finally { await cdp.detach(); }
 }
 
 test('readability: six pages at seven widths with font CDN unavailable', { timeout: 180000 }, async () => {
@@ -67,6 +86,10 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
           await page.goto(pathToFileURL(resolve(path)).href, { waitUntil: 'domcontentloaded', timeout: 5000 });
           await page.evaluate(() => document.fonts.ready);
           Object.assign(result, await measurements(page));
+          result.chineseText = await chineseBodyFonts(page, context);
+          assert.ok(result.chineseText.fonts.some(font =>
+            /CJK|Noto Sans TC|PingFang|JhengHei|Heiti|Hiragino|WenQuanYi/i.test(font.familyName) && font.glyphCount > 0),
+          `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
           if (width >= 1440) {
             result.contentWidths = await page.evaluate(selectors => selectors.map(selector => {
@@ -118,12 +141,12 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
   mkdirSync(join(profile, 'Default'));
   // Chrome's browser preference: no CSS zoom, device-scale override or emulated viewport.
   writeFileSync(join(profile, 'Default', 'Preferences'), JSON.stringify({
-    partition: { default_zoom_level: Math.log(2) / Math.log(1.2) },
+    partition: { default_zoom_level: { x: Math.log(2) / Math.log(1.2) } },
   }));
   let context;
   try {
     context = await chromium.launchPersistentContext(profile, {
-      headless: true, viewport: null, args: ['--window-size=1280,900'],
+      channel: 'chromium', headless: true, viewport: null, args: ['--window-size=1280,900'],
     });
     await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     const page = context.pages()[0] || await context.newPage();
@@ -146,10 +169,38 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
       assert.ok(result.scrollWidth <= result.width + 2, `${path} at browser zoom 200%: page overflows`);
       assert.deepEqual(result.errors, [], `${path} at browser zoom 200%: JavaScript errors`);
       await page.locator(action).first().click({ trial: true, timeout: 5000 });
-      await saveScreen(page, `${path.replace('.html', '')}-zoom200.png`);
+      await page.evaluate(() => new Promise(resolve => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      }));
+      const cdp = await context.newCDPSession(page);
+      try {
+        // Playwright's CSS-sized clip crops the physical viewport at real browser zoom.
+        // Omitting clip captures the complete viewport without changing its zoom.
+        const dpr = await page.evaluate(() => devicePixelRatio);
+        const before = (await cdp.send('Page.getLayoutMetrics')).cssVisualViewport;
+        const { data } = await cdp.send('Page.captureScreenshot', {
+          format: 'png', fromSurface: true, captureBeyondViewport: false,
+        });
+        const after = (await cdp.send('Page.getLayoutMetrics')).cssVisualViewport;
+        const png = Buffer.from(data, 'base64');
+        const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
+        const file = `${path.replace('.html', '')}-zoom200.png`;
+        writeFileSync(join(output, file), png);
+        result.screenshot = { file, width, height, dpr, before, after, scope: 'viewport', method: 'CDP capture without clip' };
+        assert.ok(Math.abs(before.clientWidth - after.clientWidth) <= 0.5 && Math.abs(before.clientHeight - after.clientHeight) <= 0.5,
+          `${path}: viewport changed while capturing zoom evidence`);
+        // CDP retains fractional CSS pixels; window.innerHeight rounds them to integers.
+        assert.ok(Math.abs(width - Math.round(before.clientWidth * dpr)) <= 1, `${path}: zoom screenshot must include the full viewport width`);
+        assert.ok(Math.abs(height - Math.round(before.clientHeight * dpr)) <= 1, `${path}: zoom screenshot must include the full viewport height`);
+      } finally { await cdp.detach(); }
       result.status = 'PASS';
     }
     report.zoom.status = 'PASS';
+  } catch (error) {
+    report.zoom.status = 'FAIL';
+    report.zoom.reason = error.message;
+    throw error;
   } finally {
     if (context) await context.close();
     rmSync(profile, { recursive: true, force: true });

@@ -92,7 +92,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 python -m http.server 8080
 # 瀏覽器開啟 http://localhost:8080/learning.html
 node --test tests/*.test.mjs
-# 安裝既有 CI 指定的 Playwright 版本與 Chromium 後：
+# 安裝既有 CI 指定的 Playwright、Chromium 及可用的繁中系統字型後：
 node --test tests/browser-smoke.mjs
 node --test tests/browser-readability.mjs
 ```
