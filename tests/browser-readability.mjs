@@ -24,7 +24,7 @@ after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringi
 
 async function measurements(page) {
   return page.evaluate(() => ({
-    innerWidth, outerWidth, dpr: devicePixelRatio,
+    innerWidth, innerHeight, outerWidth, dpr: devicePixelRatio,
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
     visualScale: visualViewport.scale,
@@ -147,7 +147,25 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
       assert.ok(result.scrollWidth <= result.width + 2, `${path} at browser zoom 200%: page overflows`);
       assert.deepEqual(result.errors, [], `${path} at browser zoom 200%: JavaScript errors`);
       await page.locator(action).first().click({ trial: true, timeout: 5000 });
-      await saveScreen(page, `${path.replace('.html', '')}-zoom200.png`);
+      await page.evaluate(() => new Promise(resolve => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        requestAnimationFrame(resolve);
+      }));
+      const cdp = await context.newCDPSession(page);
+      try {
+        // Playwright's CSS-sized clip crops the physical viewport at real browser zoom.
+        // Omitting clip captures the complete viewport without changing its zoom.
+        const { data } = await cdp.send('Page.captureScreenshot', {
+          format: 'png', fromSurface: true, captureBeyondViewport: false,
+        });
+        const png = Buffer.from(data, 'base64');
+        const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
+        const file = `${path.replace('.html', '')}-zoom200.png`;
+        writeFileSync(join(output, file), png);
+        result.screenshot = { file, width, height, scope: 'viewport', method: 'CDP capture without clip' };
+        assert.equal(width, Math.round(result.innerWidth * result.dpr), `${path}: zoom screenshot must include the full viewport width`);
+        assert.equal(height, Math.round(result.innerHeight * result.dpr), `${path}: zoom screenshot must include the full viewport height`);
+      } finally { await cdp.detach(); }
       result.status = 'PASS';
     }
     report.zoom.status = 'PASS';
