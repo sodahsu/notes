@@ -15,3 +15,16 @@ test("shared Claude palette, optional font and unified introduction",()=>{
   assert.match(hub,/AI 實務學習<br><em>與應用指南/);assert.equal((hub.match(/學習成果：/g)||[]).length,4);assert.match(hub,/教材使用說明/);
   const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/Noto Sans TC/);assert.match(readme,/Maple Mono NF CN/);assert.match(readme,/dev/);assert.match(readme,/第三方靜態資源/);
 });
+
+// The four existing cards explain a concrete task, its result, and the next action.
+test("learning entry supports task-first reading and next actions",()=>{
+  const cards=[...hub.matchAll(/<article class="card">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  assert.equal(cards.length,rows.length);
+  for(const [i,card] of cards.entries()){
+    assert.match(card,/<p class="question">[^<]+<\/p>/);
+    assert.match(card,/<p class="audience">適合：[^<]+<\/p>/);
+    assert.match(card,/<p class="outcome"><strong>學習成果：<\/strong>[^<]+<\/p>/);
+    assert.ok(card.includes('href="'+rows[i]+'"'),rows[i]);
+  }
+  assert.match(spec,/HUB-08/);
+});

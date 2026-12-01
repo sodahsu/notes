@@ -50,4 +50,4 @@
 4. PR 使用 `.github/pull_request_template.md` 並提供 CI 證據。
 5. 未執行的測試標 NOT_RUN；不可宣稱完成。
 
-- AI Learning Hub 文案、README、各頁導覽與共用 Claude 色票／正文無襯線及技術文字 Maple Mono 字體契約依 SPEC HUB-05～07。功能 PR 先進 dev；正式發布仍需人工核准，不直接改 main。字體測試須區分實際載入與 fallback；不可宣稱無網路請求。
+- AI Learning Hub 文案、README、各頁導覽與共用 Claude 色票／正文無襯線及技術文字 Maple Mono 字體契約依 SPEC HUB-05～07。功能 PR 先進 dev；正式發布仍需人工核准，不直接改 main。字體測試須區分實際載入與 fallback；不可宣稱無網路請求。閱讀性依 SPEC HUB-08；實際字體、RWD 與人工試讀不能由 CI 或編輯評分取代。

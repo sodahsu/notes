@@ -1,6 +1,6 @@
 # AI Learning Hub｜AI 實務學習中心
 
-本學習中心提供四套繁體中文 AI 實務教材，涵蓋行政、財務、人資的辦公應用，以及軟體需求、設計、開發與多代理協作。
+想用 AI 整理文件、核對資料、改善畫面、開發功能，或讓多個 AI 分工？本學習中心提供四套繁體中文教材，從行政、財務、人資到軟體開發，可依工作需求選擇，不必依序讀完。
 
 **[進入 AI 學習中心](https://sodahsu.github.io/notes/learning.html)**
 
@@ -8,18 +8,18 @@
 
 | 專題 | 適用對象 | 學習內容與成果 |
 | --- | --- | --- |
-| [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 跟著引導完成第一次對話、模型／額度設定及職務練習；再依需求選學 Cowork、Projects、Skills、代理人、排程、MCP、Claude Code |
-| [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計、工程 | 從需求整理、介面修改、多 Agent 協作情境開始，學習規格對齊、Worktree 與驗收；另有完整操作手冊 |
-| [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者 | 比較模型能力、推理投入、Max／Ultra 與成本，依任務選型 |
-| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 理解較輕量 Worker 的工作範圍、分工策略、驗收界線與成本；暫定評級非官方 benchmark |
+| [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 從第一次對話、模型與額度設定開始，選職務練習文件整理及資料核對；熟悉後再選學 Cowork、Projects、Skills、代理人、排程、MCP、Claude Code |
+| [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計、工程 | 先選需求、畫面或多 AI 協作的問題，查看示範成果，再依完整手冊操作並驗收；學習規格對齊與 Worktree |
+| [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者 | 從切版、功能開發及除錯選模型與推理等級，再比較 Max／Ultra 與成本 |
+| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 判斷哪些獨立小任務適合 Luna，如何分工並驗收，再比較成本；暫定評級非官方 benchmark |
 
 以上是正式站規劃路徑；開發中的新頁需在對應分支合併及 GitHub Pages 發布後才可使用。原 Orca 入口仍保留。
 
 ## 學習方式
 
-1. 依職能及工作需求選擇適合的專題。
-2. 將教材與 AI 工具並排，跟著操作示意、提示詞與練習素材實作。
-3. 核對來源、成果、權限與安全限制，再決定是否採用結果。
+1. 選一件你想完成的工作，再選適合的專題。
+2. 將教材與 AI 工具並排，跟著畫面、提示詞與練習素材做一次。
+3. 對照預期成果，核對資料來源、權限與安全限制，再決定是否採用結果。
 
 Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練習資料留在同頁。Orca 提供短情境體驗與完整手冊兩層；Codex 及 Luna 頁面可獨立查閱。教材不會直接操作 AI 帳號或公司系統，學習勾選是自行確認，模型、額度及權限依實際版本與公司規範。
 
