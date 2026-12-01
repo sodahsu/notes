@@ -15,3 +15,28 @@ test("shared Claude palette, optional font and unified introduction",()=>{
   assert.match(hub,/AI 實務學習<br><em>與應用指南/);assert.equal((hub.match(/學習成果：/g)||[]).length,4);assert.match(hub,/教材使用說明/);
   const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/Noto Sans TC/);assert.match(readme,/Maple Mono NF CN/);assert.match(readme,/dev/);assert.match(readme,/第三方靜態資源/);
 });
+
+// The four existing cards explain a concrete task, its result, and the next action.
+test("learning entry supports task-first reading and next actions",()=>{
+  const cards=[...hub.matchAll(/<article class="card">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  assert.equal(cards.length,rows.length);
+  for(const [i,card] of cards.entries()){
+    assert.match(card,/<p class="question">[^<]+<\/p>/);
+    assert.match(card,/<p class="audience">適合：[^<]+<\/p>/);
+    assert.match(card,/<p class="outcome"><strong>學習成果：<\/strong>[^<]+<\/p>/);
+    assert.ok(card.includes('href="'+rows[i]+'"'),rows[i]);
+  }
+  assert.match(spec,/HUB-08/);
+});
+
+test("model and orchestration guides provide a first-use example",()=>{
+  assert.match(codex,/第一次選模型/);
+  assert.match(luna,/第一次試用/);
+});
+
+test("Claude entrance and practice explain the first action and manual verification",()=>{
+  assert.match(claude,/從第一次操作開始/);
+  assert.match(claude,/查看參考答案（先完成練習）/);
+  assert.match(claude,/實際完成操作並核對結果後，請自行勾選/);
+  assert.match(claude,/依工作需要選學進階功能/);
+});

@@ -96,3 +96,14 @@ jobs:
         run: npx playwright install chromium
       - name: Check real browser interaction
         run: node --test tests/browser-smoke.mjs
+      - name: Check reading layout, zoom and font evidence
+        env:
+          READABILITY_ARTIFACT_DIR: artifacts/readability
+        run: node --test tests/browser-readability.mjs
+      - name: Upload reading verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: readability-evidence
+          path: artifacts/readability
+          retention-days: 14
