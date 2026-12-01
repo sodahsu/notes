@@ -114,7 +114,7 @@ function renderGuide(){const i=state.guideStep,step=guideSteps[i],p=firstPrompts
  $('#guide-visual').hidden=!step.image;if(step.image){const source=$(`#${step.image[0]}`).querySelectorAll('.zoom-image img')[step.image[1]];$('#guide-image-src').src=source.src;$('#guide-image-src').alt=source.alt;$('#guide-image-caption').textContent='操作介面示意｜非實機截圖；點圖放大。';}else $('#guide-image-src').removeAttribute('src');
  $('#guide-prompt').hidden=!step.prompt;$('#guide-prompt-text').textContent=step.prompt?p[step.prompt]:'';$('#guide-help-text').textContent=step.help;$('#guide-reference').href='#'+step.ref;updateGuideControls();}
 
-$('[data-guide-stage]').forEach((e,j)=>e.addEventListener('click',()=>setGuideStep(guidedStages[j][0],true)));
+$$('[data-guide-stage]').forEach((e,j)=>e.addEventListener('click',()=>setGuideStep(guidedStages[j][0],true)));
 $('#guide-back').addEventListener('click',()=>setGuideStep(state.guideStep-1,true));
 $('#guide-next').addEventListener('click',()=>{const i=state.guideStep;if(i<10)setGuideStep(i+1,true);else{$('#advanced').open=true;$('#advanced').scrollIntoView({block:'start'});$('#advanced > summary').focus({preventScroll:true});}});
 $('#guide-image').addEventListener('click',()=>{imageTrigger=$('#guide-image');const img=$('#guide-image-src');$('#zoomed-image').src=img.src;$('#zoomed-image').alt=img.alt;$('#image-dialog-title').textContent=$('#step-title').textContent+'｜介面示意';dialog.showModal();$('#close-image').focus();});
