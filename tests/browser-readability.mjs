@@ -19,6 +19,15 @@ const pages = [
   ['codex-models.html', '.nav a[href="learning.html"]'],
   ['luna-ultracode-guide.html', 'header a[href="learning.html"]'],
 ];
+// Check usable width (border box minus horizontal padding), not just absence of overflow.
+const wideContainers = {
+  'learning.html': ['main.shell'],
+  'claude-guide.html': ['main.shell', '#guide', '#advanced', '#library', '#quiz-panel'],
+  'index.html': ['section.hero.shell', 'section.next.shell'],
+  'guide.html': ['main.wrap'],
+  'codex-models.html': ['main.shell'],
+  'luna-ultracode-guide.html': ['main.wrap'],
+};
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
 after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringify(report, null, 2) + '\n'));
 
@@ -58,7 +67,7 @@ async function chineseBodyFonts(page, context) {
   } finally { await cdp.detach(); }
 }
 
-test('readability: six pages at five widths with font CDN unavailable', { timeout: 180000 }, async () => {
+test('readability: six pages at seven widths with font CDN unavailable', { timeout: 180000 }, async () => {
   const browser = await chromium.launch({ headless: true });
   report.browser = browser.version();
   try {
@@ -67,7 +76,7 @@ test('readability: six pages at five widths with font CDN unavailable', { timeou
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    for (const width of [320, 375, 390, 768, 1280]) {
+    for (const width of [320, 375, 390, 768, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
       for (const [path, action] of pages) {
         errors.length = 0;
@@ -82,6 +91,19 @@ test('readability: six pages at five widths with font CDN unavailable', { timeou
             /CJK|Noto Sans TC|PingFang|JhengHei|Heiti|Hiragino|WenQuanYi/i.test(font.familyName) && font.glyphCount > 0),
           `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
+          if (width >= 1440) {
+            result.contentWidths = await page.evaluate(selectors => selectors.map(selector => {
+              const el = document.querySelector(selector);
+              if (!el) throw new Error('Missing desktop container: ' + selector);
+              const css = getComputedStyle(el);
+              const usableWidth = el.getBoundingClientRect().width - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+              return { selector, usableWidth };
+            }), wideContainers[path]);
+            for (const container of result.contentWidths) {
+              assert.ok(container.usableWidth >= (width === 1920 ? 1436 : 1320) && container.usableWidth <= 1442,
+                `${path}: ${container.selector} usable width ${container.usableWidth} at ${width}px`);
+            }
+          }
           assert.ok(await page.locator('h1').isVisible(), `${path}: heading must be readable`);
           // Trial click checks visibility, enabled state and whether the first entry can receive input.
           await page.locator(action).first().click({ trial: true, timeout: 3000 });
@@ -92,12 +114,12 @@ test('readability: six pages at five widths with font CDN unavailable', { timeou
           result.reason = error.message;
         } finally {
           result.errors = [...errors];
-          if (result.status === 'FAIL' || width === 390 || width === 1280) {
+          if (result.status === 'FAIL' || width === 390 || width === 1280 || width === 1920) {
             const file = `${path.replace('.html', '')}-${width}.png`;
             try {
               await saveScreen(page, file, 3000);
               result.screenshot = file;
-              if (path === 'claude-guide.html' && (width === 390 || width === 1280)) {
+              if (path === 'claude-guide.html' && (width === 390 || width === 1280 || width === 1920)) {
                 result.firstStepScreenshot = `claude-first-step-${width}.png`;
                 await page.locator('#guide-card').screenshot({ path: join(output, result.firstStepScreenshot), animations: 'disabled', timeout: 3000 });
               }

@@ -155,7 +155,7 @@ Issue #17 應維持 Open，直到既定的全站閱讀性及人工試讀驗收�
 
 - `node --test tests/*.test.mjs`：契約、素材數量、連結與互動資料結構。
 - `node --test tests/browser-smoke.mjs`：既有桌機／手機互動回歸，刻意封鎖外部字體，僅能證明備援字體下仍可操作。
-- `node --test tests/browser-readability.mjs`：六頁於 320／375／390／768／1280px 的橫向溢出、頁面錯誤與首個操作入口；另分開記錄真正瀏覽器 200% 縮放及 HTTP 字體載入。
+- `node --test tests/browser-readability.mjs`：六頁於 320／375／390／768／1280／1440／1920px 的橫向溢出、頁面錯誤與首個操作入口；1440／1920px 同時量測主要內容區實際寬度。另分開記錄真正瀏覽器 200% 縮放及 HTTP 字體載入。
 - CI 安裝 Noto CJK 無襯線系統字型，並記錄正文實際使用的中文字形。缺字方框下的尺寸量測不能用來通過繁中閱讀驗收；字體 CDN 封鎖測試仍須有可閱讀的系統備援字型。
 - CI 的 `readability-evidence` 附件包含 `readability-results.json` 與截圖。以報告內的提交識別、瀏覽器版本、量測值和各項狀態為準；同次 PR 的 Checks 提供 Node 與 Chromium 結果。
 - `zoom.status` 只有在 DPR、CSS viewport、visualViewport 與 CSS zoom 共同證明真正瀏覽器縮放時才會是 PASS；未能確認則 NOT_RUN。字體診斷須同時看到 loaded FontFace 與 CDP 回報的實際 Maple Mono 字形，否則是 BLOCKED。測試程序結束不代表這兩項自動通過。
