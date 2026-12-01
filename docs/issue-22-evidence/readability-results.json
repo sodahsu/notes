@@ -1,0 +1,2564 @@
+{
+  "source": null,
+  "browser": "141.0.7390.37",
+  "layout": [
+    {
+      "path": "learning.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 320,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 52
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 320,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。依需求自由閱讀與練習，不必依序完成。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 50
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 320,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker ",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 90
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 320,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "← 返回 Orca 入門頁　｜　AI 學習中心　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 20
+          },
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 43
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 320,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 95
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 320,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 79
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 375,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 52
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 375,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。依需求自由閱讀與練習，不必依序完成。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 50
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 375,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker ",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 90
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 375,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "← 返回 Orca 入門頁　｜　AI 學習中心　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 20
+          },
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 43
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 375,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 95
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 375,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 78
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 390,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 52
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "learning-390.png"
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 390,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。依需求自由閱讀與練習，不必依序完成。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 50
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "claude-guide-390.png",
+      "firstStepScreenshot": "claude-first-step-390.png"
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 390,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker ",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 89
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "index-390.png"
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 390,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "← 返回 Orca 入門頁　｜　AI 學習中心　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 20
+          },
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 43
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "guide-390.png"
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 390,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 94
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "codex-models-390.png"
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 390,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 78
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "luna-ultracode-guide-390.png"
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 51
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。依需求自由閱讀與練習，不必依序完成。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 50
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker ",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 91
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "← 返回 Orca 入門頁　｜　AI 學習中心　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 20
+          },
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 43
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 95
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 79
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 52
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "learning-1280.png"
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。依需求自由閱讀與練習，不必依序完成。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 50
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "claude-guide-1280.png",
+      "firstStepScreenshot": "claude-first-step-1280.png"
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker ",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 91
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "index-1280.png"
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "← 返回 Orca 入門頁　｜　AI 學習中心　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 20
+          },
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 43
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "guide-1280.png"
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 95
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "codex-models-1280.png"
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 79
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "luna-ultracode-guide-1280.png"
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 52
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.shell",
+          "usableWidth": 1396
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。依需求自由閱讀與練習，不必依序完成。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 50
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.shell",
+          "usableWidth": 1368
+        },
+        {
+          "selector": "#guide",
+          "usableWidth": 1368
+        },
+        {
+          "selector": "#advanced",
+          "usableWidth": 1368
+        },
+        {
+          "selector": "#library",
+          "usableWidth": 1368
+        },
+        {
+          "selector": "#quiz-panel",
+          "usableWidth": 1368
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker ",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 91
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "section.hero.shell",
+          "usableWidth": 1396
+        },
+        {
+          "selector": "section.next.shell",
+          "usableWidth": 1396
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "← 返回 Orca 入門頁　｜　AI 學習中心　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 20
+          },
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 43
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.wrap",
+          "usableWidth": 1412
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 95
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.shell",
+          "usableWidth": 1396
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 79
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.wrap",
+          "usableWidth": 1368
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 52
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.shell",
+          "usableWidth": 1440
+        }
+      ],
+      "errors": [],
+      "screenshot": "learning-1920.png"
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。依需求自由閱讀與練習，不必依序完成。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 50
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.shell",
+          "usableWidth": 1440
+        },
+        {
+          "selector": "#guide",
+          "usableWidth": 1440
+        },
+        {
+          "selector": "#advanced",
+          "usableWidth": 1440
+        },
+        {
+          "selector": "#library",
+          "usableWidth": 1440
+        },
+        {
+          "selector": "#quiz-panel",
+          "usableWidth": 1440
+        }
+      ],
+      "errors": [],
+      "screenshot": "claude-guide-1920.png",
+      "firstStepScreenshot": "claude-first-step-1920.png"
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker ",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 91
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "section.hero.shell",
+          "usableWidth": 1440
+        },
+        {
+          "selector": "section.next.shell",
+          "usableWidth": 1440
+        }
+      ],
+      "errors": [],
+      "screenshot": "index-1920.png"
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "← 返回 Orca 入門頁　｜　AI 學習中心　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 20
+          },
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 43
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.wrap",
+          "usableWidth": 1440
+        }
+      ],
+      "errors": [],
+      "screenshot": "guide-1920.png"
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 95
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.shell",
+          "usableWidth": 1440
+        }
+      ],
+      "errors": [],
+      "screenshot": "codex-models-1920.png"
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "chineseText": {
+        "sample": "有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 79
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.wrap",
+          "usableWidth": 1440
+        }
+      ],
+      "errors": [],
+      "screenshot": "luna-ultracode-guide-1920.png"
+    }
+  ],
+  "zoom": {
+    "status": "PASS",
+    "method": "Chromium default_zoom_level preference; 1280px window, viewport:null",
+    "pages": [
+      {
+        "path": "learning.html",
+        "innerWidth": 640,
+        "innerHeight": 406,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "learning-zoom200.png",
+          "width": 1280,
+          "height": 761,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "claude-guide.html",
+        "innerWidth": 640,
+        "innerHeight": 380,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "claude-guide-zoom200.png",
+          "width": 1280,
+          "height": 761,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "index.html",
+        "innerWidth": 640,
+        "innerHeight": 380,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "index-zoom200.png",
+          "width": 1280,
+          "height": 761,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "guide.html",
+        "innerWidth": 640,
+        "innerHeight": 406,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "guide-zoom200.png",
+          "width": 1280,
+          "height": 761,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "codex-models.html",
+        "innerWidth": 640,
+        "innerHeight": 406,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "codex-models-zoom200.png",
+          "width": 1280,
+          "height": 761,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "luna-ultracode-guide.html",
+        "innerWidth": 640,
+        "innerHeight": 380,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "luna-ultracode-guide-zoom200.png",
+          "width": 1280,
+          "height": 761,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 380.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      }
+    ]
+  },
+  "font": {
+    "status": "PASS",
+    "requests": [
+      "https://fontsapi.zeoseven.com/442/main/result.css",
+      "https://fontsapi.zeoseven.com/442/main/result.css",
+      "https://fontsapi.zeoseven.com/442/main/1f605431cd1eab53.woff2",
+      "https://fontsapi.zeoseven.com/442/main/65b05a614c5c93d4.woff2",
+      "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
+      "https://fontsapi.zeoseven.com/442/main/4153bc188e410169.woff2",
+      "https://fontsapi.zeoseven.com/442/main/efbf1af432691298.woff2",
+      "https://fontsapi.zeoseven.com/442/main/e31adcde00c85239.woff2",
+      "https://fontsapi.zeoseven.com/442/main/1faa6f99c83d5946.woff2",
+      "https://fontsapi.zeoseven.com/442/main/843d2635133a702a.woff2",
+      "https://fontsapi.zeoseven.com/442/main/2b1daf59aace4383.woff2",
+      "https://fontsapi.zeoseven.com/442/main/28c4dbb6806887b7.woff2",
+      "https://fontsapi.zeoseven.com/442/main/03499e3e475acdf1.woff2",
+      "https://fontsapi.zeoseven.com/442/main/923876efc7e84672.woff2",
+      "https://fontsapi.zeoseven.com/442/main/5fba1c0d5957c49d.woff2",
+      "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
+      "https://fontsapi.zeoseven.com/442/main/ba772e16d774ec8d.woff2",
+      "https://fontsapi.zeoseven.com/442/main/ea3eb0f4e19ec067.woff2",
+      "https://fontsapi.zeoseven.com/442/main/f6a27df4ac210e8b.woff2",
+      "https://fontsapi.zeoseven.com/442/main/5a34192358d3d4c6.woff2",
+      "https://fontsapi.zeoseven.com/442/main/21da507ae571f832.woff2",
+      "https://fontsapi.zeoseven.com/442/main/da6a72008212b9c7.woff2",
+      "https://fontsapi.zeoseven.com/442/main/9682be23ae2e1ac2.woff2",
+      "https://fontsapi.zeoseven.com/442/main/57e25702035fcbe5.woff2",
+      "https://fontsapi.zeoseven.com/442/main/ac829522bc617fb6.woff2",
+      "https://fontsapi.zeoseven.com/442/main/8e50f6cc6159eecf.woff2",
+      "https://fontsapi.zeoseven.com/442/main/c862dc6d3f9848c0.woff2",
+      "https://fontsapi.zeoseven.com/442/main/3f4db4f97db9b9c6.woff2",
+      "https://fontsapi.zeoseven.com/442/main/7758845d909c85a8.woff2",
+      "https://fontsapi.zeoseven.com/442/main/2a30db4278a6675d.woff2",
+      "https://fontsapi.zeoseven.com/442/main/dcac24e68d844e4e.woff2",
+      "https://fontsapi.zeoseven.com/442/main/f56fcc615d45a595.woff2",
+      "https://fontsapi.zeoseven.com/442/main/dfe50755589c2178.woff2",
+      "https://fontsapi.zeoseven.com/442/main/576192fcd3c6909d.woff2",
+      "https://fontsapi.zeoseven.com/442/main/0a01958bf8ed55cd.woff2",
+      "https://fontsapi.zeoseven.com/442/main/result.css"
+    ],
+    "responses": [
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/result.css",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/result.css",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/1faa6f99c83d5946.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/ba772e16d774ec8d.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/21da507ae571f832.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/8e50f6cc6159eecf.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/843d2635133a702a.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/65b05a614c5c93d4.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/9682be23ae2e1ac2.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/576192fcd3c6909d.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/ea3eb0f4e19ec067.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/f6a27df4ac210e8b.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/da6a72008212b9c7.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/5a34192358d3d4c6.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/efbf1af432691298.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/4153bc188e410169.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/e31adcde00c85239.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/ac829522bc617fb6.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/dfe50755589c2178.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/2a30db4278a6675d.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/2b1daf59aace4383.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/1f605431cd1eab53.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/dcac24e68d844e4e.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/28c4dbb6806887b7.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/5fba1c0d5957c49d.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/923876efc7e84672.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/7758845d909c85a8.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/0a01958bf8ed55cd.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/c862dc6d3f9848c0.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/57e25702035fcbe5.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/03499e3e475acdf1.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/3f4db4f97db9b9c6.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/f56fcc615d45a595.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/result.css",
+        "status": 204
+      }
+    ],
+    "failures": [],
+    "fontFaces": [
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loading"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loading"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      }
+    ],
+    "actualFonts": [
+      {
+        "familyName": "Maple Mono NF CN",
+        "postScriptName": "MapleMono-NF-CN-Regular",
+        "isCustomFont": true,
+        "glyphCount": 183
+      }
+    ],
+    "sample": "請擔任 PM 計畫分析助手，先唯讀整理本次需求。\n根據已提供的合約、需求與會議紀錄：\n1. 區分既定範圍、變更需求及待確認事項\n2. 列出可驗收交付物、WBS、",
+    "load": {
+      "faces": [
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        }
+      ]
+    },
+    "reason": "Loaded Maple Mono FontFace and actual custom-font glyphs confirmed.",
+    "elapsedMs": 791
+  }
+}
