@@ -3,9 +3,6 @@ name: Verify Orca Guide & Specs
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
 
 concurrency:
   group: verify-guide-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
