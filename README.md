@@ -10,6 +10,11 @@
 - 🎯 **[1 分鐘互動體驗首頁](https://sodahsu.github.io/notes/)**：選一個常見卡關情境 → 看前後成果對比 → 一鍵複製第一句 Prompt
 - 📖 **[完整進階操作手冊](https://sodahsu.github.io/notes/guide.html)**：收錄 [12 大職能 Prompt](https://sodahsu.github.io/notes/guide.html#crossroles)、[13 步互動實戰教學](https://sodahsu.github.io/notes/guide.html#tutorialLab) 與 [心跳／故障恢復指引](https://sodahsu.github.io/notes/guide.html#watchdog)
 
+
+### 延伸閱讀
+
+- **[Luna × UltraCode｜AI 開發派工指南](https://sodahsu.github.io/notes/luna-ultracode-guide.html)**：獨立補充教材，說明模型選擇、推理強度、Worker 分工與驗收；評級為暫定實務建議，非官方 benchmark。
+
 ---
 
 ## 💡 為什麼需要這份指南？
@@ -68,6 +73,7 @@ node --test tests/browser-smoke.mjs
 ### 檔案結構說明
 - `index.html`：極簡入門互動首頁（與 `orca-openspec-designer-guide-with-ui.html` 逐字鏡像一致）
 - `guide.html`：完整操作手冊（含 15 章節、12 職能 Prompt、6 種痛點切換與 13 步互動教學）
+- `luna-ultracode-guide.html`：獨立模型派工補充教材（不改變原有首頁與完整手冊）
 - `SPEC.md`：本指南內容、架構分層與互動行為的真相來源（驗收契約）
 - `AGENTS.md`：AI 代理人與維護者的協同編輯規則
 - `tests/`：包含 Node 契約測試（`tests/*.test.mjs`）與 Chromium 跨裝置端對端測試（`tests/browser-smoke.mjs`）
