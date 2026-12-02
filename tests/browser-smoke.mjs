@@ -345,6 +345,37 @@ for (const device of viewports) {
         await assertReadableTypography(page,path);
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){
+          await page.locator('.topnav a[href="#office-safety"]').click();
+          await page.waitForURL(/#office-safety$/);
+          assert.equal(await page.locator('#office-safety-title').isVisible(),true);
+          assert.match(await page.locator('#office-safety').innerText(),/不是強制阻擋/);
+          const safetyPrompt=await page.locator('#office-safety-instructions').innerText();
+          await page.evaluate(()=>{
+            window.__copiedSafety='';
+            Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__copiedSafety=value;}}});
+          });
+          await page.locator('#office-safety-copy').click();
+          assert.equal(await page.evaluate(()=>window.__copiedSafety),safetyPrompt);
+          await page.evaluate(()=>{
+            Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined});
+            document.execCommand=()=>false;
+          });
+          await page.locator('#office-safety-copy').click();
+          assert.equal(await page.evaluate(()=>window.getSelection().toString()),safetyPrompt);
+          const downloadPromise=page.waitForEvent('download');
+          await page.locator('#office-safety-download').click();
+          const download=await downloadPromise;
+          assert.equal(download.suggestedFilename(),'office-safety.zip');
+          const asset=JSON.parse(readFileSync(resolve('claude-guide.html'),'utf8').match(/const OFFICE_SAFETY_ASSET=(\{[^\n]+\});/)?.[1]??'null');
+          assert.deepEqual(readFileSync(await download.path()),Buffer.from(asset.b64,'base64'));
+          await page.locator('#office-safety-practice summary').click();
+          assert.match(await page.locator('#office-safety-practice').innerText(),/去識別化要在上傳前完成/);
+          await page.locator('#office-safety-it summary').click();
+          assert.match(await page.locator('#office-safety-it').innerText(),/資料已進入 Anthropic 服務/);
+          const safetySize=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+          assert.ok(safetySize.s<=safetySize.w+2,'office safety section overflows '+JSON.stringify(safetySize));
+          await page.locator('#office-safety a[href="#guide"]').click();
+          await page.waitForURL(/#guide$/);
           await page.locator('#step-title').waitFor({state:'visible'});
           assert.ok((await page.locator('#step-title').innerText()).trim());
           assert.equal(await page.locator('#guide-check, #case-done, #reset-progress, [data-done], [role="progressbar"]').count(),0);
