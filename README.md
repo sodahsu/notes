@@ -23,6 +23,12 @@
 
 Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練習資料留在同頁。Orca 提供短情境體驗與完整手冊兩層；Codex 及 Luna 頁面可獨立查閱。教材不會直接操作 AI 帳號或公司系統，四個專題皆可自由閱讀，不設完成勾選、不記錄學習進度，模型、額度及權限依實際版本與公司規範。
 
+## Claude 桌面版｜使用前的安全入門
+
+[辦公安全入門](https://sodahsu.github.io/notes/claude-guide.html#office-safety) 提供行政、人資、財務共用的桌面版設定步驟、可複製安全指示、可下載的 Office Safety Skill ZIP、三個虛構情境練習，以及 Team／Enterprise 管理說明。使用者依公司政策選擇功能與資料夾；不需終端機或手動修改設定檔。
+
+安全指示與 Skill 只能提供提醒，不能保證觸發或阻擋資料傳輸。原始敏感資料應先在本機去識別化、人工核對，再依公司授權使用。ZIP 結構與實際 Claude Desktop 匯入／觸發是不同驗收項目；未經實機測試不得宣稱防護生效。新增內容依功能分支與發布流程上線。
+
 ## 視覺與字體
 
 全站採 Claude 原始教材的薄荷綠色系（主色 `#087B70`、文字 `#173B39`、背景 `#F4FAF7`、輔助 `#A8DFD3`）。標題、正文、表格及操作控制項採 Noto Sans TC、PingFang TC、Microsoft JhengHei 或系統無襯線字體，依裝置可用字體選擇，無須另行下載或安裝。程式碼、指令及 Prompt 文字區保留 [Maple Mono](https://font.subf.dev/en/) 的繁中版本 Maple Mono NF CN，授權 SIL OFL-1.1，來源為[原始專案推薦的 ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)。
