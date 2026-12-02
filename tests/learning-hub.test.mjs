@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
+import {inflateRawSync} from "node:zlib";
 const read=p=>readFileSync(p,"utf8");
 const spec=read("SPEC.md"), hub=read("learning.html"), home=read("index.html"), claude=read("claude-guide.html"), guide=read("guide.html"), codex=read("codex-models.html"), luna=read("luna-ultracode-guide.html");
 const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x?.endsWith(".html"));
@@ -54,4 +55,55 @@ test("four topics contain no completion tracking, storage, scoring, or gated ans
   assert.match(guide,/人工核准|人工驗收/);
   assert.match(guide,/資安|安全/);
   assert.match(spec,/HUB-10/);
+});
+
+
+test("Claude safety entrance preserves freely accessible teaching and states its boundaries",()=>{
+  const section=claude.match(/<section class="section guide-shell" id="office-safety"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.ok(claude.indexOf(section)<claude.indexOf('id="guide"'));
+  assert.ok(claude.includes('href="#office-safety"'));
+  for(const id of ["office-safety-copy","office-safety-instructions","office-safety-download","office-safety-practice","office-safety-it"])assert.ok(section.includes('id="'+id+'"'),id);
+  for(const phrase of ["不是強制阻擋","不能撤回已傳出的資料","去識別化要在上傳前完成","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-02"])assert.ok(section.includes(phrase),phrase);
+  assert.match(section,/data-asset="office-safety"/);
+  assert.doesNotMatch(section,/<input[^>]*type="checkbox"|<progress\b|<form\b/);
+  assert.match(spec,/HUB-11/);
+  assert.match(spec,/HUB-14/);
+  assert.match(read("README.md"),/claude-guide\.html#office-safety/);
+});
+
+test("Office Safety download is a single safe ZIP skill and preserves original practice assets",()=>{
+  const original=JSON.parse(claude.match(/const ASSETS=(\{[^\n]+\});/)?.[1]??"null");
+  assert.equal(Object.keys(original).length,49);
+  const asset=JSON.parse(claude.match(/const OFFICE_SAFETY_ASSET=(\{[^\n]+\});/)?.[1]??"null");
+  assert.equal(asset.name,"office-safety.zip");
+  assert.equal(asset.mime,"application/zip");
+  const zip=Buffer.from(asset.b64,"base64");
+  assert.equal(zip.readUInt32LE(0),0x04034b50);
+  assert.equal(zip.readUInt16LE(8),8,"deflate");
+  const compressedSize=zip.readUInt32LE(18), uncompressedSize=zip.readUInt32LE(22);
+  const filenameLength=zip.readUInt16LE(26),extraLength=zip.readUInt16LE(28);
+  assert.equal(zip.subarray(30,30+filenameLength).toString("utf8"),"office-safety/SKILL.md");
+  const start=30+filenameLength+extraLength;
+  const payload=inflateRawSync(zip.subarray(start,start+compressedSize));
+  assert.equal(payload.length,uncompressedSize);
+  const skill=payload.toString("utf8");
+  assert.match(skill,/^---\nname: office-safety\ndescription: [^\n]+\n---\n/);
+  assert.match(skill,/不是 DLP/);
+  assert.match(skill,/不能撤回已送出的文字或附件/);
+  assert.match(skill,/不要要求上傳敏感資料/);
+  for(const name of ["行政","人資","財務"])assert.ok(skill.includes(name));
+  assert.doesNotMatch(skill,/https?:\/\/|<script\b|\b(?:curl|wget|powershell)\b/i);
+  const end=zip.length-22;
+  assert.equal(zip.readUInt32LE(end),0x06054b50);
+  assert.equal(zip.readUInt16LE(end+8),1);
+  assert.equal(zip.readUInt16LE(end+10),1);
+  assert.equal(zip.readUInt16LE(end+20),0);
+  const central=zip.readUInt32LE(end+16);
+  assert.equal(central,start+compressedSize);
+  assert.equal(zip.readUInt32LE(central),0x02014b50);
+  assert.equal(zip.readUInt32LE(central+16),zip.readUInt32LE(14));
+  const nameLength=zip.readUInt16LE(central+28);
+  assert.equal(zip.subarray(central+46,central+46+nameLength).toString(),"office-safety/SKILL.md");
+  assert.equal(central+zip.readUInt32LE(end+12),end);
 });
