@@ -252,3 +252,11 @@
 - **HUB-10**：Claude、Orca × OpenSpec、Codex、Luna × UltraCode 四專題皆採自由閱讀；不得顯示完成勾選、學習完成數、進度百分比／條、學習進度重設或鎖定後續內容，也不得讀寫學習進度的瀏覽器儲存或外傳狀態。各專題可依工作情境直接進入內容；成果以可見文字、Prompt 輸出及可選擇查看的參考答案核對，不評分、不排名。保留工程人工核准、資安提醒、案例完成率等教材知識；測試須逐頁驗證控制項、持久化 API 與自由跳轉。
 
 - **HUB-08**：學習入口以具體工作情境說明適用對象、成果及下一步；教學先交代用途，再提供可執行動作、預期成果與核對方法，技術名詞在需要時說明，進階知識不阻塞入門。使用自然、成熟的台灣繁中；保留產品名稱、數值、來源、限制與安全核准界線。不因精簡文案刪除既有內容、章節、素材或互動。驗收包含桌機／手機、200% 縮放、實際字體及代表讀者人工試讀；未執行者標 NOT_RUN，不以 CI 或編輯評分替代人工驗收。
+
+
+## 10. SEO P0 公開索引與品質契約（#27、#28、#29）
+- **SEO-01**：`seo-pages.json` 是 root HTML 與 canonical 清冊；六個主要頁面各有獨立 title、description、繁中 lang、唯一 H1、正確 canonical 與基本 OG。相容入口與首頁逐字一致，兩者 canonical 指向 /notes/，鏡像不列入 sitemap。維持 LANDING-09、WEB-14 與原有路由。
+- **SEO-02**：`sitemap.xml` 僅收錄清冊中的 canonical URLs，使用 HTTPS /notes/ base path、標準 XML namespace、去重，不偽造 lastmod。新增或更名 root HTML 同 PR 更新清冊、sitemap 及相關測試。
+- **SEO-03**：`node --test tests/*.test.mjs` 包含 SEO 正負測試，Python 3.10+ stdlib HTMLParser/XML 驗證 metadata、robots meta、canonical、sitemap、鏡像與靜態內部 href/fragment；外部連結與實際 HTTP 另行驗證。圖片 alt 缺漏先盤點，非空裝飾 alt 不強制。
+- **SEO-04**：CI 對 dev/main 的 PR 及 main push 執行既有 Node、Chromium smoke/readability；所有 PR 執行完整測試，不依文件分類跳過；required checks 實際強制性需獨立驗證。未執行標 NOT_RUN。
+- **SEO-05**：正式發布須人工核准；公開 HTTP、robots root、GSC 驗證及索引追蹤依 #30，無權限或證據標 BLOCKED；不以 sitemap 或測試通過宣稱已收錄或排名提升。
