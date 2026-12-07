@@ -34,14 +34,14 @@ test("short homepage preserves detailed guide and legacy alias", () => {
 test("pages expose canonical and text Open Graph metadata", () => {
   for (const page of [home, alias]) {
     assert.match(page, /<link rel="canonical" href="https:\/\/sodahsu\.github\.io\/notes\/">/);
-    assert.match(page, /<meta property="og:title" content="Orca｜AI 開發協作入門">/);
-    assert.match(page, /<meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。">/);
+    assert.match(page, /<meta property="og:title" content="Orca 中文教學｜AI Agent 開發協作入門">/);
+    assert.match(page, /<meta property="og:description" content="透過三個工作情境，了解 Orca 如何搭配 AI Agent 進行需求整理、介面改善與開發協作。">/);
     assert.match(page, /<meta property="og:url" content="https:\/\/sodahsu\.github\.io\/notes\/">/);
     assert.match(page, /<meta property="og:type" content="website">/);
   }
   assert.match(guide, /<link rel="canonical" href="https:\/\/sodahsu\.github\.io\/notes\/guide\.html">/);
-  assert.match(guide, /<meta property="og:title" content="Orca 完整操作手冊｜角色、教學與 AI 協作">/);
-  assert.match(guide, /<meta property="og:description" content="Orca 使用指南：從實際工作案例與職能入口開始，學習 AI 開發、Worktree、多 Agent、Worker 心跳、Watchdog 與安全交付。">/);
+  assert.match(guide, /<meta property="og:title" content="Orca × OpenSpec 中文教學｜Worktree、多 Agent 與安全交付">/);
+  assert.match(guide, /<meta property="og:description" content="Orca 完整操作手冊：透過職能與實際案例，學習 OpenSpec、Git Worktree、多 Agent 協作、Worker 心跳及安全交付。">/);
   assert.match(guide, /<meta property="og:url" content="https:\/\/sodahsu\.github\.io\/notes\/guide\.html">/);
   assert.match(guide, /<meta property="og:type" content="website">/);
   assert.doesNotMatch(home + guide, /property="og:image"|rel="icon"|rel="shortcut icon"/);
