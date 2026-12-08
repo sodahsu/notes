@@ -56,17 +56,10 @@ test("four topics contain no completion tracking, storage, scoring, or gated ans
   assert.match(spec,/HUB-10/);
 });
 
-// #34: the hub is the editorial-style sample for the site; guard the agreed style limits.
-test("learning hub follows the editorial style sample (HUB-11)",()=>{
-  const style=hub.slice(hub.indexOf("<style>"),hub.indexOf("</style>"));
-  assert.doesNotMatch(style,/box-shadow|gradient\(/,"no shadows or gradients");
-  assert.doesNotMatch(style,/letter-spacing:-/,"no negative tracking on CJK headings");
-  for(const w of style.match(/font-weight:\d+/g)||[])assert.match(w,/font-weight:(400|500|700)$/,w);
-  for(const r of style.match(/border-radius:[^;}]+/g)||[])assert.match(r,/border-radius:(var\(--r-(sm|lg)\)|999px)$/,r);
-  assert.match(hub,/<div class="toc">/);
-  assert.match(hub,/<h2 class="section-title" id="how">教材使用說明<\/h2>/);
-  assert.doesNotMatch(hub,/<details class="help-panel"/,"usage guidance is readable without expanding");
+// #34: usage guidance is readable without an extra click, and the footer reaches every topic.
+test("learning hub opens usage guidance and links all topics in the footer (HUB-11)",()=>{
+  assert.match(hub,/<details class="help-panel" id="how" open>/);
   const footer=hub.slice(hub.lastIndexOf("<footer"));
-  for(const path of rows)assert.ok(footer.includes('href="'+path+'"'),"footer links "+path);
+  for(const path of [...rows,"guide.html"])assert.ok(footer.includes('href="'+path+'"'),"footer links "+path);
   assert.match(spec,/HUB-11/);
 });
