@@ -65,6 +65,32 @@ html body .pill,html body .tag,html body .badge,html body .tags span,html body .
 html body .help-panel{border:1.5px dashed #e8532b}
 html body footer{border-top:1.5px solid #e8532b}
 @media(max-width:700px){html body .panel::after,html body .section-card::after,html body .main>.section::after{width:30px;height:30px}}
+/* motion：可愛的小動態；只用 transform，不影響版面與可讀性；系統要求減少動態時全部關閉 */
+@media (prefers-reduced-motion:no-preference){
+@keyframes blob{0%,100%{border-radius:60% 40% 55% 45%}33%{border-radius:45% 55% 40% 60%}66%{border-radius:55% 45% 60% 40%}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+@keyframes pop-in{from{transform:translateY(18px) scale(.97)}to{transform:none}}
+.page-bar .page-mark{animation:blob 6s ease-in-out infinite}
+.page-bar .page-brand:hover .page-mark{animation:wiggle .5s ease-in-out 2,blob 6s ease-in-out infinite}
+.section-title::before,.section-head h2::before,.panel>h2::before,.guide-top h2::before,.learn-flow h2::before{animation:blob 5s ease-in-out infinite}
+.page-bar .page-menu a,.btn,.cta,.card-link,.hero-start,.task-card,.card,.panel,.section-card,.main>.section,.next-topic a,.site-nav a{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-color .2s,box-shadow .25s}
+.page-bar .page-menu a:hover,.btn:hover,.cta:hover,.card-link:hover,.hero-start:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.page-bar .page-menu a:active,.btn:active,.cta:active,.card-link:active,.hero-start:active{transform:scale(.95)}
+.site-nav a:hover{transform:translateY(-1px)}
+.task-card:hover,.card:hover,.next-topic a:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:4px 6px 0 #f3b99c}
+.card:hover::after,.panel:hover::after,.section-card:hover::after,.main>.section:hover::after{animation:spin-slow 4s linear infinite}
+.poster-art{animation:bob 4.5s ease-in-out infinite}
+.poster-art .bubbles circle{transform-box:fill-box;transform-origin:center;animation:bob 3s ease-in-out infinite}
+.poster-art .bubbles circle:nth-child(2n){animation-duration:3.8s;animation-delay:-1.2s}
+.poster-art .bubbles circle:nth-child(3n){animation-duration:2.6s;animation-delay:-.6s}
+.poster-art .pencil{transform-box:fill-box;transform-origin:100% 100%;animation:wiggle 1.6s ease-in-out infinite}
+.poster-art .screen-smile{transform-box:fill-box;transform-origin:center;animation:bob 2s ease-in-out infinite}
+@supports (animation-timeline:view()){
+.card,.task-card,.panel,.section-card,.main>.section,.lesson,.definition,.model{animation:pop-in linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+}
 </style>
 <header class="page-bar"><a class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與推理程度<small>模型選型 · 2026.12.01</small></span></a><nav class="page-menu" aria-label="本頁選單"><a href="learning.html">返回學習中心</a><a href="./">Orca 首頁</a></nav></header>
 <main class="shell"><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12.01</div><h1>Codex 模型與推理程度<br><em>先選對模型，再調推理。</em></h1><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊派工建議，不代表官方固定用量。</p></section>
