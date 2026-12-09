@@ -9,7 +9,7 @@ test("supplemental pages retain return routes, canonical and inline content",()=
 
 test("shared Claude palette, optional font and unified introduction",()=>{
   for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html"]){
-    const html=read(path);assert.match(html,/--notes-accent:#087b70/);assert.match(html,/--notes-ink:#173b39/);assert.match(html,/--notes-paper:#f4faf7/);assert.match(html,/--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui/);assert.match(html,/--notes-mono:"Maple Mono NF CN"/);assert.match(html,/body,button,input,textarea,select\{font-family:var\(--notes-font\)\}/);assert.match(html,/code,pre,kbd,samp(?:,#missionPrompt)?\{font-family:var\(--notes-mono\)\}/);assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=/i);
+    const html=read(path);assert.match(html,/--notes-accent:#b63b15/);assert.match(html,/--notes-ink:#2a0e0a/);assert.match(html,/--notes-paper:#f7efe4/);assert.match(html,/--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui/);assert.match(html,/--notes-mono:"Maple Mono NF CN"/);assert.match(html,/body,button,input,textarea,select\{font-family:var\(--notes-font\)\}/);assert.match(html,/code,pre,kbd,samp(?:,#missionPrompt)?\{font-family:var\(--notes-mono\)\}/);assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=/i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
   assert.match(hub,/AI 實務學習<br><em>與應用指南/);assert.equal((hub.match(/學習成果：/g)||[]).length,4);assert.match(hub,/教材使用說明/);
