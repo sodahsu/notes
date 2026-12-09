@@ -177,6 +177,29 @@ body{background:var(--notes-paper)}.tutorial-prompt textarea{font-family:var(--n
 </style>
 </head>
 <body>
+<style>
+/* #36 ia-cross-topic-nav */
+.site-nav{display:flex;gap:4px;overflow-x:auto;padding:6px max(16px,calc((100% - 1440px)/2));background:#173B39;scrollbar-width:none}
+.site-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:#F4FAF7;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.site-nav a:hover{background:#506B68}
+.site-nav a:focus-visible{outline:2px solid #A8DFD3;outline-offset:2px}
+.site-nav a[aria-current="page"]{background:#087B70;color:#fff;font-weight:700}
+
+.next-topic{max-width:1440px;margin:48px auto;padding:24px clamp(16px,3vw,32px);border:1px solid #A8DFD3;border-radius:14px;background:#F4FAF7}
+.next-topic h2{margin:0 0 12px;font-size:22px;color:#173B39}
+.next-topic a{display:block;padding:14px 16px;border-radius:10px;background:#fff;border:1px solid #D8E8E3;color:#173B39;text-decoration:none}
+.next-topic a+a{margin-top:10px}
+.next-topic a:hover,.next-topic a:focus-visible{border-color:#087B70}
+.next-topic strong{display:block;color:#087B70;font-size:17px}
+.next-topic span{display:block;font-size:15px;line-height:1.6;color:#506B68}
+</style>
+<nav class="site-nav" aria-label="全站導覽">
+  <a href="learning.html">學習中心</a>
+  <a href="claude-guide.html">Claude</a>
+  <a href="index.html" aria-current="page">Orca</a>
+  <a href="codex-models.html">Codex</a>
+  <a href="luna-ultracode-guide.html">Luna</a>
+</nav>
 <main class="wrap">
     <p class="note" style="margin:0 0 14px;"><a href="./" style="color:#07584f;font-weight:800;">← 返回 Orca 入門頁</a>　｜　<a href="learning.html" style="color:#07584f;font-weight:800;">AI 學習中心</a>　｜　這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。</p>
 <nav class="topnav" aria-label="快速導覽">
@@ -1204,6 +1227,11 @@ orca screenshot --worktree active --json</pre>
     </div>
   </section>
 
+
+<aside class="next-topic" aria-labelledby="next-topic-title">
+  <h2 id="next-topic-title">接著學</h2>
+  <a href="codex-models.html#dispatch"><strong>Orca 派工建議</strong><span>分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。</span></a>
+</aside>
 <div class="sources">介面圖來源：Orca 官網與 Orca Docs；AI 換班案例使用你提供的 Orca 中文介面截圖。產品功能隨版本與授權而異。本網站的內容維護契約見 <a href="https://github.com/sodahsu/notes/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>。</div>
 
 

@@ -25,6 +25,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 </head>
 <body>
+<style>
+/* #36 ia-cross-topic-nav */
+.site-nav{display:flex;gap:4px;overflow-x:auto;padding:6px max(16px,calc((100% - 1440px)/2));background:#173B39;scrollbar-width:none}
+.site-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:#F4FAF7;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.site-nav a:hover{background:#506B68}
+.site-nav a:focus-visible{outline:2px solid #A8DFD3;outline-offset:2px}
+.site-nav a[aria-current="page"]{background:#087B70;color:#fff;font-weight:700}
+
+.next-topic{max-width:1440px;margin:48px auto;padding:24px clamp(16px,3vw,32px);border:1px solid #A8DFD3;border-radius:14px;background:#F4FAF7}
+.next-topic h2{margin:0 0 12px;font-size:22px;color:#173B39}
+.next-topic a{display:block;padding:14px 16px;border-radius:10px;background:#fff;border:1px solid #D8E8E3;color:#173B39;text-decoration:none}
+.next-topic a+a{margin-top:10px}
+.next-topic a:hover,.next-topic a:focus-visible{border-color:#087B70}
+.next-topic strong{display:block;color:#087B70;font-size:17px}
+.next-topic span{display:block;font-size:15px;line-height:1.6;color:#506B68}
+</style>
+<nav class="site-nav" aria-label="全站導覽">
+  <a href="learning.html">學習中心</a>
+  <a href="claude-guide.html">Claude</a>
+  <a href="index.html">Orca</a>
+  <a href="codex-models.html">Codex</a>
+  <a href="luna-ultracode-guide.html" aria-current="page">Luna</a>
+</nav>
 <header class="top"><div class="wrap"><a href="learning.html">◈ AI Learning Hub · 返回學習中心</a><span>AI DEVELOPMENT FIELD GUIDE</span><span class="date">2026.12.01 / 派工參考版</span></div></header>
 <section class="hero" aria-labelledby="main-title"><div class="wrap">
   <div class="hero-grid"><div><div class="eyebrow"><span class="dot"></span> MODEL × ORCHESTRATION</div><h1 id="main-title">Luna × <span>UltraCode</span></h1><p class="desc">有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。<br>先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。</p></div>
@@ -59,6 +82,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="section" aria-labelledby="fleet-title"><div class="section-head"><span class="num">05 /</span><div><h2 id="fleet-title">AI 艦隊｜推薦配置</h2><p class="sub">先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p></div></div><div class="fleet" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查">
 <div class="fleet-stage"><div class="step">01 COMMANDER</div><h3>Sol High</h3><p>拆解任務、訂定邊界與驗收條件</p></div><div class="arrow" aria-hidden="true">→</div><div class="fleet-stage workers"><div class="step">02 PARALLEL WORKERS</div><h3>Luna × UltraCode</h3><p>獨立任務、避免同時修改相同檔案</p><div class="worker-items"><span>版面</span><span>Mock</span><span>測試</span><span>文件</span></div></div><div class="arrow" aria-hidden="true">→</div><div class="fleet-stage"><div class="step">03 REVIEWER</div><h3>Sol High</h3><p>獨立審查、回歸測試、判斷是否通過</p></div></div><div class="notice"><b>升級原則</b><span>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</span></div></section>
 <div class="bottom-grid"><section class="section" aria-labelledby="rules-title"><div class="section-head"><span class="num">06 /</span><div><h2 id="rules-title">何時值得開 UltraCode？</h2></div></div><div class="rule-grid"><div class="rule"><b>能拆分</b><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div class="rule"><b>能控制</b><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div class="rule"><b>能驗收</b><p>有明確成功條件與測試方式。</p></div></div><p class="footnote">三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p></section><section class="section" aria-labelledby="metrics-title"><div class="section-head"><span class="num">07 /</span><div><h2 id="metrics-title">怎麼證明真的划算？</h2></div></div><div class="metric-grid"><div class="metric"><b>首次通過率</b><p>首次驗收是否成功</p></div><div class="metric"><b>重工次數</b><p>修改與修正的輪數</p></div><div class="metric"><b>端到端耗時</b><p>含排隊、編排與審查</p></div><div class="metric"><b>總額度消耗</b><p>含全部代理及重試</p></div></div><p class="footnote">第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p></section></div>
+
+<aside class="next-topic" aria-labelledby="next-topic-title">
+  <h2 id="next-topic-title">接著學</h2>
+  <a href="guide.html#orchestration"><strong>多 Agent 協作</strong><span>要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。</span></a>
+</aside>
 <footer class="endnote"><div class="sources"><strong>參考來源與適用範圍</strong><br>OpenAI：<a href="https://learn.chatgpt.com/docs/models">ChatGPT Learn — Models</a>、<a href="https://developers.openai.com/api/docs/guides/model-selection">Model selection</a>、<a href="https://openai.com/index/practical-guide-building-gpt-6/">GPT-6 model guide</a>、<a href="https://developers.openai.com/api/docs/guides/deployment-checklist">API reasoning effort</a>、<a href="https://openai.com/index/gpt-5-6/">Ultra 發布說明</a>。<br>本文使用繁體中文、以 Codex / AI 艦隊派工為情境。B–B+ 屬暫定內部評估，沒有實測效能或節省額度數據。UltraCode 的具體實作及 Luna 支援設定需依實際工具版本確認。</div><span class="stamp">FIELD GUIDE / 01</span></footer>
 </main>
 </body>
