@@ -36,7 +36,7 @@
 
 ### Requirement: 專題清單單一來源
 
-全站導覽的順序、標籤與目標 SHALL 來自 `SPEC.md` 新增的 `hub-topic-contract` 表（`<!-- hub-topic-contract:start -->`／`end` 標記；每個專題一列，欄位：id、導覽標籤、導覽目標、所屬頁面）。結構測試 MUST 從該表讀取，不得寫死專題數量或順序（SPEC §8.5）。
+全站導覽的順序、標籤與目標 SHALL 來自 `SPEC.md` 新增的 `hub-topic-contract` 表（`<!-- hub-topic-contract:start -->`／`end` 標記；每個專題一列，欄位：id、導覽標籤、導覽目標、所屬頁面）。結構測試 MUST 從該表讀取，不得寫死專題數量或順序（SPEC §8.5）。SPEC §9 既有的 `hub-topic-contract`（路徑｜專題，`tests/learning-hub.test.mjs` 讀取）MUST 維持原樣，不得改名或改欄位。
 
 #### Scenario: 專題契約初稿
 - **WHEN** 建立 `hub-topic-contract`
@@ -49,6 +49,10 @@
 | orca | Orca | `index.html` | `index.html`、`orca-openspec-designer-guide-with-ui.html`、`guide.html` |
 | codex | Codex | `codex-models.html` | `codex-models.html` |
 | luna | Luna | `luna-ultracode-guide.html` | `luna-ultracode-guide.html` |
+
+#### Scenario: 既有專題契約不受影響
+- **WHEN** 加入 `hub-site-nav-contract` 後執行 `tests/learning-hub.test.mjs`
+- **THEN** 既有 `hub-topic-contract` 的四列與欄位不變，測試通過
 
 #### Scenario: 新增專題只改契約與頁面
 - **WHEN** 未來在 `hub-topic-contract` 新增一列專題，並在各頁導覽加入對應連結
