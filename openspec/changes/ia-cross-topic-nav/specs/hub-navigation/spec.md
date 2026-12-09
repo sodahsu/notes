@@ -76,7 +76,7 @@
 | `codex-models.html` | `luna-ultracode-guide.html` | Luna × UltraCode | 有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工；評級仍是暫定。 |
 | `luna-ultracode-guide.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
 | `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。 |
-| `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入測試專案三步開始。 |
+| `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |
 | `index.html` | `claude-guide.html` | Claude App 辦公應用入門 | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
 
 #### Scenario: 讀完 Claude 有下一步
