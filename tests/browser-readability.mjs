@@ -16,8 +16,8 @@ const pages = [
   ['claude-guide.html', '.actions a[href="#guide"]'],
   ['index.html', '.hero .actions a[href="#journey"]'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
-  ['codex-models.html', '.nav a[href="learning.html"]'],
-  ['luna-ultracode-guide.html', 'header a[href="learning.html"]'],
+  ['codex-models.html', '.page-menu a[href="learning.html"]'],
+  ['luna-ultracode-guide.html', '.page-menu a[href="learning.html"]'],
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
