@@ -341,7 +341,7 @@ for (const device of viewports) {
         await page.locator('.card-link[href="'+path+'"]').click();
         await page.waitForURL(url=>url.pathname.endsWith('/'+path));
         const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,ink:getComputedStyle(document.body).color,font:getComputedStyle(document.body).fontFamily}));
-        assert.equal(size.ink,'rgb(23, 59, 57)',path+' primary text');
+        assert.equal(size.ink,'rgb(42, 14, 10)',path+' primary text');
         await assertReadableTypography(page,path);
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){

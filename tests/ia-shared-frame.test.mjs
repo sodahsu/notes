@@ -74,7 +74,7 @@ for (const [, path, id] of pages) {
     assert.match(styles, /overflow-x:\s*auto\b/);
     const colors = styles.match(/#[0-9a-f]+\b|(?:rgba?|hsla?|hwb|oklch|color)\([^)]*\)/gi) ?? [];
     assert.ok(colors.length, 'Expected explicit palette colors');
-    const palette = ['#087B70', '#173B39', '#506B68', '#A8DFD3', '#F4FAF7', '#D8E8E3', '#FFF', '#FFFFFF'];
+    const palette = ['#B63B15', '#2A0E0A', '#5B3D34', '#F3B99C', '#F7EFE4', '#E9C9B4', '#FFF', '#FFFFFF'];
     for (const color of colors) assert.ok(palette.includes(color.toUpperCase()), `Unexpected color ${color}`);
 
     for (const [index, [, cell]] of cells.entries()) {

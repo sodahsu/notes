@@ -107,7 +107,7 @@ Luna 頁表格放入「先分清楚」章節後，原有的 MODEL／ORCHESTRATIO
 
 ### Requirement: 色票、響應式與不讀寫儲存
 
-`.frame-table` SHALL 只使用 HUB-06 色票（#087B70／#173B39／#506B68／#A8DFD3／#F4FAF7／#D8E8E3）及白色；表格在窄螢幕 MUST 可橫向捲動且頁面不水平溢出；表格區塊 MUST NOT 讀寫瀏覽器儲存（HUB-10）。
+`.frame-table` SHALL 只使用 HUB-06 色票（#B63B15／#2A0E0A／#5B3D34／#F3B99C／#F7EFE4／#E9C9B4）及白色；表格在窄螢幕 MUST 可橫向捲動且頁面不水平溢出；表格區塊 MUST NOT 讀寫瀏覽器儲存（HUB-10）。
 
 #### Scenario: 窄螢幕溢出視為失敗
 - **WHEN** 390px 寬度下頁面 `scrollWidth` 大於視窗寬度
