@@ -12,14 +12,14 @@
 
 - 六個頁面（`learning.html`、`index.html`、`guide.html`、`claude-guide.html`、`codex-models.html`、`luna-ultracode-guide.html`）與相容鏡像 `orca-openspec-designer-guide-with-ui.html` 頂部新增同一條全站導覽，標示目前所在專題。
 - 學習中心以外的五個頁面（及相容鏡像）在主內容結束處新增「接著學」區塊，至少連到另一個專題。
-- `SPEC.md` 新增兩張契約表：`hub-topic-contract`（每個專題一列，供全站導覽）與 `hub-next-topic-contract`（每頁每個連結一列，含說明句，供接著學）。測試從表讀取，未來新增專題或頁面只改表與頁面。
+- `SPEC.md` 新增兩張契約表：`hub-site-nav-contract`（每個專題一列，供全站導覽）與 `hub-next-topic-contract`（每頁每個連結一列，含說明句，供接著學）。測試從表讀取，未來新增專題或頁面只改表與頁面。
 - 修訂 SPEC LANDING-01，允許短首頁帶全站導覽與接著學（不增加必要動作）。
 - 新增本功能專屬測試 `tests/ia-cross-topic-nav.test.mjs`。
 - `SPEC.md` 新增 HUB-11；README 若描述導覽則同步。
 
 ## 不在範圍
 
-- 根目錄改成學習中心（#36 第 5 項，等 #33）。該項動工時須同步修改 `hub-topic-contract` 的 Orca 導覽目標與所屬頁面欄、全站導覽 href 與 HUB-11。
+- 根目錄改成學習中心（#36 第 5 項，等 #33）。該項動工時須同步修改 `hub-site-nav-contract` 的 Orca 導覽目標與所屬頁面欄、全站導覽 href 與 HUB-11。
 - 章節分組、任務入口、共用框架表（各為獨立功能）。
 - 色票、字體、版心寬度（HUB-06、HUB-09 不變）。
 

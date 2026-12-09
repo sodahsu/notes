@@ -2,7 +2,7 @@
 
 ### Requirement: 全站導覽
 
-六個教材頁與相容鏡像 SHALL 在頁面最頂部（有 skip link 則在其後）提供一條 `nav.site-nav`，`aria-label` 為「全站導覽」，依 `hub-topic-contract` 的順序列出各專題連結。每頁 MUST 恰有一個連結帶 `aria-current="page"`，指向該頁所屬專題（由契約的「所屬頁面」欄決定）。
+六個教材頁與相容鏡像 SHALL 在頁面最頂部（有 skip link 則在其後）提供一條 `nav.site-nav`，`aria-label` 為「全站導覽」，依 `hub-site-nav-contract` 的順序列出各專題連結。每頁 MUST 恰有一個連結帶 `aria-current="page"`，指向該頁所屬專題（由契約的「所屬頁面」欄決定）。
 
 #### Scenario: 讀者在 Codex 頁看到目前位置
 - **WHEN** 讀者開啟 `codex-models.html`
@@ -36,10 +36,10 @@
 
 ### Requirement: 專題清單單一來源
 
-全站導覽的順序、標籤與目標 SHALL 來自 `SPEC.md` 新增的 `hub-topic-contract` 表（`<!-- hub-topic-contract:start -->`／`end` 標記；每個專題一列，欄位：id、導覽標籤、導覽目標、所屬頁面）。結構測試 MUST 從該表讀取，不得寫死專題數量或順序（SPEC §8.5）。SPEC §9 既有的 `hub-topic-contract`（路徑｜專題，`tests/learning-hub.test.mjs` 讀取）MUST 維持原樣，不得改名或改欄位。
+全站導覽的順序、標籤與目標 SHALL 來自 `SPEC.md` 新增的 `hub-site-nav-contract` 表（`<!-- hub-site-nav-contract:start -->`／`end` 標記；每個專題一列，欄位：id、導覽標籤、導覽目標、所屬頁面）。結構測試 MUST 從該表讀取，不得寫死專題數量或順序（SPEC §8.5）。SPEC §9 既有的 `hub-topic-contract`（路徑｜專題，`tests/learning-hub.test.mjs` 讀取）MUST 維持原樣，不得改名或改欄位。
 
 #### Scenario: 專題契約初稿
-- **WHEN** 建立 `hub-topic-contract`
+- **WHEN** 建立 `hub-site-nav-contract`
 - **THEN** 內容為下表：
 
 | id | 導覽標籤 | 導覽目標 | 所屬頁面 |
@@ -55,11 +55,11 @@
 - **THEN** 既有 `hub-topic-contract` 的四列與欄位不變，測試通過
 
 #### Scenario: 新增專題只改契約與頁面
-- **WHEN** 未來在 `hub-topic-contract` 新增一列專題，並在各頁導覽加入對應連結
+- **WHEN** 未來在 `hub-site-nav-contract` 新增一列專題，並在各頁導覽加入對應連結
 - **THEN** 結構測試自動涵蓋新專題，不需修改測試程式
 
 #### Scenario: 契約與頁面不一致時測試失敗
-- **WHEN** 任一頁的 `.site-nav` 連結順序、標籤或目標與 `hub-topic-contract` 不一致
+- **WHEN** 任一頁的 `.site-nav` 連結順序、標籤或目標與 `hub-site-nav-contract` 不一致
 - **THEN** `tests/ia-cross-topic-nav.test.mjs` 失敗並指出頁面與差異
 
 ### Requirement: 接著學
