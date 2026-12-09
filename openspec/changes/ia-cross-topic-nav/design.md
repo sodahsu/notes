@@ -30,7 +30,7 @@
 ```html
 <aside class="next-topic" aria-labelledby="next-topic-title">
   <h2 id="next-topic-title">接著學</h2>
-  <a href="目標頁.html#錨點"><strong>目標標題</strong><span>一句話說明為什麼接著讀</span></a>
+  <a href="（契約「目標」）"><strong>（契約「連結標題」）</strong><span>（契約「說明句」）</span></a>
 </aside>
 ```
 
@@ -47,7 +47,7 @@
 
 ## 與既有導覽並存
 
-`.site-nav` 位於既有頁首導覽之上，不取代它們；class 不得用 `topnav`，因 `tests/roles-planning.test.mjs` 以 `<nav class="topnav"` 擷取 guide.html 的快速導覽。
+`.site-nav` 位於既有頁首導覽之上，不取代它們（Luna 頁的既有頁首是 `header.top`，沒有 `nav`）；class 不得用 `topnav`，因 `tests/roles-planning.test.mjs` 以 `<nav class="topnav"` 擷取 guide.html 的快速導覽。
 
 ## 決策
 
