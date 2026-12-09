@@ -45,6 +45,10 @@
 .next-topic span{display:block;font-size:15px;line-height:1.6;color:#506B68}
 ```
 
+## 與既有導覽並存
+
+`.site-nav` 位於既有頁首導覽之上，不取代它們；class 不得用 `topnav`，因 `tests/roles-planning.test.mjs` 以 `<nav class="topnav"` 擷取 guide.html 的快速導覽。
+
 ## 決策
 
 - 接著學的順序（Claude → Codex → Luna → Orca 派工；Orca 手冊 → Codex 派工設定）由 Driver 依內容相關性提案，非來源明載；P4 使用者核准即視為確認。
