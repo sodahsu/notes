@@ -32,6 +32,14 @@
 - **WHEN** 檢查任一頁
 - **THEN** 該頁 `.frame-table` 恰為一個，且只有一列 `tbody` 內容
 
+### Requirement: 框架表頁面清單可擴充
+
+放置共用框架表的頁面與錨點 SHALL 定義在 `SPEC.md` 新增的 `hub-frame-contract` 表（欄位：頁面、放置章節 id）；測試從表讀取。未來新增講模型或推理的專題時，只改表與頁面，不改測試程式。
+
+#### Scenario: 新增專題頁自動納入
+- **WHEN** 未來在 `hub-frame-contract` 新增一列並在該頁加入 `.frame-table`
+- **THEN** `tests/ia-shared-frame.test.mjs` 自動檢查該頁，不需修改測試
+
 ### Requirement: 每格內容取自既有原文
 
 每個儲存格 SHALL 只使用該頁既有原文，MUST NOT 新增事實、數字或產品宣稱；每格 MUST 能對應到下列出處章節 id。可截取或合併同章節相鄰原句（包含跨相鄰元素，例如標題與其下段落），不得改寫成新的意思。例外：Claude 頁 `#ch2` 沒有協作原文，Claude「協作」格 MAY 取自 `#ch8`、`#ch11`（NEEDS_CONFIRMATION：是否接受此例外，或該格改寫為「見進階章節」並連結）。建議原文見下方「建議原文」情境。
