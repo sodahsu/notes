@@ -28,6 +28,10 @@
 - **WHEN** 執行 `tests/roles-planning.test.mjs` 與 `tests/browser-smoke.mjs`
 - **THEN** `nav.topnav` 相關斷言全部通過
 
+#### Scenario: 跨組不重編號
+- **WHEN** 目錄依組別列出章節
+- **THEN** 組內依 DOM 順序，章節 eyebrow 的原編號不重編；因此同組內可能跳號（例如「遇到問題查這裡」的 problems 為 10、watchdog 為 14），NEEDS_CONFIRMATION：跳號是否可接受
+
 #### Scenario: 建議分組（初稿）
 - **WHEN** 實作者填寫 `chapter-group-contract` 的組別欄
 - **THEN** 依下表，NEEDS_CONFIRMATION：內容負責人確認；與原型差異見 proposal
@@ -47,6 +51,10 @@
 - **WHEN** 比對修改前後 `guide.html` 的可見文字
 - **THEN** 修改前每個 h2 的整句，修改後仍逐字出現在對應章節副標
 - **AND** 除新增的短標籤、組標題、目錄與頁尾快速連結外，沒有可見文字被刪除
+
+#### Scenario: 章節 eyebrow 保留
+- **WHEN** 檢視 `guide.html` 任一章節
+- **THEN** 既有 eyebrow（例如「05 · START / 第一次開始」）文字與編號不變，與 h2 短標籤並存；兩者用詞重複可接受，不刪既有文字（HUB-08）
 
 #### Scenario: 名稱一致
 - **WHEN** 比對 h2 短標籤與 `nav.topnav` 標籤
@@ -122,7 +130,7 @@ issue 要求「術語表與問題對照固定放在頁尾」。章節本體 MUST
 #### Scenario: 教材內容不變
 - **WHEN** 以 `soda` 分支上 #36 動工前的 `claude-guide.html` 為基準，比對修改後的 16 個 `details.lesson` 章節（ch1–ch16）
 - **THEN** 每章的 `id`、`data-stage` 與內部 HTML 和基準相同（HUB-02）
-- **AND** 測試把基準的這 16 章內容存成快照比對，不因同票其他功能在章節外新增區塊（全站導覽、接著學、框架表）而失敗
+- **AND** 這是 P6／P7 的一次性驗收：以基準 commit 逐章計算 hash 比對，不寫成長期保留的測試斷言（避免日後正常改教材時誤判），也不因同票其他功能在章節外新增區塊（全站導覽、接著學、框架表）而失敗
 
 ### Requirement: Claude 分組與難度篩選並存
 
