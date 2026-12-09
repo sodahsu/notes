@@ -4,8 +4,9 @@
 - [ ] 2. `codex-models.html` 在 `#models` 章節開頭新增 `div.frame-table`
 - [ ] 3. `luna-ultracode-guide.html` 在「先分清楚」章節內新增 `div.frame-table`，精簡重複段落且不刪資訊
 - [ ] 4. 三頁 `.frame-table` 樣式只用 HUB-06 色票；表格外層 `overflow-x:auto`，390px 無頁面水平溢出
-- [ ] 5. 新增 `tests/ia-structure.test.mjs` 中共用框架斷言：三頁皆有 `.frame-table`、標題固定、表頭順序為模型／推理／協作
-- [ ] 6. 逐格核對原文出處章節 id；處理 spec 中的 NEEDS_CONFIRMATION
+- [ ] 5. 新增 `tests/ia-shared-frame.test.mjs`（node:test，讀 HTML 字串）斷言：三頁各恰一個 `.frame-table`、標題固定、表頭順序為模型／推理／協作、`tbody` 恰一列；三頁原模型／推理章節 id 仍在；Luna 頁仍含「不是 Luna 的新模型版本」「不表示 Luna 原生支援 Ultra」兩句；`.frame-table` 樣式色值屬 HUB-06 色票或白色；新增區塊不含 `localStorage`、`sessionStorage`、`document.cookie`
+- [ ] 6. 逐格核對原文出處章節 id；依 P4 核准結果定案兩個 NEEDS_CONFIRMATION 的文字
+- [ ] 6a. 390px 無頁面水平溢出：以既有 `tests/browser-readability.mjs` 的 RWD 量測覆蓋三頁，結果記入驗證證據（不另寫瀏覽器測試）
 - [ ] 7. `SPEC.md` 新增 HUB-14
 - [ ] 8. 驗證，結果標 PASS／FAIL／NOT_RUN：
   - `node --test tests/*.test.mjs`

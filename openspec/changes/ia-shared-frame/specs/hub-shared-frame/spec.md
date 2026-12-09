@@ -20,13 +20,21 @@
 - **WHEN** 執行結構測試
 - **THEN** 三頁皆存在 `.frame-table`，且 `th` 文字依序為「模型」「推理」「協作」
 
+#### Scenario: 缺表或多表時測試失敗
+- **WHEN** 任一頁缺少 `.frame-table`、超過一個、表頭順序錯誤，或 `tbody` 不是恰一列
+- **THEN** `tests/ia-shared-frame.test.mjs` 失敗並指出頁面與原因
+
+#### Scenario: 原文出處遺失時審查不通過
+- **WHEN** 某格文字在所列出處章節找不到對應原文
+- **THEN** 該格視為新增宣稱，P6 code review 判為失敗，須改回出處原文
+
 #### Scenario: 每頁只有一個
 - **WHEN** 檢查任一頁
 - **THEN** 該頁 `.frame-table` 恰為一個，且只有一列 `tbody` 內容
 
 ### Requirement: 每格內容取自既有原文
 
-每個儲存格 SHALL 只使用該頁既有原文，MUST NOT 新增事實、數字或產品宣稱；每格 MUST 能對應到下列出處章節 id。可截取或合併同章節相鄰原句，不得改寫成新的意思。建議原文見下方「建議原文」情境。
+每個儲存格 SHALL 只使用該頁既有原文，MUST NOT 新增事實、數字或產品宣稱；每格 MUST 能對應到下列出處章節 id。可截取或合併同章節相鄰原句（包含跨相鄰元素，例如標題與其下段落），不得改寫成新的意思。例外：Claude 頁 `#ch2` 沒有協作原文，Claude「協作」格 MAY 取自 `#ch8`、`#ch11`（NEEDS_CONFIRMATION：是否接受此例外，或該格改寫為「見進階章節」並連結）。建議原文見下方「建議原文」情境。
 
 #### Scenario: 每格可追溯
 - **WHEN** 審查者逐格比對
@@ -40,13 +48,13 @@
 | --- | --- | --- | --- |
 | Claude | 模型 | 行政日常以 Sonnet 為主；官方一般知識工作建議可從 Opus 開始。依工作難度及結果品質選擇，不是模型越貴越好。 | `#ch2` |
 | Claude | 推理 | 模型決定能力上限；努力程度決定投入多少思考。較高等級通常更慢、耗額度，並不會新增工具權限，也不保證正確。 | `#ch2` |
-| Claude | 協作 | 對話適合由你逐輪引導；Cowork 適合委派需要跨步驟或工具的完整工作。如果工作需要獨立分工，可要求 Claude 在功能支援時使用子代理人；由主代理人彙整結果。 | `#ch8`、`#ch11`（NEEDS_CONFIRMATION：`#ch2` 內無協作原文，是否允許跨章取材） |
+| Claude | 協作 | 對話適合由你逐輪引導；Cowork 適合委派需要跨步驟或工具的完整工作。如果工作需要獨立分工，可要求 Claude 在功能支援時使用子代理人；由主代理人彙整結果。 | `#ch8` 副標、`#ch11` 步驟 2（跨章例外，見上） |
 | Codex | 模型 | 官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。 | `#models` |
 | Codex | 推理 | 推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。 | `#effort` |
-| Codex | 協作 | 如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。 | `#ultra`（Ultra 段落） |
-| Luna | 模型 | GPT-6 Luna 負責執行任務，擅長範圍明確的小型工作。 | `#definition-title` 章節 |
-| Luna | 推理 | 先用低成本設定，不足再逐級提高。以實際 Codex 模型選單與版本為準。 | `#effort-title` 章節 |
-| Luna | 協作 | UltraCode 由編排工具拆分任務、指派 AI 同時處理，再整合結果；實際行為依工具而異。 | `#definition-title` 章節 |
+| Codex | 協作 | 如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。 | `#ultra`「Ultra｜最高推理＋主動協作」段 |
+| Luna | 模型 | GPT-6 Luna 負責執行任務，擅長範圍明確的小型工作。 | `#definition-title` 章節（合併 h3「GPT-6 Luna」與其下段落） |
+| Luna | 推理 | 先用低成本設定，不足再逐級提高。UltraCode 亦不是 Luna 的原生推理等級。 | `#effort-title` 章節 |
+| Luna | 協作 | UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本；由編排工具拆分任務、指派 AI 同時處理，再整合結果，實際行為依工具而異。 | `#definition-title` 章節 |
 
 #### Scenario: 不改變 Claude 原教材事實
 - **WHEN** 比對 `claude-guide.html` 改版前後
@@ -64,6 +72,22 @@ Codex 與 Luna 的表格 SHALL 維持 HUB-03 的區分：模型、推理、Ultra
 - **WHEN** 讀者閱讀 Codex 頁表格
 - **THEN** 「協作」格只描述多子代理分工，原頁「Ultra 不等於 Ultrafast」的說明仍在同頁
 
+#### Scenario: Codex 表格不把 Ultra 寫成模型或速度
+- **WHEN** 檢查 Codex 頁 `.frame-table` 的三格文字
+- **THEN** 「模型」格不出現 Ultra 作為模型名稱，任何一格都不把 Ultra 描述為速度層級
+
+#### Scenario: Luna 區分說明不因精簡而消失
+- **WHEN** 比對改版前後 Luna 頁
+- **THEN** 「UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本」與「不表示 Luna 原生支援 Ultra」兩句仍逐字存在於頁面
+
+### Requirement: 不合併頁面
+
+三頁原有的模型／推理章節 SHALL 保留，章節 `id` 與原段落 MUST 仍在；表格只是新增，不取代原章節。
+
+#### Scenario: 原章節仍在
+- **WHEN** 檢查三頁
+- **THEN** `claude-guide.html#ch2`、`codex-models.html#models`、`#effort`、`luna-ultracode-guide.html` 的 `definition-title`、`models-title`、`effort-title` 皆存在，原段落仍在
+
 ### Requirement: Luna 頁既有內容不遺失
 
 Luna 頁表格放入「先分清楚」章節後，原有的 MODEL／ORCHESTRATION／OUTCOME 三段與「別混淆」提示中，與表格重複的文字 MAY 精簡，但資訊 MUST NOT 被刪除。
@@ -76,6 +100,10 @@ Luna 頁表格放入「先分清楚」章節後，原有的 MODEL／ORCHESTRATIO
 ### Requirement: 色票、響應式與不讀寫儲存
 
 `.frame-table` SHALL 只使用 HUB-06 色票（#087B70／#173B39／#506B68／#A8DFD3／#F4FAF7／#D8E8E3）及白色；表格在窄螢幕 MUST 可橫向捲動且頁面不水平溢出；表格區塊 MUST NOT 讀寫瀏覽器儲存（HUB-10）。
+
+#### Scenario: 窄螢幕溢出視為失敗
+- **WHEN** 390px 寬度下頁面 `scrollWidth` 大於視窗寬度
+- **THEN** 驗證判為失敗，不得以「表格內可捲動」代替
 
 #### Scenario: 手機橫向捲動
 - **WHEN** 以 390×844 開啟三頁
