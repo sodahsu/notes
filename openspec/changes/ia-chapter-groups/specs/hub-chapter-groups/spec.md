@@ -77,11 +77,23 @@
 
 ### Requirement: 頁尾查詢入口
 
-issue 要求「術語表與問題對照固定放在頁尾」。章節本體 MUST NOT 搬動（避免改變 DOM 順序牽動既有測試與錨點）；改為在 `guide.html` 頁尾之前 SHALL 提供「遇到問題查這裡」快速連結區，連到 `#problems`、`#watchdog`、`#reference`。NEEDS_CONFIRMATION：以頁尾快速連結滿足「固定放在頁尾」是否可接受，或需搬動章節本體。
+issue 要求「術語表與問題對照固定放在頁尾」。章節本體 MUST NOT 搬動（避免改變 DOM 順序牽動既有測試與錨點）；改為在 `guide.html` 頁尾之前 SHALL 提供「遇到問題查這裡」快速連結區，連到 `#problems`、`#watchdog`、`#reference`。使用者已於 2026-12-09 確認採用頁尾快速連結，不搬動章節本體。
 
 #### Scenario: 從頁尾直接查詢
 - **WHEN** 讀者捲到 `guide.html` 頁尾
 - **THEN** 看到「遇到問題查這裡」區塊，三個連結分別到達常見痛點、心跳與故障處理、名詞與指令速查
+
+### Requirement: 新增區塊不改變章節結構
+
+本功能新增的 `nav.chapter-toc`、組標題、副標與頁尾快速連結 MUST NOT 使用帶 `id` 的 `<section>`，`guide.html` 的 `<section id>` 數量與順序 SHALL 維持不變，因 `tests/roles-planning.test.mjs` 依此比對 page-section-contract。
+
+#### Scenario: 章節順序斷言仍通過
+- **WHEN** 加入目錄、副標與頁尾快速連結後執行 `tests/roles-planning.test.mjs`
+- **THEN** `guide.html` 的 section id 清單與順序和修改前相同，測試通過
+
+#### Scenario: 誤用 section id 時失敗
+- **WHEN** 新增區塊使用了 `<section id="...">`
+- **THEN** `tests/roles-planning.test.mjs` 或 `tests/ia-chapter-groups.test.mjs` 失敗
 
 ### Requirement: 既有錨點不變
 
@@ -108,17 +120,22 @@ issue 要求「術語表與問題對照固定放在頁尾」。章節本體 MUST
 - **THEN** Cowork、Claude Code、Skill、Agent、排程、MCP 六章列在「進階」組下
 
 #### Scenario: 教材內容不變
-- **WHEN** 將修改前後的 `claude-guide.html` 各自移除 `nav.chapter-nav` 區塊後比對
-- **THEN** 其餘內容逐位元組相同（HUB-02）
+- **WHEN** 以 `soda` 分支上 #36 動工前的 `claude-guide.html` 為基準，比對修改後的 16 個 `details.lesson` 章節（ch1–ch16）
+- **THEN** 每章的 `id`、`data-stage` 與內部 HTML 和基準相同（HUB-02）
+- **AND** 測試把基準的這 16 章內容存成快照比對，不因同票其他功能在章節外新增區塊（全站導覽、接著學、框架表）而失敗
 
 ### Requirement: Claude 分組與難度篩選並存
 
 頁面的章節為 ch1–ch16（issue 提到的 19 個 h2 含章前說明，不屬章節）。章節編號維持原值，分組造成的跳號可接受。既有的難度篩選（`data-stage`：初階／進階／參考）與搜尋 SHALL 保留：組別表示「工作目的」，難度表示「學習階段」，兩者並存。NEEDS_CONFIRMATION：ch5（初階）列在「資安」、ch6／ch7／ch15（進階）列在「日常工作」，兩套分類並存是否會讓讀者混淆。
-「進階選學」面板（`#advanced` 的 `.advanced-grid`）不在本功能範圍，原型 B 對該面板的分組不採用。
+「進階選學」面板（`#advanced` 的 `.advanced-grid`）不在本功能範圍，原型 B 對該面板的分組不採用。為了隱藏空組，本功能 SHALL 修改既有 `filter()`（目前只切換 `.lesson` 與章節連結）並新增組標題 CSS；這兩處是章節本體以外允許的變更。
 
 #### Scenario: 篩選後空組隱藏
 - **WHEN** 讀者用難度篩選或搜尋，使某組所有章節都被隱藏
 - **THEN** 該組標題一併隱藏；清除篩選後恢復
+
+#### Scenario: 篩選既有行為不變
+- **WHEN** 讀者用難度篩選或搜尋
+- **THEN** 章節顯示與隱藏、`#empty` 提示、案例搜尋結果和修改前一致，只多了組標題的顯示與隱藏
 
 ### Requirement: 分組不影響自由閱讀
 

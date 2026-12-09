@@ -28,7 +28,7 @@
 - HUB-02：Claude 只改「站內導覽」呈現，不改教材事實、互動、素材、答案。
 - HUB-04：`guide.html` 維持原教學契約，可改善閱讀性。
 - 雛形差異：原型 A 把 openspec、designer 列在「入門」，本規格依 page-section-contract 的章節目的（Change 與 Spec 界線、設計師工作法）改列「每天怎麼用」；原型 A 的短標籤（如「適用情境」）與 navigation-contract（「Orca 能幫什麼」）不一致，本規格改用既有標籤；原型 B 對「進階選學」面板的分組不採用。
-- 未確認：分組與短標籤需內容負責人確認（issue 明載為初稿）；頁尾快速連結是否滿足「固定放在頁尾」；Claude 組別與難度標籤並存是否混淆。皆已在 spec 標 NEEDS_CONFIRMATION。
+- 未確認：分組與短標籤需內容負責人確認（issue 明載為初稿）；Claude 組別與難度標籤並存是否混淆。皆已在 spec 標 NEEDS_CONFIRMATION。已決：頁尾採快速連結、不搬動章節（使用者 2026-12-09 確認）。
 
 ## 共用檔案協調（#36 四個 ia-* change）
 
