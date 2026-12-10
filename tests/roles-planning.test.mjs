@@ -61,7 +61,7 @@ for (const page of pages) {
 
   test(page + ": user-first hero and practical task examples are present", () => {
     const html = readFileSync(page, "utf8");
-    const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf("</section>", html.indexOf('<section class="hero">')));
+    const hero = html.slice(html.indexOf('<section class="lab-hero">'), html.indexOf('<nav class="chapter-toc', html.indexOf('<section class="lab-hero">')));
     const headings = [...hero.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
     assert.equal(headings.length, 1, "hero needs one main heading");
     assert.ok(headings[0][1].replace(/<[^>]*>/g, "").trim(), "hero heading must be readable text");
@@ -72,7 +72,7 @@ for (const page of pages) {
       assert.ok(hero.includes(label), "hero missing value proposition: " + label);
     }
     const journeyStart = html.indexOf('<section id="journey"');
-    const journeyEnd = html.indexOf("</section>", journeyStart);
+    const journeyEnd = html.indexOf('<section id="crossroles"', journeyStart);
     const journey = html.slice(journeyStart, journeyEnd);
     for (const label of ["PM / SA", "UX / DESIGN", "ENGINEERING", "成果：", "LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"]) {
       assert.ok(journey.includes(label), "journey missing: " + label);
@@ -117,8 +117,8 @@ for (const page of pages) {
     }
     assert.ok(html.includes('href="https://www.onorca.dev/docs/cli/orchestration"'));
     assert.ok(html.includes('href="https://www.onorca.dev/docs/remote-servers"'));
-    assert.ok(html.includes('function updateSectionNav()'), "navigation state regression");
-    assert.ok(html.includes('const roleJumpLinks'), "role jump opening regression");
+    assert.ok(readFileSync('src/pages/guide/Page.vue', 'utf8').includes('function updateNav()'), "navigation state regression");
+    assert.ok(readFileSync('src/pages/guide/Page.vue', 'utf8').includes('role-jump[href^='), "role jump opening regression");
   });
 }
 

@@ -80,7 +80,7 @@ test("short home uses progressive reveal without pretending to execute AI", () =
   assert.ok(home.includes("fields.prompt.select()"), "failure must still permit manual copy");
   assert.ok(!/localStorage|sessionStorage|fetch\s*\(/.test(home), "home should not store or transmit demo data");
   assert.ok(home.includes('guide.html?case='), "deep tutorial link must be case specific");
-  assert.ok(guide.includes("new URLSearchParams(window.location.search)"), "full guide must select deep-linked case");
+  assert.ok(readFileSync("src/pages/guide/Tutorial.vue", "utf8").includes("new URLSearchParams(location.search)"), "full guide must select deep-linked case");
 });
 
 test("legacy fragment links continue to the full guide, local fragments are valid", () => {

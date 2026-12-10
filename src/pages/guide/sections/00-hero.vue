@@ -1,4 +1,5 @@
 <script setup>
+import Callout from "../../../components/Callout.vue";
 import SectionHeading from "../../../components/SectionHeading.vue";
 </script>
 <template>
@@ -23,7 +24,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <a class="btn" href="#quickstart">直接開始第一個任務 →</a>
       <a class="btn" href="#problems">我遇到問題，需要排查 →</a>
     </div>
-    <div class="callout"><b>先說清楚：</b>Orca 是 AI coding-agent 開發環境，不是模型、Jira 或 no-code 工具。若只是一般文字整理，普通 AI 聊天可能更簡單；當工作需要讀取 Repo、規格、原型、程式、Browser 或多 Agent 協作時，Orca 才更有價值。</div>
+    <Callout class="callout"><b>先說清楚：</b>Orca 是 AI coding-agent 開發環境，不是模型、Jira 或 no-code 工具。若只是一般文字整理，普通 AI 聊天可能更簡單；當工作需要讀取 Repo、規格、原型、程式、Browser 或多 Agent 協作時，Orca 才更有價值。</Callout>
   </div>
 
 <nav class="chapter-toc section-card" aria-label="本頁目錄">

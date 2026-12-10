@@ -38,14 +38,17 @@ for (const [page, owner] of owners) {
     );
     assert.equal((nav.match(/\baria-current=/g) ?? []).length, 1);
     const style = html.match(stylePattern)?.[0];
-    assert.ok(style);
-    assert.equal(style, sharedStyle);
-    assert.ok(html.slice(0, html.indexOf(nav)).trimEnd().endsWith(style));
-    for (const color of style.match(/#[a-f\d]{3,8}\b/gi) ?? []) {
-      assert.ok(colors.has(color.toLowerCase()), `Unexpected color ${color}`);
+    if (page === 'guide.html') {
+      assert.match(html, /data-page="guide.html"/);
+      assert.match(html, /<link rel="stylesheet" href="\.\/assets\//);
+    } else {
+      assert.ok(style);
+      assert.equal(style, sharedStyle);
+      assert.ok(html.slice(0, html.indexOf(nav)).trimEnd().endsWith(style));
+      for (const color of style.match(/#[a-f\d]{3,8}\b/gi) ?? []) assert.ok(colors.has(color.toLowerCase()), `Unexpected color ${color}`);
     }
 
-    const asides = [...html.matchAll(/<aside class="next-topic" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
+    const asides = [...html.matchAll(/<aside class="(?:lab-next )?next-topic" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
     const expected = next.filter(([source]) => source === (page === mirror ? 'index.html' : page))
       .map(([, href, title, description]) => [href, title, description]);
     if (page === 'learning.html') {
@@ -69,6 +72,6 @@ for (const [page, owner] of owners) {
         'Expected a link to another topic');
     }
 
-    assert.doesNotMatch(style + nav + (asides[0]?.[0] ?? ''), storage);
+    assert.doesNotMatch((style ?? "") + nav + (asides[0]?.[0] ?? ''), storage);
   });
 }

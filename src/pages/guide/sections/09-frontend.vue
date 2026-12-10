@@ -1,5 +1,7 @@
 <script setup>
+import CodeBlock from "../../../components/CodeBlock.vue";
 import SectionHeading from "../../../components/SectionHeading.vue";
+const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關 OpenSpec 與現有專案結構，不要直接修改。\n\n請先整理：\n1. 需求範圍\n2. 會修改的元件 / route / API layer / Mock\n3. 可沿用的既有 pattern\n4. 需要驗證的 typecheck / test / Browser flow\n5. 目前規格中仍待確認的地方\n\n確認範圍後再實作，不要處理其他功能。";
 </script>
 <template>
 <section id="frontend" class="section">
@@ -29,17 +31,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
       <div class="prompt">
         <div class="label">開新功能時，先這樣跟 AI 說</div>
-        <pre>這個 Worktree 只處理「會員管理」。
-先讀相關 OpenSpec 與現有專案結構，不要直接修改。
-
-請先整理：
-1. 需求範圍
-2. 會修改的元件 / route / API layer / Mock
-3. 可沿用的既有 pattern
-4. 需要驗證的 typecheck / test / Browser flow
-5. 目前規格中仍待確認的地方
-
-確認範圍後再實作，不要處理其他功能。</pre>
+        <CodeBlock :code="promptText" />
       </div>
     </div>
   </section>

@@ -85,7 +85,7 @@ test("Orca chapter index covers the section contract in DOM order within each gr
   const toc = nav(orca, "chapter-toc");
   assert.match(toc, /aria-label="本頁目錄"/);
   assert.match(toc, /<details>\s*<summary>本頁目錄<\/summary>/);
-  const heroStart = orca.indexOf('<section class="hero">');
+  const heroStart = orca.indexOf('<section class="lab-hero">');
   assert.ok(heroStart >= 0, "missing Orca hero");
   const heroEnd = orca.indexOf("</section>", heroStart);
   assert.ok(orca.indexOf(toc) > heroEnd && orca.indexOf(toc) < orca.indexOf(`<section id="${sectionIds[0]}"`),
@@ -99,7 +99,7 @@ test("Orca chapter index covers the section contract in DOM order within each gr
 
 test("Orca headings and quick links use contract labels and preserve the original subtitles", () => {
   const headings = new Map([...orca.matchAll(
-    /<section id="([^"]+)" class="section">\s*<div[^>]*>\s*<div[^>]*>\s*<div><p class="eyebrow">[^<]+<\/p><h2>([^<]+)<\/h2><p class="chapter-subtitle">([^<]+)<\/p>/g,
+    /<section id="([^"]+)" class="section">\s*<div[^>]*>\s*<div[^>]*>\s*<div>[\s\S]*?<h2 class="lab-section-title">([^<]+)<\/h2>[\s\S]*?<p class="chapter-subtitle">([^<]+)<\/p>/g,
   )].map(([, id, heading, subtitle]) => [id, { heading, subtitle }]));
   for (const [id, , label] of orcaContract) {
     assert.ok([...label.replace(/\s/g, "")].length <= 10, `#${id} short label exceeds ten characters`);
