@@ -41,6 +41,7 @@ async function checkRound() {
   const htmlByPage = new Map();
   const resources = new Set();
   for (const name of pages) {
+    if (Date.now() >= deadline) { failures.push(`${pageUrl(name).href}: 驗證時間到`); break; }
     const url = pageUrl(name);
     try {
       const response = await request(url);
@@ -61,6 +62,7 @@ async function checkRound() {
   const mirror = htmlByPage.get('orca-openspec-designer-guide-with-ui.html')?.bytes;
   if (index && mirror && !index.equals(mirror)) failures.push(`${pageUrl('orca-openspec-designer-guide-with-ui.html').href}: 與 index.html 內容不同`);
   for (const url of resources) {
+    if (Date.now() >= deadline) { failures.push(`${url}: 驗證時間到（資源檢查）`); break; }
     try {
       let response = await request(url, 'HEAD');
       if (response.status === 405 || response.status === 501) response = await request(url);
