@@ -70,7 +70,8 @@ for (const [, path, id] of pages) {
     assert.equal(cells.length, headings.length);
 
     assert.doesNotMatch(frame, /localStorage|sessionStorage|document\.cookie|<script\b/i);
-    const styles = [...html.matchAll(/\.frame-table\b[^{}<]*\{([^{}]*)\}/g)].map(([, css]) => css).join('\n');
+    const styleSource = path === 'claude-guide.html' ? read('src/pages/claude-guide/page.css') : html;
+    const styles = [...styleSource.matchAll(/\.frame-table\b[^{}<]*\{([^{}]*)\}/g)].map(([, css]) => css).join('\n');
     assert.match(styles, /overflow-x:\s*auto\b/);
     const colors = styles.match(/#[0-9a-f]+\b|(?:rgba?|hsla?|hwb|oklch|color)\([^)]*\)/gi) ?? [];
     assert.ok(colors.length, 'Expected explicit palette colors');

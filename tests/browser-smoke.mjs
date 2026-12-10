@@ -320,7 +320,8 @@ async function assertReadableTypography(page, path) {
 // Learning Hub: keep the original Orca browser tests and exercise supplemental entry points.
 for (const device of viewports) {
   test('learning hub and standalone guides '+device.name, async () => {
-    const browser=await chromium.launch(browserOptions({headless:true}));
+    // Prerendered Vue pages load same-origin ES modules when these fixtures use file URLs.
+    const browser=await chromium.launch(browserOptions({headless:true,args:['--allow-file-access-from-files']}));
     try {
       const context=await browser.newContext({viewport:device.viewport,isMobile:Boolean(device.isMobile),hasTouch:Boolean(device.isMobile)});
       await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());

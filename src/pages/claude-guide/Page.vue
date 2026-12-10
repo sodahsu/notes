@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, reactive } from 'vue';
 import SiteNav from '../../components/SiteNav.vue';
 import PageHeader from '../../components/PageHeader.vue';
 import Hero from '../../components/Hero.vue';
+import SectionHeading from '../../components/SectionHeading.vue';
 import NextTopic from '../../components/NextTopic.vue';
 import SiteFooter from '../../components/SiteFooter.vue';
 import content from './content.html?raw';
@@ -29,6 +30,7 @@ const dispatch = (name, event) => controller?.[name](event);
         <div class="hero-links"><a href="https://claude.ai" rel="noopener noreferrer" target="_blank">開啟 Claude 網頁版 ↗</a><p>五個學習階段 · 初階約 50 分鐘 · 進階依需求選學</p></div>
         <div class="legacy-art" aria-hidden="true" v-html="heroArt"></div>
       </Hero></div>
+      <section class="lab-section claude-section-heading"><SectionHeading number="01" eyebrow="GUIDED LEARNING" title="從第一次操作開始" /></section>
       <noscript v-html="fallback"></noscript>
       <div class="claude-content" v-html="content"></div>
       <NextTopic class-name="lab-next" :links="next" />
