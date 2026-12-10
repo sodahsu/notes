@@ -77,9 +77,8 @@ for (const [, path, id] of pages) {
     assert.match(styles, /overflow-x:\s*auto\b/);
     const colors = styles.match(/#[0-9a-f]+\b|(?:rgba?|hsla?|hwb|oklch|color)\([^)]*\)/gi) ?? [];
     assert.ok(colors.length, 'Expected explicit palette colors');
-    const palette = path === 'luna-ultracode-guide.html'
-      ? ['#111', '#111111', '#C4C4C1', '#4A4A48', '#E4E4E2', '#F4F4F2', '#FF4A1C', '#A82C0C']
-      : ['#B63B15', '#2A0E0A', '#5B3D34', '#F3B99C', '#F7EFE4', '#E9C9B4', '#FFF', '#FFFFFF'];
+    // Unmigrated pages retain the legacy inline palette until their prerender is merged.
+    const palette = ['#B63B15', '#2A0E0A', '#5B3D34', '#F3B99C', '#F7EFE4', '#E9C9B4', '#E4E4E2', '#F4F4F2', '#111111', '#111', '#4A4A48', '#C4C4C1', '#FF4A1C', '#A82C0C', '#FFF', '#FFFFFF'];
     for (const color of colors) assert.ok(palette.includes(color.toUpperCase()), `Unexpected color ${color}`);
 
     for (const [index, [, cell]] of cells.entries()) {
