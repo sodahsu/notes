@@ -1,6 +1,6 @@
 :root{--luna-width:min(1200px,calc(100% - 2 * clamp(20px,5vw,64px)))}
 body:has(.luna-main){margin:0;background:#e4e4e2;color:#111;font:400 16px/1.8 var(--font-sans)}
-.lab-nav,.lab-page-header{padding-inline:max(clamp(20px,5vw,64px),calc((100% - 1200px)/2));background:#e4e4e2}
+.lab-nav,.lab-page-header{background:#e4e4e2}
 .lab-nav{height:44px;min-height:44px}.lab-nav>div{gap:clamp(12px,2vw,24px)}
 .lab-nav a,.lab-page-header nav a{color:#111}.lab-page-header{height:44px;min-height:44px;padding-block:0}.lab-page-header>a{color:#111;font:600 14px/1.2 var(--font-sans)}.lab-page-header small{display:none}.lab-page-header nav a{min-height:44px;font-size:12px}
 .lab-hero{position:relative;overflow:visible;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:0;width:min(1200px,calc(100% - 2 * clamp(20px,5vw,64px)));margin-inline:auto;padding-top:64px;padding-bottom:0}

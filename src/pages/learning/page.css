@@ -12,7 +12,6 @@ body:has(.learning-main) button:focus-visible,
 body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline-offset:3px; }
 .learning-main { width:min(1200px,calc(100% - 2 * clamp(20px,5vw,64px))); margin:0 auto; }
 .learning-main .lab-hero { overflow:visible; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px; padding-top:64px; }
-.learning-main .lab-hero-copy { grid-column:1/11; }
 .learning-main .lab-hero .lab-eyebrow { color:#4a4a48; margin:0 0 24px; }
 .learning-main .lab-hero h1 { max-width:8em; margin:0; color:#111; font:700 clamp(34px,4.2vw,56px)/1.15 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
 .learning-main .lab-hero-title .lab-hero-subtitle { max-width:44ch; margin:16px 0 0; color:#4a4a48; font:500 clamp(20px,2.2vw,28px)/1.4 var(--font-sans); }
