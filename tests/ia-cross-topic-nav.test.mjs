@@ -39,8 +39,9 @@ for (const [page, owner] of owners) {
     );
     assert.equal((nav.match(/\baria-current=/g) ?? []).length, 1);
     const style = html.match(stylePattern)?.[0] ?? '';
-    if (page === 'learning.html') {
-      assert.match(html, /<link rel="stylesheet" href="\.\/assets\/client-[^\"]+\.css">/);
+    if (/\bdata-page=/.test(html)) {
+      assert.match(html, new RegExp(`data-page="${page.replaceAll('.', '\\.')}"`));
+      assert.match(html, /<link rel="stylesheet" href="\.\/assets\/[^"]+\.css">/);
     } else {
       assert.ok(style);
       assert.equal(style, sharedStyle);
@@ -50,7 +51,7 @@ for (const [page, owner] of owners) {
       }
     }
 
-    const asides = [...html.matchAll(/<aside class="next-topic" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
+    const asides = [...html.matchAll(/<aside class="(?:lab-next )?next-topic" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
     const expected = next.filter(([source]) => source === (page === mirror ? 'index.html' : page))
       .map(([, href, title, description]) => [href, title, description]);
     if (page === 'learning.html') {
@@ -74,6 +75,6 @@ for (const [page, owner] of owners) {
         'Expected a link to another topic');
     }
 
-    assert.doesNotMatch(style + nav + (asides[0]?.[0] ?? ''), storage);
+    assert.doesNotMatch((style ?? "") + nav + (asides[0]?.[0] ?? ''), storage);
   });
 }

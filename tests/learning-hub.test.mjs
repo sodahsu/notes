@@ -11,13 +11,26 @@ test("supplemental pages retain return routes, canonical and inline content",()=
 test("shared Claude palette, optional font and unified introduction",()=>{
   for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html"]){
     const html=read(path);
+    const styles = [
+      ...[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(([, css]) => css),
+      ...[...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="(\.\/[^"?#]+)"/gi)]
+        .map(([, href]) => readFileSync(join(dirname(pagePath(path)), href), "utf8")),
+    ].join("\n");
     if (/\bdata-page=/.test(html)) {
-      const styles = [...html.matchAll(/<link rel="stylesheet" href="\.\/([^"]+)"/g)].map(([,href]) => readFileSync(join(dirname(pagePath(path)),href),"utf8")).join("\n");
       assert.match(styles,/#e4e4e2/i);assert.match(styles,/#111(?:111)?\b/i);assert.match(styles,/#ff4a1c/i);
+      assert.match(styles,/--font-sans:\s*"?Noto Sans TC"?,\s*"?PingFang TC"?,\s*"?Microsoft JhengHei"?,\s*system-ui/);
+      assert.match(styles,/--font-mono:\s*"?Maple Mono NF CN"?/);
+      assert.match(styles,/--default-font-family:\s*var\(--font-sans\)/);
+      assert.match(styles,/--default-mono-font-family:\s*var\(--font-mono\)/);
     } else {
       // Transitional copies retain their original palette until individually migrated.
-      assert.match(html,/--notes-accent:#b63b15/);assert.match(html,/--notes-ink:#2a0e0a/);assert.match(html,/--notes-paper:#f7efe4/);
-    }assert.match(html,/--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui/);assert.match(html,/--notes-mono:"Maple Mono NF CN"/);assert.match(html,/body,button,input,textarea,select\{font-family:var\(--notes-font\)\}/);assert.match(html,/code,pre,kbd,samp(?:,#missionPrompt)?\{font-family:var\(--notes-mono\)\}/);assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
+      assert.match(styles,/--notes-accent:#b63b15/);assert.match(styles,/--notes-ink:#2a0e0a/);assert.match(styles,/--notes-paper:#f7efe4/);
+      assert.match(styles,/--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui/);
+      assert.match(styles,/--notes-mono:"Maple Mono NF CN"/);
+      assert.match(styles,/body,button,input,textarea,select\{font-family:var\(--notes-font\)\}/);
+      assert.match(styles,/code,pre,kbd,samp(?:,#missionPrompt)?\{font-family:var\(--notes-mono\)\}/);
+    }
+    assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
   assert.match(hub,/<h1>AI 實務學習與應用指南<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,4);assert.match(hub,/教材使用說明/);

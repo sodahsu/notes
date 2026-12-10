@@ -101,7 +101,9 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
               return { selector, usableWidth };
             }), wideContainers[path]);
             for (const container of result.contentWidths) {
-              assert.ok(container.usableWidth >= (width === 1920 ? 1436 : 1320) && container.usableWidth <= 1442,
+              const minimum = path === "guide.html" ? 1000 : (width === 1920 ? 1436 : 1320);
+              const maximum = path === "guide.html" ? 1200 : 1442;
+              assert.ok(container.usableWidth >= minimum && container.usableWidth <= maximum,
                 `${path}: ${container.selector} usable width ${container.usableWidth} at ${width}px`);
             }
           }

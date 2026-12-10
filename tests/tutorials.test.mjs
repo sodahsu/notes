@@ -73,10 +73,10 @@ for (const file of pages) {
     }
     const tabMarkup = [...html.matchAll(/<button[^>]*role="tab"[^>]*>/g)];
     assert.equal(tabMarkup.length, contractIds.length, "one interactive tab per case");
-    const tutorialScript = html.slice(html.lastIndexOf("<script>"), html.lastIndexOf("</script>"));
+    const tutorialScript = readFileSync("src/pages/guide/Tutorial.vue", "utf8");
     assert.ok(tutorialScript.includes('navigator.clipboard.writeText'), "copy action missing");
-    assert.ok(tutorialScript.includes("prompt.select()"), "manual copy fallback missing");
-    assert.ok(tutorialScript.includes('"ArrowRight"') && tutorialScript.includes('"ArrowLeft"'),
+    assert.ok(tutorialScript.includes("field.value.select()"), "manual copy fallback missing");
+    assert.ok(tutorialScript.includes('ArrowRight') && tutorialScript.includes('ArrowLeft'),
       "keyboard tab navigation missing");
     assert.ok(!/localStorage|sessionStorage|fetch\s*\(/.test(tutorialScript),
       "tutorial must remain local-only and nonpersistent");
