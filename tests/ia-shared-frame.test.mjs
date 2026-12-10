@@ -70,16 +70,13 @@ for (const [, path, id] of pages) {
     assert.equal(cells.length, headings.length);
 
     assert.doesNotMatch(frame, /localStorage|sessionStorage|document\.cookie|<script\b/i);
-    // Migrated pages keep their styles in same-origin bundles rather than inline <style>.
-    const stylesheet = /\bdata-page=/.test(html)
-      ? [...html.matchAll(/href="\.\/([^"]+\.css)"/g)].map(([, file]) => readFileSync(new URL(`../dist/${file}`, import.meta.url), 'utf8')).join('\n')
-      : html;
+    // Styles live in same-origin bundles rather than inline <style>.
+    const stylesheet = [...html.matchAll(/href="\.\/([^"]+\.css)"/g)].map(([, file]) => readFileSync(new URL(`../dist/${file}`, import.meta.url), 'utf8')).join('\n');
     const styles = [...stylesheet.matchAll(/\.frame-table\b[^{}]*\{([^{}]*)\}/g)].map(([, css]) => css).join('\n');
     assert.match(styles, /overflow-x:\s*auto\b/);
     const colors = styles.match(/#[0-9a-f]+\b|(?:rgba?|hsla?|hwb|oklch|color)\([^)]*\)/gi) ?? [];
     assert.ok(colors.length, 'Expected explicit palette colors');
-    // Unmigrated pages retain the legacy inline palette until their prerender is merged.
-    const palette = ['#B63B15', '#2A0E0A', '#5B3D34', '#F3B99C', '#F7EFE4', '#E9C9B4', '#E4E4E2', '#F4F4F2', '#111111', '#111', '#4A4A48', '#C4C4C1', '#FF4A1C', '#A82C0C', '#FFF', '#FFFFFF'];
+    const palette = ['#E4E4E2', '#F4F4F2', '#111111', '#111', '#4A4A48', '#C4C4C1', '#FF4A1C', '#A82C0C', '#FFF', '#FFFFFF'];
     for (const color of colors) assert.ok(palette.includes(color.toUpperCase()), `Unexpected color ${color}`);
 
     for (const [index, [, cell]] of cells.entries()) {
