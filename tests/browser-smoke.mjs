@@ -1,3 +1,8 @@
+import { browserOptions } from './helpers.mjs';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -19,8 +24,41 @@ const navigation = contractIds('navigation-contract', /^(?!id$)[a-z][a-z0-9-]*$/
 const sections = contractIds('page-section-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const roles = contractIds('role-contract', /^role-[a-z0-9-]+$/);
 const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
-const pageUrl = pathToFileURL(resolve('guide.html')).href;
-const homeUrl = pathToFileURL(resolve('index.html')).href;
+const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
+const server = createServer(async (req,res) => {
+  const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
+  if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
+  try { const data=await readFile(path); const type={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png'}[extname(path)] || 'application/octet-stream'; res.writeHead(200,{'Content-Type':type}).end(data); } catch { res.writeHead(404).end(); }
+});
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+after(() => server.close());
+const getPageUrl = path => `http://127.0.0.1:${server.address().port}/${path}`;
+const pageUrl = getPageUrl('guide.html');
+const homeUrl = getPageUrl('index.html');
+async function serveDist() {
+  const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
+  const server = createServer((request, response) => {
+    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    const file = resolve(root, '.' + pathname);
+    if (!file.startsWith(root + '/') && file !== root) {
+      response.writeHead(403).end();
+      return;
+    }
+    try {
+      const body = readFileSync(file);
+      const type = file.endsWith('.html') ? 'text/html; charset=utf-8' : file.endsWith('.css') ? 'text/css; charset=utf-8' : file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'application/octet-stream';
+      response.writeHead(200, {'content-type': type}).end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise((resolveListen, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolveListen);
+  });
+  const address = server.address();
+  return {server, origin: `http://127.0.0.1:${address.port}`};
+}
 const viewports = [
   { name: 'desktop', viewport: { width: 1280, height: 800 } },
   { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true },
@@ -28,7 +66,7 @@ const viewports = [
 
 for (const device of viewports) {
   test('real Chromium ' + device.name + ': user journey, role prompts and watchdog', async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = await chromium.launch(browserOptions({ headless: true }));
     try {
       const context = await browser.newContext({
         viewport: device.viewport,
@@ -39,7 +77,7 @@ for (const device of viewports) {
       const page = await context.newPage();
       const exceptions = [];
       page.on('pageerror', error => exceptions.push(error.message));
-      await page.goto(pageUrl, { waitUntil: 'domcontentloaded' });
+      await page.goto(pageUrl, { waitUntil: 'networkidle' });
 
       const nav = page.locator('.topnav a[href^="#"]');
       assert.equal(await nav.count(), navigation.length);
@@ -206,7 +244,8 @@ for (const device of viewports) {
 
 for (const device of viewports) {
   test('real Chromium ' + device.name + ': short landing invites exploration and preserves deep links', async () => {
-    const browser = await chromium.launch({headless: true});
+    const staticSite = await serveDist();
+    const browser = await chromium.launch(browserOptions({headless: true}));
     try {
       const context = await browser.newContext({
         viewport: device.viewport,
@@ -217,7 +256,7 @@ for (const device of viewports) {
       const page = await context.newPage();
       const exceptions = [];
       page.on('pageerror', error => exceptions.push(error.message));
-      await page.goto(homeUrl, {waitUntil: 'domcontentloaded'});
+      await page.goto(staticSite.origin + '/index.html', {waitUntil: 'domcontentloaded'});
 
       assert.equal(await page.locator('h1').count(), 1);
       assert.ok((await page.locator('h1').innerText()).includes('與工作流程'));
@@ -283,20 +322,24 @@ for (const device of viewports) {
       // The learning link opens the matching detailed guide tutorial.
       await page.locator('#missionGuide').click();
       await page.waitForURL(/guide\.html\?case=tutorial-engineering#tutorialLab$/);
+      await page.waitForFunction(() => document.querySelector('#tutorial-engineering')?.getAttribute('aria-selected') === 'true');
       assert.equal(await page.locator('#tutorial-engineering').getAttribute('aria-selected'), 'true');
       assert.ok((await page.locator('#tutorialStepIndex').innerText()).includes('1 / 5'));
 
       // Existing bookmarked URLs must not lead to an empty short landing.
-      await page.goto(homeUrl + '#watchdog');
+      await page.goto(staticSite.origin + '/index.html#watchdog');
       await page.waitForURL(/guide\.html#watchdog$/);
       assert.equal(await page.locator('#watchdog').count(), 1);
-      await page.goto(homeUrl + '#role-sa');
+      await page.goto(staticSite.origin + '/index.html#role-sa');
       await page.waitForURL(/guide\.html#role-sa$/);
       assert.equal(await page.locator('#role-sa').count(), 1);
+      await page.waitForFunction(() => document.getElementById('role-sa')?.open === true);
+      assert.equal(await page.locator('#role-sa').evaluate(el => el.open), true);
       assert.deepEqual(exceptions, [], 'no JavaScript errors on landing or guide');
       await context.close();
     } finally {
       await browser.close();
+      await new Promise(resolveClose => staticSite.server.close(resolveClose));
     }
   });
 }
@@ -319,29 +362,40 @@ async function assertReadableTypography(page, path) {
 // Learning Hub: keep the original Orca browser tests and exercise supplemental entry points.
 for (const device of viewports) {
   test('learning hub and standalone guides '+device.name, async () => {
-    const browser=await chromium.launch({headless:true});
+    // Prerendered Vue pages load same-origin ES modules when these fixtures use file URLs.
+    const browser=await chromium.launch(browserOptions({headless:true,args:['--allow-file-access-from-files']}));
     try {
       const context=await browser.newContext({viewport:device.viewport,isMobile:Boolean(device.isMobile),hasTouch:Boolean(device.isMobile)});
       await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());
       const page=await context.newPage();
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
-      const local=pathToFileURL(resolve('learning.html')).href;
+      const local=getPageUrl('learning.html');
       await page.goto(local,{waitUntil:'domcontentloaded'});
       const paths=['claude-guide.html','index.html','codex-models.html','luna-ultracode-guide.html'];
-      assert.equal(await page.locator('.card-link').count(),paths.length);
+      assert.equal(await page.locator('.topic-link').count(),paths.length);
+      assert.equal(await page.locator('.task-card').count(),4);
+      assert.equal(await page.locator('.lab-nav a[aria-current="page"]').count(),1);
+      const useAccordion=page.locator('#how .lab-accordion');
+      const accordionSummary=useAccordion.locator('summary');
+      assert.equal(await useAccordion.getAttribute('open'),'');
+      assert.ok(await useAccordion.locator('p').first().isVisible(),'learning content remains visible without JavaScript');
+      await accordionSummary.click();
+      assert.equal(await useAccordion.getAttribute('open'),null);
+      await accordionSummary.click();
+      assert.equal(await useAccordion.getAttribute('open'),'');
       await assertReadableTypography(page,'learning.html');
-      for (const card of await page.locator('.card').all()) {
+      for (const card of await page.locator('.topic-card').all()) {
         assert.ok(await card.locator('.question').isVisible());
         assert.ok(await card.locator('.audience').isVisible());
         assert.ok(await card.locator('.outcome').isVisible());
-        assert.ok(await card.locator('.card-link').isVisible());
+        assert.ok(await card.locator('.topic-link').isVisible());
       }
       for(const path of paths){
         await page.goto(local,{waitUntil:'domcontentloaded'});
-        await page.locator('.card-link[href="'+path+'"]').click();
+        await page.locator('.topic-link[href="'+path+'"]').click();
         await page.waitForURL(url=>url.pathname.endsWith('/'+path));
         const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,ink:getComputedStyle(document.body).color,font:getComputedStyle(document.body).fontFamily}));
-        assert.equal(size.ink,'rgb(42, 14, 10)',path+' primary text');
+        assert.equal(size.ink,'rgb(17, 17, 17)',path+' primary text');
         await assertReadableTypography(page,path);
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){
@@ -370,7 +424,7 @@ for (const device of viewports) {
         assert.ok(await page.locator('a[href="learning.html"]').count());
       }
       for(const path of ['guide.html','orca-openspec-designer-guide-with-ui.html']){
-        await page.goto(pathToFileURL(resolve(path)).href,{waitUntil:'domcontentloaded'});
+        await page.goto(getPageUrl(path),{waitUntil:'domcontentloaded'});
         await assertReadableTypography(page,path);
       }
       assert.deepEqual(errors,[]);await context.close();

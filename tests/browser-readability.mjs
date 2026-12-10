@@ -1,10 +1,11 @@
+import { pagePath, pageUrl, browserOptions } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -12,21 +13,21 @@ import { chromium } from 'playwright';
 const output = resolve(process.env.READABILITY_ARTIFACT_DIR || join(tmpdir(), 'notes-readability'));
 mkdirSync(output, { recursive: true });
 const pages = [
-  ['learning.html', '.hero-start'],
-  ['claude-guide.html', '.actions a[href="#guide"]'],
-  ['index.html', '.hero .actions a[href="#journey"]'],
+  ['learning.html', '.lab-hero-band .lab-arrow'],
+  ['claude-guide.html', '.lab-hero-band .lab-arrow'],
+  ['index.html', '.lab-hero-band .lab-arrow'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
   ['codex-models.html', '.page-menu a[href="learning.html"]'],
-  ['luna-ultracode-guide.html', '.page-menu a[href="learning.html"]'],
+  ['luna-ultracode-guide.html', '.lab-hero-band .lab-arrow'],
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
-  'learning.html': ['main.shell'],
-  'claude-guide.html': ['main.shell', '#guide', '#advanced', '#library', '#quiz-panel'],
-  'index.html': ['section.hero.shell', 'section.next.shell'],
+  'learning.html': ['main.learning-main'],
+  'claude-guide.html': ['main.lab-container'],
+  'index.html': ['main.lab-container'],
   'guide.html': ['main.wrap'],
   'codex-models.html': ['main.shell'],
-  'luna-ultracode-guide.html': ['main.wrap'],
+  'luna-ultracode-guide.html': ['main.luna-main'],
 };
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
 after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringify(report, null, 2) + '\n'));
@@ -68,7 +69,7 @@ async function chineseBodyFonts(page, context) {
 }
 
 test('readability: six pages at seven widths with font CDN unavailable', { timeout: 180000 }, async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch(browserOptions({ headless: true }));
   report.browser = browser.version();
   try {
     const context = await browser.newContext();
@@ -83,7 +84,7 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
         const result = { path, requestedWidth: width, status: 'NOT_RUN' };
         report.layout.push(result);
         try {
-          await page.goto(pathToFileURL(resolve(path)).href, { waitUntil: 'domcontentloaded', timeout: 5000 });
+          await page.goto(pageUrl(path), { waitUntil: 'domcontentloaded', timeout: 5000 });
           await page.evaluate(() => document.fonts.ready);
           Object.assign(result, await measurements(page));
           result.chineseText = await chineseBodyFonts(page, context);
@@ -91,6 +92,26 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
             /CJK|Noto Sans TC|PingFang|JhengHei|Heiti|Hiragino|WenQuanYi/i.test(font.familyName) && font.glyphCount > 0),
           `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
+          // Hero alignment: words sit 64px inside the content container's right edge and the band reaches the viewport edge.
+          // The band enters with a scaleX animation; measure its settled geometry.
+          await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important}' });
+          result.hero = await page.evaluate(() => {
+            const words = document.querySelector('.lab-hero-words,.pilot-words');
+            const band = document.querySelector('.lab-hero-band,.pilot-band');
+            if (!words || !band) throw new Error('Missing hero words or band');
+            const vw = document.documentElement.clientWidth;
+            const gutter = Math.min(64, Math.max(20, vw * 0.05));
+            const containerRight = (vw + Math.min(1200, vw - 2 * gutter)) / 2;
+            const wordsRight = words.getBoundingClientRect().right;
+            return { vw, wordsRight, bandRight: band.getBoundingClientRect().right, expectedWordsRight: containerRight - 64 };
+          });
+          if (width >= 1280) {
+            assert.ok(Math.abs(result.hero.wordsRight - result.hero.expectedWordsRight) <= 2,
+              `${path} at ${width}px: hero words right edge ${result.hero.wordsRight}, expected ${result.hero.expectedWordsRight}`);
+            assert.ok(Math.abs(result.hero.bandRight - result.hero.vw) <= 2, `${path} at ${width}px: hero band right edge ${result.hero.bandRight}, expected ${result.hero.vw}`);
+          } else if (width < 768) {
+            assert.ok(result.hero.wordsRight <= result.hero.vw, `${path} at ${width}px: hero words overflow (${result.hero.wordsRight})`);
+          }
           if (width >= 1440) {
             result.contentWidths = await page.evaluate(selectors => selectors.map(selector => {
               const el = document.querySelector(selector);
@@ -100,7 +121,10 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
               return { selector, usableWidth };
             }), wideContainers[path]);
             for (const container of result.contentWidths) {
-              assert.ok(container.usableWidth >= (width === 1920 ? 1436 : 1320) && container.usableWidth <= 1442,
+              // All six pages share the one 1200px max grid.
+              const minimum = 1000;
+              const maximum = 1200;
+              assert.ok(container.usableWidth >= minimum && container.usableWidth <= maximum,
                 `${path}: ${container.selector} usable width ${container.usableWidth} at ${width}px`);
             }
           }
@@ -145,9 +169,9 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
   }));
   let context;
   try {
-    context = await chromium.launchPersistentContext(profile, {
+    context = await chromium.launchPersistentContext(profile, browserOptions({
       channel: 'chromium', headless: true, viewport: null, args: ['--window-size=1280,900'],
-    });
+    }));
     await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     const page = context.pages()[0] || await context.newPage();
     const errors = [];
@@ -155,7 +179,7 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
     report.zoom = { status: 'NOT_RUN', method: 'Chromium default_zoom_level preference; 1280px window, viewport:null', pages: [] };
     for (const [path, action] of pages) {
       errors.length = 0;
-      await page.goto(pathToFileURL(resolve(path)).href, { waitUntil: 'domcontentloaded' });
+      await page.goto(pageUrl(path), { waitUntil: 'domcontentloaded' });
       await page.evaluate(() => document.fonts.ready);
       const result = { path, ...await measurements(page), errors: [...errors] };
       report.zoom.pages.push(result);
@@ -208,10 +232,17 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
 });
 
 test('readability: report real HTTP font loading separately from fallback', { timeout: 35000 }, async t => {
-  const html = readFileSync('guide.html');
-  const server = createServer((_request, response) => {
-    response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    response.end(html);
+  // Serve the real dist/ tree: answering every URL with guide.html would hand the page HTML in place of its own
+  // stylesheet, so pre.code would render in the browser default (Courier) and never request Maple Mono.
+  const distRoot = dirname(pagePath('guide.html'));
+  const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
+  const server = createServer((request, response) => {
+    const file = resolve(distRoot, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
+    if (!file.startsWith(distRoot + '/')) { response.writeHead(403).end(); return; }
+    try {
+      const body = readFileSync(file);
+      response.writeHead(200, { 'Content-Type': contentTypes[extname(file)] || 'application/octet-stream' }).end(body);
+    } catch { response.writeHead(404).end(); }
   });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -219,7 +250,7 @@ test('readability: report real HTTP font loading separately from fallback', { ti
   const result = report.font = { status: 'BLOCKED', requests: [], responses: [], failures: [], fontFaces: [], actualFonts: [] };
   const started = Date.now();
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch(browserOptions({ headless: true }));
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     page.on('request', r => { if (/fontsapi\.zeoseven\.com/.test(r.url())) result.requests.push(r.url()); });
@@ -232,27 +263,37 @@ test('readability: report real HTTP font loading separately from fallback', { ti
     await page.waitForFunction(() => [...document.fonts].some(f => /Maple Mono/i.test(f.family)), null, { timeout: 5000 });
     const prompt = page.locator('pre.code').first();
     await prompt.waitFor({ state: 'attached', timeout: 8000 });
-    result.sample = (await prompt.evaluate(el => {
+    const fullText = await prompt.evaluate(el => {
       for (let p = el.parentElement; p; p = p.parentElement) if (p.matches('details')) p.open = true;
       return el.textContent;
-    })).slice(0, 80);
-    result.load = await page.evaluate(async () => {
+    });
+    result.sample = fullText.slice(0, 80);
+    // The CDN splits Maple into unicode-range subsets, so request the element's own text rather than a generic sample.
+    result.load = await page.evaluate(async text => {
       try {
         return await Promise.race([
-          document.fonts.load('16px "Maple Mono NF CN"', '繁體中文 ABC 123').then(faces => ({ faces: faces.map(f => ({ family: f.family, status: f.status })) })),
+          document.fonts.load('16px "Maple Mono NF CN"', text).then(faces => ({ faces: faces.map(f => ({ family: f.family, status: f.status })) })),
           new Promise(resolve => setTimeout(() => resolve({ timeout: true }), 7000)),
         ]);
       } catch (error) { return { error: String(error) }; }
-    });
+    }, fullText);
+    // Let the layout that follows the font swap settle before asking CDP which fonts produced glyphs.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     result.fontFaces = await page.evaluate(() => [...document.fonts].map(f => ({ family: f.family, status: f.status })));
     // CDP reports fonts that actually produced glyphs, unlike computed font-family declarations.
     const cdp = await context.newCDPSession(page);
     await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
     const root = (await cdp.send('DOM.getDocument')).root.nodeId;
     const nodeId = (await cdp.send('DOM.querySelector', { nodeId: root, selector: 'pre.code' })).nodeId;
-    result.actualFonts = (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts;
+    // Re-layout after the swap is not synchronous with the rAF; poll briefly (bounded) instead of trusting the first answer.
+    const mapleGlyphs = fonts => fonts.some(f => /Maple Mono/i.test(f.familyName) && f.glyphCount > 0 && f.isCustomFont);
+    for (const delay of [0, 250, 250, 500, 500, 1000]) {
+      await page.waitForTimeout(delay);
+      result.actualFonts = (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts;
+      if (mapleGlyphs(result.actualFonts)) break;
+    }
     await cdp.detach();
-    const usedMaple = result.actualFonts.some(f => /Maple Mono/i.test(f.familyName) && f.glyphCount > 0 && f.isCustomFont);
+    const usedMaple = mapleGlyphs(result.actualFonts);
     const loadedMaple = result.fontFaces.some(f => /Maple Mono/i.test(f.family) && f.status === 'loaded');
     result.status = usedMaple && loadedMaple ? 'PASS' : 'BLOCKED';
     result.reason = result.status === 'PASS' ? 'Loaded Maple Mono FontFace and actual custom-font glyphs confirmed.' : 'Maple Mono actual rendering was not confirmed; inspect network/font evidence. Fallback matrix remains separate.';

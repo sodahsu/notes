@@ -50,12 +50,21 @@ jobs:
     needs: [changes]
     if: ${{ !cancelled() && (needs.changes.outputs.classification_ok != 'true' || needs.changes.outputs.docs_only != 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build static site
+        run: npm run build
       - name: Run guide and specification tests
         run: node --test tests/*.test.mjs
 
@@ -63,22 +72,23 @@ jobs:
     needs: [changes]
     if: ${{ !cancelled() && (needs.changes.outputs.classification_ok != 'true' || needs.changes.outputs.docs_only != 'true') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Cache npm packages
-        uses: actions/cache@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          path: ~/.npm
-          key: ${{ runner.os }}-npm-playwright-1.56.1
-          restore-keys: ${{ runner.os }}-npm-playwright-
-      - name: Install Playwright (CI only)
-        run: npm install --no-save --no-audit --no-fund playwright@1.56.1
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build static site
+        run: npm run build
       - name: Install Chromium
-        run: npx playwright install chromium
+        run: npx playwright install --with-deps chromium
       - name: Install Traditional Chinese fallback font
         run: |
           sudo apt-get update

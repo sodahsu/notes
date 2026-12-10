@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync } from './helpers.mjs';
 import { test } from 'node:test';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -19,33 +19,36 @@ const topics = contract('hub-site-nav-contract').map(([id, label, href, pages]) 
 const next = contract('hub-next-topic-contract');
 const owners = new Map(topics.flatMap(topic => topic.pages.map(page => [page, topic.id])));
 const mirror = 'orca-openspec-designer-guide-with-ui.html';
-const colors = new Set(['#b63b15', '#2a0e0a', '#5b3d34', '#f3b99c', '#f7efe4', '#e9c9b4', '#fff', '#ffffff']);
+const colors = new Set(['#e4e4e2', '#f4f4f2', '#111111', '#111', '#0000', '#4a4a48', '#c4c4c1', '#ff4a1c', '#a82c0c', '#fff', '#ffffff']);
 const storage = /\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie/i;
-const stylePattern = /<style>\s*\/\* #36 ia-cross-topic-nav \*\/[\s\S]*?<\/style>/;
-const sharedStyle = read(topics[0].href).match(stylePattern)?.[0];
 
 for (const [page, owner] of owners) {
   test(`${page}: site navigation and next topics match SPEC.md`, () => {
     const html = read(page);
-    const navs = [...html.matchAll(/<nav class="([^"]*\bsite-nav\b[^"]*)" aria-label="全站導覽">([\s\S]*?)<\/nav>/g)];
+    const navs = [...html.matchAll(/<nav class="([^"]*\b(?:site-nav|lab-nav)\b[^"]*)" aria-label="全站導覽">([\s\S]*?)<\/nav>/g)];
     assert.equal(navs.length, 1);
     const [nav, classes, links] = navs[0];
     assert.ok(!classes.split(/\s+/).includes('topnav'));
+    const topicLinks = classes.split(/\s+/).includes('lab-nav') ? links.match(/<div>([\s\S]*?)<\/div>/)?.[1] ?? '' : links;
     assert.deepEqual(
-      [...links.matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)]
+      [...topicLinks.matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)]
         .map(([, href, current, label]) => [href, label, Boolean(current)]),
       topics.map(topic => [topic.href, topic.label, topic.id === owner]),
     );
     assert.equal((nav.match(/\baria-current=/g) ?? []).length, 1);
-    const style = html.match(stylePattern)?.[0];
-    assert.ok(style);
-    assert.equal(style, sharedStyle);
-    assert.ok(html.slice(0, html.indexOf(nav)).trimEnd().endsWith(style));
-    for (const color of style.match(/#[a-f\d]{3,8}\b/gi) ?? []) {
-      assert.ok(colors.has(color.toLowerCase()), `Unexpected color ${color}`);
+    {
+      // The compatibility mirror is a byte-identical copy of index.html, so it carries index.html's page key.
+      assert.match(html, new RegExp(`data-page="${(page === mirror ? 'index.html' : page).replaceAll('.', '\\.')}"`));
+      assert.match(html, /<link rel="stylesheet" href="\.\/assets\/[^"]+\.css">/);
+      const bundled = [...html.matchAll(/href="\.\/([^"]+\.css)"/g)].map(([, file]) => readFileSync(new URL('../dist/' + file, import.meta.url), 'utf8')).join('\n');
+      for (const color of bundled.match(/#[a-f\d]{3,8}\b/gi) ?? []) {
+        // Minified translucent colours (e.g. a dialog backdrop) serialise as #rrggbbaa; the base colour must still be on-palette.
+        const base = color.length === 9 ? color.slice(0, 7) : color;
+        assert.ok(colors.has(base.toLowerCase()), `Unexpected color ${color}`);
+      }
     }
 
-    const asides = [...html.matchAll(/<aside class="next-topic" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
+    const asides = [...html.matchAll(/<aside class="(?:lab-next|next-topic)(?: next-topic)?" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
     const expected = next.filter(([source]) => source === (page === mirror ? 'index.html' : page))
       .map(([, href, title, description]) => [href, title, description]);
     if (page === 'learning.html') {
@@ -69,6 +72,6 @@ for (const [page, owner] of owners) {
         'Expected a link to another topic');
     }
 
-    assert.doesNotMatch(style + nav + (asides[0]?.[0] ?? ''), storage);
+    assert.doesNotMatch(nav + (asides[0]?.[0] ?? ''), storage);
   });
 }

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "./helpers.mjs";
 import { test } from "node:test";
 
 const spec = readFileSync("SPEC.md", "utf8");
@@ -84,8 +84,8 @@ const sectionIds = contract("page-section-contract").map(([id]) => id);
 test("Orca chapter index covers the section contract in DOM order within each group", () => {
   const toc = nav(orca, "chapter-toc");
   assert.match(toc, /aria-label="本頁目錄"/);
-  assert.match(toc, /<details>\s*<summary>本頁目錄<\/summary>/);
-  const heroStart = orca.indexOf('<section class="hero">');
+  assert.match(toc, /<details class="lab-accordion">\s*<summary>本頁目錄<\/summary>/);
+  const heroStart = orca.indexOf('<section class="lab-hero">');
   assert.ok(heroStart >= 0, "missing Orca hero");
   const heroEnd = orca.indexOf("</section>", heroStart);
   assert.ok(orca.indexOf(toc) > heroEnd && orca.indexOf(toc) < orca.indexOf(`<section id="${sectionIds[0]}"`),
@@ -99,7 +99,7 @@ test("Orca chapter index covers the section contract in DOM order within each gr
 
 test("Orca headings and quick links use contract labels and preserve the original subtitles", () => {
   const headings = new Map([...orca.matchAll(
-    /<section id="([^"]+)" class="section">\s*<div[^>]*>\s*<div[^>]*>\s*<div><p class="eyebrow">[^<]+<\/p><h2>([^<]+)<\/h2><p class="chapter-subtitle">([^<]+)<\/p>/g,
+    /<section id="([^"]+)" class="section">\s*<div[^>]*>\s*<div[^>]*>\s*<div>[\s\S]*?<h2 class="lab-section-title">([^<]+)<\/h2>[\s\S]*?<p class="chapter-subtitle">([^<]+)<\/p>/g,
   )].map(([, id, heading, subtitle]) => [id, { heading, subtitle }]));
   for (const [id, , label] of orcaContract) {
     assert.ok([...label.replace(/\s/g, "")].length <= 10, `#${id} short label exceeds ten characters`);
@@ -131,7 +131,7 @@ test("Claude index groups exactly the reference lessons and retains their anchor
   const toc = nav(claude, "chapter-nav");
   const expected = [...Map.groupBy(claudeContract, ([, group]) => group).values()].flat();
   assert.deepEqual(groupedLinks(toc, "chapter-nav-group").map(([id, group]) => [id, group]), expected);
-  const lessonIds = [...claude.matchAll(/<details class="lesson"[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
+  const lessonIds = [...claude.matchAll(/<details class="[^"]*\blesson\b[^"]*"[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
   assert.deepEqual(claudeContract.map(([id]) => id).sort(), lessonIds.sort(), "lesson assignment");
   for (const [id] of claudeContract) {
     assert.ok(toc.includes(`data-chapter="${id}" href="#${id}"`), `#${id} filter lookup`);

@@ -34,13 +34,13 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 ## 視覺與字體
 
-全站採海報風格：米色底、單一橘紅、深褐文字（主色 `#B63B15`、文字 `#2A0E0A`、背景 `#F7EFE4`、輔助 `#F3B99C`；裝飾用亮橘 `#E8532B` 只用於大標與圖形，不用於小字）。大標為橘紅，眉標是外框膠囊，章節標題前有橘紅圓點，主要區塊為一角方的細框卡片並附斜線網點，按鈕與標籤為膠囊形。背景、按鈕與插圖一律平塗，不使用漸層。
+全站採 editorial「lab」研究室標籤風格：冷靜、銳利、高對比、大量留白。色票為淺灰紙面 `#E4E4E2`、卡片與表格底 `#F4F4F2`、主文字與細線 `#111111`、次要文字 `#4A4A48`、弱分隔線 `#C4C4C1`。橘紅 `#FF4A1C` 只用於大面積色塊與粗橫帶，不作小字顏色，色塊上的文字用 `#111111`；需要橘色的小字、連結與焦點提示用 `#A82C0C`。白色只用於黑底上的文字與圖示。
 
-頁面有輕量動態：標記緩慢變形、插圖漂浮、卡片與按鈕的彈跳回饋、捲動進場。動態只改位置與角度，不影響版面與文字；系統開啟「減少動態」時全部停用。
+版面採 12 欄網格：Hero 為左側標題與副標加右側直排標記，下方橘紅橫帶延伸到右緣，帶上以超大黑色關鍵字作主視覺；章節以 1px 細線分段，左側欄顯示小型章節編號與眉標（手機改為標題上方橫排眉標）。橘紅色塊只出現在 Hero 橫帶。全站直角、無陰影、無漸層；教學截圖保留原色並加細框。動態只有橘紅橫帶展開、內容淡入上移、箭頭與卡片 hover 回饋，系統開啟「減少動態」時全部停用。
 
 標題、正文、表格及操作控制項採 Noto Sans TC、PingFang TC、Microsoft JhengHei 或系統無襯線字體，依裝置可用字體選擇，無須另行下載或安裝。程式碼、指令及 Prompt 文字區保留 [Maple Mono](https://font.subf.dev/en/) 的繁中版本 Maple Mono NF CN，授權 SIL OFL-1.1，來源為[原始專案推薦的 ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)。
 
-線上字體會向第三方靜態資源服務提出請求（可能包含一般連線資訊），不傳送教材輸入或練習資料；沒有額外的第三方 JavaScript。字體無法載入或離線時回退至本機／系統字體，核心教材與互動仍可使用。
+線上字體會向第三方靜態資源服務提出請求（可能包含一般連線資訊），不傳送教材輸入或練習資料；除同源打包的 JavaScript 外，沒有任何第三方 JavaScript，Vue 與 Tailwind 也不從 CDN 載入。字體無法載入或離線時回退至本機／系統字體，核心教材與互動仍可使用。
 
 ## Orca 專題｜實戰手冊與互動指南
 
@@ -97,26 +97,37 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 ---
 
 
-## 本機預覽與測試
+## 本機開發與測試
 
-純靜態 HTML／CSS／JavaScript，無需建置或後端服務。在功能分支執行：
+## 開發方式
+
+站台以 Vite + Vue 3 + Tailwind CSS 在 build 時預先產生每頁完整靜態 HTML（輸出到 `dist/`，沒有 JavaScript 也能閱讀），互動由同源打包的 JavaScript hydrate。頁面與共用元件的約定見 [src/README.md](src/README.md)。需要 Node.js 與 npm，在功能分支執行：
 
 ```bash
-python -m http.server 8080
-# 瀏覽器開啟 http://localhost:8080/learning.html
-node --test tests/*.test.mjs
-# 安裝既有 CI 指定的 Playwright、Chromium 及可用的繁中系統字型後：
-node --test tests/browser-smoke.mjs
-node --test tests/browser-readability.mjs
+npm ci            # 安裝相依套件
+npm run dev       # 本機開發伺服器 http://127.0.0.1:5173/
+npm run build     # 產生 dist/
+npm test          # 先 build，再執行 node --test tests/*.test.mjs
+# 瀏覽器測試需 Playwright；本機可用已安裝的 Chrome：
+PW_CHANNEL=chrome node --test tests/browser-smoke.mjs
+PW_CHANNEL=chrome node --test tests/browser-readability.mjs
 ```
+
+未設定 `PW_CHANNEL` 時使用 Playwright 自帶 Chromium（先執行 `npx playwright install chromium`）。
+
+### 部署與舊 HTML
+
+`main` 推送後由 `.github/workflows/deploy-pages.yml` 建置並以 Pages artifact 部署 `dist/`。線上 Pages 目前仍從分支根目錄發布，因此**根目錄的六個舊 HTML 這次保留不刪**；將 Pages 來源從分支改為 GitHub Actions（人工設定）後，再以後續 PR 移除這些舊檔。
 
 桌機主要版心上限為 1440px；Claude 操作區及比較表可使用較寬的畫面，保留既有手機排版與長文閱讀行長。
 
-CI 在 PR 進 `dev` 或 `main`、以及推送 `main` 時執行（只改文件的 PR 會略過測試），同時驗證網站契約與 Chromium 桌面／手機流程，並將窄視窗、200% 縮放與實際字體診斷保存為 `readability-evidence` 附件。字體或縮放未能確認時會在報告標明 BLOCKED／NOT_RUN，不能只看測試程序通過就視為驗收完成。完整互動及人工試讀仍依 Issue #15、#17 逐項確認。
+CI 在 PR 進 `dev` 或 `main`、以及推送 `main` 時先 `npm ci && npm run build`（只改文件的 PR 會略過測試），再驗證網站契約與 Chromium 桌面／手機流程，並將窄視窗、200% 縮放與實際字體診斷保存為 `readability-evidence` 附件。字體或縮放未能確認時會在報告標明 BLOCKED／NOT_RUN，不能只看測試程序通過就視為驗收完成。完整互動及人工試讀仍依 Issue #15、#17 逐項確認。
 
 本輪文案的原句、修改理由與未驗收範圍見 [閱讀性變更對照](docs/readability-review-17.md)。
 
 ## 檔案結構
+
+頁面原始碼在 `src/`（Vue 元件、Tailwind token、頁面登記），build 產物在 `dist/`；以下根目錄 HTML 是舊版靜態檔，切換 Pages 來源前仍供線上站使用，之後由後續 PR 移除。
 
 - `learning.html`：四專題共同入口。
 - `claude-guide.html`：Claude 引導式單頁教材。
