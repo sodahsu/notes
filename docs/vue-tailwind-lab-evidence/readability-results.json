@@ -1747,13 +1747,42 @@
     ]
   },
   "font": {
-    "status": "BLOCKED",
+    "status": "PASS",
     "requests": [
       "https://fontsapi.zeoseven.com/442/main/result.css",
-      "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
-      "https://fontsapi.zeoseven.com/442/main/03499e3e475acdf1.woff2",
-      "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
       "https://fontsapi.zeoseven.com/442/main/1f605431cd1eab53.woff2",
+      "https://fontsapi.zeoseven.com/442/main/65b05a614c5c93d4.woff2",
+      "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
+      "https://fontsapi.zeoseven.com/442/main/4153bc188e410169.woff2",
+      "https://fontsapi.zeoseven.com/442/main/efbf1af432691298.woff2",
+      "https://fontsapi.zeoseven.com/442/main/e31adcde00c85239.woff2",
+      "https://fontsapi.zeoseven.com/442/main/1faa6f99c83d5946.woff2",
+      "https://fontsapi.zeoseven.com/442/main/843d2635133a702a.woff2",
+      "https://fontsapi.zeoseven.com/442/main/2b1daf59aace4383.woff2",
+      "https://fontsapi.zeoseven.com/442/main/28c4dbb6806887b7.woff2",
+      "https://fontsapi.zeoseven.com/442/main/03499e3e475acdf1.woff2",
+      "https://fontsapi.zeoseven.com/442/main/923876efc7e84672.woff2",
+      "https://fontsapi.zeoseven.com/442/main/5fba1c0d5957c49d.woff2",
+      "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
+      "https://fontsapi.zeoseven.com/442/main/ba772e16d774ec8d.woff2",
+      "https://fontsapi.zeoseven.com/442/main/ea3eb0f4e19ec067.woff2",
+      "https://fontsapi.zeoseven.com/442/main/f6a27df4ac210e8b.woff2",
+      "https://fontsapi.zeoseven.com/442/main/5a34192358d3d4c6.woff2",
+      "https://fontsapi.zeoseven.com/442/main/21da507ae571f832.woff2",
+      "https://fontsapi.zeoseven.com/442/main/da6a72008212b9c7.woff2",
+      "https://fontsapi.zeoseven.com/442/main/9682be23ae2e1ac2.woff2",
+      "https://fontsapi.zeoseven.com/442/main/57e25702035fcbe5.woff2",
+      "https://fontsapi.zeoseven.com/442/main/ac829522bc617fb6.woff2",
+      "https://fontsapi.zeoseven.com/442/main/8e50f6cc6159eecf.woff2",
+      "https://fontsapi.zeoseven.com/442/main/c862dc6d3f9848c0.woff2",
+      "https://fontsapi.zeoseven.com/442/main/3f4db4f97db9b9c6.woff2",
+      "https://fontsapi.zeoseven.com/442/main/7758845d909c85a8.woff2",
+      "https://fontsapi.zeoseven.com/442/main/2a30db4278a6675d.woff2",
+      "https://fontsapi.zeoseven.com/442/main/dcac24e68d844e4e.woff2",
+      "https://fontsapi.zeoseven.com/442/main/f56fcc615d45a595.woff2",
+      "https://fontsapi.zeoseven.com/442/main/dfe50755589c2178.woff2",
+      "https://fontsapi.zeoseven.com/442/main/576192fcd3c6909d.woff2",
+      "https://fontsapi.zeoseven.com/442/main/0a01958bf8ed55cd.woff2",
       "https://fontsapi.zeoseven.com/442/main/result.css"
     ],
     "responses": [
@@ -1762,11 +1791,23 @@
         "status": 200
       },
       {
-        "url": "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
+        "url": "https://fontsapi.zeoseven.com/442/main/65b05a614c5c93d4.woff2",
         "status": 200
       },
       {
-        "url": "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
+        "url": "https://fontsapi.zeoseven.com/442/main/9682be23ae2e1ac2.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/efbf1af432691298.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/f6a27df4ac210e8b.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/1faa6f99c83d5946.woff2",
         "status": 200
       },
       {
@@ -1774,7 +1815,111 @@
         "status": 200
       },
       {
+        "url": "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/ba772e16d774ec8d.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/4153bc188e410169.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/21da507ae571f832.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/e31adcde00c85239.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/ac829522bc617fb6.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/8e50f6cc6159eecf.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/843d2635133a702a.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/28c4dbb6806887b7.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/ea3eb0f4e19ec067.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/923876efc7e84672.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/5fba1c0d5957c49d.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/57e25702035fcbe5.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/5a34192358d3d4c6.woff2",
+        "status": 200
+      },
+      {
         "url": "https://fontsapi.zeoseven.com/442/main/03499e3e475acdf1.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/da6a72008212b9c7.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/576192fcd3c6909d.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/c862dc6d3f9848c0.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/2b1daf59aace4383.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/dfe50755589c2178.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/dcac24e68d844e4e.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/3f4db4f97db9b9c6.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/7758845d909c85a8.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/2a30db4278a6675d.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/0a01958bf8ed55cd.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/f56fcc615d45a595.woff2",
         "status": 200
       },
       {
@@ -1786,283 +1931,7 @@
     "fontFaces": [
       {
         "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
-      },
-      {
-        "family": "Maple Mono NF CN",
-        "status": "unloaded"
+        "status": "loaded"
       },
       {
         "family": "Maple Mono NF CN",
@@ -2474,6 +2343,50 @@
       },
       {
         "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
         "status": "loaded"
       },
       {
@@ -2506,11 +2419,243 @@
       },
       {
         "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
         "status": "loaded"
       },
       {
         "family": "Maple Mono NF CN",
         "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
       },
       {
         "family": "Maple Mono NF CN",
@@ -2551,16 +2696,10 @@
     ],
     "actualFonts": [
       {
-        "familyName": "PingFang TC",
-        "postScriptName": "PingFangTC-Regular",
-        "isCustomFont": false,
-        "glyphCount": 157
-      },
-      {
-        "familyName": "Courier",
-        "postScriptName": "Courier",
-        "isCustomFont": false,
-        "glyphCount": 26
+        "familyName": "Maple Mono NF CN",
+        "postScriptName": "MapleMono-NF-CN-Regular",
+        "isCustomFont": true,
+        "glyphCount": 183
       }
     ],
     "sample": "請擔任 PM 計畫分析助手，先唯讀整理本次需求。\n根據已提供的合約、需求與會議紀錄：\n1. 區分既定範圍、變更需求及待確認事項\n2. 列出可驗收交付物、WBS、",
@@ -2581,10 +2720,78 @@
         {
           "family": "Maple Mono NF CN",
           "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
         }
       ]
     },
-    "reason": "Maple Mono actual rendering was not confirmed; inspect network/font evidence. Fallback matrix remains separate.",
-    "elapsedMs": 1686
+    "reason": "Loaded Maple Mono FontFace and actual custom-font glyphs confirmed.",
+    "elapsedMs": 2267
   }
 }
