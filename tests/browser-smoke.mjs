@@ -329,17 +329,22 @@ for (const device of viewports) {
       const local=getPageUrl('learning.html');
       await page.goto(local,{waitUntil:'domcontentloaded'});
       const paths=['claude-guide.html','index.html','codex-models.html','luna-ultracode-guide.html'];
-      assert.equal(await page.locator('.card-link').count(),paths.length);
+      assert.equal(await page.locator('.topic-link').count(),paths.length);
+      assert.equal(await page.locator('.task-card').count(),4);
+      assert.equal(await page.locator('.lab-nav a[aria-current="page"]').count(),1);
+      const useAccordion=page.locator('#how .lab-accordion button');
+      assert.equal(await useAccordion.getAttribute('aria-expanded'),'true');
+      assert.ok(await page.locator('#how .lab-accordion > div').isVisible(),'learning content remains visible without JavaScript');
       await assertReadableTypography(page,'learning.html');
-      for (const card of await page.locator('.card').all()) {
+      for (const card of await page.locator('.topic-card').all()) {
         assert.ok(await card.locator('.question').isVisible());
         assert.ok(await card.locator('.audience').isVisible());
         assert.ok(await card.locator('.outcome').isVisible());
-        assert.ok(await card.locator('.card-link').isVisible());
+        assert.ok(await card.locator('.topic-link').isVisible());
       }
       for(const path of paths){
         await page.goto(local,{waitUntil:'domcontentloaded'});
-        await page.locator('.card-link[href="'+path+'"]').click();
+        await page.locator('.topic-link[href="'+path+'"]').click();
         await page.waitForURL(url=>url.pathname.endsWith('/'+path));
         const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,ink:getComputedStyle(document.body).color,font:getComputedStyle(document.body).fontFamily}));
         assert.equal(size.ink,'rgb(42, 14, 10)',path+' primary text');

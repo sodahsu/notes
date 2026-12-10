@@ -22,27 +22,32 @@ const mirror = 'orca-openspec-designer-guide-with-ui.html';
 const colors = new Set(['#b63b15', '#2a0e0a', '#5b3d34', '#f3b99c', '#f7efe4', '#e9c9b4', '#fff', '#ffffff']);
 const storage = /\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie/i;
 const stylePattern = /<style>\s*\/\* #36 ia-cross-topic-nav \*\/[\s\S]*?<\/style>/;
-const sharedStyle = read(topics[0].href).match(stylePattern)?.[0];
+const sharedStyle = read(topics[1].href).match(stylePattern)?.[0];
 
 for (const [page, owner] of owners) {
   test(`${page}: site navigation and next topics match SPEC.md`, () => {
     const html = read(page);
-    const navs = [...html.matchAll(/<nav class="([^"]*\bsite-nav\b[^"]*)" aria-label="全站導覽">([\s\S]*?)<\/nav>/g)];
+    const navs = [...html.matchAll(/<nav class="([^"]*\b(?:site-nav|lab-nav)\b[^"]*)" aria-label="全站導覽">([\s\S]*?)<\/nav>/g)];
     assert.equal(navs.length, 1);
     const [nav, classes, links] = navs[0];
     assert.ok(!classes.split(/\s+/).includes('topnav'));
+    const topicLinks = classes.split(/\s+/).includes('lab-nav') ? links.match(/<div>([\s\S]*?)<\/div>/)?.[1] ?? '' : links;
     assert.deepEqual(
-      [...links.matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)]
+      [...topicLinks.matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)]
         .map(([, href, current, label]) => [href, label, Boolean(current)]),
       topics.map(topic => [topic.href, topic.label, topic.id === owner]),
     );
     assert.equal((nav.match(/\baria-current=/g) ?? []).length, 1);
-    const style = html.match(stylePattern)?.[0];
-    assert.ok(style);
-    assert.equal(style, sharedStyle);
-    assert.ok(html.slice(0, html.indexOf(nav)).trimEnd().endsWith(style));
-    for (const color of style.match(/#[a-f\d]{3,8}\b/gi) ?? []) {
-      assert.ok(colors.has(color.toLowerCase()), `Unexpected color ${color}`);
+    const style = html.match(stylePattern)?.[0] ?? '';
+    if (page === 'learning.html') {
+      assert.match(html, /<link rel="stylesheet" href="\.\/assets\/client-[^\"]+\.css">/);
+    } else {
+      assert.ok(style);
+      assert.equal(style, sharedStyle);
+      assert.ok(html.slice(0, html.indexOf(nav)).trimEnd().endsWith(style));
+      for (const color of style.match(/#[a-f\d]{3,8}\b/gi) ?? []) {
+        assert.ok(colors.has(color.toLowerCase()), `Unexpected color ${color}`);
+      }
     }
 
     const asides = [...html.matchAll(/<aside class="next-topic" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
