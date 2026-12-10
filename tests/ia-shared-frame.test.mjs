@@ -70,7 +70,8 @@ for (const [, path, id] of pages) {
     assert.equal(cells.length, headings.length);
 
     assert.doesNotMatch(frame, /localStorage|sessionStorage|document\.cookie|<script\b/i);
-    const stylesheet = path === 'luna-ultracode-guide.html'
+    // Migrated pages keep their styles in same-origin bundles rather than inline <style>.
+    const stylesheet = /\bdata-page=/.test(html)
       ? [...html.matchAll(/href="\.\/([^"]+\.css)"/g)].map(([, file]) => readFileSync(new URL(`../dist/${file}`, import.meta.url), 'utf8')).join('\n')
       : html;
     const styles = [...stylesheet.matchAll(/\.frame-table\b[^{}]*\{([^{}]*)\}/g)].map(([, css]) => css).join('\n');

@@ -45,7 +45,9 @@ for (const [page, owner] of owners) {
       assert.match(html, /<link rel="stylesheet" href="\.\/assets\/[^"]+\.css">/);
       const bundled = [...html.matchAll(/href="\.\/([^"]+\.css)"/g)].map(([, file]) => readFileSync(new URL('../dist/' + file, import.meta.url), 'utf8')).join('\n');
       for (const color of bundled.match(/#[a-f\d]{3,8}\b/gi) ?? []) {
-        assert.ok(colors.has(color.toLowerCase()), `Unexpected color ${color}`);
+        // Minified translucent colours (e.g. a dialog backdrop) serialise as #rrggbbaa; the base colour must still be on-palette.
+        const base = color.length === 9 ? color.slice(0, 7) : color;
+        assert.ok(colors.has(base.toLowerCase()), `Unexpected color ${color}`);
       }
     } else {
       assert.ok(style);

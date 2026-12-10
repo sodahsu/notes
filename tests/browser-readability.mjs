@@ -14,7 +14,7 @@ const output = resolve(process.env.READABILITY_ARTIFACT_DIR || join(tmpdir(), 'n
 mkdirSync(output, { recursive: true });
 const pages = [
   ['learning.html', '.lab-hero-band .lab-arrow'],
-  ['claude-guide.html', '.actions a[href="#guide"]'],
+  ['claude-guide.html', '.lab-hero-band .lab-arrow'],
   ['index.html', '.lab-hero-band .lab-arrow'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
   ['codex-models.html', '.page-menu a[href="learning.html"]'],
@@ -23,7 +23,7 @@ const pages = [
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
   'learning.html': ['main.learning-main'],
-  'claude-guide.html': ['main.shell', '#guide', '#advanced', '#library', '#quiz-panel'],
+  'claude-guide.html': ['main.lab-container'],
   'index.html': ['main.lab-container'],
   'guide.html': ['main.wrap'],
   'codex-models.html': ['main.shell'],
@@ -93,7 +93,6 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
           `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
           if (width >= 1440) {
-            const migrated = await page.evaluate(() => Boolean(document.documentElement.dataset.page));
             result.contentWidths = await page.evaluate(selectors => selectors.map(selector => {
               const el = document.querySelector(selector);
               if (!el) throw new Error('Missing desktop container: ' + selector);
@@ -102,9 +101,9 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
               return { selector, usableWidth };
             }), wideContainers[path]);
             for (const container of result.contentWidths) {
-              // Migrated pages share one 1200px grid; pages still on the legacy shell keep the old range.
-              const minimum = migrated ? 1000 : (width === 1920 ? 1436 : 1320);
-              const maximum = migrated ? 1200 : 1442;
+              // All six pages share the one 1200px max grid.
+              const minimum = 1000;
+              const maximum = 1200;
               assert.ok(container.usableWidth >= minimum && container.usableWidth <= maximum,
                 `${path}: ${container.selector} usable width ${container.usableWidth} at ${width}px`);
             }

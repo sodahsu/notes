@@ -131,7 +131,7 @@ test("Claude index groups exactly the reference lessons and retains their anchor
   const toc = nav(claude, "chapter-nav");
   const expected = [...Map.groupBy(claudeContract, ([, group]) => group).values()].flat();
   assert.deepEqual(groupedLinks(toc, "chapter-nav-group").map(([id, group]) => [id, group]), expected);
-  const lessonIds = [...claude.matchAll(/<details class="lesson"[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
+  const lessonIds = [...claude.matchAll(/<details class="[^"]*\blesson\b[^"]*"[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
   assert.deepEqual(claudeContract.map(([id]) => id).sort(), lessonIds.sort(), "lesson assignment");
   for (const [id] of claudeContract) {
     assert.ok(toc.includes(`data-chapter="${id}" href="#${id}"`), `#${id} filter lookup`);
