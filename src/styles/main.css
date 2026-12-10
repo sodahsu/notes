@@ -190,3 +190,17 @@ html[data-page="codex-models.html"] .hero > p:nth-of-type(2){grid-column:10 / 12
 html[data-page="codex-models.html"] .hero::before{width:max-content}
 html[data-page="codex-models.html"] .pilot-band{margin-top:64px}
 html[data-page="codex-models.html"] #cost th:nth-child(n+2){text-align:right}
+/* Hero title hierarchy shared by migrated pages. */
+:root{--lab-hero-title:clamp(34px,4.2vw,56px);--lab-hero-subtitle:clamp(20px,2.2vw,28px)}
+.lab-hero h1{font:700 var(--lab-hero-title)/1.15 var(--lab-cjk);letter-spacing:-.01em}
+.lab-hero-title .lab-hero-subtitle{margin:16px 0 0;color:#4a4a48;font:500 var(--lab-hero-subtitle)/1.3 var(--lab-cjk)}
+html[data-page="codex-models.html"] .hero .kicker{grid-column:1 / 8;grid-row:1}
+html[data-page="codex-models.html"] .hero .pilot-title{grid-column:1 / 8;grid-row:2 / 4;align-self:center}
+html[data-page="codex-models.html"] .hero .pilot-title h1{font:700 var(--lab-hero-title)/1.15 var(--lab-cjk);letter-spacing:-.01em;margin:0}
+html[data-page="codex-models.html"] .pilot-title h1 span,html[data-page="codex-models.html"] .pilot-subtitle span{display:inline-block;white-space:nowrap}
+html[data-page="codex-models.html"] .hero .pilot-title .pilot-subtitle{max-width:none;margin:16px 0 0;color:#4a4a48;font:500 var(--lab-hero-subtitle)/1.3 var(--lab-cjk)}
+html[data-page="codex-models.html"] .panel>h2,.lab-section-title{font-size:28px}
+html[data-page="codex-models.html"] .hero{row-gap:16px}
+html[data-page="codex-models.html"] .hero .pilot-band{margin-top:32px}
+@media(max-width:767px){html[data-page="codex-models.html"] .hero .kicker{grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title{grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1{font-size:34px}html[data-page="codex-models.html"] .hero .pilot-band{margin-top:64px}}
+html[data-page="codex-models.html"] .hero .pilot-title h1 span{color:#111}
