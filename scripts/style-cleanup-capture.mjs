@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 import { browserOptions } from '../tests/helpers.mjs';
 const [mode, first, second] = process.argv.slice(2);
 if (!['capture','compare'].includes(mode) || !first || (mode === 'compare' && !second)) throw Error('capture OUTPUT | compare BASELINE OUTPUT');
-const pages=['learning','index','guide','claude-guide','codex-models','luna-ultracode-guide'];
+const pages=process.argv[mode === 'capture' ? 4 : 5]?.split(',') || ['learning','index','guide','claude-guide','codex-models','luna-ultracode-guide'];
 const widths=[1280,1920,390];
 const browser=await chromium.launch(browserOptions({headless:true}));
 let server;
