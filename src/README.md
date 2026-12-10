@@ -17,3 +17,5 @@
 ```
 
 有可見標題時以 `aria-labelledby` 指向該標題；數字欄加 `.num` 右對齊並使用 tabular-nums。HUB-14 的三欄表使用 `ModelReasoningTable.vue`。
+
+遷移時優先把導覽、Hero、章節標題、三欄模型表和互動轉為共用 Vue 元件；長篇靜態教材可依章拆成受版本控制的 HTML 片段，以 `v-html` 放進章節容器，並保留原有 ID、連結與無 JavaScript 可讀性。`v-html` 僅接受本 repo 自有可信教材，不會執行片段中的 script，也不提供 Vue 互動；含動態控制的內容必須改寫為 Vue 元件或保留經明確驗證的同源互動。樣式放頁面自己的 `page.css`，不得混入共用 token 檔。
