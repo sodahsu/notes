@@ -1,0 +1,21 @@
+# 頁面開發約定
+
+每頁使用獨立的 `src/pages/<page-key>/`，頁面互不交叉 import；共用 Vue 元件放 `src/components/`，Tailwind 入口及設計 token 放 `src/styles/`。在 `src/pages.js` 每頁新增一行 `[輸出檔名, Vue 元件路徑, head 模板路徑]`，保留現有網址及 metadata。`Page.vue` 可包覆原有 HTML，但舊腳本不會因 `v-html` 自動執行：互動應以 Vue 元件實作，並確認無 JS 的內容完整。使用 Vue server renderer 預渲染，再由同源 Vite bundle hydrate；`npm run dev` 支援已登記頁面，其他頁面暫由根目錄提供。`npm run build` 在 `dist/` 產生靜態站並複製未遷移頁；首頁鏡像以 build 結果複製確保 byte-identical。從 dist 讀入的資源請使用相對路徑以支援 GitHub Pages 子目錄。
+
+共用 `Hero` 的 `heroWords` 為純裝飾關鍵字陣列，未提供時只呈現橘帶與箭頭。建議：learning 為 `Claude / Orca / Codex / Luna`（空間不足時縮字級或分兩行）、index 為 `Orca`、guide 為 `Spec / Agent`、claude-guide 為 `Claude`、codex-models 為 `Sol / Terra / Luna`、luna 為 `Luna / Ultra`。
+
+表格使用原生 HTML 與共用樣式，不另設 Table 元件：
+
+```html
+<div class="lab-table" role="region" tabindex="0" aria-label="表格用途">
+  <span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span>
+  <table><caption class="sr-only">表格標題</caption>
+    <thead><tr><th scope="col">項目</th><th scope="col" class="num">數值</th></tr></thead>
+    <tbody><tr><td>範例</td><td class="num">42</td></tr></tbody>
+  </table>
+</div>
+```
+
+有可見標題時以 `aria-labelledby` 指向該標題；數字欄加 `.num` 右對齊並使用 tabular-nums。HUB-14 的三欄表使用 `ModelReasoningTable.vue`。
+
+遷移時優先把導覽、Hero、章節標題、三欄模型表和互動轉為共用 Vue 元件；長篇靜態教材可依章拆成受版本控制的 HTML 片段，以 `v-html` 放進章節容器，並保留原有 ID、連結與無 JavaScript 可讀性。`v-html` 僅接受本 repo 自有可信教材，不會執行片段中的 script，也不提供 Vue 互動；含動態控制的內容必須改寫為 Vue 元件或保留經明確驗證的同源互動。樣式放頁面自己的 `page.css`，不得混入共用 token 檔。

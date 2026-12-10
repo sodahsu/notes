@@ -1,0 +1,52 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
+<section id="reference" class="section">
+    <div class="section-card">
+      <div class="section-head">
+        <div><SectionHeading number="15" eyebrow="REFERENCE / 名詞與指令速查" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
+        <p>正式技術名稱保留，旁邊補白話。這樣設計師看得懂，工程師也不會失去精確度。</p>
+      </div>
+
+      <div class="glossary">
+        <div class="term"><b>Worktree</b><span>功能專用工作目錄。一個完整功能一張工作桌。</span></div>
+        <div class="term"><b>Branch</b><span>這份工作的版本線。Worktree 通常會對應自己的功能 branch。</span></div>
+        <div class="term"><b>Agent</b><span>幫你執行工作的 AI，例如 Claude Code、Codex。</span></div>
+        <div class="term"><b>Commander</b><span>協調者：派工、回答 Worker 問題、驗收與整合。</span></div>
+        <div class="term"><b>Worker</b><span>接下 Task 的執行者，透過 ask 提問、worker_done 回報。</span></div>
+        <div class="term"><b>Run / Task / Dispatch</b><span>協調收件匣／工作內容／一次實際派工。</span></div>
+        <div class="term"><b>Diff</b><span>這次到底改了哪些程式。AI 說 Done 之後先看它。</span></div>
+        <div class="term"><b>OpenSpec</b><span>專案需求與現行可觀察行為的可追溯規格，待變更與已驗證版本需分開。</span></div><div class="term"><b>Issue／Task</b><span>工作追蹤項目，不等於 Agent 的工作狀態。</span></div><div class="term"><b>Approval Gate</b><span>由具權責的人確認範圍、業務、資安或部署是否可以繼續。</span></div><div class="term"><b>SPEC_DRIFT</b><span>經批准的需求與實際程式行為不同，需回報並決定修正方向。</span></div>
+        <div class="term"><b>Checkpoint</b><span>留給自己或下一個 AI 的進度記錄：完成、未完成、下一步、限制。</span></div>
+        <div class="term"><b>Heartbeat</b><span>Worker 在長時間工作時回報的訊號；需帶 Task 與 Dispatch 身分。</span></div>
+        <div class="term"><b>Watchdog</b><span>團隊用來判斷是否停滯、失聯與何時介入的監督政策；不等於 Orca 原生自動重啟。</span></div>
+        <div class="term"><b>Runtime Supervisor</b><span>監督 Orca Server 程序並在異常退出後重啟，不是個別 Worker 的看門狗。</span></div>
+        <div class="term"><b>Recovery</b><span>查證狀態後停止、保留或明確重試 Worker 的處置流程。</span></div>
+      </div>
+
+      <div class="grid two" style="margin-top:14px;">
+        <div class="card">
+          <strong>Browser / 手機常用</strong>
+          <pre class="code">orca status --json
+orca set device --name "iPhone 12" --worktree active --json
+orca screenshot --worktree active --json</pre>
+        </div>
+        <div class="card">
+          <strong>交接時可以先叫 AI 做</strong>
+          <pre class="code">先不要修改。
+請檢查 git status、git diff、OpenSpec，
+整理：已完成、未完成、問題、下一步。
+不要重寫已完成部分。</pre>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="https://www.onorca.dev/download" target="_blank" rel="noopener noreferrer">下載 Orca ↗</a>
+        <a class="btn" href="https://www.onorca.dev/docs" target="_blank" rel="noopener noreferrer">Orca 官方文件 ↗</a>
+      </div>
+    </div>
+  </section>
+
+
+</template>
