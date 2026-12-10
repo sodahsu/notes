@@ -19,7 +19,7 @@ const topics = contract('hub-site-nav-contract').map(([id, label, href, pages]) 
 const next = contract('hub-next-topic-contract');
 const owners = new Map(topics.flatMap(topic => topic.pages.map(page => [page, topic.id])));
 const mirror = 'orca-openspec-designer-guide-with-ui.html';
-const colors = new Set(['#b63b15', '#2a0e0a', '#5b3d34', '#f3b99c', '#f7efe4', '#e9c9b4', '#e4e4e2', '#f4f4f2', '#111111', '#4a4a48', '#c4c4c1', '#ff4a1c', '#a82c0c', '#fff', '#ffffff']);
+const colors = new Set(['#b63b15', '#2a0e0a', '#5b3d34', '#f3b99c', '#f7efe4', '#e9c9b4', '#e4e4e2', '#f4f4f2', '#111111', '#111', '#0000', '#4a4a48', '#c4c4c1', '#ff4a1c', '#a82c0c', '#fff', '#ffffff']);
 const storage = /\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie/i;
 const stylePattern = /<style>\s*\/\* #36 ia-cross-topic-nav \*\/[\s\S]*?<\/style>/;
 const sharedStyle = read(topics[1].href).match(stylePattern)?.[0];
@@ -42,6 +42,10 @@ for (const [page, owner] of owners) {
     if (/\bdata-page=/.test(html)) {
       assert.match(html, new RegExp(`data-page="${page.replaceAll('.', '\\.')}"`));
       assert.match(html, /<link rel="stylesheet" href="\.\/assets\/[^"]+\.css">/);
+      const bundled = [...html.matchAll(/href="\.\/([^"]+\.css)"/g)].map(([, file]) => readFileSync(new URL('../dist/' + file, import.meta.url), 'utf8')).join('\n');
+      for (const color of bundled.match(/#[a-f\d]{3,8}\b/gi) ?? []) {
+        assert.ok(colors.has(color.toLowerCase()), `Unexpected color ${color}`);
+      }
     } else {
       assert.ok(style);
       assert.equal(style, sharedStyle);
@@ -51,7 +55,7 @@ for (const [page, owner] of owners) {
       }
     }
 
-    const asides = [...html.matchAll(/<aside class="(?:lab-next )?next-topic" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
+    const asides = [...html.matchAll(/<aside class="(?:lab-next|next-topic)(?: next-topic)?" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
     const expected = next.filter(([source]) => source === (page === mirror ? 'index.html' : page))
       .map(([, href, title, description]) => [href, title, description]);
     if (page === 'learning.html') {
