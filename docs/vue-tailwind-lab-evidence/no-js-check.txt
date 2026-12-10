@@ -1,0 +1,2 @@
+learning.html visibleChars 1461 details 1 summary-click-opens null ALL_PRESENT
+guide.html visibleChars 26365 details 23 summary-click-opens true ALL_PRESENT

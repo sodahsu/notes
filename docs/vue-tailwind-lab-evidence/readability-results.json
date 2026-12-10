@@ -1,0 +1,2338 @@
+{
+  "source": null,
+  "browser": "159.0.8154.58",
+  "layout": [
+    {
+      "path": "learning.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "AI 實務學習中心",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "辦公應用入門",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Medium",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "選一個你遇過的問題，看看整理前後的差異。這個示範不需要安裝工具。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 32
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 320,
+      "status": "PASS",
+      "innerWidth": 320,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 320,
+      "scrollWidth": 320,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 33
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "AI 實務學習中心",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "辦公應用入門",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Medium",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "選一個你遇過的問題，看看整理前後的差異。這個示範不需要安裝工具。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 32
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 375,
+      "status": "PASS",
+      "innerWidth": 375,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "AI 實務學習中心",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "learning-390.png"
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "辦公應用入門",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Medium",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "claude-guide-390.png",
+      "firstStepScreenshot": "claude-first-step-390.png"
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "選一個你遇過的問題，看看整理前後的差異。這個示範不需要安裝工具。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 32
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "index-390.png"
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "guide-390.png"
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "codex-models-390.png"
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 390,
+      "status": "PASS",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "outerWidth": 500,
+      "dpr": 1,
+      "width": 390,
+      "scrollWidth": 390,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "luna-ultracode-guide-390.png"
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "AI 實務學習中心",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "辦公應用入門",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Medium",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "選一個你遇過的問題，看看整理前後的差異。這個示範不需要安裝工具。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 32
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 768,
+      "status": "PASS",
+      "innerWidth": 768,
+      "innerHeight": 900,
+      "outerWidth": 768,
+      "dpr": 1,
+      "width": 768,
+      "scrollWidth": 768,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "AI 實務學習中心",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "learning-1280.png"
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "辦公應用入門",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Medium",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "claude-guide-1280.png",
+      "firstStepScreenshot": "claude-first-step-1280.png"
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "選一個你遇過的問題，看看整理前後的差異。這個示範不需要安裝工具。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 32
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "index-1280.png"
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "guide-1280.png"
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "codex-models-1280.png"
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 1280,
+      "status": "PASS",
+      "innerWidth": 1280,
+      "innerHeight": 900,
+      "outerWidth": 1280,
+      "dpr": 1,
+      "width": 1280,
+      "scrollWidth": 1280,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "errors": [],
+      "screenshot": "luna-ultracode-guide-1280.png"
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "AI 實務學習中心",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.learning-main",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "辦公應用入門",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Medium",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.lab-container",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "選一個你遇過的問題，看看整理前後的差異。這個示範不需要安裝工具。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 32
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.lab-container",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.wrap",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.shell",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 1440,
+      "status": "PASS",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.luna-main",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": []
+    },
+    {
+      "path": "learning.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "AI 實務學習中心",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Semibold",
+            "isCustomFont": false,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.learning-main",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": [],
+      "screenshot": "learning-1920.png"
+    },
+    {
+      "path": "claude-guide.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "辦公應用入門",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Medium",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.lab-container",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": [],
+      "screenshot": "claude-guide-1920.png",
+      "firstStepScreenshot": "claude-first-step-1920.png"
+    },
+    {
+      "path": "index.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "選一個你遇過的問題，看看整理前後的差異。這個示範不需要安裝工具。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 32
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.lab-container",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": [],
+      "screenshot": "index-1920.png"
+    },
+    {
+      "path": "guide.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.wrap",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": [],
+      "screenshot": "guide-1920.png"
+    },
+    {
+      "path": "codex-models.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 37
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.shell",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": [],
+      "screenshot": "codex-models-1920.png"
+    },
+    {
+      "path": "luna-ultracode-guide.html",
+      "requestedWidth": 1920,
+      "status": "PASS",
+      "innerWidth": 1920,
+      "innerHeight": 900,
+      "outerWidth": 1920,
+      "dpr": 1,
+      "width": 1920,
+      "scrollWidth": 1920,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "chineseText": {
+        "sample": "UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本。",
+        "fonts": [
+          {
+            "familyName": "PingFang TC",
+            "postScriptName": "PingFangTC-Regular",
+            "isCustomFont": false,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "contentWidths": [
+        {
+          "selector": "main.luna-main",
+          "usableWidth": 1200
+        }
+      ],
+      "errors": [],
+      "screenshot": "luna-ultracode-guide-1920.png"
+    }
+  ],
+  "zoom": {
+    "status": "PASS",
+    "method": "Chromium default_zoom_level preference; 1280px window, viewport:null",
+    "pages": [
+      {
+        "path": "learning.html",
+        "innerWidth": 640,
+        "innerHeight": 378,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "learning-zoom200.png",
+          "width": 1280,
+          "height": 757,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "claude-guide.html",
+        "innerWidth": 640,
+        "innerHeight": 378,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "claude-guide-zoom200.png",
+          "width": 1280,
+          "height": 757,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "index.html",
+        "innerWidth": 640,
+        "innerHeight": 378,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "index-zoom200.png",
+          "width": 1280,
+          "height": 757,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "guide.html",
+        "innerWidth": 640,
+        "innerHeight": 378,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "guide-zoom200.png",
+          "width": 1280,
+          "height": 757,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "codex-models.html",
+        "innerWidth": 640,
+        "innerHeight": 378,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "codex-models-zoom200.png",
+          "width": 1280,
+          "height": 757,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      },
+      {
+        "path": "luna-ultracode-guide.html",
+        "innerWidth": 640,
+        "innerHeight": 378,
+        "outerWidth": 1280,
+        "dpr": 2,
+        "width": 640,
+        "scrollWidth": 640,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "headingFont": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+        "errors": [],
+        "screenshot": {
+          "file": "luna-ultracode-guide-zoom200.png",
+          "width": 1280,
+          "height": 757,
+          "dpr": 2,
+          "before": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "after": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 640,
+            "clientHeight": 378.5,
+            "scale": 1,
+            "zoom": 2
+          },
+          "scope": "viewport",
+          "method": "CDP capture without clip"
+        },
+        "status": "PASS"
+      }
+    ]
+  },
+  "font": {
+    "status": "BLOCKED",
+    "requests": [
+      "https://fontsapi.zeoseven.com/442/main/result.css",
+      "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
+      "https://fontsapi.zeoseven.com/442/main/03499e3e475acdf1.woff2",
+      "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
+      "https://fontsapi.zeoseven.com/442/main/1f605431cd1eab53.woff2",
+      "https://fontsapi.zeoseven.com/442/main/result.css"
+    ],
+    "responses": [
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/result.css",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/1f605431cd1eab53.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/03499e3e475acdf1.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fontsapi.zeoseven.com/442/main/result.css",
+        "status": 200
+      }
+    ],
+    "failures": [],
+    "fontFaces": [
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "unloaded"
+      },
+      {
+        "family": "Maple Mono NF CN",
+        "status": "loaded"
+      }
+    ],
+    "actualFonts": [
+      {
+        "familyName": "PingFang TC",
+        "postScriptName": "PingFangTC-Regular",
+        "isCustomFont": false,
+        "glyphCount": 157
+      },
+      {
+        "familyName": "Courier",
+        "postScriptName": "Courier",
+        "isCustomFont": false,
+        "glyphCount": 26
+      }
+    ],
+    "sample": "請擔任 PM 計畫分析助手，先唯讀整理本次需求。\n根據已提供的合約、需求與會議紀錄：\n1. 區分既定範圍、變更需求及待確認事項\n2. 列出可驗收交付物、WBS、",
+    "load": {
+      "faces": [
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        },
+        {
+          "family": "Maple Mono NF CN",
+          "status": "loaded"
+        }
+      ]
+    },
+    "reason": "Maple Mono actual rendering was not confirmed; inspect network/font evidence. Fallback matrix remains separate.",
+    "elapsedMs": 1818
+  }
+}

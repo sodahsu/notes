@@ -21,7 +21,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-main .lab-hero-marker { grid-column:12; color:#4a4a48; border-color:#111; }
 .learning-main .lab-hero-marker { align-self:start; min-height:0; height:144px; }
 .learning-main .lab-hero-number { display:none; }
-.learning-main .lab-hero-band { grid-column:4/13; min-height:112px; margin-top:32px; }
+.learning-main .lab-hero-band { grid-column:4/13; min-height:112px; margin-top:32px; width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2)); }
 .learning-main .lab-hero-band > span { position:absolute; z-index:1; left:68px; bottom:12px; font-size:12px; }
 .learning-main .lab-hero-words { right:0; bottom:0; display:grid; grid-template-columns:repeat(2,max-content); justify-content:end; column-gap:12px; color:#111; font:800 clamp(54px,5vw,64px)/.85 var(--font-display); }
 .learning-main .learning-hero-link { color:#111; text-underline-offset:4px; }
