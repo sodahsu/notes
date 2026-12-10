@@ -1,1 +1,1 @@
-<template><footer class="lab-footer"><strong>lab.</strong><div><slot /></div></footer></template>
+<template><footer class="lab-footer"><strong>learn.</strong><div><slot /></div></footer></template>

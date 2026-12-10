@@ -29,7 +29,7 @@ html[data-page="codex-models.html"] .site-nav a[aria-current=page]{color:#a82c0c
 html[data-page="codex-models.html"] .page-bar :is(.page-brand,.page-brand small,.page-menu a){color:#111}html[data-page="codex-models.html"] .page-bar .page-mark{border-radius:0;background:#111;color:white}
 html[data-page="codex-models.html"] .page-bar .page-menu a{border:1px solid #111;border-radius:0;background:transparent;min-height:44px}
 html[data-page="codex-models.html"] .hero{position:relative;display:grid;grid-template-columns:10fr 1fr;gap:1rem;padding:5rem 0 0;border-bottom:1px solid #111}
-html[data-page="codex-models.html"] .hero::after{content:'CODEX / LAB MATERIALS 2026';grid-column:2;grid-row:1 / 4;writing-mode:vertical-rl;border-left:1px solid #111;font-size:11px;letter-spacing:.12em}
+html[data-page="codex-models.html"] .hero::after{content:'CODEX / LEARN MATERIALS 2026';grid-column:2;grid-row:1 / 4;writing-mode:vertical-rl;border-left:1px solid #111;font-size:11px;letter-spacing:.12em}
 html[data-page="codex-models.html"] .hero::before{content:'→';display:grid;place-items:center;grid-column:3;grid-row:4;width:100%;min-height:110px;background:#ff4a1c;color:#111;font-size:36px;transform-origin:left;animation:lab-band .6s ease-out}
 html[data-page="codex-models.html"] .hero h1,html[data-page="codex-models.html"] .hero h1 em{grid-column:1;color:#111;font:800 clamp(2.8rem,6.5vw,6.5rem)/.95 var(--font-display);letter-spacing:-.04em}
 html[data-page="codex-models.html"] .hero :is(p,.kicker){grid-column:1;color:#111;font-size:16px;line-height:1.7}html[data-page="codex-models.html"] .hero .kicker{border:0;border-radius:0;padding:0;font-size:12px;letter-spacing:.12em}
@@ -53,4 +53,23 @@ html[data-page="codex-models.html"] :is(.page-mark,.panel,.card,.next-topic a){a
 html[data-page="codex-models.html"] :is(.panel,.next-topic a):hover{border-left:4px solid #ff4a1c;transform:none;box-shadow:none}
 @media(max-width:767px){html[data-page="codex-models.html"] .pilot-number{float:none;display:block;writing-mode:horizontal-tb;font:600 12px/1.7 var(--font-sans);letter-spacing:.12em;margin-bottom:1rem}html[data-page="codex-models.html"] .pilot-band{margin-left:0;width:100%}}
 html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker){border:0;border-radius:0;padding:0}
-html[data-page="codex-models.html"] footer::before{content:'lab.';display:block;flex-basis:100%;font:800 clamp(3rem,6vw,6rem)/.9 var(--font-display);letter-spacing:-.04em}
+html[data-page="codex-models.html"] footer::before{content:'learn.';display:block;flex-basis:100%;font:800 clamp(3rem,6vw,6rem)/.9 var(--font-display);letter-spacing:-.04em}
+/* Confirmed preview refinements */
+.lab-callout{border-left-color:#111}.lab-callout.lab-warning{border-left-color:#ff4a1c}
+.lab-hero-band{position:relative}.lab-hero-art{position:absolute;right:5%;bottom:0;width:min(35%,300px);height:190%;display:flex;align-items:end}.lab-hero-art svg{width:100%;height:100%}
+.table-scroll-hint{display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
+html[data-page="codex-models.html"] .panel{display:flow-root;border:0;border-top:1px solid #111;background:transparent;padding:clamp(24px,3vw,40px) 0;margin:0}
+html[data-page="codex-models.html"] .panel:hover{border-left:0;box-shadow:none}
+html[data-page="codex-models.html"] .panel>h2{min-height:3.5rem;margin-bottom:1.5rem}
+html[data-page="codex-models.html"] .pilot-number{margin-right:1.5rem;min-height:2em}
+html[data-page="codex-models.html"] .pilot-band{position:relative;overflow:visible;margin-top:5rem}
+html[data-page="codex-models.html"] .pilot-visual{position:absolute;right:7%;bottom:0;width:clamp(180px,28vw,350px);height:auto;filter:grayscale(1) contrast(1.1)}
+html[data-page="codex-models.html"] .pilot-arrow{position:relative;z-index:1;flex:none}
+html[data-page="codex-models.html"] .note{border-left-color:#111;background:#f4f4f2}
+html[data-page="codex-models.html"] .flow>div{border-left:1px solid #111;background:#f4f4f2}
+html[data-page="codex-models.html"] footer::before{content:'learn.'}
+html[data-page="codex-models.html"] :is(.table-wrap,.frame-table){max-width:100%;overflow-x:auto}
+html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) table{min-width:36rem}
+@media(max-width:767px){.table-scroll-hint{display:block;position:sticky;left:0;width:max-content;margin:.5rem 0}html[data-page="codex-models.html"] .pilot-number{min-height:0}html[data-page="codex-models.html"] .pilot-band{margin-top:5rem}html[data-page="codex-models.html"] .pilot-visual{right:4%;width:190px}.lab-hero-art{width:40%}}
+html[data-page="codex-models.html"] .note{border-left-color:#111!important}
+html[data-page="codex-models.html"] .note.warning{border-left-color:#ff4a1c!important}
