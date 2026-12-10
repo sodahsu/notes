@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -232,10 +232,17 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
 });
 
 test('readability: report real HTTP font loading separately from fallback', { timeout: 35000 }, async t => {
-  const html = readFileSync(pagePath('guide.html'));
-  const server = createServer((_request, response) => {
-    response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    response.end(html);
+  // Serve the real dist/ tree: answering every URL with guide.html would hand the page HTML in place of its own
+  // stylesheet, so pre.code would render in the browser default (Courier) and never request Maple Mono.
+  const distRoot = dirname(pagePath('guide.html'));
+  const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
+  const server = createServer((request, response) => {
+    const file = resolve(distRoot, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
+    if (!file.startsWith(distRoot + '/')) { response.writeHead(403).end(); return; }
+    try {
+      const body = readFileSync(file);
+      response.writeHead(200, { 'Content-Type': contentTypes[extname(file)] || 'application/octet-stream' }).end(body);
+    } catch { response.writeHead(404).end(); }
   });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -256,27 +263,37 @@ test('readability: report real HTTP font loading separately from fallback', { ti
     await page.waitForFunction(() => [...document.fonts].some(f => /Maple Mono/i.test(f.family)), null, { timeout: 5000 });
     const prompt = page.locator('pre.code').first();
     await prompt.waitFor({ state: 'attached', timeout: 8000 });
-    result.sample = (await prompt.evaluate(el => {
+    const fullText = await prompt.evaluate(el => {
       for (let p = el.parentElement; p; p = p.parentElement) if (p.matches('details')) p.open = true;
       return el.textContent;
-    })).slice(0, 80);
-    result.load = await page.evaluate(async () => {
+    });
+    result.sample = fullText.slice(0, 80);
+    // The CDN splits Maple into unicode-range subsets, so request the element's own text rather than a generic sample.
+    result.load = await page.evaluate(async text => {
       try {
         return await Promise.race([
-          document.fonts.load('16px "Maple Mono NF CN"', '繁體中文 ABC 123').then(faces => ({ faces: faces.map(f => ({ family: f.family, status: f.status })) })),
+          document.fonts.load('16px "Maple Mono NF CN"', text).then(faces => ({ faces: faces.map(f => ({ family: f.family, status: f.status })) })),
           new Promise(resolve => setTimeout(() => resolve({ timeout: true }), 7000)),
         ]);
       } catch (error) { return { error: String(error) }; }
-    });
+    }, fullText);
+    // Let the layout that follows the font swap settle before asking CDP which fonts produced glyphs.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     result.fontFaces = await page.evaluate(() => [...document.fonts].map(f => ({ family: f.family, status: f.status })));
     // CDP reports fonts that actually produced glyphs, unlike computed font-family declarations.
     const cdp = await context.newCDPSession(page);
     await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
     const root = (await cdp.send('DOM.getDocument')).root.nodeId;
     const nodeId = (await cdp.send('DOM.querySelector', { nodeId: root, selector: 'pre.code' })).nodeId;
-    result.actualFonts = (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts;
+    // Re-layout after the swap is not synchronous with the rAF; poll briefly (bounded) instead of trusting the first answer.
+    const mapleGlyphs = fonts => fonts.some(f => /Maple Mono/i.test(f.familyName) && f.glyphCount > 0 && f.isCustomFont);
+    for (const delay of [0, 250, 250, 500, 500, 1000]) {
+      await page.waitForTimeout(delay);
+      result.actualFonts = (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts;
+      if (mapleGlyphs(result.actualFonts)) break;
+    }
     await cdp.detach();
-    const usedMaple = result.actualFonts.some(f => /Maple Mono/i.test(f.familyName) && f.glyphCount > 0 && f.isCustomFont);
+    const usedMaple = mapleGlyphs(result.actualFonts);
     const loadedMaple = result.fontFaces.some(f => /Maple Mono/i.test(f.family) && f.status === 'loaded');
     result.status = usedMaple && loadedMaple ? 'PASS' : 'BLOCKED';
     result.reason = result.status === 'PASS' ? 'Loaded Maple Mono FontFace and actual custom-font glyphs confirmed.' : 'Maple Mono actual rendering was not confirmed; inspect network/font evidence. Fallback matrix remains separate.';
