@@ -22,7 +22,7 @@ const topics = contract('hub-site-nav-contract').map(([id, label, href, pages]) 
 }));
 const next = contract('hub-next-topic-contract');
 const owners = new Map(topics.flatMap(topic => topic.pages.map(page => [page, topic.id])));
-const colors = new Set(['#b63b15', '#2a0e0a', '#5b3d34', '#f3b99c', '#f7efe4', '#e9c9b4', '#fff', '#ffffff']);
+const colors = new Set(['#b63b15', '#2a0e0a', '#5b3d34', '#f3b99c', '#f7efe4', '#e9c9b4', '#e4e4e2', '#f4f4f2', '#111111', '#4a4a48', '#c4c4c1', '#ff4a1c', '#a82c0c', '#fff', '#ffffff']);
 const storage = /\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie/i;
 const stylePattern = /<style>\s*\/\* #36 ia-cross-topic-nav \*\/[\s\S]*?<\/style>/;
 const sharedStyle = read(topics[0].href).match(stylePattern)?.[0];
