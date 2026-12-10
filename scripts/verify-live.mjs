@@ -51,6 +51,7 @@ async function checkRound() {
       if (distArg) {
         const expected = await readFile(join(resolve(distArg), name));
         if (!bytes.equals(expected)) failures.push(`${url.href}: 與 dist/${name} 逐位元組不符`);
+        for (const asset of assetReferences(expected.toString('utf8'), url)) resources.add(asset);
       }
       htmlByPage.set(name, { html, bytes });
       for (const asset of assetReferences(html, url)) resources.add(asset);
