@@ -84,7 +84,7 @@ const sectionIds = contract("page-section-contract").map(([id]) => id);
 test("Orca chapter index covers the section contract in DOM order within each group", () => {
   const toc = nav(orca, "chapter-toc");
   assert.match(toc, /aria-label="本頁目錄"/);
-  assert.match(toc, /<details>\s*<summary>本頁目錄<\/summary>/);
+  assert.match(toc, /<details class="lab-accordion">\s*<summary>本頁目錄<\/summary>/);
   const heroStart = orca.indexOf('<section class="lab-hero">');
   assert.ok(heroStart >= 0, "missing Orca hero");
   const heroEnd = orca.indexOf("</section>", heroStart);

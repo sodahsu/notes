@@ -27,7 +27,7 @@ orca full-screenshot --worktree active --json</pre>
         </div>
       </details>
 
-      <details>
+      <details class="lab-accordion">
         <summary>B｜iOS Simulator：真的讓 AI 點手機</summary>
         <div class="detail-body">
           需要 Apple Simulator 環境的 Mac host。適合 App / WebView、鍵盤遮擋、旋轉、手勢、系統按鍵。
@@ -44,7 +44,7 @@ orca emulator shutdown --worktree active --json</pre>
         </div>
       </details>
 
-      <details>
+      <details class="lab-accordion">
         <summary>C｜Android Emulator / 實機：adb skill</summary>
         <div class="detail-body">
           <pre class="code">npx skills add https://github.com/stablyai/orca --skill orca-emulator-android --global
@@ -53,7 +53,7 @@ orca skills get orca-emulator-android</pre>
         </div>
       </details>
 
-      <details>
+      <details class="lab-accordion">
         <summary>D｜OpenSpec 手機驗收要怎麼寫？</summary>
         <div class="detail-body">
           不要只寫「支援 RWD」。改成可驗收條件：

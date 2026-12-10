@@ -29,7 +29,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
 <nav class="chapter-toc section-card" aria-label="本頁目錄">
     <p class="chapter-toc-title" aria-hidden="true">本頁目錄</p>
-    <details>
+    <details class="lab-accordion">
       <summary>本頁目錄</summary>
       <div class="chapter-toc-groups">
         <div class="chapter-toc-group">

@@ -50,7 +50,7 @@ orca orchestration worker-start \
           <p>重試時要重新指定 Worktree／host placement；<code>--retry-of</code> 不會自動繼承原本的 placement。若原 Worker 仍可能寫入相同檔案或資料，先處理重複執行風險。</p>
         </div>
       </details>
-      <details>
+      <details class="lab-accordion">
         <summary>B｜長時間等待、手機轉圈或 Agent 已結束，怎麼判斷？</summary>
         <div class="detail-body">
           <ul>
@@ -60,7 +60,7 @@ orca orchestration worker-start \
           </ul>
         </div>
       </details>
-      <details>
+      <details class="lab-accordion">
         <summary>C｜需要讓 Orca Server 長時間穩定運作？</summary>
         <div class="detail-body">
           <p>這是 Runtime Supervisor，不是 Worker Watchdog。適合自架 Remote Orca Server 或 headless Linux host。</p>

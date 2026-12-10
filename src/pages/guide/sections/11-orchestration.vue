@@ -41,7 +41,7 @@ orca orchestration worker-start \
         </div>
       </details>
 
-      <details>
+      <details class="lab-accordion">
         <summary>B｜Worker 怎麼提問、回報心跳與完成？</summary>
         <div class="detail-body">
           <p>Orchestration 的訊息類型包含 <code>question</code>、<code>escalation</code>、<code>worker_done</code> 與 <code>heartbeat</code>。Worker 只有在目前 preamble 明確要求時才送 heartbeat；心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
@@ -66,7 +66,7 @@ orca orchestration send --type worker_done \
         </div>
       </details>
 
-      <details>
+      <details class="lab-accordion">
         <summary>C｜Coordinator 如何監督與驗收？</summary>
         <div class="detail-body">
           <p>目前官方建議採用事件喚醒式協作：Worker 回報、提問或停止時，Orca 會喚醒 Coordinator。派工後先結束本輪，不必讓 Coordinator 永遠輪詢；收到喚醒後再執行 <code>check --run</code>，逐則處理回傳訊息。新版預設 check 會取出最舊未讀郵件並標記已處理；舊版若回傳 deliveryId，依該版本要求再 ack。</p>

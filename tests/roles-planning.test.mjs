@@ -95,7 +95,7 @@ for (const page of pages) {
 
   test(page + ": every contracted role has a scenario, prompt and human reviewer", () => {
     const html = readFileSync(page, "utf8");
-    const blocks = [...html.matchAll(/<details id="(role-[^"]+)">([\s\S]*?)<\/details>/g)];
+    const blocks = [...html.matchAll(/<details class="lab-accordion" id="(role-[^"]+)">([\s\S]*?)<\/details>/g)];
     assert.deepEqual(blocks.map(m => m[1]), roles, "role detail IDs and order must match SPEC.md");
     for (const [, id, content] of blocks) {
       assert.match(content, /<summary>[\s\S]*?<\/summary>/, id + " missing summary");

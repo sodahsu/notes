@@ -25,7 +25,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
       <h3 style="margin:22px 0 12px;">各職能可複製的 Prompt｜點選情境展開</h3>
 
-      <details id="role-pm">
+      <details class="lab-accordion" id="role-pm">
         <summary>PM｜專案需求新增：先排計畫、找依賴，不直接叫 AI 開發</summary>
         <div class="detail-body">
           <p><b>輸入：</b>合約範圍、需求變更、會議紀錄、交期與可用人力。<b>交付：</b>WBS、里程碑、依賴、風險、決策紀錄；沒有來源的工期不得假裝精確。</p>
@@ -41,7 +41,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </div>
       </details>
 
-      <details id="role-po">
+      <details class="lab-accordion" id="role-po">
         <summary>PO／業務負責人｜決定做什麼、哪些規則可交付</summary>
         <div class="detail-body">
           <p><b>輸入：</b>業務目標、使用者需求、法規或合約限制、SA 問題清單。<b>交付：</b>優先順序、驗收條件、核准／駁回紀錄。</p>
@@ -57,7 +57,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </div>
       </details>
 
-      <details id="role-sa">
+      <details class="lab-accordion" id="role-sa">
         <summary>SA｜從服務流程與 HTML 原型整理需求、狀態與 API 契約</summary>
         <div class="detail-body">
           <p><b>輸入：</b>核准的需求、訪談記錄、既有資料、API 文件、前後台原型。<b>交付：</b>角色／流程／狀態表、資料契約、OpenSpec 草稿及差異報告。</p>
@@ -74,7 +74,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </div>
       </details>
 
-      <details id="role-ux">
+      <details class="lab-accordion" id="role-ux">
         <summary>UX/UI｜檢查 SA／PM 產生的 HTML 雛形，讓 AI 幫忙整理體驗</summary>
         <div class="detail-body">
           <p><b>輸入：</b>原型、流程與設計規範。<b>交付：</b>可定位的問題清單、優先順序、調整後畫面與測試結果。</p>
@@ -89,7 +89,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </div>
       </details>
 
-      <details id="role-frontdesign">
+      <details class="lab-accordion" id="role-frontdesign">
         <summary>前端設計師｜原型變成可操作的 Vue 互動與可驗收元件</summary>
         <div class="detail-body">
           <p><b>輸入：</b>核准流程、設計系統、原型與 API／Mock 範圍。<b>交付：</b>可操作頁面、元件狀態、RWD／無障礙紀錄。</p>
@@ -105,7 +105,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </div>
       </details>
 
-      <details id="role-frontend">
+      <details class="lab-accordion" id="role-frontend">
         <summary>Frontend｜規格確認後再切 Worktree，Mock 與互動留同一功能</summary>
         <div class="detail-body">
           <p><b>輸入：</b>已核准 Scenario、既有 Vue 專案、API／Mock 契約。<b>交付：</b>功能 Diff、測試、Browser 操作證據、提交紀錄。</p>
@@ -122,7 +122,7 @@ API 未確認時不得自行新增業務規則。
         </div>
       </details>
 
-      <details id="role-backend">
+      <details class="lab-accordion" id="role-backend">
         <summary>Backend｜從 SA 契約檢查 API、授權及資料交易</summary>
         <div class="detail-body">
           <p><b>輸入：</b>已批准流程、OpenAPI／Swagger、資料模型與現有後端實作。<b>交付：</b>契約差異、交易及錯誤處理方案、整合測試結果。</p>
@@ -137,7 +137,7 @@ API 未確認時不得自行新增業務規則。
         </div>
       </details>
 
-      <details id="role-qa">
+      <details class="lab-accordion" id="role-qa">
         <summary>QA｜從驗收 Scenario 產生測試矩陣，而不是讓 AI 猜預期結果</summary>
         <div class="detail-body">
           <p><b>輸入：</b>核准規格、環境與測試帳號權限。<b>交付：</b>案例表、結果、截圖或重現證據、缺陷清單。</p>
@@ -153,7 +153,7 @@ API 未確認時不得自行新增業務規則。
         </div>
       </details>
 
-      <details id="role-security">
+      <details class="lab-accordion" id="role-security">
         <summary>資安／個資｜在設計與開發階段提早做風險盤點</summary>
         <div class="detail-body">
           <p><b>輸入：</b>資料分類、權限矩陣、資料流、前後端程式及企業資安政策。<b>交付：</b>風險清單、證據、修正責任與複驗結果。</p>
@@ -168,7 +168,7 @@ API 未確認時不得自行新增業務規則。
         </div>
       </details>
 
-      <details id="role-devops">
+      <details class="lab-accordion" id="role-devops">
         <summary>DevOps／維運｜上線前產出部署與回復計畫</summary>
         <div class="detail-body">
           <p><b>輸入：</b>部署架構、環境設定、CI/CD、資料變更、驗收結果與維運窗口。<b>交付：</b>部署檢查表、回復策略、監控及交接紀錄。</p>
@@ -183,7 +183,7 @@ API 未確認時不得自行新增業務規則。
         </div>
       </details>
 
-      <details id="role-support">
+      <details class="lab-accordion" id="role-support">
         <summary>系統管理／客服｜將使用問題變成可追蹤修復工作</summary>
         <div class="detail-body">
           <p><b>輸入：</b>去識別化通報、操作路徑、系統版本、錯誤紀錄與支援知識庫。<b>交付：</b>問題分類、重現方式、Issue 與操作說明。</p>
@@ -198,7 +198,7 @@ API 未確認時不得自行新增業務規則。
         </div>
       </details>
 
-      <details id="role-lead">
+      <details class="lab-accordion" id="role-lead">
         <summary>主管／Coordinator｜跨專案決定工作優先級與 AI 派工邊界</summary>
         <div class="detail-body">
           <p><b>輸入：</b>各專案需求、既有承諾、團隊容量及阻塞。<b>交付：</b>優先級、Owner、可並行範圍、決策與驗收閘門。</p>

@@ -16,3 +16,9 @@
 .guide-page a.card.entry{display:block}
 @media(min-width:768px){.guide-page .section-card> :not(.section-head){margin-left:calc(25% + 6px)}}
 .guide-page pre,.guide-page code,.guide-page textarea{font-family:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,monospace}
+
+.guide-page details.lab-accordion{border-top:1px solid #c4c4c1;padding:0}
+.guide-page details.lab-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;list-style:none}
+.guide-page details.lab-accordion>summary::-webkit-details-marker{display:none}
+.guide-page details.lab-accordion>summary::after{content:"+";display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid #111;font-size:20px;line-height:1}
+.guide-page details.lab-accordion[open]>summary::after{content:"−"}

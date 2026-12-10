@@ -308,6 +308,8 @@ for (const device of viewports) {
       await page.goto(homeUrl + '#role-sa');
       await page.waitForURL(/guide\.html#role-sa$/);
       assert.equal(await page.locator('#role-sa').count(), 1);
+      await page.waitForFunction(() => document.getElementById('role-sa')?.open === true);
+      assert.equal(await page.locator('#role-sa').evaluate(el => el.open), true);
       assert.deepEqual(exceptions, [], 'no JavaScript errors on landing or guide');
       await context.close();
     } finally {
