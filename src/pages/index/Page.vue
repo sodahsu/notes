@@ -1,11 +1,10 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import SiteNav from '../../components/SiteNav.vue';
 import PageHeader from '../../components/PageHeader.vue';
 import Hero from '../../components/Hero.vue';
 import SectionHeading from '../../components/SectionHeading.vue';
 import Callout from '../../components/Callout.vue';
-import Accordion from '../../components/Accordion.vue';
 import NextTopic from '../../components/NextTopic.vue';
 import SiteFooter from '../../components/SiteFooter.vue';
 import { missions, oldSections } from './data.js';
@@ -16,12 +15,14 @@ const selected = computed(() => missions.find(item => item.id === selectedId.val
 const expanded = ref(false);
 const copyStatus = ref('');
 const promptField = ref(null);
+const promptDetails = ref(null);
 const tabs = ref([]);
 function choose(id, focus = false) {
   selectedId.value = id;
   expanded.value = false;
   copyStatus.value = '';
-  if (focus) requestAnimationFrame(() => tabs.value.find(tab => tab?.id === id)?.focus());
+  if (promptDetails.value) promptDetails.value.open = false;
+  if (focus) nextTick(() => tabs.value.find(tab => tab?.id === id)?.focus());
 }
 function moveTab(event, index) {
   const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
@@ -31,14 +32,17 @@ function moveTab(event, index) {
   choose(missions[next].id, true);
 }
 async function copyPrompt() {
+  const previous = selectedId.value;
   try {
     if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
     await navigator.clipboard.writeText(selected.value.prompt);
-    copyStatus.value = '已複製，可以貼到 Agent。';
+    if (previous === selectedId.value) copyStatus.value = '已複製，可以貼到 Agent。';
   } catch {
-    promptField.value?.focus();
-    promptField.value?.select();
-    copyStatus.value = '無法自動複製；已選取全文，請手動複製。';
+    if (previous === selectedId.value) {
+      promptField.value?.focus();
+      promptField.value?.select();
+      copyStatus.value = '無法自動複製；已選取全文，請手動複製。';
+    }
   }
 }
 function forwardLegacyAnchor() {
@@ -55,7 +59,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   <SiteNav current="orca" />
   <PageHeader title="ORCA" subtitle="開發協作指南" href="./" :links="[
     {label:'AI 學習中心',href:'learning.html'}, {label:'看案例',href:'#journey'},
-    {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方 ↗',href:'https://www.onorca.dev/'}
+    {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://www.onorca.dev/'}
   ]" />
   <div class="index-hero-wrap" aria-labelledby="heroTitle"><span class="sr-only" id="heroTitle">AI 開發協作與工作流程</span>
   <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026" href="#journey" cta="瀏覽應用案例" :hero-words="['Orca']">
@@ -84,16 +88,17 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
           </div>
         </div>
         <div class="panel-actions"><button id="revealMission" type="button" class="result-button" aria-controls="missionResult" :aria-expanded="expanded" @click="expanded = !expanded">{{ expanded ? '收起示範成果　↑' : '看看整理後的成果　→' }}</button><a id="missionGuide" class="more-guide" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">想真的做一次？看完整 {{ selected.steps }} ↗</a></div>
-        <div id="missionPromptDetails" class="prompt-details">
-          <Accordion title="查看可複製的 AI 指令" :initial-open="false">
+        <details id="missionPromptDetails" ref="promptDetails" class="lab-accordion prompt-details">
+          <summary>查看可複製的 AI 指令<span aria-hidden="true">+</span></summary>
+          <div>
             <p>複製下方提示詞（Prompt），貼到你有權使用的 AI 或 Orca Agent。請改用不含機敏資訊的練習資料，不要貼入客戶個資。</p>
             <label for="missionPrompt" class="section-eyebrow">第一句 Prompt</label>
             <textarea id="missionPrompt" ref="promptField" readonly rows="4" spellcheck="false" :value="selected.prompt"></textarea>
             <div class="prompt-actions"><button type="button" id="copyMission" class="copy-btn" @click="copyPrompt">複製這句話</button><span id="missionCopyStatus" class="copy-status" role="status" aria-live="polite">{{ copyStatus }}</span></div>
-          </Accordion>
-        </div>
+          </div>
+        </details>
       </div>
-      <noscript><section class="nojs-missions" aria-label="三個工作情境示範內容"><article v-for="mission in missions" :key="mission.id"><h3>{{ mission.title }}</h3><p>{{ mission.before }}</p><h4>{{ mission.afterTitle }}</h4><ul><li v-for="([label,text]) in mission.outputs" :key="label">{{ label }}：{{ text }}</li></ul><p>Prompt：{{ mission.prompt }}</p><a :href="`guide.html?case=${mission.guide}#tutorialLab`">前往 {{ mission.steps }} 完整操作</a></article></section></noscript>
+      <noscript data-allow-mismatch="children"><section class="nojs-missions" aria-label="三個工作情境示範內容"><article v-for="mission in missions" :key="mission.id"><h3>{{ mission.title }}</h3><p>{{ mission.before }}</p><h4>{{ mission.afterTitle }}</h4><ul><li v-for="([label,text]) in mission.outputs" :key="label">{{ label }}：{{ text }}</li></ul><p>Prompt：{{ mission.prompt }}</p><a :href="`guide.html?case=${mission.guide}#tutorialLab`">前往 {{ mission.steps }} 完整操作</a></article></section></noscript>
     </section>
     <section class="index-next-step" id="learn">
       <SectionHeading number="02" eyebrow="NEXT STEP" title="完整操作與進階教學" />

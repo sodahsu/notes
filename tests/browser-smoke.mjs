@@ -1,6 +1,7 @@
 import { pagePath, pageUrl as getPageUrl, browserOptions } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
@@ -22,6 +23,30 @@ const roles = contractIds('role-contract', /^role-[a-z0-9-]+$/);
 const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const pageUrl = getPageUrl('guide.html');
 const homeUrl = getPageUrl('index.html');
+async function serveDist() {
+  const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
+  const server = createServer((request, response) => {
+    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    const file = resolve(root, '.' + pathname);
+    if (!file.startsWith(root + '/') && file !== root) {
+      response.writeHead(403).end();
+      return;
+    }
+    try {
+      const body = readFileSync(file);
+      const type = file.endsWith('.html') ? 'text/html; charset=utf-8' : file.endsWith('.css') ? 'text/css; charset=utf-8' : file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'application/octet-stream';
+      response.writeHead(200, {'content-type': type}).end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise((resolveListen, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolveListen);
+  });
+  const address = server.address();
+  return {server, origin: `http://127.0.0.1:${address.port}`};
+}
 const viewports = [
   { name: 'desktop', viewport: { width: 1280, height: 800 } },
   { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true },
@@ -207,6 +232,7 @@ for (const device of viewports) {
 
 for (const device of viewports) {
   test('real Chromium ' + device.name + ': short landing invites exploration and preserves deep links', async () => {
+    const staticSite = await serveDist();
     const browser = await chromium.launch(browserOptions({headless: true}));
     try {
       const context = await browser.newContext({
@@ -218,7 +244,7 @@ for (const device of viewports) {
       const page = await context.newPage();
       const exceptions = [];
       page.on('pageerror', error => exceptions.push(error.message));
-      await page.goto(homeUrl, {waitUntil: 'domcontentloaded'});
+      await page.goto(staticSite.origin + '/index.html', {waitUntil: 'domcontentloaded'});
 
       assert.equal(await page.locator('h1').count(), 1);
       assert.ok((await page.locator('h1').innerText()).includes('與工作流程'));
@@ -288,16 +314,17 @@ for (const device of viewports) {
       assert.ok((await page.locator('#tutorialStepIndex').innerText()).includes('1 / 5'));
 
       // Existing bookmarked URLs must not lead to an empty short landing.
-      await page.goto(homeUrl + '#watchdog');
+      await page.goto(staticSite.origin + '/index.html#watchdog');
       await page.waitForURL(/guide\.html#watchdog$/);
       assert.equal(await page.locator('#watchdog').count(), 1);
-      await page.goto(homeUrl + '#role-sa');
+      await page.goto(staticSite.origin + '/index.html#role-sa');
       await page.waitForURL(/guide\.html#role-sa$/);
       assert.equal(await page.locator('#role-sa').count(), 1);
       assert.deepEqual(exceptions, [], 'no JavaScript errors on landing or guide');
       await context.close();
     } finally {
       await browser.close();
+      await new Promise(resolveClose => staticSite.server.close(resolveClose));
     }
   });
 }
