@@ -117,7 +117,7 @@ PW_CHANNEL=chrome node --test tests/browser-readability.mjs
 
 ### 部署與舊 HTML
 
-`main` 推送後由 `.github/workflows/deploy-pages.yml` 建置並以 Pages artifact 部署 `dist/`。線上 Pages 目前仍從分支根目錄發布，因此**根目錄的六個舊 HTML 這次保留不刪**；將 Pages 來源從分支改為 GitHub Actions（人工設定）後，再以後續 PR 移除這些舊檔。
+`main` 推送後由 `.github/workflows/deploy-pages.yml` 建置 `dist/` 並以 GitHub Pages artifact 部署。部署完成後，`verify-live` 會檢查線上頁面、引用資源及首頁相容鏡像是否與本次部署一致；CDN 尚未更新時會持續重試。根目錄舊 HTML 仍保留，移除另由 #45 處理。
 
 桌機主要版心上限為 1440px；Claude 操作區及比較表可使用較寬的畫面，保留既有手機排版與長文閱讀行長。
 
