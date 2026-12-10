@@ -20,13 +20,13 @@ test("shared Claude palette, optional font and unified introduction",()=>{
     }assert.match(html,/--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui/);assert.match(html,/--notes-mono:"Maple Mono NF CN"/);assert.match(html,/body,button,input,textarea,select\{font-family:var\(--notes-font\)\}/);assert.match(html,/code,pre,kbd,samp(?:,#missionPrompt)?\{font-family:var\(--notes-mono\)\}/);assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
-  assert.match(hub,/AI 實務學習<br><em>與應用指南/);assert.equal((hub.match(/學習成果：/g)||[]).length,4);assert.match(hub,/教材使用說明/);
+  assert.match(hub,/<h1>AI 實務學習與應用指南<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,4);assert.match(hub,/教材使用說明/);
   const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/Noto Sans TC/);assert.match(readme,/Maple Mono NF CN/);assert.match(readme,/dev/);assert.match(readme,/第三方靜態資源/);
 });
 
 // The four existing cards explain a concrete task, its result, and the next action.
 test("learning entry supports task-first reading and next actions",()=>{
-  const cards=[...hub.matchAll(/<article class="card">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  const cards=[...hub.matchAll(/<article class="lab-card topic-card">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
   assert.equal(cards.length,rows.length);
   for(const [i,card] of cards.entries()){
     assert.match(card,/<p class="question">[^<]+<\/p>/);

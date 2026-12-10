@@ -14,11 +14,15 @@ const entries = contract.trim().split('\n').slice(2).map(row => {
 });
 
 test('任務入口依契約順序放在專題說明後、工具卡前', () => {
-  const block = hub.match(/<h2\b[^>]*\bid="topics"[^>]*>[^<]*<\/h2>\s*<p class="section-desc">[^<]*<\/p>\s*<section\b[^>]*\bclass="task-entry"[^>]*>([\s\S]*?)<\/section>\s*<div class="grid">/)?.[1];
-  assert.ok(block, '任務區必須緊接專題說明，並在工具卡 grid 之前');
+  const topicStart = hub.indexOf('id="topics"');
+  const description = hub.indexOf('class="section-desc"', topicStart);
+  const taskStart = hub.indexOf('class="task-entry"', topicStart);
+  const gridStart = hub.indexOf('class="learning-grid"', topicStart);
+  const block = hub.slice(taskStart, gridStart);
+  assert.ok(topicStart >= 0 && description > topicStart && taskStart > description && gridStart > taskStart, '任務區必須在專題說明後、工具卡前');
   assert.match(block, /<h3\b[^>]*>我想做什麼<\/h3>/);
   assert.doesNotMatch(block, /<article\b[^>]*\bclass="[^"]*\bcard\b|學習成果：/);
-  assert.equal((hub.match(/<article class="card">/g) || []).length, 4);
+  assert.equal((hub.match(/<article class="lab-card topic-card">/g) || []).length, 4);
 
   const cards = [...hub.matchAll(/<a class="task-card" href="([^"]+)"><strong>([^<]+)<\/strong><span>([^<]+)<\/span><\/a>/g)];
   assert.equal((block.match(/<a\b/g) || []).length, entries.length);
