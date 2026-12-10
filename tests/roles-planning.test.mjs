@@ -27,7 +27,7 @@ const roles = contractIds("role-contract", /^role-[a-z0-9-]+$/);
 const problemCases = contractIds("problem-case-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
 
 test("Short landing and its legacy alias remain byte-identical", () => {
-  assert.equal(readFileSync("index.html", "utf8"), readFileSync("orca-openspec-designer-guide-with-ui.html", "utf8"));
+  assert.equal(readFileSync("dist/index.html", "utf8"), readFileSync("dist/orca-openspec-designer-guide-with-ui.html", "utf8"));
 });
 
 test("SPEC defines a user-first journey and all supported entry paths", () => {
