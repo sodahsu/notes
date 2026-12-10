@@ -56,9 +56,12 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .topic-link { display:inline-flex; min-height:44px; align-items:center; color:#111; text-underline-offset:4px; }
 .how-section { margin-bottom:128px; }
 .how-section .lab-accordion { grid-column:4/13; border-color:#c4c4c1; }
-.how-section .lab-accordion > button { padding:16px 0; border:0; border-bottom:1px solid #c4c4c1; background:transparent; color:#111; font-size:16px; font-weight:600; cursor:pointer; }
-.how-section .lab-accordion > button span { padding:0; background:transparent; color:#111; }
-.how-section .lab-accordion > div { padding:16px 0; }
+.how-section .lab-accordion { border:0; border-top:1px solid #c4c4c1; }
+.how-section .lab-accordion > summary { display:flex; justify-content:space-between; align-items:center; min-height:56px; padding:8px 0; border-bottom:1px solid #c4c4c1; color:#111; font-weight:600; cursor:pointer; list-style:none; }
+.how-section .lab-accordion > summary::-webkit-details-marker { display:none; }
+.how-section .lab-accordion > summary::after { content:'+'; display:grid; place-items:center; width:32px; height:32px; background:#111; color:#fff; }
+.how-section .lab-accordion[open] > summary::after { content:'−'; }
+.how-section .lab-accordion > :not(summary) { margin-top:16px; }
 .how-section .lab-accordion p { max-width:68ch; color:#111; }
 .how-section .lab-callout { max-width:68ch; padding:0 0 0 16px; border:0; border-left:2px solid #a82c0c; background:transparent; }
 .anchor-proxy { position:absolute; }

@@ -332,9 +332,14 @@ for (const device of viewports) {
       assert.equal(await page.locator('.topic-link').count(),paths.length);
       assert.equal(await page.locator('.task-card').count(),4);
       assert.equal(await page.locator('.lab-nav a[aria-current="page"]').count(),1);
-      const useAccordion=page.locator('#how .lab-accordion button');
-      assert.equal(await useAccordion.getAttribute('aria-expanded'),'true');
-      assert.ok(await page.locator('#how .lab-accordion > div').isVisible(),'learning content remains visible without JavaScript');
+      const useAccordion=page.locator('#how .lab-accordion');
+      const accordionSummary=useAccordion.locator('summary');
+      assert.equal(await useAccordion.getAttribute('open'),'');
+      assert.ok(await useAccordion.locator('p').first().isVisible(),'learning content remains visible without JavaScript');
+      await accordionSummary.click();
+      assert.equal(await useAccordion.getAttribute('open'),null);
+      await accordionSummary.click();
+      assert.equal(await useAccordion.getAttribute('open'),'');
       await assertReadableTypography(page,'learning.html');
       for (const card of await page.locator('.topic-card').all()) {
         assert.ok(await card.locator('.question').isVisible());
@@ -346,8 +351,8 @@ for (const device of viewports) {
         await page.goto(local,{waitUntil:'domcontentloaded'});
         await page.locator('.topic-link[href="'+path+'"]').click();
         await page.waitForURL(url=>url.pathname.endsWith('/'+path));
-        const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,ink:getComputedStyle(document.body).color,font:getComputedStyle(document.body).fontFamily}));
-        assert.equal(size.ink,'rgb(42, 14, 10)',path+' primary text');
+        const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,ink:getComputedStyle(document.body).color,font:getComputedStyle(document.body).fontFamily,migrated:Boolean(document.documentElement.dataset.page)}));
+        assert.equal(size.ink,size.migrated?'rgb(17, 17, 17)':'rgb(42, 14, 10)',path+' primary text');
         await assertReadableTypography(page,path);
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){

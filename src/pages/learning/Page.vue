@@ -6,7 +6,6 @@ import Hero from '../../components/Hero.vue';
 import SectionHeading from '../../components/SectionHeading.vue';
 import Card from '../../components/Card.vue';
 import Callout from '../../components/Callout.vue';
-import Accordion from '../../components/Accordion.vue';
 import SiteFooter from '../../components/SiteFooter.vue';
 
 const tasks = [
@@ -53,11 +52,12 @@ const topics = [
     <section id="how" class="learning-section how-section" aria-label="教材使用說明">
       <SectionHeading number="02" eyebrow="HOW TO USE" title="教材使用說明" />
       <div class="learning-content">
-        <Accordion title="教材使用說明" initial-open>
+        <details class="lab-accordion" open>
+          <summary>教材使用說明</summary>
           <p>練習時可將教材和 AI 工具並排開啟。跟著步驟做，再對照預期成果。頁內互動與虛構素材僅供練習，不會直接操作 Claude、Orca 或公司系統。</p>
           <Callout warning><p>正式資料、權限與執行結果須由使用者或權責人員確認。模型能力、額度及功能選項依實際版本與帳號而異。</p></Callout>
           <p>網站使用外部靜態字體資源；字體不可用時會使用系統備援字體。</p>
-        </Accordion>
+        </details>
       </div>
     </section>
     <span id="hatch" hidden></span><span id="dots" hidden></span>
