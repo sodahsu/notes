@@ -15,7 +15,7 @@ mkdirSync(output, { recursive: true });
 const pages = [
   ['learning.html', '.lab-hero-band .lab-arrow'],
   ['claude-guide.html', '.actions a[href="#guide"]'],
-  ['index.html', '.hero .actions a[href="#journey"]'],
+  ['index.html', '.lab-hero-band .lab-arrow'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
   ['codex-models.html', '.page-menu a[href="learning.html"]'],
   ['luna-ultracode-guide.html', '.lab-hero-band .lab-arrow'],
@@ -24,7 +24,7 @@ const pages = [
 const wideContainers = {
   'learning.html': ['main.learning-main'],
   'claude-guide.html': ['main.shell', '#guide', '#advanced', '#library', '#quiz-panel'],
-  'index.html': ['section.hero.shell', 'section.next.shell'],
+  'index.html': ['main.lab-container'],
   'guide.html': ['main.wrap'],
   'codex-models.html': ['main.shell'],
   'luna-ultracode-guide.html': ['main.luna-main'],
