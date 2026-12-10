@@ -1,0 +1,20 @@
+<script setup>
+import {ref,computed,onMounted,nextTick} from 'vue';
+import cases from './tutorials.json';
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const noscriptHtml=cases.map(c=>`<section><h4>${esc(c.label)}</h4><p>${esc(c.summary)}</p>${c.steps.map(s=>`<article><h5>${esc(s.title)}</h5><p>${esc(s.input)}</p><p>${esc(s.action)}</p><pre>${esc(s.prompt)}</pre><p>${esc(s.output)}</p><p>${esc(s.review)}</p></article>`).join('')}</section>`).join('');
+const active=ref(0), index=ref(0), status=ref(''), field=ref(null);
+const item=computed(()=>cases[active.value]); const step=computed(()=>item.value.steps[index.value]);
+function select(i,focus=false){active.value=i;index.value=0;status.value='';if(focus)nextTick(()=>document.getElementById(cases[i].id)?.focus())}
+function keys(e,i){if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();select(e.key==='Home'?0:e.key==='End'?cases.length-1:(i+(e.key==='ArrowRight'?1:-1)+cases.length)%cases.length,true)}
+async function copy(){let text=step.value.prompt, a=active.value, i=index.value;try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);if(a===active.value&&i===index.value)status.value='已複製本步 Prompt。'}catch{if(a===active.value&&i===index.value){field.value.focus();field.value.select();status.value='無法自動複製；已選取 Prompt，請手動複製。'}}}
+onMounted(()=>{const requested=new URLSearchParams(location.search).get('case');const i=cases.findIndex(c=>c.id===requested);if(i>=0)select(i)});
+</script>
+<template>
+<div id="tutorialLab" class="tutorial-lab" aria-label="跟著操作的 Orca 教學">
+<div class="tutorial-heading"><div><p class="eyebrow">GUIDED PRACTICE · 互動實作教學</p><h3>選一個情境，照著步驟操作</h3></div><p>這是可跟著做的<strong>教學模擬</strong>：不會連線 Orca、不會執行 Agent 或自行核准。你可以自由切換步驟，並用文字與參考成果核對。</p></div>
+<div class="tutorial-tabs" role="tablist" aria-label="選擇教學案例"><button v-for="(c,i) in cases" :key="c.id" :id="c.id" class="tutorial-tab" role="tab" type="button" aria-controls="tutorialPanel" :aria-selected="i===active" :tabindex="i===active?0:-1" :data-tutorial="c.id" @click="select(i)" @keydown="keys($event,i)">{{ ['PM／SA · 需求','UX／Design · 畫面','Engineering · 多 Agent'][i] }}</button></div>
+<div id="tutorialPanel" class="tutorial-panel" role="tabpanel" tabindex="0" :aria-labelledby="item.id"><p id="tutorialCaseLabel" class="tutorial-case-label">{{item.label}}</p><p id="tutorialSummary" class="tutorial-summary">{{item.summary}}</p><div class="tutorial-step-position"><span id="tutorialStepIndex" class="badge" aria-live="polite">步驟 {{ index+1 }} / {{ item.steps.length }}</span></div><h4 id="tutorialStepTitle" class="tutorial-step-title">{{step.title}}</h4><div class="tutorial-fields"><div class="tutorial-field"><div class="label">輸入／前置條件</div><p id="tutorialInput">{{step.input}}</p></div><div class="tutorial-field"><div class="label">在 Orca／Agent 中做什麼</div><p id="tutorialAction">{{step.action}}</p></div><div class="tutorial-field"><div class="label">預期輸出</div><p id="tutorialOutput">{{step.output}}</p></div><div class="tutorial-field tutorial-review"><div class="label">人工檢查點（不可自動核准）</div><p id="tutorialReview">{{step.review}}</p></div></div><div class="tutorial-prompt"><label for="tutorialPrompt" class="label">這一步可交給 AI 的 Prompt（可選取、手動複製）</label><textarea id="tutorialPrompt" ref="field" rows="6" readonly spellcheck="false" :value="step.prompt"></textarea><div class="tutorial-copy-line"><button id="tutorialCopy" class="btn" type="button" @click="copy">複製本步 Prompt</button><span id="tutorialCopyStatus" role="status" aria-live="polite">{{status}}</span></div></div><div class="tutorial-controls"><button id="tutorialPrev" class="btn" type="button" :disabled="index===0" @click="index--;status=''">← 上一步</button><button id="tutorialNext" class="btn primary" type="button" :disabled="index===item.steps.length-1" @click="index++;status=''">下一步 →</button></div><p class="note">僅使用虛構示範資料；不要貼入政府客戶個資、正式 Token 或機敏檔案。此頁不會連線或執行 Orca，請依每步的人工檢查點核對成果。</p></div>
+<noscript v-html="noscriptHtml"></noscript>
+</div>
+</template>

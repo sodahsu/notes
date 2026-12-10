@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
 <section id="mobile" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">14 · MOBILE / 手機與裝置測試</p><h2>手機與裝置測試</h2><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
+        <div><SectionHeading number="14" eyebrow="MOBILE / 手機與裝置測試" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
         <p>這章是進階驗證。只是看 RWD，先用 Browser Device Emulation；真的要測 App / WebView / 手勢，再進 Emulator。</p>
       </div>
 
@@ -81,3 +85,5 @@ orca skills get orca-emulator-android</pre>
     </div>
   </section>
 
+
+</template>

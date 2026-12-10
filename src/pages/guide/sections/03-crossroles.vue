@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
 <section id="crossroles" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">03 · ROLE / 依職能找用法</p><h2>依職能找用法</h2><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
+        <div><SectionHeading number="03" eyebrow="ROLE / 依職能找用法" title="依職能找用法" /><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
         <p>每個職能只需要先學與自己工作相關的部分。以下是 Orca + Agent 的建議工作法，不代表 Orca 內建 PM／SA 專屬管理功能；PM／SA 仍使用公司既有的 Issue、專案與核准流程。</p>
       </div>
       <div class="grid three">
@@ -215,3 +219,5 @@ API 未確認時不得自行新增業務規則。
     </div>
   </section>
 
+
+</template>

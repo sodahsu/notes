@@ -1,4 +1,5 @@
 // One entry per migrated page: [public filename, Vue component module, head template].
 export const pages = [
+  ['guide.html', '/src/pages/guide/Page.vue', 'src/pages/guide/head.html'],
   ['codex-models.html', '/src/pages/codex-models/Page.vue', 'src/pages/codex-models/head.html'],
 ];

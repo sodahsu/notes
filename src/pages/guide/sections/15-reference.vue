@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
 <section id="reference" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">15 · REFERENCE / 名詞與指令速查</p><h2>名詞與指令速查</h2><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
+        <div><SectionHeading number="15" eyebrow="REFERENCE / 名詞與指令速查" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
         <p>正式技術名稱保留，旁邊補白話。這樣設計師看得懂，工程師也不會失去精確度。</p>
       </div>
 
@@ -44,3 +48,5 @@ orca screenshot --worktree active --json</pre>
     </div>
   </section>
 
+
+</template>

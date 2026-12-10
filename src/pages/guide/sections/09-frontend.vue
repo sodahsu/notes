@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
 <section id="frontend" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">09 · BUILD / 前端工程</p><h2>前端工程流程</h2><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
+        <div><SectionHeading number="09" eyebrow="BUILD / 前端工程" title="前端工程流程" /><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
         <p>工程師不需要另外一套教學。白話層往下一層，就是 branch、worktree、dev server、test、diff、commit。</p>
       </div>
 
@@ -40,3 +44,5 @@
     </div>
   </section>
 
+
+</template>

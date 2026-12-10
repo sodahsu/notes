@@ -1,4 +1,8 @@
-import { pagePath, pageUrl as getPageUrl, browserOptions } from './helpers.mjs';
+import { browserOptions } from './helpers.mjs';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -20,6 +24,15 @@ const navigation = contractIds('navigation-contract', /^(?!id$)[a-z][a-z0-9-]*$/
 const sections = contractIds('page-section-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const roles = contractIds('role-contract', /^role-[a-z0-9-]+$/);
 const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
+const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
+const server = createServer(async (req,res) => {
+  const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
+  if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
+  try { const data=await readFile(path); const type={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png'}[extname(path)] || 'application/octet-stream'; res.writeHead(200,{'Content-Type':type}).end(data); } catch { res.writeHead(404).end(); }
+});
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+after(() => server.close());
+const getPageUrl = path => `http://127.0.0.1:${server.address().port}/${path}`;
 const pageUrl = getPageUrl('guide.html');
 const homeUrl = getPageUrl('index.html');
 const viewports = [
@@ -40,7 +53,7 @@ for (const device of viewports) {
       const page = await context.newPage();
       const exceptions = [];
       page.on('pageerror', error => exceptions.push(error.message));
-      await page.goto(pageUrl, { waitUntil: 'domcontentloaded' });
+      await page.goto(pageUrl, { waitUntil: 'networkidle' });
 
       const nav = page.locator('.topnav a[href^="#"]');
       assert.equal(await nav.count(), navigation.length);
@@ -284,6 +297,7 @@ for (const device of viewports) {
       // The learning link opens the matching detailed guide tutorial.
       await page.locator('#missionGuide').click();
       await page.waitForURL(/guide\.html\?case=tutorial-engineering#tutorialLab$/);
+      await page.waitForFunction(() => document.querySelector('#tutorial-engineering')?.getAttribute('aria-selected') === 'true');
       assert.equal(await page.locator('#tutorial-engineering').getAttribute('aria-selected'), 'true');
       assert.ok((await page.locator('#tutorialStepIndex').innerText()).includes('1 / 5'));
 

@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
 <section id="teamwork" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">04 · WORKFLOW / 從需求到交付</p><h2>從需求到交付</h2><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
+        <div><SectionHeading number="04" eyebrow="WORKFLOW / 從需求到交付" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
         <p>把 AI 導入團隊，不是讓每個人各自開聊天視窗，而是讓需求、規格、程式、測試與上線有同一條可追溯的交付鏈。Orca 可以串起任務與 Worktree；專案進度和業務核准仍以既有系統為準。</p>
       </div>
       <div class="sop" aria-label="專案端到端交付流程">
@@ -14,7 +18,7 @@
       </div>
       <h3 style="margin:18px 0 12px;">責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
       <div class="table-scroll">
-        <table class="workflow-table">
+        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
           <thead><tr><th scope="col">階段</th><th scope="col">主要執行</th><th scope="col">人工決策／核准</th><th scope="col">必要證據與規格同步</th></tr></thead>
           <tbody>
             <tr><td>需求／變更</td><td>PM、PO</td><td>PO／業主</td><td>範圍、決策、Issue、待確認規則；新增需求先進 Change 草稿</td></tr>
@@ -23,7 +27,7 @@
             <tr><td>品質／風險</td><td>QA、資安</td><td>QA／資安／業務</td><td>Scenario、測試矩陣、缺陷與風險複驗；未執行項目標 NOT_RUN／BLOCKED</td></tr>
             <tr><td>上線／維運</td><td>DevOps、客服／系統管理</td><td>有權責的上線主管</td><td>PR、核准、部署、回復方案、監控、交接；已驗證現況才成為現行 Spec</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <div class="grid two" style="margin-top:14px;">
         <div class="card accent">
@@ -49,3 +53,5 @@
     </div>
   </section>
 
+
+</template>

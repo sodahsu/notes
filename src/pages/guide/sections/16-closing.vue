@@ -1,3 +1,8 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+import NextTopic from "../../../components/NextTopic.vue";
+</script>
+<template>
 <section class="section">
     <div class="section-card">
       <p class="eyebrow">最後記住三種責任</p>
@@ -21,10 +26,9 @@
   </nav>
 
 
-<aside class="next-topic" aria-labelledby="next-topic-title">
-  <h2 id="next-topic-title">接著學</h2>
-  <a href="codex-models.html#dispatch"><strong>Orca 派工建議</strong><span>分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。</span></a>
-</aside>
+<NextTopic class="next-topic" :links="[{href:'codex-models.html#dispatch',title:'Orca 派工建議',description:'分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。'}]" />
 <div class="sources">介面圖來源：Orca 官網與 Orca Docs；AI 換班案例使用你提供的 Orca 中文介面截圖。產品功能隨版本與授權而異。本網站的內容維護契約見 <a href="https://github.com/sodahsu/notes/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>。</div>
 
 
+
+</template>

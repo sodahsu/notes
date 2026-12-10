@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
 <section id="why" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">01 · WHY / 為什麼值得用</p><h2>Orca 能幫什麼</h2><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
+        <div><SectionHeading number="01" eyebrow="WHY / 為什麼值得用" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
         <p>如果你只偶爾問 AI 一個問題，普通聊天視窗可能就夠了。當你要同時跑多個 coding agents、管理多個功能、檢查程式差異，Orca 才能減少切換與失控。</p>
       </div>
       <div class="grid three">
@@ -21,3 +25,5 @@
     </div>
   </section>
 
+
+</template>

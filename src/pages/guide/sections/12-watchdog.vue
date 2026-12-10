@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
 <section id="watchdog" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">12 · WATCH / 心跳與故障恢復</p><h2>心跳與故障處理</h2><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
+        <div><SectionHeading number="12" eyebrow="WATCH / 心跳與故障恢復" title="心跳與故障處理" /><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
         <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
       </div>
       <div class="grid two">
@@ -18,7 +22,7 @@ orca agent hooks on --json</pre></div>
       </div>
       <h3 style="margin:20px 0 12px;">Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
       <div class="table-scroll">
-        <table class="workflow-table">
+        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
           <thead><tr><th scope="col">判斷狀態</th><th scope="col">要看什麼證據</th><th scope="col">建議處理</th></tr></thead>
           <tbody>
             <tr><td><b>Healthy｜正常</b></td><td>收到 preamble 要求的 heartbeat／checkpoint；Task、Dispatch、Process 狀態一致。</td><td>繼續執行；在完成重要工作切片時更新 Worktree checkpoint。</td></tr>
@@ -27,7 +31,7 @@ orca agent hooks on --json</pre></div>
             <tr><td><b>Failed｜執行失敗</b></td><td>Worker 明確回報 failed、Agent process 已退出或出現可重現錯誤。</td><td>保存輸出與 Diff，定位原因；確認重試安全後，明確建立 retry Dispatch。</td></tr>
             <tr><td><b>Blocked｜等待決策</b></td><td>Worker ask、question、escalation 或 Task blocked。</td><td>交給 Coordinator／有權責的人回答；未解決前不要重複派工。</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p class="note">Orca 沒有在上述官方文件承諾通用的 Worker heartbeat 固定秒數。Watchdog 門檻應由團隊依任務型態、模型延遲與長指令時間設定，不要把 15 秒誤當 Worker 心跳週期。</p>
       <details open>
@@ -72,3 +76,5 @@ orca serve service uninstall --json</pre>
     </div>
   </section>
 
+
+</template>

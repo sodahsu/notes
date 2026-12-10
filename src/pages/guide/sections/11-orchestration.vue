@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
 <section id="orchestration" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><p class="eyebrow">11 · FLEET / 多 Agent 協作</p><h2>多 Agent 協作</h2><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
+        <div><SectionHeading number="11" eyebrow="FLEET / 多 Agent 協作" title="多 Agent 協作" /><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
         <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
       </div>
       <div class="grid three">
@@ -86,7 +90,7 @@ orca orchestration worker-retain --dispatch &lt;dispatchId&gt;</pre>
 先確認 Runtime、Run、Task、Dispatch 與 Worktree 狀態。
 每個 Worker 都要有明確範圍、主要寫入者、完成定義與驗收證據。
 只有 preamble 要求時才送 heartbeat（帶 taskId／dispatchId）；阻塞問題用 ask；完成時送 worker_done。
-Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run <runId>，逐則處理訊息；依目前版本確認是否需要 ack。
+Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt;runId&gt;，逐則處理訊息；依目前版本確認是否需要 ack。
 派工後不要無意義地永久輪詢；只有明確需要 wait 模式時才使用等待命令。
 遇到需求不明、重大範圍變更、個資或不可逆操作，回來向我確認。
 不要因為沒有新訊息就認定 Worker 已死亡；先檢查 Dispatch、Worker 輸出與實際程序。
@@ -96,3 +100,5 @@ Worker 完成後檢查 Diff、測試與規格，再決定 release、retain 或�
     </div>
   </section>
 
+
+</template>

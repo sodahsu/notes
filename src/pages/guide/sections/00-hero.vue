@@ -1,7 +1,9 @@
-<section class="hero">
-    <p class="eyebrow">ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL</p>
-    <h1>從一件你想完成的工作開始</h1>
-    <p class="lead">先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。</p>
+<script setup>
+import SectionHeading from "../../../components/SectionHeading.vue";
+</script>
+<template>
+<div class="guide-intro hero">
+
 
     <div class="grid three" style="margin-top:22px;">
       <div class="card accent"><strong>把需求變清楚</strong><p>從會議紀錄、訪談或既有系統，整理出流程、角色、待確認問題與驗收條件。</p></div>
@@ -22,7 +24,7 @@
       <a class="btn" href="#problems">我遇到問題，需要排查 →</a>
     </div>
     <div class="callout"><b>先說清楚：</b>Orca 是 AI coding-agent 開發環境，不是模型、Jira 或 no-code 工具。若只是一般文字整理，普通 AI 聊天可能更簡單；當工作需要讀取 Repo、規格、原型、程式、Browser 或多 Agent 協作時，Orca 才更有價值。</div>
-  </section>
+  </div>
 
 <nav class="chapter-toc section-card" aria-label="本頁目錄">
     <p class="chapter-toc-title" aria-hidden="true">本頁目錄</p>
@@ -63,3 +65,5 @@
     </details>
   </nav>
 
+
+</template>
