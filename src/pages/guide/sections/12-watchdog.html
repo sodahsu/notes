@@ -1,0 +1,74 @@
+<section id="watchdog" class="section">
+    <div class="section-card">
+      <div class="section-head">
+        <div><p class="eyebrow">12 · WATCH / 心跳與故障恢復</p><h2>心跳與故障處理</h2><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
+        <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
+      </div>
+      <div class="grid two">
+        <div class="card accent"><strong>Orca 原生已有的能力</strong><p>Orchestration heartbeat 訊息、Agent Dashboard、Mobile companion 狀態同步、Worker inspect／stop／明確 retry、Agent 結束後 Restart chip，以及 Runtime Supervisor（特定平台）。</p></div>
+        <div class="card"><strong>Orca 沒有明確保證的能力</strong><p>官方文件沒有承諾一個通用 Worker Watchdog 會因心跳逾時而自動判定死亡、殺掉程序並重派。這一層應先採用「偵測 → 查證 → 人工／Coordinator 決策 → 明確恢復」的策略。</p></div>
+      </div>
+      <h3 style="margin:20px 0 12px;">先分清楚四種「心跳／狀態」</h3>
+      <div class="grid two">
+        <div class="card"><strong>1. Worker Heartbeat｜Orchestration 訊息</strong><p>Orchestration 支援 heartbeat 訊息；只有目前 Worker preamble 明確要求時才送出，且需關聯正確的 <code>taskId</code> 與 <code>dispatchId</code>。不代表固定秒數的程序存活探針。</p></div>
+        <div class="card"><strong>2. Agent Dashboard｜執行狀態</strong><p>在 Settings → Experimental 開啟 Agent Dashboard。看板以 OSC title sequence 與 Agent status hooks 顯示 Needs You、Working、Done、Idle；紅點代表 Blocked／interrupted／failed。它是狀態視圖，不是 Worker 程序存活保證。</p><pre class="code">orca agent hooks status --json
+orca agent hooks on --json</pre></div>
+        <div class="card"><strong>3. Mobile Heartbeat｜手機狀態同步</strong><p>手機 companion 顯示桌面 Worktree／Agent 狀態、近期終端輸出與通知。桌面已 Idle 而手機仍顯示 Working 時，強制刷新 Worktree row；這是狀態同步，不是自動恢復 Worker。</p></div>
+        <div class="card"><strong>4. Runtime Supervisor｜Orca Server 程序監督</strong><p><code>orca serve --supervise</code> 可在 Orca Server 異常退出後重新啟動。它監督的是 Server，不是個別 Worker；官方 per-user service 支援 macOS LaunchAgent／Linux systemd user unit，Windows 尚不支援。</p></div>
+      </div>
+      <h3 style="margin:20px 0 12px;">Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
+      <div class="table-scroll">
+        <table class="workflow-table">
+          <thead><tr><th scope="col">判斷狀態</th><th scope="col">要看什麼證據</th><th scope="col">建議處理</th></tr></thead>
+          <tbody>
+            <tr><td><b>Healthy｜正常</b></td><td>收到 preamble 要求的 heartbeat／checkpoint；Task、Dispatch、Process 狀態一致。</td><td>繼續執行；在完成重要工作切片時更新 Worktree checkpoint。</td></tr>
+            <tr><td><b>Slow｜進度偏慢</b></td><td>有心跳但長時間沒有可驗證進展；Terminal 仍有輸出或正在跑長指令。</td><td>先要求 Worker 回報目前步驟、阻塞與下一個 checkpoint；不要直接殺程序。</td></tr>
+            <tr><td><b>Stale｜疑似失聯</b></td><td>超過團隊自行設定的觀察門檻沒有 heartbeat；Dashboard、Dispatch 與 Terminal 狀態可能不一致。</td><td>先查 Worker／Dispatch 與 terminal output，再決定通知、等待或停止。不要把沒有心跳直接等同死亡。</td></tr>
+            <tr><td><b>Failed｜執行失敗</b></td><td>Worker 明確回報 failed、Agent process 已退出或出現可重現錯誤。</td><td>保存輸出與 Diff，定位原因；確認重試安全後，明確建立 retry Dispatch。</td></tr>
+            <tr><td><b>Blocked｜等待決策</b></td><td>Worker ask、question、escalation 或 Task blocked。</td><td>交給 Coordinator／有權責的人回答；未解決前不要重複派工。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Orca 沒有在上述官方文件承諾通用的 Worker heartbeat 固定秒數。Watchdog 門檻應由團隊依任務型態、模型延遲與長指令時間設定，不要把 15 秒誤當 Worker 心跳週期。</p>
+      <details open>
+        <summary>A｜Worker 疑似卡住時，先檢查再恢復</summary>
+        <div class="detail-body">
+          <pre class="code">orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
+orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50 --json
+
+# 確認後才停止；不要只因心跳暫停就停止
+orca orchestration worker-stop --dispatch &lt;dispatchId&gt; --json
+
+# 只有確認前一個 Dispatch 已安全結束，才明確重試
+orca orchestration worker-start \
+  --task &lt;taskId&gt; --retry-of &lt;dispatchId&gt; \
+  --worktree current --agent codex --json</pre>
+          <p>重試時要重新指定 Worktree／host placement；<code>--retry-of</code> 不會自動繼承原本的 placement。若原 Worker 仍可能寫入相同檔案或資料，先處理重複執行風險。</p>
+        </div>
+      </details>
+      <details>
+        <summary>B｜長時間等待、手機轉圈或 Agent 已結束，怎麼判斷？</summary>
+        <div class="detail-body">
+          <ul>
+            <li><b>Orchestration check 等待：</b>CLI 在等待期間會每 15 秒把小型 JSON heartbeat 行寫到 stderr；這是 check 命令仍在等待的訊號，不是 Worker 自己的 heartbeat。</li>
+            <li><b>Mobile stuck spinner：</b>先比對桌面狀態；桌面已 Idle 而手機仍顯示 Working，強制刷新 Worktree row。</li>
+            <li><b>Agent process 結束：</b>Orca 顯示 Restart chip，可在同一工作目錄重新啟動 Agent；重新啟動前仍要先看目前 Diff 與程序是否真的已退出。</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>C｜需要讓 Orca Server 長時間穩定運作？</summary>
+        <div class="detail-body">
+          <p>這是 Runtime Supervisor，不是 Worker Watchdog。適合自架 Remote Orca Server 或 headless Linux host。</p>
+          <pre class="code">orca serve --supervise --json
+orca serve service install --port 6768
+orca serve service status --json
+orca serve service uninstall --json</pre>
+          <p>官方 per-user service 使用 macOS LaunchAgent 或 Linux systemd user unit；Windows 目前尚不支援這組 service install／supervisor 指令。若已有外部 service manager 或 container 管理程序，才直接使用 <code>orca serve --supervise</code>。</p>
+        </div>
+      </details>
+      <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談；尤其不要只因為 Worker 沒回訊息，就自動重派一個可能同時寫入的 Worker。</div>
+      <p class="note">官方參考：<a href="https://www.onorca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration / Worker heartbeat / explicit retry</a>、<a href="https://www.onorca.dev/docs/model/agents-sessions" target="_blank" rel="noopener noreferrer">Agent Dashboard / Restart chip</a>、<a href="https://www.onorca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile heartbeat troubleshooting</a>、<a href="https://www.onorca.dev/docs/remote-servers" target="_blank" rel="noopener noreferrer">Remote Server Supervisor</a>。</p>
+    </div>
+  </section>
+

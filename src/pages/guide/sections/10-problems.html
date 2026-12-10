@@ -1,0 +1,43 @@
+<section id="problems" class="section">
+    <div class="section-card">
+      <div class="section-head">
+        <div><p class="eyebrow">10 · TROUBLESHOOT / 常見卡關</p><h2>常見痛點</h2><p class="chapter-subtitle">我現在遇到這個問題，要用哪個 Orca 功能？</p></div>
+        <p>每個案例都固定用同一個結構：白話 → 在哪裡按 → 工程師要知道什麼 → OpenSpec → 操作 → 驗證。</p>
+      </div>
+
+      <div class="problem-layout">
+        <nav id="problemNav" class="problem-nav" aria-label="常見問題"></nav>
+        <article id="problemPanel" class="problem-main">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;">
+            <div><p id="problemKicker" class="eyebrow">痛點 1</p><h3 id="problemTitle" aria-live="polite"></h3></div>
+            <span id="problemFeature" class="badge"></span>
+          </div>
+
+          <div class="plain-tech">
+            <div class="box"><div class="label">白話</div><div id="problemPlain"></div></div>
+            <div class="box tech"><div class="label">前端工程師要知道</div><div id="problemEngineer"></div></div>
+          </div>
+
+          <div id="problemLocation" class="location"></div>
+          <div id="problemMedia" class="problem-media"></div>
+
+          <div class="grid two" style="margin-top:14px;">
+            <div>
+              <div class="label">實際操作</div>
+              <div id="problemSteps" class="steps"></div>
+            </div>
+            <div>
+              <div class="label">這一步 OpenSpec 幫什麼？</div>
+              <div id="problemOpenSpec" class="box tech"></div>
+              <div class="prompt">
+                <div class="label">可以直接給 AI 的 Prompt</div>
+                <pre id="problemPrompt"></pre>
+              </div>
+            </div>
+          </div>
+          <div id="problemVerify" class="verify"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
