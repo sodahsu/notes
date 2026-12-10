@@ -13,21 +13,21 @@ import { chromium } from 'playwright';
 const output = resolve(process.env.READABILITY_ARTIFACT_DIR || join(tmpdir(), 'notes-readability'));
 mkdirSync(output, { recursive: true });
 const pages = [
-  ['learning.html', '.hero-start'],
+  ['learning.html', '.lab-hero-band .lab-arrow'],
   ['claude-guide.html', '.actions a[href="#guide"]'],
   ['index.html', '.hero .actions a[href="#journey"]'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
   ['codex-models.html', '.page-menu a[href="learning.html"]'],
-  ['luna-ultracode-guide.html', '.page-menu a[href="learning.html"]'],
+  ['luna-ultracode-guide.html', '.lab-hero-band .lab-arrow'],
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
-  'learning.html': ['main.shell'],
+  'learning.html': ['main.learning-main'],
   'claude-guide.html': ['main.shell', '#guide', '#advanced', '#library', '#quiz-panel'],
   'index.html': ['section.hero.shell', 'section.next.shell'],
   'guide.html': ['main.wrap'],
   'codex-models.html': ['main.shell'],
-  'luna-ultracode-guide.html': ['main.wrap'],
+  'luna-ultracode-guide.html': ['main.luna-main'],
 };
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
 after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringify(report, null, 2) + '\n'));
@@ -93,6 +93,7 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
           `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
           if (width >= 1440) {
+            const migrated = await page.evaluate(() => Boolean(document.documentElement.dataset.page));
             result.contentWidths = await page.evaluate(selectors => selectors.map(selector => {
               const el = document.querySelector(selector);
               if (!el) throw new Error('Missing desktop container: ' + selector);
@@ -101,8 +102,9 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
               return { selector, usableWidth };
             }), wideContainers[path]);
             for (const container of result.contentWidths) {
-              const minimum = path === "guide.html" ? 1000 : (width === 1920 ? 1436 : 1320);
-              const maximum = path === "guide.html" ? 1200 : 1442;
+              // Migrated pages share one 1200px grid; pages still on the legacy shell keep the old range.
+              const minimum = migrated ? 1000 : (width === 1920 ? 1436 : 1320);
+              const maximum = migrated ? 1200 : 1442;
               assert.ok(container.usableWidth >= minimum && container.usableWidth <= maximum,
                 `${path}: ${container.selector} usable width ${container.usableWidth} at ${width}px`);
             }

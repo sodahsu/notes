@@ -16,7 +16,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-main .lab-hero .lab-eyebrow { color:#4a4a48; margin:0 0 24px; }
 .learning-main .lab-hero h1 { max-width:8em; margin:0; color:#111; font:700 clamp(34px,4.2vw,56px)/1.15 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
 .learning-main .lab-hero-title .lab-hero-subtitle { max-width:44ch; margin:16px 0 0; color:#4a4a48; font:500 clamp(20px,2.2vw,28px)/1.4 var(--font-sans); }
-.learning-main .lab-hero-descriptions { max-width:44ch; margin-top:32px; }
+.learning-main .lab-hero-descriptions { display:block; max-width:44ch; margin-top:32px; }
 .learning-main .lab-hero-descriptions p { margin:0; color:#111; font-size:16px; line-height:1.8; text-wrap:pretty; line-break:strict; }
 .learning-main .lab-hero-marker { grid-column:12; color:#4a4a48; border-color:#111; }
 .learning-main .lab-hero-marker { align-self:start; min-height:0; height:144px; }
@@ -24,7 +24,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-main .lab-hero-band { grid-column:4/13; min-height:112px; margin-top:32px; }
 .learning-main .lab-hero-band > span { position:absolute; z-index:1; left:68px; bottom:12px; font-size:12px; }
 .learning-main .lab-hero-words { right:0; bottom:0; display:grid; grid-template-columns:repeat(2,max-content); justify-content:end; column-gap:12px; color:#111; font:800 clamp(54px,5vw,64px)/.85 var(--font-display); }
-.learning-main .learning-hero-link { display:inline-flex; min-height:44px; align-items:center; margin-top:16px; color:#111; text-underline-offset:4px; }
+.learning-main .learning-hero-link { color:#111; text-underline-offset:4px; }
 .learning-intro { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px; margin:64px 0 128px; padding-top:24px; border-top:1px solid #111; }
 .learning-intro > * { grid-column:4/11; margin:0; }
 .learning-intro p { font-size:20px; font-weight:700; }
@@ -55,14 +55,6 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-grid .tags span { padding:2px 8px; border:1px solid #4a4a48; color:#4a4a48; font-size:12px; }
 .topic-link { display:inline-flex; min-height:44px; align-items:center; color:#111; text-underline-offset:4px; }
 .how-section { margin-bottom:128px; }
-.how-section .lab-accordion { grid-column:4/13; border-color:#c4c4c1; }
-.how-section .lab-accordion { border:0; border-top:1px solid #c4c4c1; }
-.how-section .lab-accordion > summary { display:flex; justify-content:space-between; align-items:center; min-height:56px; padding:8px 0; border-bottom:1px solid #c4c4c1; color:#111; font-weight:600; cursor:pointer; list-style:none; }
-.how-section .lab-accordion > summary::-webkit-details-marker { display:none; }
-.how-section .lab-accordion > summary::after { content:'+'; display:grid; place-items:center; width:32px; height:32px; background:#111; color:#fff; }
-.how-section .lab-accordion[open] > summary::after { content:'−'; }
-.how-section .lab-accordion > :not(summary) { margin-top:16px; }
-.how-section .lab-accordion p { max-width:68ch; color:#111; }
 .how-section .lab-callout { max-width:68ch; padding:0 0 0 16px; border:0; border-left:2px solid #a82c0c; background:transparent; }
 .anchor-proxy { position:absolute; }
 body:has(.learning-main) .lab-footer { margin-top:0; }

@@ -27,7 +27,7 @@ const topics = [
   <PageHeader title="AI Learning Hub" subtitle="AI 實務學習中心" href="learning.html" :links="[{label:'學習專題',href:'#topics'},{label:'使用說明',href:'#how'},{label:'GitHub',href:'https://github.com/sodahsu/notes'}]" />
   <main class="learning-main">
     <Hero id="hub-title" eyebrow="AI 實務學習中心" title="AI 實務學習與應用指南" subtitle="從手上的工作，選一套教材開始。" description="想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" :hero-words="['Claude','Orca','Codex','Luna']">
-      <a class="learning-hero-link" href="#how">學習方式</a>
+      <template #description-end> 不確定怎麼用這些教材？先看<a class="learning-hero-link" href="#how">學習方式</a>。</template>
     </Hero>
     <div class="learning-intro" aria-label="建議學習方式"><p><strong>第一次來，這樣開始</strong></p><ol><li>選一件你想完成的工作。</li><li>跟著畫面或範例練習一次。</li><li>檢查結果，有需要再學進階功能。</li></ol></div>
 
