@@ -4,4 +4,5 @@ export const pages = [
   ['codex-models.html', '/src/pages/codex-models/Page.vue', 'src/pages/codex-models/head.html'],
   ['learning.html', '/src/pages/learning/Page.vue', 'src/pages/learning/head.html'],
   ['luna-ultracode-guide.html', '/src/pages/luna-ultracode/Page.vue', 'src/pages/luna-ultracode/head.html'],
+  ['index.html', '/src/pages/index/Page.vue', 'src/pages/index/head.html'],
 ];

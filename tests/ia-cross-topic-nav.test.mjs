@@ -40,7 +40,8 @@ for (const [page, owner] of owners) {
     assert.equal((nav.match(/\baria-current=/g) ?? []).length, 1);
     const style = html.match(stylePattern)?.[0] ?? '';
     if (/\bdata-page=/.test(html)) {
-      assert.match(html, new RegExp(`data-page="${page.replaceAll('.', '\\.')}"`));
+      // The compatibility mirror is a byte-identical copy of index.html, so it carries index.html's page key.
+      assert.match(html, new RegExp(`data-page="${(page === mirror ? 'index.html' : page).replaceAll('.', '\\.')}"`));
       assert.match(html, /<link rel="stylesheet" href="\.\/assets\/[^"]+\.css">/);
       const bundled = [...html.matchAll(/href="\.\/([^"]+\.css)"/g)].map(([, file]) => readFileSync(new URL('../dist/' + file, import.meta.url), 'utf8')).join('\n');
       for (const color of bundled.match(/#[a-f\d]{3,8}\b/gi) ?? []) {

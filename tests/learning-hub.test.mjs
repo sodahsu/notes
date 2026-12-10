@@ -22,6 +22,7 @@ test("shared Claude palette, optional font and unified introduction",()=>{
       assert.match(styles,/--font-mono:\s*"?Maple Mono NF CN"?/);
       assert.match(styles,/--default-font-family:\s*var\(--font-sans\)/);
       assert.match(styles,/--default-mono-font-family:\s*var\(--font-mono\)/);
+      if (path === 'index.html') assert.match(styles,/\.index-page textarea[^}]*var\(--font-mono\)/);
     } else {
       // Transitional copies retain their original palette until individually migrated.
       assert.match(styles,/--notes-accent:#b63b15/);assert.match(styles,/--notes-ink:#2a0e0a/);assert.match(styles,/--notes-paper:#f7efe4/);

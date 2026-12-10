@@ -141,7 +141,7 @@ function mountPage(html, { mobile = false } = {}) {
 }
 
 test("Short landing and its legacy alias remain byte-identical", () => {
-  assert.equal(readFileSync("index.html", "utf8"), readFileSync("orca-openspec-designer-guide-with-ui.html", "utf8"));
+  assert.equal(readFileSync("dist/index.html", "utf8"), readFileSync("dist/orca-openspec-designer-guide-with-ui.html", "utf8"));
 });
 
 for (const page of pages) {
