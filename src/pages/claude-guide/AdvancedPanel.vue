@@ -17,7 +17,6 @@ const emit = defineEmits(['reveal']);
           <strong>依工作需要選學進階功能</strong>
           <span>依工作需求選擇功能，不必先完成初階。</span>
         </span>
-        <span aria-hidden="true" class="lab-acc-icon" />
       </summary>
       <div class="advanced-content">
         <p>先選一個工作上需要的功能，閱讀操作圖解及資安提醒。再跟著章內練習操作，對照參考成果核對。不必一次學完。</p>

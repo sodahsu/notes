@@ -27,6 +27,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 320,
+        "wordsRight": 300,
+        "bandRight": 320,
+        "expectedWordsRight": 236
+      },
       "errors": []
     },
     {
@@ -53,6 +59,12 @@
             "glyphCount": 6
           }
         ]
+      },
+      "hero": {
+        "vw": 320,
+        "wordsRight": 300,
+        "bandRight": 320,
+        "expectedWordsRight": 236
       },
       "errors": []
     },
@@ -81,6 +93,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 320,
+        "wordsRight": 300,
+        "bandRight": 320,
+        "expectedWordsRight": 236
+      },
       "errors": []
     },
     {
@@ -108,6 +126,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 320,
+        "wordsRight": 300,
+        "bandRight": 320,
+        "expectedWordsRight": 236
+      },
       "errors": []
     },
     {
@@ -134,6 +158,12 @@
             "glyphCount": 37
           }
         ]
+      },
+      "hero": {
+        "vw": 320,
+        "wordsRight": 300,
+        "bandRight": 320,
+        "expectedWordsRight": 236
       },
       "errors": []
     },
@@ -162,6 +192,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 320,
+        "wordsRight": 300,
+        "bandRight": 320,
+        "expectedWordsRight": 236
+      },
       "errors": []
     },
     {
@@ -189,6 +225,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 375,
+        "wordsRight": 355,
+        "bandRight": 375,
+        "expectedWordsRight": 291
+      },
       "errors": []
     },
     {
@@ -215,6 +257,12 @@
             "glyphCount": 6
           }
         ]
+      },
+      "hero": {
+        "vw": 375,
+        "wordsRight": 355,
+        "bandRight": 375,
+        "expectedWordsRight": 291
       },
       "errors": []
     },
@@ -243,6 +291,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 375,
+        "wordsRight": 355,
+        "bandRight": 375,
+        "expectedWordsRight": 291
+      },
       "errors": []
     },
     {
@@ -269,6 +323,12 @@
             "glyphCount": 37
           }
         ]
+      },
+      "hero": {
+        "vw": 375,
+        "wordsRight": 355,
+        "bandRight": 375,
+        "expectedWordsRight": 291
       },
       "errors": []
     },
@@ -297,6 +357,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 375,
+        "wordsRight": 355,
+        "bandRight": 375,
+        "expectedWordsRight": 291
+      },
       "errors": []
     },
     {
@@ -323,6 +389,12 @@
             "glyphCount": 34
           }
         ]
+      },
+      "hero": {
+        "vw": 375,
+        "wordsRight": 355,
+        "bandRight": 375,
+        "expectedWordsRight": 291
       },
       "errors": []
     },
@@ -351,6 +423,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 390,
+        "wordsRight": 370,
+        "bandRight": 390,
+        "expectedWordsRight": 306
+      },
       "errors": [],
       "screenshot": "learning-390.png"
     },
@@ -378,6 +456,12 @@
             "glyphCount": 6
           }
         ]
+      },
+      "hero": {
+        "vw": 390,
+        "wordsRight": 370,
+        "bandRight": 390,
+        "expectedWordsRight": 306
       },
       "errors": [],
       "screenshot": "claude-guide-390.png",
@@ -408,6 +492,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 390,
+        "wordsRight": 370,
+        "bandRight": 390,
+        "expectedWordsRight": 306
+      },
       "errors": [],
       "screenshot": "index-390.png"
     },
@@ -435,6 +525,12 @@
             "glyphCount": 37
           }
         ]
+      },
+      "hero": {
+        "vw": 390,
+        "wordsRight": 370,
+        "bandRight": 390,
+        "expectedWordsRight": 306
       },
       "errors": [],
       "screenshot": "guide-390.png"
@@ -464,6 +560,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 390,
+        "wordsRight": 370,
+        "bandRight": 390,
+        "expectedWordsRight": 306
+      },
       "errors": [],
       "screenshot": "codex-models-390.png"
     },
@@ -491,6 +593,12 @@
             "glyphCount": 34
           }
         ]
+      },
+      "hero": {
+        "vw": 390,
+        "wordsRight": 370,
+        "bandRight": 390,
+        "expectedWordsRight": 306
       },
       "errors": [],
       "screenshot": "luna-ultracode-guide-390.png"
@@ -520,6 +628,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 768,
+        "wordsRight": 665.578125,
+        "bandRight": 767.96875,
+        "expectedWordsRight": 665.6
+      },
       "errors": []
     },
     {
@@ -546,6 +660,12 @@
             "glyphCount": 6
           }
         ]
+      },
+      "hero": {
+        "vw": 768,
+        "wordsRight": 665.578125,
+        "bandRight": 767.96875,
+        "expectedWordsRight": 665.6
       },
       "errors": []
     },
@@ -574,6 +694,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 768,
+        "wordsRight": 665.578125,
+        "bandRight": 767.96875,
+        "expectedWordsRight": 665.6
+      },
       "errors": []
     },
     {
@@ -600,6 +726,12 @@
             "glyphCount": 37
           }
         ]
+      },
+      "hero": {
+        "vw": 768,
+        "wordsRight": 665.578125,
+        "bandRight": 767.96875,
+        "expectedWordsRight": 665.6
       },
       "errors": []
     },
@@ -628,6 +760,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 768,
+        "wordsRight": 665.578125,
+        "bandRight": 767.96875,
+        "expectedWordsRight": 665.6
+      },
       "errors": []
     },
     {
@@ -654,6 +792,12 @@
             "glyphCount": 34
           }
         ]
+      },
+      "hero": {
+        "vw": 768,
+        "wordsRight": 665.578125,
+        "bandRight": 767.96875,
+        "expectedWordsRight": 665.6
       },
       "errors": []
     },
@@ -682,6 +826,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1280,
+        "wordsRight": 1152,
+        "bandRight": 1280,
+        "expectedWordsRight": 1152
+      },
       "errors": [],
       "screenshot": "learning-1280.png"
     },
@@ -709,6 +859,12 @@
             "glyphCount": 6
           }
         ]
+      },
+      "hero": {
+        "vw": 1280,
+        "wordsRight": 1152,
+        "bandRight": 1280,
+        "expectedWordsRight": 1152
       },
       "errors": [],
       "screenshot": "claude-guide-1280.png",
@@ -739,6 +895,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1280,
+        "wordsRight": 1152,
+        "bandRight": 1280,
+        "expectedWordsRight": 1152
+      },
       "errors": [],
       "screenshot": "index-1280.png"
     },
@@ -766,6 +928,12 @@
             "glyphCount": 37
           }
         ]
+      },
+      "hero": {
+        "vw": 1280,
+        "wordsRight": 1152,
+        "bandRight": 1280,
+        "expectedWordsRight": 1152
       },
       "errors": [],
       "screenshot": "guide-1280.png"
@@ -795,6 +963,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1280,
+        "wordsRight": 1152,
+        "bandRight": 1280,
+        "expectedWordsRight": 1152
+      },
       "errors": [],
       "screenshot": "codex-models-1280.png"
     },
@@ -823,6 +997,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1280,
+        "wordsRight": 1152,
+        "bandRight": 1280,
+        "expectedWordsRight": 1152
+      },
       "errors": [],
       "screenshot": "luna-ultracode-guide-1280.png"
     },
@@ -850,6 +1030,12 @@
             "glyphCount": 9
           }
         ]
+      },
+      "hero": {
+        "vw": 1440,
+        "wordsRight": 1256,
+        "bandRight": 1440,
+        "expectedWordsRight": 1256
       },
       "contentWidths": [
         {
@@ -884,6 +1070,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1440,
+        "wordsRight": 1256,
+        "bandRight": 1440,
+        "expectedWordsRight": 1256
+      },
       "contentWidths": [
         {
           "selector": "main.lab-container",
@@ -917,6 +1109,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1440,
+        "wordsRight": 1256,
+        "bandRight": 1440,
+        "expectedWordsRight": 1256
+      },
       "contentWidths": [
         {
           "selector": "main.lab-container",
@@ -949,6 +1147,12 @@
             "glyphCount": 37
           }
         ]
+      },
+      "hero": {
+        "vw": 1440,
+        "wordsRight": 1256,
+        "bandRight": 1440,
+        "expectedWordsRight": 1256
       },
       "contentWidths": [
         {
@@ -983,6 +1187,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1440,
+        "wordsRight": 1256,
+        "bandRight": 1440,
+        "expectedWordsRight": 1256
+      },
       "contentWidths": [
         {
           "selector": "main.shell",
@@ -1015,6 +1225,12 @@
             "glyphCount": 34
           }
         ]
+      },
+      "hero": {
+        "vw": 1440,
+        "wordsRight": 1256,
+        "bandRight": 1440,
+        "expectedWordsRight": 1256
       },
       "contentWidths": [
         {
@@ -1049,6 +1265,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1920,
+        "wordsRight": 1496,
+        "bandRight": 1920,
+        "expectedWordsRight": 1496
+      },
       "contentWidths": [
         {
           "selector": "main.learning-main",
@@ -1082,6 +1304,12 @@
             "glyphCount": 6
           }
         ]
+      },
+      "hero": {
+        "vw": 1920,
+        "wordsRight": 1496,
+        "bandRight": 1920,
+        "expectedWordsRight": 1496
       },
       "contentWidths": [
         {
@@ -1118,6 +1346,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1920,
+        "wordsRight": 1496,
+        "bandRight": 1920,
+        "expectedWordsRight": 1496
+      },
       "contentWidths": [
         {
           "selector": "main.lab-container",
@@ -1151,6 +1385,12 @@
             "glyphCount": 37
           }
         ]
+      },
+      "hero": {
+        "vw": 1920,
+        "wordsRight": 1496,
+        "bandRight": 1920,
+        "expectedWordsRight": 1496
       },
       "contentWidths": [
         {
@@ -1186,6 +1426,12 @@
           }
         ]
       },
+      "hero": {
+        "vw": 1920,
+        "wordsRight": 1496,
+        "bandRight": 1920,
+        "expectedWordsRight": 1496
+      },
       "contentWidths": [
         {
           "selector": "main.shell",
@@ -1219,6 +1465,12 @@
             "glyphCount": 34
           }
         ]
+      },
+      "hero": {
+        "vw": 1920,
+        "wordsRight": 1496,
+        "bandRight": 1920,
+        "expectedWordsRight": 1496
       },
       "contentWidths": [
         {
@@ -1510,15 +1762,15 @@
         "status": 200
       },
       {
+        "url": "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
+        "status": 200
+      },
+      {
         "url": "https://fontsapi.zeoseven.com/442/main/237a818c1b603a63.woff2",
         "status": 200
       },
       {
         "url": "https://fontsapi.zeoseven.com/442/main/1f605431cd1eab53.woff2",
-        "status": 200
-      },
-      {
-        "url": "https://fontsapi.zeoseven.com/442/main/e620f03310669bde.woff2",
         "status": 200
       },
       {
@@ -2333,6 +2585,6 @@
       ]
     },
     "reason": "Maple Mono actual rendering was not confirmed; inspect network/font evidence. Fallback matrix remains separate.",
-    "elapsedMs": 1818
+    "elapsedMs": 1686
   }
 }

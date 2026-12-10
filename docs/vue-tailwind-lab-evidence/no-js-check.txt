@@ -1,2 +1,2 @@
-learning.html visibleChars 1461 details 1 summary-click-opens null ALL_PRESENT
-guide.html visibleChars 26365 details 23 summary-click-opens true ALL_PRESENT
+learning.html visibleChars 1461 details 1 summary-toggle initial=true click1=false click2=true toggles-both-ways ALL_PRESENT
+guide.html visibleChars 26365 details 23 summary-toggle initial=false click1=true click2=false toggles-both-ways ALL_PRESENT

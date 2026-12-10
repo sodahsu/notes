@@ -142,7 +142,6 @@ defineExpose({ openChapter });
           <strong>完整圖解教材與功能查詢</strong>
           <span>16 章完整說明、15 張操作圖、18 組實作案例；依需求查閱。</span>
         </span>
-        <span aria-hidden="true" class="lab-acc-icon" />
       </summary>
 
       <section class="section" id="compare">

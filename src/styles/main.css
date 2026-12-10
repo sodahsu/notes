@@ -41,9 +41,9 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-hero-descriptions {display:grid;grid-template-columns:repeat(2,minmax(0,28ch));gap:24px}.lab-hero-descriptions p {font:400 12px/1.8 var(--lab-cjk)}
 .lab-hero-number {font:800 64px/.9 var(--font-display);writing-mode:vertical-rl}
 .lab-hero-marker {grid-column:12;writing-mode:vertical-rl;border-left:1px solid #111;font-size:12px;letter-spacing:.12em}
-.lab-hero-band {position:relative;grid-column:3 / 13;display:flex;align-items:end;min-height:120px;background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
+.lab-hero-band {position:relative;grid-column:3 / 13;display:flex;align-items:end;min-height:120px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
 .lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
-.lab-hero-words {position:absolute;right:var(--lab-gutter);bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;pointer-events:none;animation:lab-rise .6s ease-out both}
+.lab-hero-words {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;pointer-events:none;animation:lab-rise .6s ease-out both}
 .lab-eyebrow,.lab-badge {font-size:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 .lab-button {display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:12px 16px;border:1px solid #111;text-decoration:none;cursor:pointer}.lab-button-primary {background:#111;color:white}.lab-button-secondary {background:transparent;color:#111}
 .lab-card {background:transparent;border:0;border-top:1px solid #111;padding:20px 0}.lab-card:hover h2,.lab-card:hover h3 {text-decoration:underline;text-underline-offset:4px}
@@ -65,7 +65,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 @media(max-width:767px) {
  .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
  .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
- .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13}.lab-hero-descriptions {grid-template-columns:1fr 1fr}
+ .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr 1fr}
  .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
  .table-scroll-hint {display:block;position:sticky;left:0;width:max-content;margin:8px 0}
 }

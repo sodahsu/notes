@@ -225,7 +225,7 @@ defineExpose({ setStep });
                     </div>
                   </div>
                   <details class="lab-accordion guide-options">
-                    <summary><span>選擇其他案例或工作方式（Cowork）</span><span aria-hidden="true" class="lab-acc-icon" /></summary>
+                    <summary><span>選擇其他案例或工作方式（Cowork）</span></summary>
                     <div class="guide-options-body">
                       <div class="practice-select">
                         <label for="case-select"><strong>選擇練習（先做初階）</strong></label>
@@ -242,7 +242,7 @@ defineExpose({ setStep });
                         <button type="button" data-mode="cowork" :aria-pressed="String(state.mode === 'cowork')" @click="selectMode('cowork')">Cowork</button>
                       </div>
                       <details class="lab-accordion optional-notes" id="cowork-notes" ref="coworkNotesRef" :hidden="state.mode !== 'cowork'">
-                        <summary><span>進階：Cowork 資料夾與工作流程</span><span aria-hidden="true" class="lab-acc-icon" /></summary>
+                        <summary><span>進階：Cowork 資料夾與工作流程</span></summary>
                         <div class="optional-notes-body">
                           <div class="callout warning">
                             Cowork：解壓 ZIP，僅授權該 <strong>claude-practice-…</strong> 父資料夾。input 為來源副本（不得修改）；output 為成果。先用手動核准、確認計畫，禁止讀取其他位置及正式系統。Chat 則上傳 input 內相同素材。
@@ -280,7 +280,7 @@ defineExpose({ setStep });
                       <li v-for="item in currentCase.checks" :key="item">{{ item }}</li>
                     </ul>
                     <details class="lab-accordion answer-box" id="case-answer" ref="caseAnswerRef">
-                      <summary><span>查看參考答案（可直接查看）</span><span aria-hidden="true" class="lab-acc-icon" /></summary>
+                      <summary><span>查看參考答案（可直接查看）</span></summary>
                       <div class="answer-box-body">
                         <p id="expected-answer">{{ currentCase.answer }}</p>
                         <h4>常見錯誤</h4>
@@ -288,7 +288,7 @@ defineExpose({ setStep });
                       </div>
                     </details>
                     <details class="lab-accordion optional-notes">
-                      <summary><span>這項練習的資安限制</span><span aria-hidden="true" class="lab-acc-icon" /></summary>
+                      <summary><span>這項練習的資安限制</span></summary>
                       <div class="optional-notes-body">
                         <p id="role-risk">{{ currentCase.risk }}</p>
                       </div>
@@ -382,7 +382,7 @@ defineExpose({ setStep });
         </div>
 
         <details class="lab-accordion guide-help" id="guide-help" ref="helpRef">
-          <summary><span>遇到操作問題？查看提示</span><span aria-hidden="true" class="lab-acc-icon" /></summary>
+          <summary><span>遇到操作問題？查看提示</span></summary>
           <div class="guide-help-body">
             <p id="guide-help-text">{{ currentStep.help }}</p>
             <a class="simple-link" :href="'#' + currentStep.ref" id="guide-reference" @click="emit('reveal', currentStep.ref)">打開完整圖解教學 →</a>

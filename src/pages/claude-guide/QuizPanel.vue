@@ -29,7 +29,6 @@ function onReset() {
           <strong>確認自己是否學會</strong>
           <span>13 題觀念測驗，作答後查看解答</span>
         </span>
-        <span aria-hidden="true" class="lab-acc-icon" />
       </summary>
       <section class="section" id="quiz">
         <div class="section-head">

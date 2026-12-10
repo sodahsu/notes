@@ -139,7 +139,6 @@ button:disabled { opacity: 0.45; cursor: default; }
   letter-spacing: 0.08em;
 }
 .claude-page .lab-hero-words {
-  right: calc(max(var(--lab-gutter), (100vw - 1200px) / 2) + 32px);
   bottom: 92px;
   font: 800 clamp(88px, 10vw, 148px)/0.82 var(--font-display);
   letter-spacing: -0.04em;
@@ -285,21 +284,6 @@ button:disabled { opacity: 0.45; cursor: default; }
   text-decoration-color: #a82c0c;
   text-underline-offset: 4px;
 }
-.claude-page .lab-acc-icon,
-.claude-page .lesson > summary .chevron {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  background: #111111;
-  color: #ffffff;
-  font: 600 18px/1 var(--font-mono);
-}
-.claude-page .lab-acc-icon::before { content: '+'; }
-.claude-page .lab-accordion[open] > summary .lab-acc-icon::before { content: '−'; }
-.claude-page .lesson[open] > summary .chevron { font-size: 0; }
-.claude-page .lesson[open] > summary .chevron::after { content: '−'; font-size: 18px; line-height: 1; }
 /* Override main.css .lab-accordion button { width: 100% } for buttons inside details panels */
 .claude-page .lab-accordion button {
   display: inline-flex;

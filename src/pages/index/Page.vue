@@ -89,7 +89,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
         </div>
         <div class="panel-actions"><button id="revealMission" type="button" class="result-button" aria-controls="missionResult" :aria-expanded="expanded" @click="expanded = !expanded">{{ expanded ? '收起示範成果　↑' : '看看整理後的成果　→' }}</button><a id="missionGuide" class="more-guide" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">想真的做一次？看完整 {{ selected.steps }} ↗</a></div>
         <details id="missionPromptDetails" ref="promptDetails" class="lab-accordion prompt-details">
-          <summary>查看可複製的 AI 指令<span aria-hidden="true">+</span></summary>
+          <summary>查看可複製的 AI 指令</summary>
           <div>
             <p>複製下方提示詞（Prompt），貼到你有權使用的 AI 或 Orca Agent。請改用不含機敏資訊的練習資料，不要貼入客戶個資。</p>
             <label for="missionPrompt" class="section-eyebrow">第一句 Prompt</label>

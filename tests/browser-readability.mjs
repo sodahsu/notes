@@ -92,6 +92,26 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
             /CJK|Noto Sans TC|PingFang|JhengHei|Heiti|Hiragino|WenQuanYi/i.test(font.familyName) && font.glyphCount > 0),
           `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
+          // Hero alignment: words sit 64px inside the content container's right edge and the band reaches the viewport edge.
+          // The band enters with a scaleX animation; measure its settled geometry.
+          await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important}' });
+          result.hero = await page.evaluate(() => {
+            const words = document.querySelector('.lab-hero-words,.pilot-words');
+            const band = document.querySelector('.lab-hero-band,.pilot-band');
+            if (!words || !band) throw new Error('Missing hero words or band');
+            const vw = document.documentElement.clientWidth;
+            const gutter = Math.min(64, Math.max(20, vw * 0.05));
+            const containerRight = (vw + Math.min(1200, vw - 2 * gutter)) / 2;
+            const wordsRight = words.getBoundingClientRect().right;
+            return { vw, wordsRight, bandRight: band.getBoundingClientRect().right, expectedWordsRight: containerRight - 64 };
+          });
+          if (width >= 1280) {
+            assert.ok(Math.abs(result.hero.wordsRight - result.hero.expectedWordsRight) <= 2,
+              `${path} at ${width}px: hero words right edge ${result.hero.wordsRight}, expected ${result.hero.expectedWordsRight}`);
+            assert.ok(Math.abs(result.hero.bandRight - result.hero.vw) <= 2, `${path} at ${width}px: hero band right edge ${result.hero.bandRight}, expected ${result.hero.vw}`);
+          } else if (width < 768) {
+            assert.ok(result.hero.wordsRight <= result.hero.vw, `${path} at ${width}px: hero words overflow (${result.hero.wordsRight})`);
+          }
           if (width >= 1440) {
             result.contentWidths = await page.evaluate(selectors => selectors.map(selector => {
               const el = document.querySelector(selector);
