@@ -1,3 +1,4 @@
+import { pagePath, pageUrl, browserOptions } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import { createServer } from 'node:http';
@@ -68,7 +69,7 @@ async function chineseBodyFonts(page, context) {
 }
 
 test('readability: six pages at seven widths with font CDN unavailable', { timeout: 180000 }, async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch(browserOptions({ headless: true }));
   report.browser = browser.version();
   try {
     const context = await browser.newContext();
@@ -83,7 +84,7 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
         const result = { path, requestedWidth: width, status: 'NOT_RUN' };
         report.layout.push(result);
         try {
-          await page.goto(pathToFileURL(resolve(path)).href, { waitUntil: 'domcontentloaded', timeout: 5000 });
+          await page.goto(pageUrl(path), { waitUntil: 'domcontentloaded', timeout: 5000 });
           await page.evaluate(() => document.fonts.ready);
           Object.assign(result, await measurements(page));
           result.chineseText = await chineseBodyFonts(page, context);
@@ -145,9 +146,9 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
   }));
   let context;
   try {
-    context = await chromium.launchPersistentContext(profile, {
+    context = await chromium.launchPersistentContext(profile, browserOptions({
       channel: 'chromium', headless: true, viewport: null, args: ['--window-size=1280,900'],
-    });
+    }));
     await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     const page = context.pages()[0] || await context.newPage();
     const errors = [];
@@ -155,7 +156,7 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
     report.zoom = { status: 'NOT_RUN', method: 'Chromium default_zoom_level preference; 1280px window, viewport:null', pages: [] };
     for (const [path, action] of pages) {
       errors.length = 0;
-      await page.goto(pathToFileURL(resolve(path)).href, { waitUntil: 'domcontentloaded' });
+      await page.goto(pageUrl(path), { waitUntil: 'domcontentloaded' });
       await page.evaluate(() => document.fonts.ready);
       const result = { path, ...await measurements(page), errors: [...errors] };
       report.zoom.pages.push(result);
@@ -208,7 +209,7 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
 });
 
 test('readability: report real HTTP font loading separately from fallback', { timeout: 35000 }, async t => {
-  const html = readFileSync('guide.html');
+  const html = readFileSync(pagePath('guide.html'));
   const server = createServer((_request, response) => {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     response.end(html);
@@ -219,7 +220,7 @@ test('readability: report real HTTP font loading separately from fallback', { ti
   const result = report.font = { status: 'BLOCKED', requests: [], responses: [], failures: [], fontFaces: [], actualFonts: [] };
   const started = Date.now();
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch(browserOptions({ headless: true }));
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     page.on('request', r => { if (/fontsapi\.zeoseven\.com/.test(r.url())) result.requests.push(r.url()); });

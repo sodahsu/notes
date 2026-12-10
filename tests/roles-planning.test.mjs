@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "./helpers.mjs";
 import { test } from "node:test";
 
 const pages = ["guide.html"];

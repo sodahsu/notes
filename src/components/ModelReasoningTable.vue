@@ -1,0 +1,4 @@
+<script setup>
+defineProps({model:String,reasoning:String,collaboration:String,id:{type:String,default:'frame-title'}});
+</script>
+<template><div class="frame-table lab-table" role="region" tabindex="0" :aria-labelledby="id"><h3 :id="id">模型、推理、協作：三件不同的事</h3><table :aria-labelledby="id"><thead><tr><th scope="col">模型</th><th scope="col">推理</th><th scope="col">協作</th></tr></thead><tbody><tr><td>{{ model }}</td><td>{{ reasoning }}</td><td>{{ collaboration }}</td></tr></tbody></table></div></template>

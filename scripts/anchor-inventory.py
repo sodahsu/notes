@@ -33,11 +33,11 @@ def inventory(directory):
 
 def main():
     arg = argparse.ArgumentParser()
-    arg.add_argument('mode', choices=('record', 'compare'))
+    arg.add_argument('mode', choices=('record', 'compare', 'compare-dist'))
     arg.add_argument('--directory', type=Path, default=Path('.'))
     arg.add_argument('--baseline', type=Path, default=Path('docs/vue-tailwind-lab-evidence/anchor-baseline.json'))
     args = arg.parse_args()
-    current = inventory(args.directory)
+    current = inventory(Path('dist') if args.mode == 'compare-dist' else args.directory)
     if args.mode == 'record':
         args.baseline.write_text(json.dumps(current, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print(f'Recorded {len(current)} pages to {args.baseline}')

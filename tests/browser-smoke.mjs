@@ -1,3 +1,4 @@
+import { pagePath, pageUrl as getPageUrl, browserOptions } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -19,8 +20,8 @@ const navigation = contractIds('navigation-contract', /^(?!id$)[a-z][a-z0-9-]*$/
 const sections = contractIds('page-section-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const roles = contractIds('role-contract', /^role-[a-z0-9-]+$/);
 const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
-const pageUrl = pathToFileURL(resolve('guide.html')).href;
-const homeUrl = pathToFileURL(resolve('index.html')).href;
+const pageUrl = getPageUrl('guide.html');
+const homeUrl = getPageUrl('index.html');
 const viewports = [
   { name: 'desktop', viewport: { width: 1280, height: 800 } },
   { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true },
@@ -28,7 +29,7 @@ const viewports = [
 
 for (const device of viewports) {
   test('real Chromium ' + device.name + ': user journey, role prompts and watchdog', async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = await chromium.launch(browserOptions({ headless: true }));
     try {
       const context = await browser.newContext({
         viewport: device.viewport,
@@ -206,7 +207,7 @@ for (const device of viewports) {
 
 for (const device of viewports) {
   test('real Chromium ' + device.name + ': short landing invites exploration and preserves deep links', async () => {
-    const browser = await chromium.launch({headless: true});
+    const browser = await chromium.launch(browserOptions({headless: true}));
     try {
       const context = await browser.newContext({
         viewport: device.viewport,
@@ -319,13 +320,13 @@ async function assertReadableTypography(page, path) {
 // Learning Hub: keep the original Orca browser tests and exercise supplemental entry points.
 for (const device of viewports) {
   test('learning hub and standalone guides '+device.name, async () => {
-    const browser=await chromium.launch({headless:true});
+    const browser=await chromium.launch(browserOptions({headless:true}));
     try {
       const context=await browser.newContext({viewport:device.viewport,isMobile:Boolean(device.isMobile),hasTouch:Boolean(device.isMobile)});
       await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());
       const page=await context.newPage();
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
-      const local=pathToFileURL(resolve('learning.html')).href;
+      const local=getPageUrl('learning.html');
       await page.goto(local,{waitUntil:'domcontentloaded'});
       const paths=['claude-guide.html','index.html','codex-models.html','luna-ultracode-guide.html'];
       assert.equal(await page.locator('.card-link').count(),paths.length);
@@ -370,7 +371,7 @@ for (const device of viewports) {
         assert.ok(await page.locator('a[href="learning.html"]').count());
       }
       for(const path of ['guide.html','orca-openspec-designer-guide-with-ui.html']){
-        await page.goto(pathToFileURL(resolve(path)).href,{waitUntil:'domcontentloaded'});
+        await page.goto(getPageUrl(path),{waitUntil:'domcontentloaded'});
         await assertReadableTypography(page,path);
       }
       assert.deepEqual(errors,[]);await context.close();

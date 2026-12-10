@@ -18,7 +18,7 @@ try {
     const Page = (await server.ssrLoadModule(modulePath)).default;
     const markup = await renderToString(createSSRApp(Page));
     const head = await readFile(headPath, 'utf8');
-    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}${css}</head><body><div id="app">${markup}</div><script type="module" src="./${client.file}"></script></body></html>`;
+    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}</head><body><div id="app">${markup}</div>${css}<script type="module" src="./${client.file}"></script></body></html>`;
     await writeFile(`dist/${name}`, html);
   }
 } finally { await server.close(); }
