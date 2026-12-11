@@ -223,6 +223,6 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         await page.screenshot({path:resolve(out,label+'-learning-after.png')});
         assert.equal(documents.length,1,'paint-continuity test must use client routing');
         assert.deepEqual(errors,[]);
-      },{interceptLocal:false}),{serverDelay:150})));
+      },{interceptLocal:false}),{serverDelay:150}));
   }
 }

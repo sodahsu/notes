@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{href?: string}>()
+const props = defineProps<{href?: string; wordmark?: boolean}>()
 const pilotPaths = new Set(['/learning.html','/luna-ultracode-guide.html'])
 const to = computed(() => {
   const href = props.href || ''
@@ -12,6 +12,7 @@ const to = computed(() => {
 })
 </script>
 <template>
-  <NuxtLink v-if="to" :to="to" v-bind="$attrs"><slot /></NuxtLink>
+  <NuxtLink v-if="to && wordmark" :to="to" custom v-slot="{ href: resolvedHref, navigate }"><a :href="resolvedHref" v-bind="$attrs" @click="navigate"><slot /></a></NuxtLink>
+  <NuxtLink v-else-if="to" :to="to" v-bind="$attrs"><slot /></NuxtLink>
   <a v-else :href="href" v-bind="$attrs"><slot /></a>
 </template>

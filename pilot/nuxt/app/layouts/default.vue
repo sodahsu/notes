@@ -24,7 +24,7 @@ useHead(() => ({
 </script>
 <template>
   <nav class="lab-nav" aria-label="全站導覽" :data-pilot-ready="ready ? 'true' : undefined">
-    <PilotLink class="lab-wordmark" href="learning.html">learn.</PilotLink>
+    <PilotLink wordmark class="lab-wordmark" href="learning.html">learn.</PilotLink>
     <div><PilotLink v-for="[id,label,href] in links" :key="id" :href="href" :aria-current="id===topic?'page':undefined">{{ label }}</PilotLink></div>
   </nav>
   <slot />

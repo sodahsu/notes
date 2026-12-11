@@ -41,6 +41,7 @@ async function snapshot(page,base,name){
       return u.origin===location.origin?u.pathname+u.search+u.hash:u.href;
     };
     const main=document.querySelector('main');
+    const frameworkId=e=> (e.parentElement===document.body && e.tagName==='DIV' && ['app','__nuxt','teleports'].includes(e.id)) || (e.tagName==='SCRIPT' && e.id==='__NUXT_DATA__');
     return {
       lang:document.documentElement.lang,
       title:document.title,
@@ -49,7 +50,8 @@ async function snapshot(page,base,name){
       og:list('meta[property^="og:"]',e=>[e.getAttribute('property'),e.getAttribute('content')]).sort(),
       mainText:norm(main?.textContent),
       headings:list('h1,h2,h3,h4,h5,h6',e=>[e.tagName,text(e)]),
-      ids:value('[id]','id').sort(),
+      ids:list('[id]',e=>frameworkId(e)?null:e.id).filter(Boolean).sort(),
+      frameworkIds:list('[id]',e=>frameworkId(e)?e.id:null).filter(Boolean).sort(),
       nav:list('nav[aria-label="全站導覽"] a[href]',e=>[text(e),url(e.getAttribute('href')),e.getAttribute('aria-current')]),
       links:list('a[href]',e=>[text(e),url(e.getAttribute('href')),e.hasAttribute('download')]).sort(),
       images:list('img',e=>[url(e.getAttribute('src')),e.getAttribute('alt')]).sort(),
@@ -62,7 +64,7 @@ async function snapshot(page,base,name){
   return raw;
 }
 function differences(before,after){
-  return Object.keys(before).filter(key=>JSON.stringify(before[key])!==JSON.stringify(after[key]));
+  return Object.keys(before).filter(key=>key!=='frameworkIds' && JSON.stringify(before[key])!==JSON.stringify(after[key]));
 }
 const a=await serve(baseline),b=await serve(candidate);
 let browser,context;
@@ -80,6 +82,7 @@ try{
     assert.deepEqual(differences(before,structuredClone(before)),[]);
     const changed=structuredClone(before);changed.mainText.sha256='changed';
     assert.deepEqual(differences(before,changed),['mainText']);
+    const missingId=structuredClone(before);missingId.ids.push('missing-author-anchor');assert.deepEqual(differences(before,missingId),['ids']);
     if(before.links.length){const removed=structuredClone(before);removed.links.pop();assert.deepEqual(differences(before,removed),['links'])}
     results.push({name,differences:differences(before,after),before,after});
   }

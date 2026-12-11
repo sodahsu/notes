@@ -11,3 +11,5 @@
 
 ### 已知相容性
 Nuxt 4.5+ prerendered route restoration（#35355、#36429）可能在 hydration 期間先清除 query/hash。試點兩頁內容不依賴 query/hash，故以限縮於相同 pathname 的 client plugin 在 router 初始化前暫時省略 payload.path（在 app:beforeMount 還原）；未更改靜態 HTML 或 canonical。不自行拼接 query/hash；以 Nuxt 4.6.3 router source 為依據。依 Chromium/WebKit regression 驗證，確認上游修復後移除。
+
+測試版本：Playwright 1.57.0（pilot 專用，root 不變）；#43949 上游修正歷史導覽後 WebKit crash，Notes 仍須以原失敗案例重跑。所有框架容器 ID 以明確類型與位置辨識，保留教材錨點比對。
