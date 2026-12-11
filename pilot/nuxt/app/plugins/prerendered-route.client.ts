@@ -1,8 +1,8 @@
-// Nuxt 4.5+ defers route restoration when the prerendered payload path differs
-// from the actual URL (nuxt/nuxt#35355, #36429). These static lessons render
-// independently of query/hash, so hydrate against the actual same-page URL.
-// Run after payload revival (-30) and before the router (-20).
-// Remove after an upstream fix is verified by the navigation regression tests.
+// Nuxt 4.6.3 router source: createCurrentLocation() appends window.location.hash
+// unconditionally, while hasDeferredRoute depends on payload.path being present.
+// For these query-independent prerendered pages, use the actual URL during initial
+// routing, without feeding an already decorated path into createCurrentLocation.
+// Keep this workaround version-scoped; remove once upstream regression passes.
 export default defineNuxtPlugin({
   name: 'notes-prerendered-route',
   order: -25,
@@ -15,6 +15,14 @@ export default defineNuxtPlugin({
     const displayedPath = pathname.slice(base.length)
     if (!['/learning.html', '/luna-ultracode-guide.html'].includes(displayedPath)) return
     if (payload.path !== displayedPath || !(search || hash)) return
-    payload.path = displayedPath + search + hash
+
+    // Bypass only initial deferred route restoration. Router reads the real URL.
+    const renderedPath = payload.path
+    delete payload.path
+    // Router's setup and app:created hook have finished before app:beforeMount.
+    // Restore the original payload metadata, not the decorated browser URL.
+    nuxtApp.hook('app:beforeMount', () => {
+      if (payload.path === undefined) payload.path = renderedPath
+    })
   }
 })

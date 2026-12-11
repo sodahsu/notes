@@ -10,4 +10,4 @@
 - 測試包括 SSG、canonical、路由切換 document request、layout DOM identity、query/hash、返回、慢速資源、JS disabled、Chromium/WebKit。截圖是穩態證據，不是完整錄影；iOS Safari 真人試用與逐像素 parity 尚需完成。
 
 ### 已知相容性
-Nuxt 4.5+ prerendered route restoration（#35355、#36429）可能在 hydration 期間先清除 query/hash。試點兩頁內容不依賴 query/hash，故以限縮於相同 pathname 的 client plugin 在 router 初始化前調整 payload.path；未更改靜態 HTML 或 canonical。依 Chromium/WebKit regression 驗證，確認上游修復後移除。
+Nuxt 4.5+ prerendered route restoration（#35355、#36429）可能在 hydration 期間先清除 query/hash。試點兩頁內容不依賴 query/hash，故以限縮於相同 pathname 的 client plugin 在 router 初始化前暫時省略 payload.path（在 app:beforeMount 還原）；未更改靜態 HTML 或 canonical。不自行拼接 query/hash；以 Nuxt 4.6.3 router source 為依據。依 Chromium/WebKit regression 驗證，確認上游修復後移除。

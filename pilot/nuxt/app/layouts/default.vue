@@ -7,7 +7,7 @@ const luna = computed(() => route.path === '/luna-ultracode-guide.html')
 const topic = computed(() => luna.value ? 'luna' : 'hub')
 const links = [['hub','學習中心','learning.html'],['claude','Claude','claude-guide.html'],['orca','Orca','index.html'],['codex','Codex','codex-models.html'],['luna','Luna','luna-ultracode-guide.html']]
 const ready = ref(false)
-onMounted(() => { ready.value = true })
+onNuxtReady(() => { ready.value = true })
 const meta = computed(() => metadata[route.path as keyof typeof metadata])
 useHead(() => ({
   htmlAttrs: { 'data-page': luna.value ? 'luna-ultracode-guide.html' : 'learning.html' },

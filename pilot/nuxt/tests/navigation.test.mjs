@@ -18,9 +18,7 @@ test('SSG output retains metadata, content and exact legacy URLs',async()=>{
   }
   assert.deepEqual(await readFile(resolve(root,'notes/index.html')),await readFile(resolve(root,'notes/orca-openspec-designer-guide-with-ui.html')));
 });
-for (const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]) {
-for (const viewport of [{width:1280,height:800},{width:390,height:844}]) {
-test(engine+' '+viewport.width+': persistent shell, repeated navigation, history and direct entry',async()=>{
+async function withBrowser(launcher, viewport, run) {
   await mkdir(out,{recursive:true});
   const server=createServer(async(req,res)=>{
     try{
@@ -34,102 +32,112 @@ test(engine+' '+viewport.width+': persistent shell, repeated navigation, history
     }catch{if(!res.headersSent)res.writeHead(404);res.end()}
   });
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
-  const base='http://127.0.0.1:'+server.address().port+'/notes/';
   try{
     const browser=await launcher.launch({headless:true});
-    try{
-          const context=await browser.newContext({viewport});
-          try{
-            await context.route('**/*',async route=>{
-              if(!route.request().url().startsWith(base)) return route.abort();
-              if(route.request().url().includes('/_nuxt-pilot/'))await new Promise(r=>setTimeout(r,100));
-              await route.continue();
-            });
-            const page=await context.newPage(), errors=[], documents=[];
-            const label=engine+'-'+viewport.width;
-            let stage='initial load';
-            page.on('crash',()=>console.error(label+' crash at '+stage));
-            await context.tracing.start({screenshots:true,snapshots:true});
-            try {
-            page.on('pageerror',e=>errors.push(e.message));
-            page.on('console',m=>{if(/hydration.*mismatch/i.test(m.text()))errors.push(m.text())});
-            page.on('request',r=>{if(r.resourceType()==='document')documents.push(r.url())});
-            await page.goto(base+names[0]);
-            await page.locator('[data-pilot-ready=true]').waitFor();
-            await page.locator('.lab-nav').evaluate(el=>el.dataset.identity='nav');
-            await page.locator('.lab-footer').evaluate(el=>el.dataset.identity='footer');
-            await page.screenshot({path:resolve(out,engine+'-'+viewport.width+'-learning.png')});
-            stage='Luna route';
-            await page.locator('.lab-nav a').filter({hasText:/^Luna$/}).click();
-            await page.waitForURL(base+names[1]);
-            await page.locator('.luna-main').waitFor();
-            await page.waitForFunction(()=>document.documentElement.dataset.page==='luna-ultracode-guide.html');
-            assert.equal(await page.locator('.lab-nav').getAttribute('data-identity'),'nav');
-            assert.equal(await page.locator('.lab-footer').getAttribute('data-identity'),'footer');
-            assert.equal(await page.locator('.lab-hero-band').evaluate(el=>getComputedStyle(el).animationName),'none');
-            assert.equal(await page.locator('.lab-hero-band').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 74, 28)');
-            await page.screenshot({path:resolve(out,engine+'-'+viewport.width+'-luna.png')});
-            stage='return to learning';
-            await page.locator('.lab-nav a').filter({hasText:/^學習中心$/}).click();
-            await page.waitForURL(base+names[0]);
-            await page.locator('.learning-main').waitFor();
-            await page.locator('.task-card[href$="#tasks-title"]').click();
-            await page.waitForURL(base+names[1]+'#tasks-title');
-            await page.locator('#tasks-title').waitFor();
-            stage='history back';
-            await page.goBack();
-            await page.waitForURL(base+names[0]);
-            await page.locator('.learning-main').waitFor();
-            await page.waitForFunction(()=>document.documentElement.dataset.page==='learning.html');
-            assert.equal(await page.locator('.lab-nav').getAttribute('data-identity'),'nav');
-            assert.equal(await page.locator('.lab-footer').getAttribute('data-identity'),'footer');
-            assert.equal(documents.length,1,'client routing must not request another document');
-            assert.deepEqual(errors,[]);
-            stage='same-tab document navigation with query and hash';
-            await page.goto(base+names[1]+'?sample=1#tasks-title');
-            await page.locator('[data-pilot-ready=true]').waitFor();
-            await page.locator('#tasks-title').waitFor();
-            assert.equal(new URL(page.url()).search,'?sample=1');
-            assert.equal(new URL(page.url()).hash,'#tasks-title');
-            assert.deepEqual(errors,[]);
-            console.log(label+' navigation PASS');
-            } finally { await context.tracing.stop({path:resolve(out,label+'-navigation.zip')}).catch(error=>console.error(label+' trace: '+error.message)); }
-          }finally{await context.close()}
-          const direct=await browser.newContext({viewport});
-          try {
-            const page=await direct.newPage();
-            await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
-            await page.addInitScript(() => {
-              const original = history.replaceState.bind(history);
-              window.__notesHistoryWrites = [];
-              history.replaceState = function(state, unused, url) {
-                if (url != null) window.__notesHistoryWrites.push(new URL(String(url), location.href).href);
-                return original(state, unused, url);
-              };
-            });
-            await page.goto(base+names[1]+'?sample=1#tasks-title');
-            await page.locator('[data-pilot-ready=true]').waitFor();
-            await page.locator('#tasks-title').waitFor();
-            assert.equal(new URL(page.url()).search,'?sample=1');
-            assert.equal(new URL(page.url()).hash,'#tasks-title');
-            assert.ok((await page.evaluate(()=>window.__notesHistoryWrites)).every(url=>new URL(url).search==='?sample=1' && new URL(url).hash==='#tasks-title'),'initial hydration must not strip query/hash');
-            await page.reload();
-            await page.locator('[data-pilot-ready=true]').waitFor();
-            assert.equal(new URL(page.url()).search,'?sample=1');
-            assert.equal(new URL(page.url()).hash,'#tasks-title');
-          } finally { await direct.close(); }
-          const offline=await browser.newContext({viewport,javaScriptEnabled:false});
-          try{
-            const page=await offline.newPage();
-            await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
-            for(const name of names){
-              await page.goto(base+name);
-              await page.locator('h1').waitFor();
-              assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/'+name);
-            }
-          }finally{await offline.close()}
-    }finally{await browser.close()}
+    try{await run(browser,'http://127.0.0.1:'+server.address().port+'/notes/',viewport)}
+    finally{await browser.close()}
   }finally{await new Promise(r=>server.close(r))}
-});
 }
+async function withPage(browser,base,viewport,label,run,{javaScriptEnabled=true,delay=0}={}){
+  const context=await browser.newContext({viewport,javaScriptEnabled});
+  try{
+    await context.route('**/*',async route=>{
+      if(!route.request().url().startsWith(base))return route.abort();
+      if(delay&&route.request().url().includes('/_nuxt-pilot/'))await new Promise(r=>setTimeout(r,delay));
+      await route.continue();
+    });
+    const page=await context.newPage(),errors=[],documents=[];
+    page.on('crash',()=>console.error(label+' renderer crashed: '+page.url()));
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('console',m=>{if(/hydration.*mismatch/i.test(m.text()))errors.push(m.text())});
+    page.on('request',r=>{if(r.resourceType()==='document')documents.push(r.url())});
+    await context.tracing.start({screenshots:true,snapshots:true});
+    try{await run(page,errors,documents)}
+    finally{await context.tracing.stop({path:resolve(out,label+'.zip')}).catch(e=>console.error(label+' trace: '+e.message))}
+  }finally{await context.close()}
+}
+async function ready(page){
+  await page.locator('[data-pilot-ready=true]').waitFor();
+}
+async function checkUrl(page,expected){
+  await ready(page);
+  assert.equal(page.url(),expected,'full URL must survive hydration exactly');
+  const hash=new URL(expected).hash;
+  if(hash)await page.locator('[id='+JSON.stringify(decodeURIComponent(hash.slice(1)))+']').waitFor();
+}
+async function assertShell(page){
+  assert.equal(await page.locator('.lab-nav').getAttribute('data-identity'),'nav');
+  assert.equal(await page.locator('.lab-footer').getAttribute('data-identity'),'footer');
+}
+async function exerciseInternal(page,base,errors,documents,label){
+  await page.goto(base+names[0]);
+  await ready(page);
+  await page.locator('.lab-nav').evaluate(el=>el.dataset.identity='nav');
+  await page.locator('.lab-footer').evaluate(el=>el.dataset.identity='footer');
+  await page.screenshot({path:resolve(out,label+'-learning.png')});
+  await page.locator('.lab-nav a').filter({hasText:/^Luna$/}).click();
+  await page.waitForURL(base+names[1]);
+  await page.locator('.luna-main').waitFor();
+  await page.waitForFunction(()=>document.documentElement.dataset.page==='luna-ultracode-guide.html');
+  await assertShell(page);
+  assert.equal(await page.locator('.lab-hero-band').evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert.equal(await page.locator('.lab-hero-band').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 74, 28)');
+  await page.screenshot({path:resolve(out,label+'-luna.png')});
+  await page.locator('.lab-nav a').filter({hasText:/^學習中心$/}).click();
+  await page.waitForURL(base+names[0]);
+  await page.locator('.learning-main').waitFor();
+  await page.locator('.task-card[href$="#tasks-title"]').click();
+  await page.waitForURL(base+names[1]+'#tasks-title');
+  await page.locator('#tasks-title').waitFor();
+  await page.goBack();
+  await page.waitForURL(base+names[0]);
+  await page.locator('.learning-main').waitFor();
+  await page.waitForFunction(()=>document.documentElement.dataset.page==='learning.html');
+  await assertShell(page);
+  assert.equal(documents.length,1,'client routing must not request another document');
+  assert.deepEqual(errors,[]);
+}
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const label=engine+'-'+viewport.width;
+    test(label+' internal routing / persistent shell',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label+'-internal',(page,errors,documents)=>exerciseInternal(page,base,errors,documents,label),{delay:100})));
+    test(label+' same-tab query/hash after history navigation',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label+'-same-tab',async(page,errors,documents)=>{
+        await exerciseInternal(page,base,errors,documents,label+'-same-tab');
+        const expected=base+names[1]+'?sample=1#tasks-title';
+        await page.goto(expected);
+        await checkUrl(page,expected);
+        assert.deepEqual(errors,[]);
+      },{delay:100})));
+    for(const [variant,suffix] of [['query','?sample=1'],['hash','#tasks-title'],['combined','?sample=1#tasks-title']]){
+      test(label+' fresh '+variant+' and reload',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+        withPage(browser,base,v,label+'-fresh-'+variant,async(page,errors)=>{
+          await page.addInitScript(()=>{
+            const original=history.replaceState.bind(history);
+            window.__notesHistoryWrites=[];
+            history.replaceState=function(state,unused,url){
+              if(url!=null)window.__notesHistoryWrites.push(new URL(String(url),location.href).href);
+              return original(state,unused,url);
+            };
+          });
+          const expected=base+names[1]+suffix;
+          await page.goto(expected);
+          await checkUrl(page,expected);
+          assert.ok((await page.evaluate(()=>window.__notesHistoryWrites)).every(url=>url===expected),'initial hydration must not rewrite URL');
+          await page.reload();
+          await checkUrl(page,expected);
+          assert.ok((await page.evaluate(()=>window.__notesHistoryWrites)).every(url=>url===expected),'reload hydration must not rewrite URL');
+          assert.deepEqual(errors,[]);
+        })));
+    }
+    test(label+' static content without JS',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label+'-no-js',async(page)=>{
+        for(const name of names){
+          await page.goto(base+name);
+          await page.locator('h1').waitFor();
+          assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/'+name);
+        }
+      },{javaScriptEnabled:false})));
+  }
 }
