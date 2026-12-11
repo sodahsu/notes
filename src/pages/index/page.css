@@ -36,7 +36,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
 .index-page .lab-section>.lab-section-title{grid-column:4/13;grid-row:1;margin:0;font:700 28px/1.2 var(--lab-cjk);letter-spacing:-.01em}
 .index-page .section-desc,.index-page .index-next-step>p{grid-column:4/11;color:#4a4a48;max-width:68ch}
 .index-page .missions{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0 24px}
-.index-page .mission-tab{min-width:0;min-height:152px;padding:16px 0;text-align:left;border:0;border-top:1px solid #111;background:transparent;color:#111;cursor:pointer;transition:background-color .16s}
+.index-page .mission-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;min-height:152px;padding:16px 0;text-align:left;border:0;border-top:1px solid #111;background:transparent;color:#111;cursor:pointer;transition:background-color .16s}
 .index-page .mission-tab:hover{background:#f4f4f2}
 .index-page .mission-tab[aria-selected=true]{border-top:2px solid #111;padding-top:15px}
 .index-page .mission-n{display:block;color:#4a4a48;font-size:12px;letter-spacing:.08em;margin-bottom:8px}
@@ -121,3 +121,11 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  .index-page .lab-footer>div{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:420px){.index-page .lab-page-header nav{gap:4px}.index-page .lab-page-header nav a{font-size:11px;padding-inline:4px}.index-page .panel-actions{align-items:flex-start;flex-direction:column}.index-page .lab-hero-words{font-size:52px}}
+
+/* Keep all three text rows aligned, including wrapped titles, on wide screens. */
+@supports (grid-template-rows:subgrid){
+ @media(min-width:768px){
+  .index-page .missions{row-gap:0}
+  .index-page .mission-tab{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start}
+ }
+}

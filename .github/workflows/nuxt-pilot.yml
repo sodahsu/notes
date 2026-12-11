@@ -24,6 +24,9 @@ jobs:
           cd "$RUNNER_TEMP/notes-reference"
           npm ci --no-audit --no-fund
           npm run build
+          mv dist dist-original
+          node "$GITHUB_WORKSPACE/tests/ssg-reference-68.mjs" "$RUNNER_TEMP/notes-reference"
+          npm run build
       - name: Install pinned pnpm
         run: npm install --global pnpm@10.34.9
       - name: Install frozen dependencies
@@ -64,7 +67,7 @@ jobs:
         env:
           SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
           SSG_VISUAL_OUTPUT: pilot/nuxt/artifacts/visual
-        run: node tests/ssg-visual.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes
+        run: node tests/ssg-visual.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes "$RUNNER_TEMP/notes-reference/dist-original"
       - name: Save static release candidate (not deployed)
         if: success()
         uses: actions/upload-artifact@v4
