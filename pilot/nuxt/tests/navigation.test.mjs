@@ -42,7 +42,7 @@ async function withBrowser(launcher, viewport, run, {serverDelay=0}={}) {
 async function withPage(browser,base,viewport,label,run,{javaScriptEnabled=true,delay=0,interceptLocal=true}={}){
   const context=await browser.newContext({viewport,javaScriptEnabled});
   try{
-    await context.route(interceptLocal?'**/*':new RegExp('^(?!'+base.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\    await context.route('**/*',async route=>{')+')'),async route=>{
+    await context.route(interceptLocal ? '**/*' : (url => !url.href.startsWith(base)), async route=>{
       if(!route.request().url().startsWith(base))return route.abort();
       if(delay&&route.request().url().includes('/_nuxt-pilot/'))await new Promise(r=>setTimeout(r,delay));
       await route.continue();
