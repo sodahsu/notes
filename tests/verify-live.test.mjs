@@ -35,9 +35,9 @@ async function setup({ missingAsset = false, mirrorDiff = false, initial404 = 0,
   return { dir, server, url };
 }
 
-function run(url, dir, timeout = 1, backoff = 5) {
+function run(url, dir, timeout = 3, backoff = 5, format='vite') {
   return new Promise(resolve => {
-    const child = spawn(process.execPath, [script, '--base-url', url, '--dist', dir, '--timeout-seconds', String(timeout), '--initial-backoff-ms', String(backoff)]);
+    const child = spawn(process.execPath, [script, '--base-url', url, '--dist', dir, '--timeout-seconds', String(timeout), '--initial-backoff-ms', String(backoff), '--format',format]);
     let output = '';
     child.stdout.on('data', chunk => output += chunk);
     child.stderr.on('data', chunk => output += chunk);
@@ -47,7 +47,7 @@ function run(url, dir, timeout = 1, backoff = 5) {
 
 async function scenario(options, modify = async () => {}, expectedCode) {
   const fixture = await setup(options);
-  try { await modify(fixture.dir); return await run(fixture.url, fixture.dir, 1, 5); }
+  try { await modify(fixture.dir); return await run(fixture.url, fixture.dir, 3, 5); }
   finally { fixture.server.close(); await rm(fixture.dir, { recursive: true, force: true }); }
 }
 
@@ -74,4 +74,35 @@ test('verify-live rejects a differing index mirror', async () => {
 test('verify-live retries initial 404 responses until the site is ready', async () => {
   const result = await scenario({ initial404: 2 });
   assert.equal(result.code, 0, result.output);
+});
+
+async function nuxtFixture({missingChunk=false,empty=false,wrongRoot=false}={}){
+  const dir=await mkdtemp(join(tmpdir(),'verify-nuxt-'));
+  const html='<html><head><link rel="canonical" href="https://example.test/notes/"><script src="/notes/_nuxt-pilot/entry.js"></script></head><body class="lab-page">'+(empty?'':'<main><h1>教材</h1></main>')+'</body></html>';
+  await mkdir(join(dir,'_nuxt-pilot'));await writeFile(join(dir,'_nuxt-pilot','entry.js'),'entry');
+  await writeFile(join(dir,'_nuxt-pilot','lazy.js'),'lazy');
+  for(const name of names)await writeFile(join(dir,name),html);
+  const server=createServer((req,res)=>{
+    const pathname=new URL(req.url,'http://localhost').pathname;
+    if(pathname==='/notes/_nuxt-pilot/lazy.js'&&missingChunk){res.writeHead(404);res.end();return}
+    if(pathname.startsWith('/notes/_nuxt-pilot/')){res.writeHead(200);res.end('asset');return}
+    if(pathname==='/notes/'||names.includes(pathname.split('/').at(-1))){
+      res.writeHead(200);res.end(html+(wrongRoot&&pathname==='/notes/'?'different':''));
+    }else{res.writeHead(404);res.end()}
+  });
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  try{return await run('http://127.0.0.1:'+server.address().port+'/notes/',dir,3,5,'nuxt')}
+  finally{await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true})}
+}
+test('Nuxt release verifier accepts SSR pages, aliases and dynamic assets',async()=>{
+  const x=await nuxtFixture();assert.equal(x.code,0,x.output);
+});
+test('Nuxt release verifier rejects missing dynamic chunk even if not linked in HTML',async()=>{
+  const x=await nuxtFixture({missingChunk:true});assert.equal(x.code,1);assert.match(x.output,/lazy\.js: HTTP 404/);
+});
+test('Nuxt release verifier rejects empty client-only shell',async()=>{
+  const x=await nuxtFixture({empty:true});assert.equal(x.code,1);assert.match(x.output,/缺少 SSR 正文/);
+});
+test('Nuxt release verifier rejects a root response different from index.html',async()=>{
+  const x=await nuxtFixture({wrongRoot:true});assert.equal(x.code,1);assert.match(x.output,/dist\/index\.html 逐位元組不符/);
 });

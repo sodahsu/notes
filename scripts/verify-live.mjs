@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -9,11 +9,16 @@ function arg(name, fallback) {
 }
 const baseUrl = new URL(arg('--base-url', 'https://sodahsu.github.io/notes/'));
 const distArg = arg('--dist');
+const format = arg('--format', 'vite');
+if (!['vite','nuxt'].includes(format)) throw Error('Unknown --format: '+format);
+if (format==='nuxt' && !distArg) throw Error('Nuxt verification requires --dist');
+const assetDirs = ['assets/', 'claude-guide-assets/', ...(format==='nuxt'?['_nuxt-pilot/']:[])];
 const timeoutSeconds = Number(arg('--timeout-seconds', '600'));
 const initialBackoff = Number(arg('--initial-backoff-ms', '5000'));
 const deadline = Date.now() + timeoutSeconds * 1000;
 let waitMs = initialBackoff;
 let lastFailures = [];
+let lastCompleteFailures = [];
 
 function pageUrl(name) { return new URL(name, baseUrl); }
 function assetReferences(html, page) {
@@ -29,7 +34,7 @@ function assetReferences(html, page) {
   }
   return [...new Set(urls.map(value => {
     try { return new URL(value, page); } catch { return null; }
-  }).filter(url => url && (url.pathname.startsWith(`${baseUrl.pathname}assets/`) || url.pathname.startsWith(`${baseUrl.pathname}claude-guide-assets/`))).map(url => url.href))];
+  }).filter(url => url && url.origin===baseUrl.origin && assetDirs.some(dir=>url.pathname.startsWith(baseUrl.pathname+dir))).map(url => url.href))];
 }
 
 async function request(url, method = 'GET') {
@@ -40,18 +45,34 @@ async function checkRound() {
   const failures = [];
   const htmlByPage = new Map();
   const resources = new Set();
-  for (const name of pages) {
+  if(format==='nuxt'){
+    // Check dynamic chunks too; they may not be directly referenced in HTML.
+    const files=await readdir(join(resolve(distArg),'_nuxt-pilot'),{recursive:true,withFileTypes:true});
+    for(const f of files.filter(f=>f.isFile())){
+      const relative=join(f.parentPath,f.name).slice(resolve(distArg).length+1).split('/').map(encodeURIComponent).join('/');
+      resources.add(new URL(relative,baseUrl).href);
+    }
+  }
+  for (const name of (format==='nuxt'?['',...pages]:pages)) {
     if (Date.now() >= deadline) { failures.push(`${pageUrl(name).href}: 驗證時間到`); break; }
     const url = pageUrl(name);
+    const filename=name||'index.html';
     try {
       const response = await request(url);
       const bytes = Buffer.from(await response.arrayBuffer());
       const html = bytes.toString('utf8');
       if (response.status !== 200) failures.push(`${url.href}: HTTP ${response.status}`);
-      if (!/<script\b[^>]*\bsrc=["']\.\/assets\/[^"']+\.js["']/i.test(html) || !/\bclass=["'][^"']*\blab-[\w-]+/i.test(html)) failures.push(`${url.href}: 缺少新版標記（./assets/*.js 與 lab-* class）`);
+      const lab=/\bclass=["'][^"']*\blab-[\w-]+/i.test(html);
+      const script=format==='nuxt'
+        ? [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].some(([,src])=>{
+          const asset=new URL(src,url);return asset.origin===baseUrl.origin&&asset.pathname.startsWith(baseUrl.pathname+'_nuxt-pilot/')&&asset.pathname.endsWith('.js');
+        })
+        : /<script\b[^>]*\bsrc=["']\.\/assets\/[^"']+\.js["']/i.test(html);
+      if(!script||!lab)failures.push(`${url.href}: 缺少新版標記（${format}）`);
+      if(format==='nuxt'&&(!/<h1\b/i.test(html)||!/<main\b/i.test(html)||!/<link\b[^>]*rel=["']canonical["']/i.test(html)))failures.push(`${url.href}: 缺少 SSR 正文或 canonical`);
       if (distArg) {
-        const expected = await readFile(join(resolve(distArg), name));
-        if (!bytes.equals(expected)) failures.push(`${url.href}: 與 dist/${name} 逐位元組不符`);
+        const expected = await readFile(join(resolve(distArg), filename));
+        if (!bytes.equals(expected)) failures.push(`${url.href}: 與 dist/${filename} 逐位元組不符`);
         for (const asset of assetReferences(expected.toString('utf8'), url)) resources.add(asset);
       }
       htmlByPage.set(name, { html, bytes });
@@ -75,6 +96,7 @@ async function checkRound() {
 while (Date.now() < deadline) {
   const result = await checkRound();
   lastFailures = result.failures;
+  if(!lastFailures.some(f=>f.includes('驗證時間到')))lastCompleteFailures=lastFailures;
   if (lastFailures.length === 0) {
     console.log(`verify-live PASS: ${pages.length} 頁、${result.resourceCount} 個資源、${Math.round((timeoutSeconds * 1000 - (deadline - Date.now())) / 1000)} 秒`);
     process.exit(0);
@@ -85,5 +107,5 @@ while (Date.now() < deadline) {
   waitMs = Math.min(waitMs * 2, 60000);
 }
 console.error(`verify-live FAIL（${timeoutSeconds} 秒後仍未通過）`);
-for (const failure of lastFailures) console.error(`- ${failure}`);
+for (const failure of new Set([...lastCompleteFailures,...lastFailures])) console.error(`- ${failure}`);
 process.exit(1);
