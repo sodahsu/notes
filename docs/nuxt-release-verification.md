@@ -7,3 +7,6 @@ Run `cd pilot/nuxt && pnpm install --frozen-lockfile && pnpm build:static` with 
 
 ## Release switch (user approved)
 Production Pages workflow on main now builds the standalone Nuxt candidate with the same pinned dependencies as green PR #59 (7418012). It rebuilds the immutable design reference, verifies HTTP assets, runs all Nuxt browser/artifact cases and compares content and pixel geometry before uploading the Pages artifact. A failed gate prevents deployment. Post-deploy `--format nuxt` verifies live bytes and resources against that artifact. Retain previous main b329e59c337f0beff0464498035b3ad3424a771a for a reviewed rollback; no forced branch changes. User explicitly approved release; physical iPhone Safari and human reader review remain NOT_RUN, not certified by CI. Deployment status must be checked separately.
+
+## Production release incident
+Run 48790412943 stopped before deployment: ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.57.0. Build and HTTP verification passed, browser installation failed; deploy and verify-live skipped. Pin build runner ubuntu-24.04, matching green PR #59. No browser tests skipped, no design changes. Re-release via dev → main after merge; verify live before declaring success.
