@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { chromium, webkit } from 'playwright';
 const root=resolve('site'), out=resolve('artifacts');
@@ -157,5 +157,72 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
         await checkUrl(page,expected);
         assert.deepEqual(errors,[]);
       },{interceptLocal:false}),{serverDelay}));
+  }
+}
+
+// Sample renderable shell/content across animation frames during actual client
+// navigation. This is a DOM/style continuity proxy, not a proof about pixels
+// composited by physical Safari. Traces and endpoint screenshots remain evidence.
+async function sampleTransition(page,href,expected,heading,label){
+  await page.evaluate(()=>{
+    const samples=[];
+    const visible=e=>{
+      if(!e)return false;
+      const r=e.getBoundingClientRect(),style=getComputedStyle(e);
+      return r.width>0&&r.height>0&&style.display!=='none'&&style.visibility!=='hidden'&&Number(style.opacity)>0;
+    };
+    const tick=()=>{
+      const nav=document.querySelector('.lab-nav');
+      const title=document.querySelector('h1');
+      const band=document.querySelector('.lab-hero-band');
+      samples.push({t:performance.now(),path:location.pathname,page:document.documentElement.dataset.page,
+        nav:visible(nav),title:visible(title),titleText:title?.textContent?.trim()||'',
+        band:visible(band),bandAnimation:band?getComputedStyle(band).animationName:null,
+        canvas:getComputedStyle(document.documentElement).backgroundColor,
+        navSame:nav===window.__pilotFrameCheck.nav});
+      window.__pilotFrameCheck.raf=requestAnimationFrame(tick);
+    };
+    window.__pilotFrameCheck={samples,nav:document.querySelector('.lab-nav'),raf:0};
+    window.__pilotFrameCheck.raf=requestAnimationFrame(tick);
+  });
+  let samples=[];
+  try {
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    await page.locator('.lab-nav a[href$="'+href+'"]').first().click();
+    await page.waitForURL(expected);
+    await page.locator('h1').filter({hasText:heading}).waitFor();
+    await page.waitForFunction(name=>document.documentElement.dataset.page===name,href);
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  } finally {
+    samples=await page.evaluate(()=>{
+      const state=window.__pilotFrameCheck;
+      if(!state)return [];
+      cancelAnimationFrame(state.raf);
+      const samples=state.samples;
+      delete window.__pilotFrameCheck;
+      return samples;
+    }).catch(()=>[]);
+    await writeFile(resolve(out,label+'-frames.json'),JSON.stringify(samples,null,2));
+  }
+  assert.ok(samples.length>=2,'missing animation-frame evidence');
+  assert.ok(samples.every(s=>s.nav&&s.navSame&&s.title&&s.band),'missing renderable shell/content during transition; see frame evidence');
+  assert.ok(samples.every(s=>s.canvas==='rgb(228, 228, 226)'),'unexpected canvas color during transition');
+  assert.ok(samples.every(s=>s.bandAnimation==='none'),'hero animation replays during transition');
+}
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const label=engine+'-'+viewport.width+'-paint-continuity';
+    test(label,()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label,async(page,errors,documents)=>{
+        await page.goto(base+names[0]);
+        await ready(page);
+        await page.screenshot({path:resolve(out,label+'-learning-before.png')});
+        await sampleTransition(page,names[1],base+names[1],'Luna × UltraCode',label+'-to-luna');
+        await page.screenshot({path:resolve(out,label+'-luna.png')});
+        await sampleTransition(page,names[0],base+names[0],'AI 實務學習與應用指南',label+'-to-learning');
+        await page.screenshot({path:resolve(out,label+'-learning-after.png')});
+        assert.equal(documents.length,1,'paint-continuity test must use client routing');
+        assert.deepEqual(errors,[]);
+      },{interceptLocal:false}),{serverDelay:150})));
   }
 }

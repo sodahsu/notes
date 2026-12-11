@@ -21,3 +21,6 @@
 
 ## SSG parity preflight
 - PR #54 baseline-to-baseline comparison passed in CI 48782188520 (all 7 entries); existing guide and browser tests also passed. Reuse the exact comparator in pilot CI to compare actual staged Nuxt output with original dist, even if navigation fails. Framework-only IDs may differ; report actual differences first, review narrowly justified exceptions before accepting. This is not visual or behavior parity.
+
+## Paint continuity gate
+- Add four independent rAF renderability checks (Chromium/WebKit × desktop/mobile), using actual server-side 150ms asset latency and no local request interception. Sample persistent nav identity, renderable heading and hero band, canvas color and animation state across both route transitions; retain frame JSON, traces and screenshots. This detects missing renderable DOM/CSS states, not all composited visual flashes. Physical Safari and manual pixel review remain necessary. All previous failure cases retained.
