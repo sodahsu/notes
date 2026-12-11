@@ -348,3 +348,63 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
       }
     },{javaScriptEnabled:false})));
 }
+
+// Regression: inline lesson cross-links must not bypass the Nuxt router.
+// Preserve native anchor behavior when JS is unavailable.
+for (const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]) {
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const label=engine+'-'+viewport.width+'-codex-inline';
+    test(label+' cross-topic inline links preserve document and shell',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label,async(page,errors,documents)=>{
+        await page.goto(base+'codex-models.html');await ready(page);
+        const nav=page.locator('nav[aria-label="全站導覽"]');
+        await nav.evaluate(el=>el.dataset.identity='inline-nav');
+        await page.evaluate(()=>window.__notesInlineDocument=1);
+        await page.getByRole('link',{name:'延伸：Luna × UltraCode 派工指南 →',exact:true}).click();
+        await page.waitForURL(base+'luna-ultracode-guide.html');
+        await page.locator('.luna-main').waitFor();
+        assert.equal(await nav.getAttribute('data-identity'),'inline-nav');
+        await page.goBack();await page.waitForURL(base+'codex-models.html');
+        await page.getByRole('link',{name:'Orca 完整協作教學 →',exact:true}).click();
+        await page.waitForURL(base+'guide.html#orchestration');
+        await page.locator('#orchestration').waitFor();
+        assert.equal(await nav.getAttribute('data-identity'),'inline-nav');
+        assert.equal(await page.evaluate(()=>window.__notesInlineDocument),1);
+        assert.equal(documents.length,1,'inline links must not request a new HTML document');
+        assert.deepEqual(errors,[]);
+      },{interceptLocal:false}),{serverDelay:100}));
+  }
+  test(engine+' inline Codex links work without JS',()=>withBrowser(launcher,{width:390,height:844},(browser,base,v)=>
+    withPage(browser,base,v,engine+'-codex-inline-no-js',async page=>{
+      await page.goto(base+'codex-models.html');
+      await page.getByRole('link',{name:'Orca 完整協作教學 →',exact:true}).click();
+      await page.waitForURL(base+'guide.html#orchestration');
+      assert.equal(await page.locator('#orchestration').count(),1);
+    },{javaScriptEnabled:false})));
+}
+
+// The custom navigation anchor must explicitly opt into Nuxt's slot prefetch.
+// Read hashed module URLs from the built HTML rather than hardcode chunk names.
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  test(engine+' navigation intent prefetches Claude before click',()=>withBrowser(launcher,{width:1280,height:800},(browser,base,v)=>
+    withPage(browser,base,v,engine+'-intent-prefetch',async(page,errors,documents)=>{
+      const modulePaths=async name=>{
+        const html=await readFile(resolve(root,'notes',name),'utf8');
+        return [...html.matchAll(/<link\b[^>]*rel="modulepreload"[^>]*href="([^"]+\.js)"/g)].map(m=>m[1]);
+      };
+      const initial=new Set(await modulePaths('learning.html'));
+      const target=(await modulePaths('claude-guide.html')).filter(p=>!initial.has(p));
+      assert.ok(target.length,'expected at least one Claude-specific module');
+      const loaded=new Set();
+      page.on('response',r=>{if(r.ok())loaded.add(new URL(r.url()).pathname)});
+      await page.goto(base+'learning.html');await ready(page);
+      const link=page.locator('nav[aria-label="全站導覽"] a').filter({hasText:/^Claude$/});
+      await link.focus();
+      await page.waitForFunction(paths=>paths.some(p=>performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname===p)),target);
+      assert.ok(target.some(p=>loaded.has(p)),'target module must respond before navigation');
+      assert.equal(page.url(),base+'learning.html');
+      await link.click();await page.waitForURL(base+'claude-guide.html');
+      await page.locator('#guide-next').waitFor();
+      assert.equal(documents.length,1);assert.deepEqual(errors,[]);
+    },{interceptLocal:false}),{serverDelay:150}));
+}
