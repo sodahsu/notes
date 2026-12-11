@@ -5,7 +5,10 @@ import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { createHash } from 'node:crypto';
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+// Resolve the runner from the explicitly selected package, so browser binaries
+// match its Playwright version (root baseline and Nuxt pilot are independent).
+const { chromium } = createRequire(resolve(process.env.SSG_PARITY_PACKAGE_JSON || 'package.json'))('playwright');
 const names=['index.html','orca-openspec-designer-guide-with-ui.html','learning.html','guide.html','claude-guide.html','codex-models.html','luna-ultracode-guide.html'];
 const [baseline,candidate]=process.argv.slice(2);
 if(!baseline||!candidate)throw Error('Usage: node tests/ssg-parity.mjs <baseline dir> <candidate dir>');

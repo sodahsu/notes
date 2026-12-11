@@ -49,6 +49,7 @@ jobs:
         if: ${{ !cancelled() && steps.generate.outcome == 'success' && steps.engines.outcome == 'success' }}
         env:
           SSG_PARITY_OUTPUT: pilot/nuxt/artifacts/ssg-parity.json
+          SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
         run: node tests/ssg-parity.mjs dist pilot/nuxt/site/notes
       - name: Save browser evidence
         if: always()
