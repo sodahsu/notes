@@ -1,7 +1,7 @@
 name: Nuxt SSG pilot
 on:
   pull_request:
-    branches: [dev, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex]
+    branches: [dev, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex, feat/33-nuxt-all-lessons]
     paths: ['pilot/nuxt/**', 'src/**', 'tests/ssg-*.mjs', '.github/workflows/nuxt-pilot.yml']
 permissions:
   contents: read
@@ -17,8 +17,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build existing static baseline
-        run: npm ci --no-audit --no-fund && npm run build
       - name: Build immutable pre-migration design reference
         run: |
           mkdir -p "$RUNNER_TEMP/notes-reference"
@@ -45,7 +43,9 @@ jobs:
       - name: Generate and stage
         id: generate
         working-directory: pilot/nuxt
-        run: pnpm generate && node scripts/stage.mjs
+        run: pnpm build:static
+      - name: Verify standalone candidate over HTTP
+        run: node tests/verify-candidate.mjs pilot/nuxt/site/notes
       - name: Install browser engines
         id: engines
         working-directory: pilot/nuxt
@@ -65,6 +65,14 @@ jobs:
           SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
           SSG_VISUAL_OUTPUT: pilot/nuxt/artifacts/visual
         run: node tests/ssg-visual.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes
+      - name: Save static release candidate (not deployed)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: notes-nuxt-static-candidate
+          path: pilot/nuxt/site/notes/
+          include-hidden-files: true
+          if-no-files-found: error
       - name: Save browser evidence
         if: always()
         uses: actions/upload-artifact@v4

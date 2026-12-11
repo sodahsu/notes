@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [dev, main, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex]
+    branches: [dev, main, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex, feat/33-nuxt-all-lessons]
 
 concurrency:
   group: verify-guide-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
