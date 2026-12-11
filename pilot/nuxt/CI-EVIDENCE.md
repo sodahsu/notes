@@ -33,3 +33,7 @@
 ## Upgraded browser CI 48783652281
 - All 33/33 tests PASS; no fail/skip. All six former WebKit history/same-tab cases pass with Playwright 1.57.0; all four paint-continuity tests pass. Frozen install, syntax gate and SSG generate PASS. Evidence artifact 16522228985. This supports the runner-version hypothesis; it is not physical Safari certification.
 - Overall job FAIL only because parity script imported root Playwright 1.56.1 while the job installed 1.57.0 browsers; comparator could not launch Chromium (NOT_RUN, not content regression). Resolve Playwright from explicit pilot package.json in pilot CI; retain root default for baseline. Rerun all gates. Native shared-source refactor may be prepared separately but not merged before Phase B review.
+
+## Phase B and shared-source regression
+- PR #53 head 32ee691: runs 48784209729 and 48784209734 SUCCESS, including all 33 tests, SSG parity and existing regression suite. Physical Safari/visual review remains pending.
+- PR #55 head e59d73d: Nuxt run 48784460287 SUCCESS (shared-source contract and staged parity included); root browser job SUCCESS. Root spec job 149981187100 FAIL: six NextTopic and one task-entry regex checks read empty arrays after SiteLink component SSR slot boundaries/attribute ordering changed. Fix comparators narrowly for Vue SSR markers and attribute order, retain exact link text/target/count/order checks, and add positive/negative fixtures. Root browser behavior and Nuxt output already passed, but the full root suite must pass again. No site behavior changes in this repair.

@@ -27,7 +27,7 @@ jobs:
           pnpm install --frozen-lockfile
           git diff --exit-code -- pnpm-lock.yaml
       - name: Check test syntax before browser installation
-        run: node --check pilot/nuxt/tests/navigation.test.mjs && node --check tests/ssg-parity.mjs
+        run: node --check pilot/nuxt/tests/navigation.test.mjs && node --check tests/ssg-parity.mjs && node --check tests/ssr-link-markup.mjs
       - name: Preserve lockfile evidence
         uses: actions/upload-artifact@v4
         with:
