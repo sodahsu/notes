@@ -7,7 +7,6 @@ body:has(.index-page){background:#e4e4e2;color:#111}
 .index-page :is(.lab-nav a,.lab-page-header a,.lab-arrow){text-decoration:none}
 .index-page :is(a,button,summary,textarea):focus-visible{outline:2px solid #111;outline-offset:3px}
 .index-page .lab-nav,.index-page .lab-page-header{background:#e4e4e2;border-color:#111}
-.index-page .lab-page-header{min-height:44px}
 .index-page .lab-page-header>a{line-height:1.2;color:#111;font-size:14px;font-weight:600;padding:4px 0}
 .index-page .lab-page-header>a small{color:#4a4a48;font-size:12px;font-weight:400}
 .index-page .lab-page-header nav{gap:12px}

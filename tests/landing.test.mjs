@@ -17,7 +17,7 @@ function missionIds() {
     .filter(value => /^mission-[a-z0-9-]+$/.test(value ?? ""));
 }
 
-const pageSource = readFileSync("src/pages/index/Page.vue", "utf8");
+const pageSource = readFileSync("src/pages/index/Content.vue", "utf8");
 
 test("short homepage preserves detailed guide and legacy alias", () => {
   assert.equal(home, alias, "alias must remain identical to the short homepage");

@@ -36,3 +36,17 @@ html[data-page="codex-models.html"] :is(a,button):focus-visible {outline:2px sol
  html[data-page="codex-models.html"] .panel {display:block;margin-top:72px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
 html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.html"] .lesson-html {display:contents}
 @media(max-width:767px){html[data-page="codex-models.html"] .lesson-body>* {margin-top:16px}}
+
+/* Legacy markup shares its layout with the original editorial presentation. */
+.site-nav{display:flex;overflow-x:auto;scrollbar-width:none}
+.site-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.site-nav a[aria-current="page"]{font-weight:700}
+.page-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px}
+.page-bar .page-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
+.page-bar .page-brand small{display:block;margin-top:2px;letter-spacing:.02em}
+.page-bar .page-menu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0;padding:2px}
+.page-bar .page-menu a{flex:none;display:inline-flex;align-items:center;font-weight:700;text-decoration:none;white-space:nowrap}
+.next-topic a{display:block;text-decoration:none}
+.next-topic strong{display:block}
+@media print{.page-bar{display:none}}
+.panel,.next-topic{position:relative}
