@@ -48,3 +48,6 @@
 - #57 dcb6b8e: runs 48787678165 and 48787678158 SUCCESS. 56/56 navigation/SSG tests, 7/7 authored HTML parity against immutable dev, mirror identical, all 36 pixel/geometry cases pass the configured threshold. Real Safari/manual reader review remains pending.
 - #58 66d62ca: run 48788003515 SUCCESS. Independent release verifier imported here with its tests, maintaining default Vite behavior.
 - This follow-up removes Vite dist from candidate staging; copies only versioned public assets and validated Nuxt SSR/chunks, records byte hashes and tests HTTP serving. CI uploads artifact only after gates; no deployment change. New head NOT_RUN.
+
+## Inline navigation follow-up
+Inspected the actual green #59 static candidate ZIP (artifact 16523124603): Codex dispatch contains two live relative cross-page anchors rather than the shared SiteLink. They bypass Nuxt client routing on normal clicks; replace only those anchors, preserving text/URL/CSS/no-JS semantics. Add desktop/mobile Chromium/WebKit document identity and navigation regression cases and no-JS fallbacks. The local environment's Chromium blocks loopback requests (ERR_BLOCKED_BY_ADMINISTRATOR); browser reproduction here NOT_RUN. New PR CI pending. This finding is distinct from the reported live flash, which may still be from the previously deployed Vite site.
