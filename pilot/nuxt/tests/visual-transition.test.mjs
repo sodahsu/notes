@@ -94,12 +94,22 @@ async function waitPage(page,base,dest,expected){
 async function run(launcher,viewport,delay,label){
   await mkdir(out,{recursive:true});
   const server=await serve(delay),browser=await launcher.launch();
-  let context,page;const failures=[],moves=[],errors=[],documents=[],events=[],attempts=[];
+  let context,page;const failures=[],moves=[],errors=[],documents=[],events=[],attempts=[],historyWrites=[];
   try{
     const expected=await headings(browser,server.base);
     context=await browser.newContext({viewport,hasTouch:viewport.width<500,recordVideo:{dir:out,size:viewport},reducedMotion:'no-preference'});
     await context.route(url=>!url.href.startsWith(server.base),r=>r.abort());
     page=await context.newPage();
+    await page.exposeBinding('recordNotesHistoryWrite',(_,event)=>historyWrites.push(event));
+    await page.addInitScript(()=>{
+      for(const method of ['pushState','replaceState']){
+        const original=history[method].bind(history);
+        history[method]=function(...args){
+          try{const result=original(...args);void window.recordNotesHistoryWrite({method,t:Date.now(),url:location.pathname,ok:true});return result}
+          catch(e){void window.recordNotesHistoryWrite({method,t:Date.now(),url:location.pathname,ok:false,error:String(e)});throw e}
+        };
+      }
+    });
     page.on('pageerror',e=>errors.push(e.message));
     page.on('console',m=>{if(/hydration.*mismatch/i.test(m.text()))errors.push(m.text());if(['warning','error'].includes(m.type()))events.push({type:m.type(),text:m.text(),url:page.url()})});
     page.on('requestfailed',r=>{if(r.url().startsWith(server.base))events.push({type:'requestfailed',url:r.url(),error:r.failure()?.errorText})});
@@ -153,7 +163,11 @@ async function run(launcher,viewport,delay,label){
       if(invalidPairs.length)failures.push('Unexpected old or third page in pair: '+JSON.stringify(invalidPairs));
       if(documents.length!==1)failures.push('Unexpected HTML documents: '+documents.length);
       if(errors.length)failures.push('Browser errors: '+JSON.stringify(errors));
-      await writeFile(resolve(out,label+'.json'),JSON.stringify({label,delay,moves,frames,bad,invalidPairs,documents,errors,events,attempts,failures},null,2));
+      const quotaErrors=events.filter(e=>/SecurityError.*history\.|history\.(?:pushState|replaceState).*100 times/i.test(e.text||e.error||''));
+      if(quotaErrors.length||historyWrites.some(e=>!e.ok))failures.push('History API quota/write error');
+      if(!historyWrites.length)failures.push('Missing History API instrumentation');
+      const maxWrites10s=historyWrites.reduce((max,e)=>Math.max(max,historyWrites.filter(x=>x.t>=e.t-9999&&x.t<=e.t).length),0);
+      await writeFile(resolve(out,label+'.json'),JSON.stringify({label,delay,moves,frames,bad,invalidPairs,documents,errors,events,attempts,historyWrites,maxWrites10s,failures},null,2));
       const video=page.video();
       await context.close();context=null;
       if(video)await video.saveAs(resolve(out,label+'.webm'));
