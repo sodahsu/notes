@@ -1,6 +1,6 @@
 name: Deploy Pages
 
-# 只在 push main 部署；PR 只跑 verify-guide。
+# 只在 push main 部署；發布前重跑已驗證的 Nuxt gates。
 # 前置人工步驟：repo Settings → Pages → Source 改為 GitHub Actions（本 workflow 不改 repo 設定）。
 on:
   push:
@@ -18,25 +18,59 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund
-      - name: Build static site
-        run: npm run build
+      - name: Build immutable pre-migration design reference
+        run: |
+          mkdir -p "$RUNNER_TEMP/notes-reference"
+          git archive d4d173a834687fba7f9b6d8d5f77937895d94f92 | tar -x -C "$RUNNER_TEMP/notes-reference"
+          cd "$RUNNER_TEMP/notes-reference"
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Install pinned pnpm
+        run: npm install --global pnpm@10.34.9
+      - name: Install frozen Nuxt dependencies
+        working-directory: pilot/nuxt
+        run: pnpm install --frozen-lockfile && git diff --exit-code -- pnpm-lock.yaml
+      - name: Build static Nuxt site
+        working-directory: pilot/nuxt
+        run: pnpm build:static
+      - name: Verify candidate over HTTP
+        run: node tests/verify-candidate.mjs pilot/nuxt/site/notes
+      - name: Install browser engines
+        working-directory: pilot/nuxt
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - name: Run Nuxt browser and artifact tests
+        working-directory: pilot/nuxt
+        run: pnpm test
+      - name: Verify original content and design
+        env:
+          SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
+          SSG_PARITY_OUTPUT: pilot/nuxt/artifacts/ssg-parity.json
+          SSG_VISUAL_OUTPUT: pilot/nuxt/artifacts/visual
+        run: |
+          node tests/ssg-parity.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes
+          node tests/ssg-visual.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes
+      - name: Save release gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuxt-release-evidence
+          path: pilot/nuxt/artifacts/
+          if-no-files-found: warn
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: pilot/nuxt/site/notes
 
   deploy:
     needs: build
@@ -76,4 +110,4 @@ jobs:
       - name: Extract expected site
         run: mkdir -p /tmp/expected-site && tar -xf /tmp/pages-artifact/artifact.tar -C /tmp/expected-site
       - name: Verify deployed site
-        run: node scripts/verify-live.mjs --base-url "${{ needs.deploy.outputs.page_url }}" --dist /tmp/expected-site
+        run: node scripts/verify-live.mjs --format nuxt --base-url "${{ needs.deploy.outputs.page_url }}" --dist /tmp/expected-site
