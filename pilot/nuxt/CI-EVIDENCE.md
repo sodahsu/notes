@@ -37,3 +37,7 @@
 ## Phase B and shared-source regression
 - PR #53 head 32ee691: runs 48784209729 and 48784209734 SUCCESS, including all 33 tests, SSG parity and existing regression suite. Physical Safari/visual review remains pending.
 - PR #55 head e59d73d: Nuxt run 48784460287 SUCCESS (shared-source contract and staged parity included); root browser job SUCCESS. Root spec job 149981187100 FAIL: six NextTopic and one task-entry regex checks read empty arrays after SiteLink component SSR slot boundaries/attribute ordering changed. Fix comparators narrowly for Vue SSR markers and attribute order, retain exact link text/target/count/order checks, and add positive/negative fixtures. Root browser behavior and Nuxt output already passed, but the full root suite must pass again. No site behavior changes in this repair.
+
+## All-lessons first run
+- Parent #56 48785781716 and 48785781725 PASS, 42/42 and exact seven-entry parity. #55 root prior run had one verify-live timeout, not reproduced on #56.
+- #57 first run 48786865846: generate/stage and navigation PASS; parity FAIL, visual in progress at inspection. Root 48786865825 spec failure in three source-path checks (index copy/legacy forwarding and guide navigation), because implementation moved to Content.vue. Keep checks, point to new actual source. Freeze reference build to pre-migration dev d4d173a, separately built under RUNNER_TEMP; do not compare only against co-modified source. Further differences must be inspected, not waived.

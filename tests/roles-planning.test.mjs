@@ -117,8 +117,8 @@ for (const page of pages) {
     }
     assert.ok(html.includes('href="https://www.onorca.dev/docs/cli/orchestration"'));
     assert.ok(html.includes('href="https://www.onorca.dev/docs/remote-servers"'));
-    assert.ok(readFileSync('src/pages/guide/Page.vue', 'utf8').includes('function updateNav()'), "navigation state regression");
-    assert.ok(readFileSync('src/pages/guide/Page.vue', 'utf8').includes('role-jump[href^='), "role jump opening regression");
+    assert.ok(readFileSync('src/pages/guide/Content.vue', 'utf8').includes('function updateNav()'), "navigation state regression");
+    assert.ok(readFileSync('src/pages/guide/Content.vue', 'utf8').includes('role-jump[href^='), "role jump opening regression");
   });
 }
 
