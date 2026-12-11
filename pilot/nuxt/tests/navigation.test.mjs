@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { resolve, extname, sep } from 'node:path';
 import { chromium, webkit } from 'playwright';
 const root=resolve('site'), out=resolve('artifacts');
@@ -449,4 +450,78 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         assert.equal(documents.length,1);assert.deepEqual(errors,[]);
       },{interceptLocal:false})));
   }
+}
+
+// #72: verify actual text bounds, not just card boxes (overflow:clip can hide overflow).
+async function assertJourneyReflow(page,label){
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+  const metrics=await page.evaluate(()=>{
+    const section=document.querySelector('#journey'),vv=visualViewport;
+    const rect=r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width});
+    const sectionRect=rect(section.getBoundingClientRect());
+    const texts=[];
+    const walker=document.createTreeWalker(section,NodeFilter.SHOW_TEXT);
+    for(let node=walker.nextNode();node;node=walker.nextNode()){
+      if(!node.textContent.trim()||node.parentElement.closest('.sr-only,noscript,[aria-hidden=true]'))continue;
+      const range=document.createRange();range.selectNodeContents(node);
+      for(const r of range.getClientRects())if(r.width&&r.height)texts.push({text:node.textContent.trim().slice(0,80),...rect(r)});
+    }
+    const cards=[...section.querySelectorAll('.mission-tab')].map(e=>rect(e.getBoundingClientRect()));
+    const root=section.closest('.index-page');
+    return {innerWidth,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,dpr:devicePixelRatio,cssZoom:getComputedStyle(document.documentElement).zoom,visual:{width:vv.width,scale:vv.scale,left:vv.offsetLeft},section:sectionRect,root:rect(root.getBoundingClientRect()),meta:rect(section.querySelector('.lab-section-meta').getBoundingClientRect()),title:rect(section.querySelector('.lab-section-title').getBoundingClientRect()),cards,texts};
+  });
+  await writeFile(resolve(out,label+'.json'),JSON.stringify(metrics,null,2));
+  const m=metrics;
+  assert.ok(m.scrollWidth<=m.clientWidth+2,'document overflow');
+  assert.ok(m.section.left>=8&&m.section.right<=m.clientWidth-8,'missing reading gutter '+JSON.stringify(m.section));
+  assert.ok(m.section.width<=1041,'reading area exceeds max width');
+  assert.ok(Math.abs(m.section.left-(m.clientWidth-m.section.right))<=2,'reading area not centered');
+  assert.ok(m.meta.bottom<=m.title.top+1,'chapter label should be above title');
+  for(const x of [...m.cards,...m.texts])assert.ok(x.left>=m.section.left-1&&x.right<=m.section.right+1,'clipped text or control '+JSON.stringify(x));
+  return m;
+}
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  for(const width of [820,960,1128,1200,1536]){
+    const label=engine+'-'+width+'-journey-reflow';
+    test(label,()=>withBrowser(launcher,{width,height:900},(browser,base,v)=>
+      withPage(browser,base,v,label,async(page,errors,documents)=>{
+        await page.goto(base+'index.html#journey');await ready(page);
+        const tabs=page.locator('.mission-tab');
+        for(let i=0;i<3;i++){
+          await tabs.nth(i).click();await assertJourneyReflow(page,label+'-'+i+'-closed');
+          await page.locator('#revealMission').click();await assertJourneyReflow(page,label+'-'+i+'-open');
+        }
+        await page.locator('#missionPromptDetails summary').click();await assertJourneyReflow(page,label+'-prompt');
+        await page.locator('#journey').scrollIntoViewIfNeeded();await page.screenshot({path:resolve(out,label+'-viewport.png')});
+        assert.equal(documents.length,1);assert.deepEqual(errors,[]);
+      },{interceptLocal:false})));
+  }
+}
+for(const zoom of [1.25,1.5,2]){
+  const label='chromium-real-zoom-'+Math.round(zoom*100)+'-journey';
+  test(label,{timeout:90000},()=>withBrowser(chromium,{width:1280,height:900},async(_,base)=>{
+    const profile=await mkdtemp(resolve(tmpdir(),'notes-journey-zoom-'));
+    let context;
+    try{
+      await mkdir(resolve(profile,'Default'));
+      await writeFile(resolve(profile,'Default/Preferences'),JSON.stringify({partition:{default_zoom_level:{x:Math.log(zoom)/Math.log(1.2)}}}));
+      context=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,viewport:null,args:['--window-size=1280,900']});
+      await context.route(url=>!url.href.startsWith(base),r=>r.abort());
+      const page=context.pages()[0]||await context.newPage();
+      await page.goto(base+'index.html#journey');await ready(page);
+      const m=await assertJourneyReflow(page,label+'-initial');
+      assert.ok(Math.abs(m.dpr-zoom)<.05&&m.visual.scale===1&&m.cssZoom==='1','real browser zoom not applied: '+JSON.stringify({dpr:m.dpr,visual:m.visual,cssZoom:m.cssZoom}));
+      await page.locator('.mission-tab').nth(2).click();await page.locator('#revealMission').click();
+      await assertJourneyReflow(page,label+'-expanded');
+      await page.evaluate(()=>document.querySelector('#journey').scrollIntoView({block:'start',inline:'nearest'}));
+      const cdp=await context.newCDPSession(page);
+      try{
+        const v=(await cdp.send('Page.getLayoutMetrics')).cssVisualViewport;
+        const {data}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+        const png=Buffer.from(data,'base64');
+        assert.ok(Math.abs(png.readUInt32BE(16)-Math.round(v.clientWidth*m.dpr))<=1,'screenshot does not cover physical viewport');
+        await writeFile(resolve(out,label+'.png'),png);
+      }finally{await cdp.detach()}
+    }finally{await context?.close();await rm(profile,{recursive:true,force:true})}
+  }));
 }
