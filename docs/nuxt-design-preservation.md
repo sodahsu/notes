@@ -8,3 +8,6 @@ User requirement: do not damage current design. No redesign, palette/font change
 - Existing original site's root regression suite retained. New Nuxt scenarios exercise mission tabs, tutorial query, details, Claude image dialog focus, old aliases and redirects, client nav identity.
 - This is geometry/style regression, not pixel-perfect proof. Manually review screenshot pairs and real iOS Safari before integration. Any unexplained difference blocks merge.
 - Staged build is still pilot, not production. Full source/asset pipeline consolidation and release require separate validated work; do not claim final deployment.
+
+## Screenshot review gate (first run)
+36 pairs inspected programmatically: 33 pixel-identical, 3 nonidentical. Chromium 768 homepage had 32.94% changed pixels (incomplete style screenshot); mobile Codex chromium/webkit had 1.39%/1.20% changed pixels, visible extra subtitle. Geometry metrics alone falsely accepted all 36. Fix staged homepage SSR alias, preserve Codex CSS specificity, wait for hydration/fonts/two rAF, add subtitle metrics and screenshot pixel comparison: >0.1% pixels with a channel difference >10 fails; all differences and screenshots retained. This is an explicit rendering-noise allowance, not a redesign allowance. Recheck against immutable original dev reference.

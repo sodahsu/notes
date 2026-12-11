@@ -27,13 +27,15 @@ async function serve(dir){
 await mkdir(out,{recursive:true});
 const a=await serve(baseline),b=await serve(candidate);
 const results=[];
-async function capture(page,base,name,tag){
+async function capture(page,base,name,tag,isCandidate){
   await page.goto(base+name,{waitUntil:'load'});
+  if(isCandidate)await page.locator('[data-pilot-ready=true]').waitFor();
+  await page.locator('h1').waitFor();
   await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}'});
-  await page.evaluate(()=>document.fonts.ready);
-  await page.screenshot({path:resolve(out,tag+'.png'),animations:'disabled'});
-  return page.evaluate(()=>{
-    const selectors=['nav[aria-label="全站導覽"]','.lab-page-header,.page-bar','h1','.lab-hero-band,.pilot-band','main','footer'];
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+  const png=await page.screenshot({path:resolve(out,tag+'.png'),animations:'disabled'});
+  const metrics=await page.evaluate(()=>{
+    const selectors=['nav[aria-label="全站導覽"]','.lab-page-header,.page-bar','.lab-page-header small,.page-bar .page-brand small','h1','.lab-hero-band,.pilot-band','main','footer'];
     const metrics=selectors.map(selector=>{
       const el=document.querySelector(selector);if(!el)return {selector,missing:true};
       const r=el.getBoundingClientRect(),s=getComputedStyle(el);
@@ -41,6 +43,23 @@ async function capture(page,base,name,tag){
     });
     return {metrics,body:getComputedStyle(document.body).backgroundColor,overflow:document.documentElement.scrollWidth-window.innerWidth};
   });
+  return {...metrics,png};
+}
+// Compare pixels from paired screenshots in the same browser, not across engines.
+async function comparePixels(page,before,after){
+  return page.evaluate(async({before,after})=>{
+    const pixels=async base64=>{
+      const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+      const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+      const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
+      const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();
+      return ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    };
+    const a=await pixels(before),b=await pixels(after);if(a.length!==b.length)throw Error('different screenshot size');
+    let changed=0,substantial=0,sum=0;
+    for(let i=0;i<a.length;i+=4){const r=Math.abs(a[i]-b[i]),g=Math.abs(a[i+1]-b[i+1]),bDiff=Math.abs(a[i+2]-b[i+2]);const max=Math.max(r,g,bDiff);if(max)changed++;if(max>10)substantial++;sum+=r+g+bDiff;}
+    return {changedRatio:changed/(a.length/4),substantialRatio:substantial/(a.length/4),meanChannelDifference:sum/(a.length/4*3)};
+  },{before:before.toString('base64'),after:after.toString('base64')});
 }
 try{
   for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
@@ -53,8 +72,10 @@ try{
           const page=await context.newPage();
           for(const name of names){
             const label=engine+'-'+width+'-'+name.replace('.html','');
-            const before=await capture(page,a.base,name,label+'-before'),after=await capture(page,b.base,name,label+'-after');
+            const {png:beforePng,...before}=await capture(page,a.base,name,label+'-before',false),{png:afterPng,...after}=await capture(page,b.base,name,label+'-after',true);
+            const pixels=await comparePixels(page,beforePng,afterPng);
             const differences=[];
+            if(pixels.substantialRatio>0.001)differences.push('pixel difference exceeds 0.1%');
             if(before.body!==after.body)differences.push('body background');
             if(after.overflow>Math.max(1,before.overflow))differences.push('new horizontal overflow');
             for(let i=0;i<before.metrics.length;i++){
@@ -64,7 +85,7 @@ try{
               // Position and dimensions must remain stable; 2px allows rounding only.
               if(x.rect.some((v,j)=>Math.abs(v-y.rect[j])>2))differences.push(x.selector+' geometry');
             }
-            results.push({engine,width,name,differences,before,after});
+            results.push({engine,width,name,differences,pixels,before,after});
           }
         }finally{await context.close()}
       }

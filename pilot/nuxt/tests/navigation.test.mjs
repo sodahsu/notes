@@ -335,3 +335,16 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
       },{interceptLocal:false})));
   }
 }
+
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  test(engine+' all static entries including home aliases without JavaScript',()=>withBrowser(launcher,{width:390,height:844},(browser,base,v)=>
+    withPage(browser,base,v,engine+'-all-no-js',async page=>{
+      for(const [name,canonical] of [['',''],['index.html',''],['orca-openspec-designer-guide-with-ui.html',''],['guide.html','guide.html'],['claude-guide.html','claude-guide.html'],['codex-models.html','codex-models.html'],['learning.html','learning.html'],['luna-ultracode-guide.html','luna-ultracode-guide.html']]){
+        await page.goto(base+name);
+        await page.locator('h1').waitFor();
+        assert.ok((await page.locator('main').textContent()).trim().length>100,name+' missing main content');
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/'+canonical);
+        if(canonical==='')assert.equal(await page.locator('.mission-tab').count(),3);
+      }
+    },{javaScriptEnabled:false})));
+}

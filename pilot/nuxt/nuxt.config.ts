@@ -21,6 +21,6 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()], resolve: { dedupe: ['vue'] }, server: { fs: { allow: [fileURLToPath(new URL('../../', import.meta.url))] } } },
   experimental: { payloadExtraction: false },
   nitro: {
-    prerender: { crawlLinks: false, failOnError: true, routes: pilotRoutes.map(route => route.path) }
+    prerender: { crawlLinks: false, failOnError: true, routes: pilotRoutes.flatMap(route => route.folder === 'index' ? ['/', '/orca-openspec-designer-guide-with-ui.html'] : [route.path]) }
   }
 })

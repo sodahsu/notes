@@ -39,7 +39,7 @@ for (const { folder, filename: route } of pilotRoutes) {
     return css.toString();
   };
   if(inline)scoped.push(scope(inline,true));
-  scoped.push(scope(await readFile(resolve(source,'pages',folder,'page.css'),'utf8'), ['index','guide','claude-guide'].includes(folder)));
+  scoped.push(scope(await readFile(resolve(source,'pages',folder,'page.css'),'utf8'), ['index','guide','claude-guide','codex-models'].includes(folder)));
 }
 const sharedStyle = resolve(output, 'styles/main.css');
 const sharedCSS = await readFile(sharedStyle, 'utf8');
