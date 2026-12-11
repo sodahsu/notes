@@ -2,7 +2,7 @@ name: Nuxt SSG pilot
 on:
   pull_request:
     branches: [dev, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex]
-    paths: ['pilot/nuxt/**', 'src/**', '.github/workflows/nuxt-pilot.yml']
+    paths: ['pilot/nuxt/**', 'src/**', 'tests/ssg-*.mjs', '.github/workflows/nuxt-pilot.yml']
 permissions:
   contents: read
 jobs:
@@ -51,6 +51,12 @@ jobs:
           SSG_PARITY_OUTPUT: pilot/nuxt/artifacts/ssg-parity.json
           SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
         run: node tests/ssg-parity.mjs dist pilot/nuxt/site/notes
+      - name: Compare original design and migrated geometry
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' && steps.engines.outcome == 'success' }}
+        env:
+          SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
+          SSG_VISUAL_OUTPUT: pilot/nuxt/artifacts/visual
+        run: node tests/ssg-visual.mjs dist pilot/nuxt/site/notes
       - name: Save browser evidence
         if: always()
         uses: actions/upload-artifact@v4
