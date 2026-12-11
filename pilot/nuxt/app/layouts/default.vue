@@ -5,6 +5,13 @@ import { topicLinks as links } from '@notes-source/navigation.js'
 import { routeFor } from '../../route-registry.mjs'
 const route = useRoute()
 const entry = computed(() => routeFor(route.path))
+// The HTML attribute scopes route-specific CSS. Unhead updates asynchronously;
+// on WebKit the new page can paint for one frame with the old data-page value.
+// Keep SSR useHead below, but commit the client CSS key in the same Vue flush
+// as the layout/content change, instead of waiting for Unhead's DOM queue.
+watch(() => entry.value?.filename, filename => {
+  if (import.meta.client && filename) document.documentElement.dataset.page = filename
+}, { flush: 'sync' })
 const folder = computed(() => entry.value?.folder)
 const wrapperClass = computed(() => ({ index:'index-page', guide:'guide-page', 'claude-guide':'claude-page' }[folder.value || ''] || undefined))
 const luna = computed(() => route.path === '/luna-ultracode-guide.html')
