@@ -18,7 +18,9 @@ test('SSG output retains metadata, content and exact legacy URLs',async()=>{
   }
   assert.deepEqual(await readFile(resolve(root,'notes/index.html')),await readFile(resolve(root,'notes/orca-openspec-designer-guide-with-ui.html')));
 });
-test('Chromium and WebKit: persistent shell, cold and warm navigation, hashes and no JS',async()=>{
+for (const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]) {
+for (const viewport of [{width:1280,height:800},{width:390,height:844}]) {
+test(engine+' '+viewport.width+': persistent shell, repeated navigation, history and direct entry',async()=>{
   await mkdir(out,{recursive:true});
   const server=createServer(async(req,res)=>{
     try{
@@ -34,10 +36,8 @@ test('Chromium and WebKit: persistent shell, cold and warm navigation, hashes an
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const base='http://127.0.0.1:'+server.address().port+'/notes/';
   try{
-    for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
-      const browser=await launcher.launch({headless:true});
-      try{
-        for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const browser=await launcher.launch({headless:true});
+    try{
           const context=await browser.newContext({viewport});
           try{
             await context.route('**/*',async route=>{
@@ -46,6 +46,11 @@ test('Chromium and WebKit: persistent shell, cold and warm navigation, hashes an
               await route.continue();
             });
             const page=await context.newPage(), errors=[], documents=[];
+            const label=engine+'-'+viewport.width;
+            let stage='initial load';
+            page.on('crash',()=>console.error(label+' crash at '+stage));
+            await context.tracing.start({screenshots:true,snapshots:true});
+            try {
             page.on('pageerror',e=>errors.push(e.message));
             page.on('console',m=>{if(/hydration.*mismatch/i.test(m.text()))errors.push(m.text())});
             page.on('request',r=>{if(r.resourceType()==='document')documents.push(r.url())});
@@ -54,6 +59,7 @@ test('Chromium and WebKit: persistent shell, cold and warm navigation, hashes an
             await page.locator('.lab-nav').evaluate(el=>el.dataset.identity='nav');
             await page.locator('.lab-footer').evaluate(el=>el.dataset.identity='footer');
             await page.screenshot({path:resolve(out,engine+'-'+viewport.width+'-learning.png')});
+            stage='Luna route';
             await page.locator('.lab-nav a').filter({hasText:/^Luna$/}).click();
             await page.waitForURL(base+names[1]);
             await page.locator('.luna-main').waitFor();
@@ -63,20 +69,43 @@ test('Chromium and WebKit: persistent shell, cold and warm navigation, hashes an
             assert.equal(await page.locator('.lab-hero-band').evaluate(el=>getComputedStyle(el).animationName),'none');
             assert.equal(await page.locator('.lab-hero-band').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 74, 28)');
             await page.screenshot({path:resolve(out,engine+'-'+viewport.width+'-luna.png')});
+            stage='return to learning';
             await page.locator('.lab-nav a').filter({hasText:/^學習中心$/}).click();
             await page.waitForURL(base+names[0]);
             await page.locator('.learning-main').waitFor();
             await page.locator('.task-card[href$="#tasks-title"]').click();
             await page.waitForURL(base+names[1]+'#tasks-title');
             await page.locator('#tasks-title').waitFor();
+            stage='history back';
             await page.goBack();
             await page.waitForURL(base+names[0]);
+            await page.locator('.learning-main').waitFor();
+            await page.waitForFunction(()=>document.documentElement.dataset.page==='learning.html');
+            assert.equal(await page.locator('.lab-nav').getAttribute('data-identity'),'nav');
+            assert.equal(await page.locator('.lab-footer').getAttribute('data-identity'),'footer');
             assert.equal(documents.length,1,'client routing must not request another document');
             assert.deepEqual(errors,[]);
+            stage='same-tab document navigation with query and hash';
             await page.goto(base+names[1]+'?sample=1#tasks-title');
             assert.equal(new URL(page.url()).search,'?sample=1');
             await page.locator('#tasks-title').waitFor();
+            await page.locator('[data-pilot-ready=true]').waitFor();
+            assert.deepEqual(errors,[]);
+            console.log(label+' navigation PASS');
+            } finally { await context.tracing.stop({path:resolve(out,label+'-navigation.zip')}).catch(error=>console.error(label+' trace: '+error.message)); }
           }finally{await context.close()}
+          const direct=await browser.newContext({viewport});
+          try {
+            const page=await direct.newPage();
+            await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+            await page.goto(base+names[1]+'?sample=1#tasks-title');
+            await page.locator('[data-pilot-ready=true]').waitFor();
+            await page.locator('#tasks-title').waitFor();
+            await page.reload();
+            await page.locator('[data-pilot-ready=true]').waitFor();
+            assert.equal(new URL(page.url()).search,'?sample=1');
+            assert.equal(new URL(page.url()).hash,'#tasks-title');
+          } finally { await direct.close(); }
           const offline=await browser.newContext({viewport,javaScriptEnabled:false});
           try{
             const page=await offline.newPage();
@@ -87,8 +116,8 @@ test('Chromium and WebKit: persistent shell, cold and warm navigation, hashes an
               assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/'+name);
             }
           }finally{await offline.close()}
-        }
-      }finally{await browser.close()}
-    }
+    }finally{await browser.close()}
   }finally{await new Promise(r=>server.close(r))}
 });
+}
+}
