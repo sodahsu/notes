@@ -1,0 +1,16 @@
+import { cp, mkdir, rm, stat } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const pilot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const target = resolve(pilot, 'site/notes');
+const output = resolve(pilot, '.output/public');
+await rm(resolve(pilot,'site'), {recursive:true,force:true});
+await mkdir(target, {recursive:true});
+await cp(resolve(pilot,'../../dist'), target, {recursive:true});
+for (const name of ['learning.html','luna-ultracode-guide.html']) {
+  const file = resolve(output,name);
+  if (!(await stat(file)).isFile()) throw Error('Missing static .html output: ' + file);
+  await cp(file, resolve(target,name));
+}
+await cp(resolve(output,'_nuxt-pilot'),resolve(target,'_nuxt-pilot'),{recursive:true});
+console.log('Staged two Nuxt routes alongside unmodified legacy build, not production.');
