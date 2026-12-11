@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from './helpers.mjs';
 import { test } from 'node:test';
+import { stripSlotBoundaries } from './ssr-link-markup.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const spec = read('SPEC.md');
@@ -57,7 +58,7 @@ for (const [page, owner] of owners) {
       assert.equal(asides.length, 1);
       assert.match(asides[0][1], /<h2 id="next-topic-title">接著學<\/h2>/);
       assert.deepEqual(
-        [...asides[0][1].matchAll(/<a href="([^"]+)"><strong>([^<]+)<\/strong><span>([^<]+)<\/span><\/a>/g)]
+        [...stripSlotBoundaries(asides[0][1]).matchAll(/<a href="([^"]+)"><strong>([^<]+)<\/strong><span>([^<]+)<\/span><\/a>/g)]
           .map(([, href, title, description]) => [href, title, description]),
         expected,
       );

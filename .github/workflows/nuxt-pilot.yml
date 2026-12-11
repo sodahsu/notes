@@ -1,0 +1,82 @@
+name: Nuxt SSG pilot
+on:
+  pull_request:
+    branches: [dev, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex, feat/33-nuxt-all-lessons]
+    paths: ['pilot/nuxt/**', 'src/**', 'tests/ssg-*.mjs', '.github/workflows/nuxt-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build immutable pre-migration design reference
+        run: |
+          mkdir -p "$RUNNER_TEMP/notes-reference"
+          git archive d4d173a834687fba7f9b6d8d5f77937895d94f92 | tar -x -C "$RUNNER_TEMP/notes-reference"
+          cd "$RUNNER_TEMP/notes-reference"
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Install pinned pnpm
+        run: npm install --global pnpm@10.34.9
+      - name: Install frozen dependencies
+        working-directory: pilot/nuxt
+        run: |
+          sha256sum pnpm-lock.yaml
+          pnpm install --frozen-lockfile
+          git diff --exit-code -- pnpm-lock.yaml
+      - name: Check test syntax before browser installation
+        run: node --check pilot/nuxt/tests/navigation.test.mjs && node --check tests/ssg-parity.mjs && node --check tests/ssr-link-markup.mjs && node --check tests/ssg-visual.mjs
+      - name: Preserve lockfile evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuxt-pilot-lockfile
+          path: pilot/nuxt/pnpm-lock.yaml
+          if-no-files-found: error
+      - name: Generate and stage
+        id: generate
+        working-directory: pilot/nuxt
+        run: pnpm build:static
+      - name: Verify standalone candidate over HTTP
+        run: node tests/verify-candidate.mjs pilot/nuxt/site/notes
+      - name: Install browser engines
+        id: engines
+        working-directory: pilot/nuxt
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - name: Verify navigation
+        working-directory: pilot/nuxt
+        run: pnpm test
+      - name: Compare generated Nuxt pages with original static baseline
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' && steps.engines.outcome == 'success' }}
+        env:
+          SSG_PARITY_OUTPUT: pilot/nuxt/artifacts/ssg-parity.json
+          SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
+        run: node tests/ssg-parity.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes
+      - name: Compare original design and migrated geometry
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' && steps.engines.outcome == 'success' }}
+        env:
+          SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
+          SSG_VISUAL_OUTPUT: pilot/nuxt/artifacts/visual
+        run: node tests/ssg-visual.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes
+      - name: Save static release candidate (not deployed)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: notes-nuxt-static-candidate
+          path: pilot/nuxt/site/notes/
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Save browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuxt-pilot-navigation-evidence
+          path: pilot/nuxt/artifacts/
+          if-no-files-found: warn
