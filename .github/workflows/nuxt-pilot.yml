@@ -1,7 +1,7 @@
 name: Nuxt SSG pilot
 on:
   pull_request:
-    branches: [dev, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex, feat/33-nuxt-all-lessons, fix/33-inline-navigation]
+    branches: [dev, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex, feat/33-nuxt-all-lessons, fix/33-inline-navigation, fix/33-navigation-prefetch]
     paths: ['pilot/nuxt/**', 'src/**', 'tests/ssg-*.mjs', '.github/workflows/nuxt-pilot.yml']
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
           pnpm install --frozen-lockfile
           git diff --exit-code -- pnpm-lock.yaml
       - name: Check test syntax before browser installation
-        run: node --check pilot/nuxt/tests/navigation.test.mjs && node --check tests/ssg-parity.mjs && node --check tests/ssr-link-markup.mjs && node --check tests/ssg-visual.mjs
+        run: node --check pilot/nuxt/tests/visual-transition.test.mjs && node --check pilot/nuxt/tests/navigation.test.mjs && node --check tests/ssg-parity.mjs && node --check tests/ssr-link-markup.mjs && node --check tests/ssg-visual.mjs
       - name: Preserve lockfile evidence
         uses: actions/upload-artifact@v4
         with:
