@@ -94,6 +94,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
           fc-match 'sans-serif:lang=zh-tw'
+      - name: Check SSG parity harness against current baseline
+        run: node tests/ssg-parity.mjs dist dist
+      - name: Upload SSG parity evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ssg-parity-baseline
+          path: artifacts/ssg-parity.json
+          if-no-files-found: warn
       - name: Check real browser interaction
         run: node --test tests/browser-smoke.mjs
       - name: Check reading layout, zoom and font evidence
