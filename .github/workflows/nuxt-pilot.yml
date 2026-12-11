@@ -5,7 +5,6 @@ on:
     paths: ['pilot/nuxt/**', 'src/**', '.github/workflows/nuxt-pilot.yml']
 permissions:
   contents: read
-  actions: read
 jobs:
   pilot:
     runs-on: ubuntu-24.04
@@ -21,22 +20,11 @@ jobs:
         run: npm ci --no-audit --no-fund && npm run build
       - name: Install pinned pnpm
         run: npm install --global pnpm@10.34.9
-      - name: Recover reviewed lockfile from first CI
-        if: ${{ hashFiles('pilot/nuxt/pnpm-lock.yaml') == '' }}
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 48769598623
-          name: nuxt-pilot-lockfile
-          path: pilot/nuxt
-      - name: Verify and expose recovered lockfile for repository commit (temporary)
+      - name: Install frozen dependencies
         working-directory: pilot/nuxt
         run: |
           echo '046e7e6e5b8e05a7d2adad859789dc0e69367f5982798550f98328223e1b14db  pnpm-lock.yaml' | sha256sum -c -
-          sed 's/^/LOCKFILE_LINE|/' pnpm-lock.yaml
-      - name: Install frozen dependencies
-        working-directory: pilot/nuxt
-        run: pnpm install --frozen-lockfile
+          pnpm install --frozen-lockfile
       - name: Preserve lockfile evidence
         uses: actions/upload-artifact@v4
         with:

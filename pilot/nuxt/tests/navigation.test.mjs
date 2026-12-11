@@ -87,9 +87,10 @@ test(engine+' '+viewport.width+': persistent shell, repeated navigation, history
             assert.deepEqual(errors,[]);
             stage='same-tab document navigation with query and hash';
             await page.goto(base+names[1]+'?sample=1#tasks-title');
-            assert.equal(new URL(page.url()).search,'?sample=1');
-            await page.locator('#tasks-title').waitFor();
             await page.locator('[data-pilot-ready=true]').waitFor();
+            await page.locator('#tasks-title').waitFor();
+            assert.equal(new URL(page.url()).search,'?sample=1');
+            assert.equal(new URL(page.url()).hash,'#tasks-title');
             assert.deepEqual(errors,[]);
             console.log(label+' navigation PASS');
             } finally { await context.tracing.stop({path:resolve(out,label+'-navigation.zip')}).catch(error=>console.error(label+' trace: '+error.message)); }
@@ -98,9 +99,20 @@ test(engine+' '+viewport.width+': persistent shell, repeated navigation, history
           try {
             const page=await direct.newPage();
             await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+            await page.addInitScript(() => {
+              const original = history.replaceState.bind(history);
+              window.__notesHistoryWrites = [];
+              history.replaceState = function(state, unused, url) {
+                if (url != null) window.__notesHistoryWrites.push(new URL(String(url), location.href).href);
+                return original(state, unused, url);
+              };
+            });
             await page.goto(base+names[1]+'?sample=1#tasks-title');
             await page.locator('[data-pilot-ready=true]').waitFor();
             await page.locator('#tasks-title').waitFor();
+            assert.equal(new URL(page.url()).search,'?sample=1');
+            assert.equal(new URL(page.url()).hash,'#tasks-title');
+            assert.ok((await page.evaluate(()=>window.__notesHistoryWrites)).every(url=>new URL(url).search==='?sample=1' && new URL(url).hash==='#tasks-title'),'initial hydration must not strip query/hash');
             await page.reload();
             await page.locator('[data-pilot-ready=true]').waitFor();
             assert.equal(new URL(page.url()).search,'?sample=1');
