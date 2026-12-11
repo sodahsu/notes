@@ -431,3 +431,43 @@ for (const device of viewports) {
     } finally {await browser.close();}
   });
 }
+
+test('cold navigation: first rendered Hero is fully styled without hydration', async () => {
+  const browser = await chromium.launch(browserOptions({ headless: true }));
+  try {
+    for (const viewport of [{width:1280,height:800},{width:390,height:844}]) {
+      const context = await browser.newContext({ viewport, javaScriptEnabled: false });
+      try {
+        const page = await context.newPage();
+        await page.route('**/*', async route => {
+          const url = new URL(route.request().url());
+          if (url.origin !== new URL(homeUrl).origin) return route.abort();
+          if (url.pathname.endsWith('.css')) await new Promise(resolve => setTimeout(resolve, 150));
+          await route.continue();
+        });
+        for (const name of ['index.html','learning.html','guide.html','claude-guide.html','codex-models.html','luna-ultracode-guide.html','orca-openspec-designer-guide-with-ui.html']) {
+          await page.goto(getPageUrl(name), { waitUntil: 'load' });
+          const hero = page.locator('.lab-hero-band, .pilot-band').first();
+          await hero.waitFor({ state: 'visible' });
+          const style = await hero.evaluate(el => ({
+            bg: getComputedStyle(el).backgroundColor,
+            animation: getComputedStyle(el).animationName,
+            opacity: getComputedStyle(el).opacity,
+            transform: getComputedStyle(el).transform,
+            canvas: getComputedStyle(document.documentElement).backgroundColor
+          }));
+          assert.equal(style.bg, 'rgb(255, 74, 28)', name);
+          assert.equal(style.animation, 'none', name);
+          assert.equal(style.opacity, '1', name);
+          assert.equal(style.transform, 'none', name);
+          assert.equal(style.canvas, 'rgb(228, 228, 226)', name);
+          const words = page.locator('.lab-hero-words, .pilot-words').first();
+          if (await words.count()) {
+            assert.equal(await words.evaluate(el => getComputedStyle(el).animationName), 'none', name);
+            assert.equal(await words.evaluate(el => getComputedStyle(el).opacity), '1', name);
+          }
+        }
+      } finally { await context.close(); }
+    }
+  } finally { await browser.close(); }
+});

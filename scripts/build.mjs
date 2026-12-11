@@ -21,7 +21,7 @@ try {
     const pageEntry = manifest[modulePath.replace(/^\//, '')];
     if (!pageEntry) throw new Error(`Missing manifest entry: ${modulePath}`);
     const css = [...new Set([...sharedCss, ...(pageEntry.css || [])])].map(file => `<link rel="stylesheet" href="./${file}">`).join('');
-    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}</head><body><div id="app">${markup}</div>${css}<script type="module" src="./${client.file}"></script></body></html>`;
+    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head><style>html{background:#e4e4e2}</style>${head}${css}</head><body><div id="app">${markup}</div><script type="module" src="./${client.file}"></script></body></html>`;
     await writeFile(`dist/${name}`, html);
   }
 } finally { await server.close(); }
