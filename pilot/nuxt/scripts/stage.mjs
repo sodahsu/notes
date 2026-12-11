@@ -13,5 +13,7 @@ for (const {filename:name} of pilotRoutes) {
   if (!(await stat(file)).isFile()) throw Error('Missing static .html output: ' + file);
   await cp(file, resolve(target,name));
 }
+// Original homepage mirror contract: exact same bytes at both filenames.
+await cp(resolve(target,'index.html'), resolve(target,'orca-openspec-designer-guide-with-ui.html'));
 await cp(resolve(output,'_nuxt-pilot'),resolve(target,'_nuxt-pilot'),{recursive:true});
 console.log('Staged registered Nuxt routes alongside unmodified legacy build, not production.');

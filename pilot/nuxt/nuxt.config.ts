@@ -13,7 +13,6 @@ export default defineNuxtConfig({
     layoutTransition: false,
     head: {
       htmlAttrs: { lang: 'zh-Hant-TW' },
-      meta: [{ name: 'theme-color', content: '#e4e4e2' }],
       style: [{ innerHTML: 'html{background:#e4e4e2}' }],
       link: [{ rel: 'stylesheet', href: 'https://fontsapi.zeoseven.com/442/main/result.css', referrerpolicy: 'no-referrer', media: 'print', onload: "this.media='all'" }]
     }

@@ -15,10 +15,10 @@ const metadata = {};
 for (const { folder, filename: route } of pilotRoutes) {
   const head = await readFile(resolve(source,'pages',folder,'head.html'),'utf8');
   const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
-  const attr = (name, kind='name') => head.match(new RegExp('<meta ' + kind + '="' + name + '" content="([^"]+)"'))?.[1];
+  const attr = (name, kind='name') => [...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).find(tag=>tag.includes(kind+'="'+name+'"'))?.match(/\bcontent="([^"]+)"/)?.[1];
   const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  metadata['/' + route] = { title, themeColor: attr('theme-color'), description: attr('description'), canonical, ogTitle: attr('og:title','property'), ogDescription: attr('og:description','property'), ogUrl: attr('og:url','property') };
-  if (Object.values(metadata['/' + route]).some(v=>!v)) throw Error('Missing metadata: ' + route);
+  metadata['/' + route] = { title, themeColor: attr('theme-color') || null, description: attr('description'), canonical, ogTitle: attr('og:title','property'), ogDescription: attr('og:description','property'), ogUrl: attr('og:url','property') };
+  if (Object.entries(metadata['/' + route]).some(([key,v])=>key!=='themeColor' && !v)) throw Error('Missing metadata: ' + route);
   const prefix = 'html[data-page="' + route + '"]';
   // Legacy head CSS was formerly before the page bundle. Keep it route-local
   // with zero additional specificity, then append the existing page stylesheet.
@@ -39,7 +39,7 @@ for (const { folder, filename: route } of pilotRoutes) {
     return css.toString();
   };
   if(inline)scoped.push(scope(inline,true));
-  scoped.push(scope(await readFile(resolve(source,'pages',folder,'page.css'),'utf8')));
+  scoped.push(scope(await readFile(resolve(source,'pages',folder,'page.css'),'utf8'), ['index','guide','claude-guide'].includes(folder)));
 }
 const sharedStyle = resolve(output, 'styles/main.css');
 const sharedCSS = await readFile(sharedStyle, 'utf8');

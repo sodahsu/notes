@@ -3,7 +3,7 @@
 // For these query-independent prerendered pages, use the actual URL during initial
 // routing, without feeding an already decorated path into createCurrentLocation.
 // Keep this workaround version-scoped; remove once upstream regression passes.
-import { pilotRoutes } from '../../route-registry.mjs'
+import { routeFor } from '../../route-registry.mjs'
 export default defineNuxtPlugin({
   name: 'notes-prerendered-route',
   order: -25,
@@ -14,8 +14,9 @@ export default defineNuxtPlugin({
     const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
     if (!pathname.startsWith(base + '/')) return
     const displayedPath = pathname.slice(base.length)
-    if (!pilotRoutes.some(route => route.path === displayedPath)) return
-    if (payload.path !== displayedPath || !(search || hash)) return
+    const entry = routeFor(displayedPath)
+    if (!entry || routeFor(payload.path)?.path !== entry.path) return
+    if (payload.path === displayedPath && !(search || hash)) return
 
     // Bypass only initial deferred route restoration. Router reads the real URL.
     const renderedPath = payload.path
