@@ -1,7 +1,10 @@
 import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath } from 'node:url'
+import { pilotRoutes } from './route-registry.mjs'
 
 export default defineNuxtConfig({
   ssr: true,
+  alias: { '@notes-source': fileURLToPath(new URL('../../src/', import.meta.url)) },
   devtools: { enabled: false },
   app: {
     baseURL: '/notes/',
@@ -16,9 +19,9 @@ export default defineNuxtConfig({
     }
   },
   css: ['~/generated/pilot.css'],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()], resolve: { dedupe: ['vue'] }, server: { fs: { allow: [fileURLToPath(new URL('../../', import.meta.url))] } } },
   experimental: { payloadExtraction: false },
   nitro: {
-    prerender: { crawlLinks: false, failOnError: true, routes: ['/learning.html', '/luna-ultracode-guide.html'] }
+    prerender: { crawlLinks: false, failOnError: true, routes: pilotRoutes.map(route => route.path) }
   }
 })

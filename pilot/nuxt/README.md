@@ -13,3 +13,6 @@
 Nuxt 4.5+ prerendered route restoration（#35355、#36429）可能在 hydration 期間先清除 query/hash。試點兩頁內容不依賴 query/hash，故以限縮於相同 pathname 的 client plugin 在 router 初始化前暫時省略 payload.path（在 app:beforeMount 還原）；未更改靜態 HTML 或 canonical。不自行拼接 query/hash；以 Nuxt 4.6.3 router source 為依據。依 Chromium/WebKit regression 驗證，確認上游修復後移除。
 
 測試版本：Playwright 1.57.0（pilot 專用，root 不變）；#43949 上游修正歷史導覽後 WebKit crash，Notes 仍須以原失敗案例重跑。所有框架容器 ID 以明確類型與位置辨識，保留教材錨點比對。
+
+## Shared-source follow-up
+兩頁透過 `@notes-source` 直接 import `src/pages/*/Content.vue`，共用 SiteLink、Hero、PageHeader、NextTopic 與 SiteFooter。prepare 僅處理舊站 CSS 作用域與 head metadata，不再複製或正規表示式改寫 Vue。待全部路由驗收後再移除 CSS/head 轉接。此 PR 為 #53 的 stacked draft，先驗證既有及試點輸出，不擴大已遷移頁數。

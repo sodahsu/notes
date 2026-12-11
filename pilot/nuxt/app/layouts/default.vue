@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import metadata from '../generated/metadata.json'
-import lunaFooter from '../generated/pages/luna-ultracode/footer.html?raw'
-import SiteFooter from '../generated/components/SiteFooter.vue'
+import lunaFooter from '@notes-source/pages/luna-ultracode/footer.html?raw'
+import SiteFooter from '@notes-source/components/SiteFooter.vue'
+import { topicLinks as links } from '@notes-source/navigation.js'
+import { pilotRoutes } from '../../route-registry.mjs'
 const route = useRoute()
+const entry = computed(() => pilotRoutes.find(item => item.path === route.path))
 const luna = computed(() => route.path === '/luna-ultracode-guide.html')
-const topic = computed(() => luna.value ? 'luna' : 'hub')
-const links = [['hub','學習中心','learning.html'],['claude','Claude','claude-guide.html'],['orca','Orca','index.html'],['codex','Codex','codex-models.html'],['luna','Luna','luna-ultracode-guide.html']]
+const topic = computed(() => entry.value?.topic ?? 'hub')
 const ready = ref(false)
 onNuxtReady(() => { ready.value = true })
 const meta = computed(() => metadata[route.path as keyof typeof metadata])
 useHead(() => ({
-  htmlAttrs: { 'data-page': luna.value ? 'luna-ultracode-guide.html' : 'learning.html' },
+  htmlAttrs: { 'data-page': entry.value?.filename ?? 'learning.html' },
   title: meta.value?.title ?? 'Nuxt pilot',
   meta: meta.value ? [
     { name: 'description', content: meta.value.description },

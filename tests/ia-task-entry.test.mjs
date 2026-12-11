@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from './helpers.mjs';
 import { test } from 'node:test';
+import { readTaskCards } from './ssr-link-markup.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const hub = read('../learning.html');
@@ -24,11 +25,11 @@ test('任務入口依契約順序放在專題說明後、工具卡前', () => {
   assert.doesNotMatch(block, /<article\b[^>]*\bclass="[^"]*\bcard\b|學習成果：/);
   assert.equal((hub.match(/<article class="lab-card topic-card">/g) || []).length, 4);
 
-  const cards = [...hub.matchAll(/<a class="task-card" href="([^"]+)"><strong>([^<]+)<\/strong><span>([^<]+)<\/span><\/a>/g)];
+  const cards = readTaskCards(block);
   assert.equal((block.match(/<a\b/g) || []).length, entries.length);
-  assert.ok(cards.every(([markup]) => block.includes(markup)));
+  assert.deepEqual(readTaskCards(hub), cards, 'all task cards must remain inside the task block');
   assert.ok(entries.length > 0);
-  assert.deepEqual(cards.map(([, href, label, situation]) => ({ label, situation, href })), entries);
+  assert.deepEqual(cards, entries);
 });
 
 for (const { label, href } of entries) {
