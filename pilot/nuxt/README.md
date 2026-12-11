@@ -16,3 +16,6 @@ Nuxt 4.5+ prerendered route restoration（#35355、#36429）可能在 hydration 
 
 ## Shared-source follow-up
 兩頁透過 `@notes-source` 直接 import `src/pages/*/Content.vue`，共用 SiteLink、Hero、PageHeader、NextTopic 與 SiteFooter。prepare 僅處理舊站 CSS 作用域與 head metadata，不再複製或正規表示式改寫 Vue。待全部路由驗收後再移除 CSS/head 轉接。此 PR 為 #53 的 stacked draft，先驗證既有及試點輸出，不擴大已遷移頁數。
+
+## Codex third-route follow-up
+Codex 原生 Content/PageBar 共用來源、路由 registry 及 Nuxt layout 已新增。保留原 Codex legacy nav、footer、head theme-color、靜態教材與全部 URL；head/page CSS 依 route 隔離並取消既有 Hero 自動動畫。既有兩頁 regression 和 SSG parity 不移除，新增八項 Codex browser tests。Stacked draft，須 #55 和本 PR 綠燈、視覺實機驗收後才可擴大；尚未發布。

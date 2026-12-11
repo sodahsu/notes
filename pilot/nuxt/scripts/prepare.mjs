@@ -17,16 +17,29 @@ for (const { folder, filename: route } of pilotRoutes) {
   const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
   const attr = (name, kind='name') => head.match(new RegExp('<meta ' + kind + '="' + name + '" content="([^"]+)"'))?.[1];
   const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  metadata['/' + route] = { title, description: attr('description'), canonical, ogTitle: attr('og:title','property'), ogDescription: attr('og:description','property'), ogUrl: attr('og:url','property') };
+  metadata['/' + route] = { title, themeColor: attr('theme-color'), description: attr('description'), canonical, ogTitle: attr('og:title','property'), ogDescription: attr('og:description','property'), ogUrl: attr('og:url','property') };
   if (Object.values(metadata['/' + route]).some(v=>!v)) throw Error('Missing metadata: ' + route);
-  const css = postcss.parse(await readFile(resolve(source,'pages',folder,'page.css'),'utf8'));
   const prefix = 'html[data-page="' + route + '"]';
-  css.walkRules(rule => {
-    for (let p = rule.parent; p; p = p.parent) if (p.type === 'atrule' && /keyframes$/i.test(p.name)) return;
-    rule.selectors = rule.selectors.map(s => /^:root\b/.test(s) ? s.replace(/^:root/, prefix) : /^html(?=[\s.#:[>+~]|$)/.test(s) ? s.replace(/^html/, prefix) : prefix + ' ' + s);
-  });
-  css.walkDecls('animation', d => { if (/\blab-(band|rise)\b/.test(d.value)) d.remove(); });
-  scoped.push(css.toString());
+  // Legacy head CSS was formerly before the page bundle. Keep it route-local
+  // with zero additional specificity, then append the existing page stylesheet.
+  const inline = [...head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n');
+  const scope = (source, lowSpecificity=false) => {
+    const css = postcss.parse(source);
+    const scopePrefix = lowSpecificity ? ':where('+prefix+')' : prefix;
+    css.walkRules(rule => {
+      for(let p=rule.parent;p;p=p.parent)if(p.type==='atrule'&&/keyframes$/i.test(p.name))return;
+      rule.selectors=rule.selectors.map(s=>{
+        if(s.startsWith(prefix))return s;
+        if(/^:root\b/.test(s))return s.replace(/^:root/,prefix);
+        if(/^html(?=[\s.#:[>+~]|$)/.test(s))return s.replace(/^html/,prefix);
+        return scopePrefix+' '+s;
+      });
+    });
+    css.walkDecls('animation',d=>{if(/\blab-(band|rise)\b/.test(d.value))d.remove()});
+    return css.toString();
+  };
+  if(inline)scoped.push(scope(inline,true));
+  scoped.push(scope(await readFile(resolve(source,'pages',folder,'page.css'),'utf8')));
 }
 const sharedStyle = resolve(output, 'styles/main.css');
 const sharedCSS = await readFile(sharedStyle, 'utf8');

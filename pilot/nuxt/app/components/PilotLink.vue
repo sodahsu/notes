@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { pilotRoutes } from '../../route-registry.mjs'
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{href?: string; wordmark?: boolean}>()
-const pilotPaths = new Set(['/learning.html','/luna-ultracode-guide.html'])
+const pilotPaths = new Set(pilotRoutes.map(route => route.path))
 const to = computed(() => {
   const href = props.href || ''
   if (!href || href.startsWith('#') || href.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(href)) return null

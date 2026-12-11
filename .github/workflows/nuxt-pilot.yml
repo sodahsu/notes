@@ -1,7 +1,7 @@
 name: Nuxt SSG pilot
 on:
   pull_request:
-    branches: [dev, feat/33-nuxt-ssg-pilot]
+    branches: [dev, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content]
     paths: ['pilot/nuxt/**', 'src/**', '.github/workflows/nuxt-pilot.yml']
 permissions:
   contents: read
