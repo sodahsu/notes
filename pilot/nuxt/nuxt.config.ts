@@ -13,7 +13,6 @@ export default defineNuxtConfig({
     layoutTransition: false,
     head: {
       htmlAttrs: { lang: 'zh-Hant-TW' },
-      meta: [{ name: 'theme-color', content: '#e4e4e2' }],
       style: [{ innerHTML: 'html{background:#e4e4e2}' }],
       link: [{ rel: 'stylesheet', href: 'https://fontsapi.zeoseven.com/442/main/result.css', referrerpolicy: 'no-referrer', media: 'print', onload: "this.media='all'" }]
     }
@@ -22,6 +21,6 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()], resolve: { dedupe: ['vue'] }, server: { fs: { allow: [fileURLToPath(new URL('../../', import.meta.url))] } } },
   experimental: { payloadExtraction: false },
   nitro: {
-    prerender: { crawlLinks: false, failOnError: true, routes: pilotRoutes.map(route => route.path) }
+    prerender: { crawlLinks: false, failOnError: true, routes: pilotRoutes.flatMap(route => route.folder === 'index' ? ['/', '/orca-openspec-designer-guide-with-ui.html'] : [route.path]) }
   }
 })

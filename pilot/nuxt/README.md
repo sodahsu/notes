@@ -19,3 +19,6 @@ Nuxt 4.5+ prerendered route restoration（#35355、#36429）可能在 hydration 
 
 ## Codex third-route follow-up
 Codex 原生 Content/PageBar 共用來源、路由 registry 及 Nuxt layout 已新增。保留原 Codex legacy nav、footer、head theme-color、靜態教材與全部 URL；head/page CSS 依 route 隔離並取消既有 Hero 自動動畫。既有兩頁 regression 和 SSG parity 不移除，新增八項 Codex browser tests。Stacked draft，須 #55 和本 PR 綠燈、視覺實機驗收後才可擴大；尚未發布。
+
+## All-lessons candidate
+Six authored pages and legacy mirror now registered; home uses index.html with / and compatibility alias. Preserve page wrappers, original CSS, body/heading/anchor/metadata and current page-specific navigation. No redesign. The CSS/head adapter remains until visual review, and staged assets still come from baseline. All gates must pass; not production.

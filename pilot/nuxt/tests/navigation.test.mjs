@@ -270,3 +270,81 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
       },{javaScriptEnabled:false})));
   }
 }
+
+// All previously verified cases remain mandatory. Exercise stateful lessons
+// with actual router transitions and direct-entry/reload/legacy alias URLs.
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const label=engine+'-'+viewport.width+'-all-lessons';
+    test(label+' Orca missions, case query, guide details and persistent shell',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label+'-orca',async(page,errors,documents)=>{
+        await page.goto(base+names[0]);await ready(page);
+        const nav=page.locator('nav[aria-label="全站導覽"]'),footer=page.locator('footer');
+        await nav.evaluate(el=>el.dataset.identity='nav');await footer.evaluate(el=>el.dataset.identity='footer');
+        await nav.locator('a').filter({hasText:/^Orca$/}).click();await page.waitForURL(base+'index.html');
+        await page.locator('#mission-design').click();
+        assert.equal(await page.locator('#missionPanel').getAttribute('aria-labelledby'),'mission-design');
+        await page.locator('#revealMission').click();assert.equal(await page.locator('#missionResult').isVisible(),true);
+        await page.locator('#missionPromptDetails summary').click();
+        assert.ok((await page.locator('#missionPrompt').inputValue()).length>30);
+        await page.locator('#missionGuide').click();await page.waitForURL(base+'guide.html?case=tutorial-design#tutorialLab');
+        await page.locator('#tutorial-design[aria-selected=true]').waitFor();
+        const first=await page.locator('#tutorialPrompt').inputValue();
+        await page.locator('#tutorialNext').click();assert.notEqual(await page.locator('#tutorialPrompt').inputValue(),first);
+        await page.locator('#tutorialPrev').click();assert.equal(await page.locator('#tutorialPrompt').inputValue(),first);
+        await page.locator('#crossroles a.role-jump[href="#role-sa"]').click();
+        assert.equal(await page.locator('#role-sa').evaluate(el=>el.open),true);
+        assert.equal(await nav.getAttribute('data-identity'),'nav');assert.equal(await footer.getAttribute('data-identity'),'footer');
+        assert.equal(documents.length,1);assert.deepEqual(errors,[]);
+      },{interceptLocal:false})));
+    test(label+' Claude practice, image dialog, deep links and return',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label+'-claude',async(page,errors,documents)=>{
+        await page.goto(base+names[0]);await ready(page);
+        const nav=page.locator('nav[aria-label="全站導覽"]');
+        await nav.evaluate(el=>el.dataset.identity='nav');
+        await nav.locator('a').filter({hasText:/^Claude$/}).click();await page.waitForURL(base+'claude-guide.html');
+        await page.locator('#guide-next').waitFor();
+        const step=await page.locator('#step-title').innerText();
+        await page.locator('#guide-next').click();assert.notEqual(await page.locator('#step-title').innerText(),step);
+        const image=page.locator('#guide-image');await image.waitFor();await image.click();
+        await page.locator('#image-dialog[open]').waitFor();
+        await page.locator('#close-image').click();await page.locator('#image-dialog').waitFor({state:'hidden'});
+        assert.equal(await image.evaluate(el=>el===document.activeElement),true);
+        await nav.locator('a').filter({hasText:/^學習中心$/}).click();await page.waitForURL(base+names[0]);
+        await page.locator('.task-card[href$="#ch7"]').click();await page.waitForURL(base+'claude-guide.html#ch7');
+        await page.locator('#ch7').waitFor({state:'attached'});
+        assert.equal(await page.locator('#ch7').evaluate(el=>el.tagName==='DETAILS'?el.open:!el.closest('details')||el.closest('details').open),true);
+        assert.equal(await nav.getAttribute('data-identity'),'nav');assert.equal(documents.length,1);assert.deepEqual(errors,[]);
+      },{interceptLocal:false})));
+    test(label+' aliases and old anchors',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label+'-aliases',async(page,errors)=>{
+        for(const alias of ['', 'index.html','orca-openspec-designer-guide-with-ui.html']){
+          await page.goto(base+alias);await ready(page);
+          assert.equal(page.url(),base+alias);
+          assert.equal(await page.locator('.mission-tab').count(),3);
+          assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/');
+          await page.goto(base+alias+'#role-sa');await page.waitForURL(base+'guide.html#role-sa');
+          await ready(page);assert.equal(await page.locator('#role-sa').evaluate(el=>el.open),true);
+        }
+        const expected=base+'guide.html?case=tutorial-engineering#tutorialLab';
+        await page.goto(expected);await checkUrl(page,expected);
+        await page.locator('#tutorial-engineering[aria-selected=true]').waitFor();
+        await page.reload();await checkUrl(page,expected);
+        await page.locator('#tutorial-engineering[aria-selected=true]').waitFor();
+        assert.deepEqual(errors,[]);
+      },{interceptLocal:false})));
+  }
+}
+
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  test(engine+' all static entries including home aliases without JavaScript',()=>withBrowser(launcher,{width:390,height:844},(browser,base,v)=>
+    withPage(browser,base,v,engine+'-all-no-js',async page=>{
+      for(const [name,canonical] of [['',''],['index.html',''],['orca-openspec-designer-guide-with-ui.html',''],['guide.html','guide.html'],['claude-guide.html','claude-guide.html'],['codex-models.html','codex-models.html'],['learning.html','learning.html'],['luna-ultracode-guide.html','luna-ultracode-guide.html']]){
+        await page.goto(base+name);
+        await page.locator('h1').waitFor();
+        assert.ok((await page.locator('main').textContent()).trim().length>100,name+' missing main content');
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/'+canonical);
+        if(canonical==='')assert.equal(await page.locator('.mission-tab').count(),3);
+      }
+    },{javaScriptEnabled:false})));
+}
