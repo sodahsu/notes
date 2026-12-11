@@ -4,11 +4,12 @@ import lunaFooter from '@notes-source/pages/luna-ultracode/footer.html?raw'
 import { topicLinks as links } from '@notes-source/navigation.js'
 import { routeFor } from '../../route-registry.mjs'
 const route = useRoute()
-const entry = computed(() => routeFor(route.path))
+const rendered = useState<string>('notes-rendered-lesson', () => routeFor(route.path)?.filename ?? 'learning.html')
+const entry = computed(() => routeFor('/' + rendered.value))
 const folder = computed(() => entry.value?.folder)
 const wrapperClass = computed(() => ({ index:'index-page', guide:'guide-page', 'claude-guide':'claude-page' }[folder.value || ''] || undefined))
-const luna = computed(() => route.path === '/luna-ultracode-guide.html')
-const codex = computed(() => route.path === '/codex-models.html')
+const luna = computed(() => rendered.value === 'luna-ultracode-guide.html')
+const codex = computed(() => rendered.value === 'codex-models.html')
 const topic = computed(() => entry.value?.topic ?? 'hub')
 const ready = ref(false)
 onNuxtReady(() => { ready.value = true })

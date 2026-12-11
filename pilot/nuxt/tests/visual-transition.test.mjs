@@ -72,17 +72,18 @@ async function installSampler(page,expected){
 async function navigate(page,dest){
   return page.evaluate(dest=>{
     const expected=new URL(dest,location.href);
-    const a=[...document.querySelectorAll('a[href]')].find(a=>{
+    const anchors=[...document.querySelectorAll('nav[aria-label="全站導覽"] a[href]'),...document.querySelectorAll('a[href]')];
+    const a=anchors.find(a=>{
       if(a.closest('noscript')||a.hasAttribute('download')||a.target||!a.getClientRects().length)return false;
       const u=new URL(a.href);return u.origin===expected.origin&&u.pathname===expected.pathname&&!u.search&&!u.hash;
     });
-    if(a){a.click();return 'anchor'}
+    if(a){const label=a.textContent.trim();const href=a.href;a.click();return {method:'anchor',label,href}}
     // Not all 30 direct page pairs are exposed in the UI. Test the same router
     // programmatically for these pairs, without adding artificial visible links.
     const router=document.querySelector('#__nuxt')?.__vue_app__?.config.globalProperties.$router;
     if(!router)throw Error('Nuxt router unavailable');
     void router.push('/'+dest);
-    return 'router';
+    return {method:'router'};
   },dest);
 }
 async function waitPage(page,base,dest,expected){
@@ -93,14 +94,15 @@ async function waitPage(page,base,dest,expected){
 async function run(launcher,viewport,delay,label){
   await mkdir(out,{recursive:true});
   const server=await serve(delay),browser=await launcher.launch();
-  let context,page;const failures=[],moves=[],errors=[],documents=[];
+  let context,page;const failures=[],moves=[],errors=[],documents=[],events=[],attempts=[];
   try{
     const expected=await headings(browser,server.base);
     context=await browser.newContext({viewport,hasTouch:viewport.width<500,recordVideo:{dir:out,size:viewport},reducedMotion:'no-preference'});
     await context.route(url=>!url.href.startsWith(server.base),r=>r.abort());
     page=await context.newPage();
     page.on('pageerror',e=>errors.push(e.message));
-    page.on('console',m=>{if(/hydration.*mismatch/i.test(m.text()))errors.push(m.text())});
+    page.on('console',m=>{if(/hydration.*mismatch/i.test(m.text()))errors.push(m.text());if(['warning','error'].includes(m.type()))events.push({type:m.type(),text:m.text(),url:page.url()})});
+    page.on('requestfailed',r=>{if(r.url().startsWith(server.base))events.push({type:'requestfailed',url:r.url(),error:r.failure()?.errorText})});
     page.on('request',r=>{if(r.resourceType()==='document')documents.push(r.url())});
     await page.goto(server.base+walk[0]);await page.locator('[data-pilot-ready=true]').waitFor();await settle(page);
     await installSampler(page,expected);
@@ -109,14 +111,15 @@ async function run(launcher,viewport,delay,label){
       const from=walk[i-1],dest=walk[i],phase='pair-'+i;
       await page.evaluate(p=>window.__notesTransition.phase=p,phase);
       const start=Date.now(),method=await navigate(page,dest);
+      attempts.push({phase,dest,...method});
       await waitPage(page,server.base,dest,expected);
-      moves.push({from,dest,phase,method,ms:Date.now()-start});
+      moves.push({from,dest,phase,...method,ms:Date.now()-start});
     }
     // Long session: repeat a cross-topic route cycle 10 times (60 transitions).
     for(let i=0;i<60;i++){
       const dest=routes[(i+1)%routes.length],phase='soak-'+i;
       await page.evaluate(p=>window.__notesTransition.phase=p,phase);
-      await navigate(page,dest);await waitPage(page,server.base,dest,expected);
+      attempts.push({phase,dest,...await navigate(page,dest)});await waitPage(page,server.base,dest,expected);
     }
     // Overlapping real navigation intents, deliberately do not await route settle.
     for(let i=0;i<10;i++){
@@ -150,7 +153,7 @@ async function run(launcher,viewport,delay,label){
       if(invalidPairs.length)failures.push('Unexpected old or third page in pair: '+JSON.stringify(invalidPairs));
       if(documents.length!==1)failures.push('Unexpected HTML documents: '+documents.length);
       if(errors.length)failures.push('Browser errors: '+JSON.stringify(errors));
-      await writeFile(resolve(out,label+'.json'),JSON.stringify({label,delay,moves,frames,bad,invalidPairs,documents,errors,failures},null,2));
+      await writeFile(resolve(out,label+'.json'),JSON.stringify({label,delay,moves,frames,bad,invalidPairs,documents,errors,events,attempts,failures},null,2));
       const video=page.video();
       await context.close();context=null;
       if(video)await video.saveAs(resolve(out,label+'.webm'));
