@@ -408,3 +408,45 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
       assert.equal(documents.length,1);assert.deepEqual(errors,[]);
     },{interceptLocal:false}),{serverDelay:150}));
 }
+
+// #68: screenshot-visible mission card alignment, across actual breakpoints.
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  for(const width of [320,390,768,1024,1280,1440]){
+    const label=engine+'-'+width+'-mission-alignment';
+    test(label,()=>withBrowser(launcher,{width,height:900},(browser,base,v)=>
+      withPage(browser,base,v,label,async(page,errors,documents)=>{
+        await page.goto(base+'index.html#journey');await ready(page);
+        await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+        const measure=()=>page.evaluate(()=>{
+          const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
+          const section=document.querySelector('#journey'),meta=section.querySelector('.lab-section-meta');
+          return {viewport:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,meta:rect(meta),label:rect(meta.querySelector('span')),eyebrow:rect(meta.querySelector('small')),cards:[...section.querySelectorAll('.mission-tab')].map(e=>({box:rect(e),number:rect(e.querySelector('.mission-n')),title:rect(e.querySelector('strong')),hint:rect(e.querySelector('small'))}))};
+        });
+        const verify=m=>{
+          assert.equal(m.cards.length,3);assert.ok(m.overflow<=2,'horizontal overflow');
+          for(const x of [m.meta,m.label,m.eyebrow,...m.cards.flatMap(c=>[c.box,c.number,c.title,c.hint])])assert.ok(x.x>=-1&&x.right<=m.viewport+1,'element outside viewport: '+JSON.stringify(x));
+          if(width>=768){
+            for(const key of ['box','number','title','hint']){
+              const ys=m.cards.map(c=>c[key].y);assert.ok(Math.max(...ys)-Math.min(...ys)<=2,key+' row misaligned '+JSON.stringify(ys));
+            }
+          }else{
+            assert.ok(m.cards.every((c,i)=>i===0||c.box.y>=m.cards[i-1].box.bottom-1),'mobile cards overlap');
+            assert.ok(m.cards.every(c=>Math.abs(c.box.x-m.cards[0].box.x)<=1),'mobile not single column');
+          }
+        };
+        const initial=await measure();verify(initial);
+        await page.locator('#journey').screenshot({path:resolve(out,label+'-initial.png'),animations:'disabled'});
+        const tabs=page.locator('.mission-tab');
+        for(let i=0;i<3;i++){
+          await tabs.nth(i).click();assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');
+          assert.equal(await page.locator('#missionResult').isVisible(),false);
+          verify(await measure());
+          await page.locator('#revealMission').click();assert.equal(await page.locator('#missionResult').isVisible(),true);
+        }
+        await tabs.nth(2).focus();await tabs.nth(2).press('Home');assert.equal(await tabs.nth(0).getAttribute('aria-selected'),'true');assert.equal(await page.locator('#missionResult').isVisible(),false);
+        verify(await measure());
+        await writeFile(resolve(out,label+'.json'),JSON.stringify({initial,final:await measure()},null,2));
+        assert.equal(documents.length,1);assert.deepEqual(errors,[]);
+      },{interceptLocal:false})));
+  }
+}
