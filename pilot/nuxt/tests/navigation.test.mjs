@@ -208,6 +208,10 @@ async function sampleTransition(page,href,expected,heading,label){
   assert.ok(samples.every(s=>s.nav&&s.navSame&&s.title&&s.band),'missing renderable shell/content during transition; see frame evidence');
   assert.ok(samples.every(s=>s.canvas==='rgb(228, 228, 226)'),'unexpected canvas color during transition');
   assert.ok(samples.every(s=>s.bandAnimation==='none'),'hero animation replays during transition');
+  // Real #64 artifact 16524978405: all four WebKit transitions contained
+  // a new h1 but the prior page's CSS key for one animation frame.
+  const titleKeys={'AI 實務學習與應用指南':'learning.html','Luna × UltraCode':'luna-ultracode-guide.html'};
+  assert.ok(samples.every(s=>titleKeys[s.titleText]===s.page),'new content rendered under previous page CSS scope; inspect frame evidence');
 }
 for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
@@ -407,4 +411,60 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
       await page.locator('#guide-next').waitFor();
       assert.equal(documents.length,1);assert.deepEqual(errors,[]);
     },{interceptLocal:false}),{serverDelay:150}));
+}
+
+// Expand atomic content/style sampling to all six lessons, including the
+// different Codex shell and the Orca full guide. The old page may remain
+// while an async chunk loads, but its CSS must match the actual rendered h1.
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const label=engine+'-'+viewport.width+'-atomic-all-pages';
+    test(label,()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label,async(page,errors,documents)=>{
+        await page.goto(base+'learning.html');await ready(page);
+        const titleKeys={'AI 實務學習與應用指南':'learning.html','AI 開發協作與工作流程':'index.html','從一件你想完成的工作開始':'guide.html','Claude App':'claude-guide.html','Codex 模型與推理程度':'codex-models.html','Luna × UltraCode':'luna-ultracode-guide.html'};
+        const nav=page.locator('nav[aria-label="全站導覽"]');
+        await nav.evaluate(el=>el.dataset.identity='atomic-nav');
+        await page.evaluate(()=>{
+          const frames=[];const original=document.querySelector('nav[aria-label="全站導覽"]');
+          const state={frames,id:0};
+          const visible=el=>!!el&&el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none';
+          const tick=()=>{
+            const title=document.querySelector('h1'),nav=document.querySelector('nav[aria-label="全站導覽"]');
+            const band=document.querySelector('.lab-hero-band,.pilot-band');
+            frames.push({t:performance.now(),path:location.pathname,page:document.documentElement.dataset.page,title:title?.textContent?.replace(/\s+/g,' ').trim()||'',titleVisible:visible(title),navSame:nav===original,navVisible:visible(nav),bandAnimation:band?getComputedStyle(band).animationName:null});
+            state.id=requestAnimationFrame(tick);
+          };
+          window.__atomicFrames=state;state.id=requestAnimationFrame(tick);
+        });
+        const move=async(label,path,title)=>{
+          await nav.getByRole('link',{name:label,exact:true}).click();
+          await page.waitForURL(base+path);
+          await page.locator('h1').filter({hasText:title}).waitFor();
+          await page.waitForFunction(key=>document.documentElement.dataset.page===key,path);
+          await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+        };
+        let frames=[];
+        try{
+          await move('Claude','claude-guide.html','Claude App');
+          await move('Orca','index.html','AI 開發協作與工作流程');
+          await page.getByRole('link',{name:'查看完整操作手冊 →',exact:true}).click();
+          await page.waitForURL(base+'guide.html');
+          await page.locator('h1').filter({hasText:'從一件你想完成的工作開始'}).waitFor();
+          await page.waitForFunction(()=>document.documentElement.dataset.page==='guide.html');
+          await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+          await move('Codex','codex-models.html','Codex 模型與推理程度');
+          await move('Luna','luna-ultracode-guide.html','Luna × UltraCode');
+          await move('學習中心','learning.html','AI 實務學習與應用指南');
+        }finally{
+          frames=await page.evaluate(()=>{const s=window.__atomicFrames;if(!s)return [];cancelAnimationFrame(s.id);delete window.__atomicFrames;return s.frames}).catch(()=>[]);
+          await writeFile(resolve(out,label+'-frames.json'),JSON.stringify(frames,null,2));
+        }
+        assert.ok(frames.length>=12,'missing frame evidence');
+        assert.equal(new Set(frames.map(f=>f.title)).size,6,'all six lessons must be observed');
+        assert.ok(frames.every(f=>titleKeys[f.title]===f.page&&f.titleVisible&&f.navSame&&f.navVisible),'page content/CSS scope or shell inconsistent during navigation');
+        assert.ok(frames.every(f=>f.bandAnimation===null||f.bandAnimation==='none'),'hero animation replayed');
+        assert.equal(documents.length,1);assert.deepEqual(errors,[]);
+      },{interceptLocal:false}),{serverDelay:150}));
+  }
 }
