@@ -226,3 +226,47 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
       },{interceptLocal:false}),{serverDelay:150}));
   }
 }
+
+// Codex keeps its existing special nav/footer presentation while reusing the
+// same DOM shell and native lesson source. Exercise both directions and cold load.
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const label=engine+'-'+viewport.width+'-codex';
+    test(label+' client route, persistent shell, query/hash and reload',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label,async(page,errors,documents)=>{
+        await page.goto(base+names[0]);await ready(page);
+        const nav=page.locator('nav[aria-label="全站導覽"]'),footer=page.locator('footer');
+        await nav.evaluate(el=>el.dataset.identity='nav');
+        await footer.evaluate(el=>el.dataset.identity='footer');
+        await nav.locator('a').filter({hasText:/^Codex$/}).click();
+        await page.waitForURL(base+'codex-models.html');
+        await page.locator('#models').waitFor();
+        await page.waitForFunction(()=>document.documentElement.dataset.page==='codex-models.html');
+        assert.equal(await nav.getAttribute('data-identity'),'nav');
+        assert.equal(await footer.getAttribute('data-identity'),'footer');
+        assert.equal(await nav.getAttribute('class'),'site-nav');
+        assert.equal(await page.locator('.pilot-band').evaluate(el=>getComputedStyle(el).animationName),'none');
+        assert.equal(await page.locator('.pilot-band').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 74, 28)');
+        await page.screenshot({path:resolve(out,label+'.png')});
+        await nav.locator('a').filter({hasText:/^Luna$/}).click();
+        await page.waitForURL(base+names[1]);
+        await page.locator('.luna-main').waitFor();
+        assert.equal(await nav.getAttribute('data-identity'),'nav');
+        assert.equal(await footer.getAttribute('data-identity'),'footer');
+        assert.equal(documents.length,1);
+        await page.goBack();await page.waitForURL(base+'codex-models.html');
+        await page.locator('#models').waitFor();
+        assert.deepEqual(errors,[]);
+        const expected=base+'codex-models.html?sample=1#models';
+        await page.goto(expected);await checkUrl(page,expected);
+        await page.reload();await checkUrl(page,expected);
+        assert.deepEqual(errors,[]);
+      },{interceptLocal:false}),{serverDelay:100}));
+    test(label+' static content without JS',()=>withBrowser(launcher,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label+'-no-js',async(page)=>{
+        await page.goto(base+'codex-models.html#models');
+        await page.locator('#models').waitFor();
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/codex-models.html');
+      },{javaScriptEnabled:false})));
+  }
+}
