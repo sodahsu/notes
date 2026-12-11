@@ -51,3 +51,6 @@
 
 ## Inline navigation follow-up
 Inspected the actual green #59 static candidate ZIP (artifact 16523124603): Codex dispatch contains two live relative cross-page anchors rather than the shared SiteLink. They bypass Nuxt client routing on normal clicks; replace only those anchors, preserving text/URL/CSS/no-JS semantics. Add desktop/mobile Chromium/WebKit document identity and navigation regression cases and no-JS fallbacks. The local environment's Chromium blocks loopback requests (ERR_BLOCKED_BY_ADMINISTRATOR); browser reproduction here NOT_RUN. New PR CI pending. This finding is distinct from the reported live flash, which may still be from the previously deployed Vite site.
+
+## Navigation intent prefetch
+The custom NuxtLink slot in PilotLink preserved authored aria-current, but had no prefetch handlers. Nuxt v4 custom slots require explicit prefetch wiring (https://nuxt.com/docs/4.x/api/components/nuxt-link). Use slot shouldPrefetch/prefetch on pointerenter, focus, and passive touchstart; no animation, style, SSR markup, or URL changes. Two browser tests verify a destination-specific module arrives before click, document identity remains, and errors are absent. This is an identified optimization, not a proven cause of the user's visual residue. CI NOT_RUN at submission; no physical Safari claim.

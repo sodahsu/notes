@@ -382,3 +382,29 @@ for (const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       assert.equal(await page.locator('#orchestration').count(),1);
     },{javaScriptEnabled:false})));
 }
+
+// The custom navigation anchor must explicitly opt into Nuxt's slot prefetch.
+// Read hashed module URLs from the built HTML rather than hardcode chunk names.
+for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+  test(engine+' navigation intent prefetches Claude before click',()=>withBrowser(launcher,{width:1280,height:800},(browser,base,v)=>
+    withPage(browser,base,v,engine+'-intent-prefetch',async(page,errors,documents)=>{
+      const modulePaths=async name=>{
+        const html=await readFile(resolve(root,'notes',name),'utf8');
+        return [...html.matchAll(/<link\b[^>]*rel="modulepreload"[^>]*href="([^"]+\.js)"/g)].map(m=>m[1]);
+      };
+      const initial=new Set(await modulePaths('learning.html'));
+      const target=(await modulePaths('claude-guide.html')).filter(p=>!initial.has(p));
+      assert.ok(target.length,'expected at least one Claude-specific module');
+      const loaded=new Set();
+      page.on('response',r=>{if(r.ok())loaded.add(new URL(r.url()).pathname)});
+      await page.goto(base+'learning.html');await ready(page);
+      const link=page.locator('nav[aria-label="全站導覽"] a').filter({hasText:/^Claude$/});
+      await link.focus();
+      await page.waitForFunction(paths=>paths.some(p=>performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname===p)),target);
+      assert.ok(target.some(p=>loaded.has(p)),'target module must respond before navigation');
+      assert.equal(page.url(),base+'learning.html');
+      await link.click();await page.waitForURL(base+'claude-guide.html');
+      await page.locator('#guide-next').waitFor();
+      assert.equal(documents.length,1);assert.deepEqual(errors,[]);
+    },{interceptLocal:false}),{serverDelay:150}));
+}
