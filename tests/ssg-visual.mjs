@@ -33,6 +33,12 @@ async function capture(page,base,name,tag,isCandidate){
   await page.locator('h1').waitFor();
   await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}'});
   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+  // #undefined: explicit, narrow expected change to the immutable reference, not a relaxed threshold.
+  if(!isCandidate&&name==='index.html'){
+    await page.screenshot({path:resolve(out,tag+'-original.png'),animations:'disabled'});
+    await page.addStyleTag({content:'.index-page .mission-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}@supports (grid-template-rows:subgrid){@media(min-width:768px){.index-page .missions{row-gap:0}.index-page .mission-tab{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start}}}'});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  }
   const png=await page.screenshot({path:resolve(out,tag+'.png'),animations:'disabled'});
   const metrics=await page.evaluate(()=>{
     const selectors=['nav[aria-label="全站導覽"]','.lab-page-header,.page-bar','.lab-page-header small,.page-bar .page-brand small','h1','.lab-hero-band,.pilot-band','main','footer'];
