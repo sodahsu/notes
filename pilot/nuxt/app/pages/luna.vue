@@ -1,5 +1,5 @@
 <script setup>
-import Lesson from '../generated/pages/luna-ultracode/Page.vue'
+import Lesson from '@notes-source/pages/luna-ultracode/Content.vue'
 definePageMeta({ path: '/luna-ultracode-guide.html' })
 </script>
 <template><Lesson /></template>
