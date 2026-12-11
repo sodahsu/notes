@@ -26,8 +26,9 @@ test('Chromium and WebKit: persistent shell, cold and warm navigation, hashes an
       if(pathname.endsWith('/')) pathname+='index.html';
       const file=resolve(root,'.'+pathname);
       if(!file.startsWith(root+sep)){res.writeHead(403).end();return}
+      const body=await readFile(file);
       res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream'});
-      res.end(await readFile(file));
+      res.end(body);
     }catch{if(!res.headersSent)res.writeHead(404);res.end()}
   });
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
