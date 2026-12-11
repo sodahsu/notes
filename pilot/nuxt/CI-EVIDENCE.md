@@ -18,3 +18,6 @@
 ## Fourth run 48781700148
 - 23/25 PASS. All 12 Chromium cases, SSG metadata, WebKit internal routing, fresh query/hash/combined+reload and no-JS pass on desktop/mobile viewports. Both WebKit same-tab history+full navigation tests with intercepted 100ms asset delays crash at page.goto; crash reports prior learning.html URL. The previous hash duplication is resolved in observed cases. No claim of root cause or physical Safari PASS.
 - Fifth iteration adds four WebKit controls: identical sequence with normal local requests and with 100ms delay delivered by the HTTP server, without Playwright intercepting local traffic. External resources remain blocked. Original two failing cases remain mandatory. This distinguishes actual network latency from harness-specific interception; do not waive failures without evidence.
+
+## SSG parity preflight
+- PR #54 baseline-to-baseline comparison passed in CI 48782188520 (all 7 entries); existing guide and browser tests also passed. Reuse the exact comparator in pilot CI to compare actual staged Nuxt output with original dist, even if navigation fails. Framework-only IDs may differ; report actual differences first, review narrowly justified exceptions before accepting. This is not visual or behavior parity.

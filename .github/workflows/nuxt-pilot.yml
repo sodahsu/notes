@@ -32,14 +32,21 @@ jobs:
           path: pilot/nuxt/pnpm-lock.yaml
           if-no-files-found: error
       - name: Generate and stage
+        id: generate
         working-directory: pilot/nuxt
         run: pnpm generate && node scripts/stage.mjs
       - name: Install browser engines
+        id: engines
         working-directory: pilot/nuxt
         run: pnpm exec playwright install --with-deps chromium webkit
       - name: Verify navigation
         working-directory: pilot/nuxt
         run: pnpm test
+      - name: Compare generated Nuxt pages with original static baseline
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' && steps.engines.outcome == 'success' }}
+        env:
+          SSG_PARITY_OUTPUT: pilot/nuxt/artifacts/ssg-parity.json
+        run: node tests/ssg-parity.mjs dist pilot/nuxt/site/notes
       - name: Save browser evidence
         if: always()
         uses: actions/upload-artifact@v4
