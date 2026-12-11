@@ -5,7 +5,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { createRequire } from 'node:module';
 const { chromium,webkit } = createRequire(resolve(process.env.SSG_PARITY_PACKAGE_JSON || 'package.json'))('playwright');
-const [baseline,candidate]=process.argv.slice(2);
+const [baseline,candidate,original]=process.argv.slice(2);
 if(!baseline||!candidate)throw Error('Usage: node tests/ssg-visual.mjs <baseline> <candidate>');
 const out=resolve(process.env.SSG_VISUAL_OUTPUT||'artifacts/visual');
 const names=['index.html','learning.html','guide.html','claude-guide.html','codex-models.html','luna-ultracode-guide.html'];
@@ -25,7 +25,7 @@ async function serve(dir){
   return {base:'http://127.0.0.1:'+server.address().port+'/notes/',close:()=>new Promise(r=>server.close(r))};
 }
 await mkdir(out,{recursive:true});
-const a=await serve(baseline),b=await serve(candidate);
+const a=await serve(baseline),b=await serve(candidate),o=original?await serve(original):null;
 const results=[];
 async function capture(page,base,name,tag,isCandidate){
   await page.goto(base+name,{waitUntil:'load'});
@@ -33,12 +33,6 @@ async function capture(page,base,name,tag,isCandidate){
   await page.locator('h1').waitFor();
   await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}'});
   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
-  // #68: explicit, narrow expected change to the immutable reference, not a relaxed threshold.
-  if(!isCandidate&&name==='index.html'){
-    await page.screenshot({path:resolve(out,tag+'-original.png'),animations:'disabled'});
-    await page.addStyleTag({content:'.index-page .mission-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}@supports (grid-template-rows:subgrid){@media(min-width:768px){.index-page .missions{row-gap:0}.index-page .mission-tab{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start}}}'});
-    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-  }
   const png=await page.screenshot({path:resolve(out,tag+'.png'),animations:'disabled'});
   const metrics=await page.evaluate(()=>{
     const selectors=['nav[aria-label="全站導覽"]','.lab-page-header,.page-bar','.lab-page-header small,.page-bar .page-brand small','h1','.lab-hero-band,.pilot-band','main','footer'];
@@ -74,13 +68,22 @@ try{
       for(const width of [390,768,1280]){
         const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:true,reducedMotion:'reduce'});
         try{
-          await context.route('**/*',r=>[a.base,b.base].some(base=>r.request().url().startsWith(base))?r.continue():r.abort());
+          await context.route('**/*',r=>[a.base,b.base,...(o?[o.base]:[])].some(base=>r.request().url().startsWith(base))?r.continue():r.abort());
           const page=await context.newPage();
           for(const name of names){
             const label=engine+'-'+width+'-'+name.replace('.html','');
-            const {png:beforePng,...before}=await capture(page,a.base,name,label+'-before',false),{png:afterPng,...after}=await capture(page,b.base,name,label+'-after',true);
+            if(o&&name==='index.html'){
+              await capture(page,o.base,name,label+'-original',false);
+              await page.locator('#journey').screenshot({path:resolve(out,label+'-original-journey.png'),animations:'disabled'});
+            }
+            const {png:beforePng,...before}=await capture(page,a.base,name,label+'-before',false);
+            const journeyBefore=name==='index.html'?await page.locator('#journey').screenshot({path:resolve(out,label+'-before-journey.png'),animations:'disabled'}):null;
+            const {png:afterPng,...after}=await capture(page,b.base,name,label+'-after',true);
+            const journeyAfter=name==='index.html'?await page.locator('#journey').screenshot({path:resolve(out,label+'-after-journey.png'),animations:'disabled'}):null;
             const pixels=await comparePixels(page,beforePng,afterPng);
             const differences=[];
+            const journeyPixels=journeyBefore?await comparePixels(page,journeyBefore,journeyAfter):null;
+            if(journeyPixels&&journeyPixels.substantialRatio>0.001)differences.push('journey pixel difference exceeds 0.1%');
             if(pixels.substantialRatio>0.001)differences.push('pixel difference exceeds 0.1%');
             if(before.body!==after.body)differences.push('body background');
             if(after.overflow>Math.max(1,before.overflow))differences.push('new horizontal overflow');
@@ -91,7 +94,7 @@ try{
               // Position and dimensions must remain stable; 2px allows rounding only.
               if(x.rect.some((v,j)=>Math.abs(v-y.rect[j])>2))differences.push(x.selector+' geometry');
             }
-            results.push({engine,width,name,differences,pixels,before,after});
+            results.push({engine,width,name,differences,pixels,journeyPixels,before,after});
           }
         }finally{await context.close()}
       }
@@ -100,4 +103,4 @@ try{
   await writeFile(resolve(out,'report.json'),JSON.stringify(results,null,2));
   console.log(JSON.stringify(results.map(({engine,width,name,differences})=>({engine,width,name,differences}))));
   assert.ok(results.every(r=>!r.differences.length),'Visual geometry/style changed; inspect report and paired screenshots. Do not redesign or silently relax gate.');
-}finally{await a.close();await b.close()}
+}finally{await a.close();await b.close();await o?.close()}
