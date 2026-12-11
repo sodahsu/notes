@@ -18,7 +18,7 @@ test('SSG output retains metadata, content and exact legacy URLs',async()=>{
   }
   assert.deepEqual(await readFile(resolve(root,'notes/index.html')),await readFile(resolve(root,'notes/orca-openspec-designer-guide-with-ui.html')));
 });
-async function withBrowser(launcher, viewport, run) {
+async function withBrowser(launcher, viewport, run, {serverDelay=0}={}) {
   await mkdir(out,{recursive:true});
   const server=createServer(async(req,res)=>{
     try{
@@ -27,6 +27,7 @@ async function withBrowser(launcher, viewport, run) {
       const file=resolve(root,'.'+pathname);
       if(!file.startsWith(root+sep)){res.writeHead(403).end();return}
       const body=await readFile(file);
+      if(serverDelay&&pathname.includes('/_nuxt-pilot/'))await new Promise(r=>setTimeout(r,serverDelay));
       res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream'});
       res.end(body);
     }catch{if(!res.headersSent)res.writeHead(404);res.end()}
@@ -38,10 +39,10 @@ async function withBrowser(launcher, viewport, run) {
     finally{await browser.close()}
   }finally{await new Promise(r=>server.close(r))}
 }
-async function withPage(browser,base,viewport,label,run,{javaScriptEnabled=true,delay=0}={}){
+async function withPage(browser,base,viewport,label,run,{javaScriptEnabled=true,delay=0,interceptLocal=true}={}){
   const context=await browser.newContext({viewport,javaScriptEnabled});
   try{
-    await context.route('**/*',async route=>{
+    await context.route(interceptLocal?'**/*':new RegExp('^(?!'+base.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\    await context.route('**/*',async route=>{')+')'),async route=>{
       if(!route.request().url().startsWith(base))return route.abort();
       if(delay&&route.request().url().includes('/_nuxt-pilot/'))await new Promise(r=>setTimeout(r,delay));
       await route.continue();
@@ -139,5 +140,22 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
           assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/'+name);
         }
       },{javaScriptEnabled:false})));
+  }
+}
+
+// Keep the original failing test above; add independent controls to distinguish
+// intercepted asset delivery from actual HTTP latency and normal navigation.
+for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+  for(const [variant,serverDelay] of [['unintercepted',0],['http-latency',100]]){
+    const label='webkit-'+viewport.width+'-'+variant;
+    test(label+' same-tab query/hash after history navigation',()=>withBrowser(webkit,viewport,(browser,base,v)=>
+      withPage(browser,base,v,label,async(page,errors,documents)=>{
+        await exerciseInternal(page,base,errors,documents,label);
+        const expected=base+names[1]+'?sample=1#tasks-title';
+        const response=await page.goto(expected);
+        assert.equal(response?.status(),200);
+        await checkUrl(page,expected);
+        assert.deepEqual(errors,[]);
+      },{interceptLocal:false}),{serverDelay}));
   }
 }
