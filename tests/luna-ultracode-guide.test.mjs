@@ -15,7 +15,7 @@ test("standalone dispatch guide has a discoverable entry and explicit scope", ()
   assert.match(html, /id="main-title"[^>]*>Luna × UltraCode/);
   assert.match(html, /<h1[^>]*>Luna × UltraCode<\/h1>/);
   assert.match(html, /不是官方 benchmark/);
-  assert.match(html, /未確認 Luna/);
+  assert.match(html, /Luna 支援到 Max，不支援 Ultra/);
   assert.match(html, /UltraCode 亦不是 Luna 的原生推理等級/);
   for (const [, id] of html.matchAll(/aria-labelledby="([^"]+)"/g)) {
     assert.ok(html.includes('id="' + id + '"'), "missing section heading " + id);
