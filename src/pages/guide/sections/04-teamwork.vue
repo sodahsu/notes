@@ -21,11 +21,11 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
           <thead><tr><th scope="col">階段</th><th scope="col">主要執行</th><th scope="col">人工決策／核准</th><th scope="col">必要證據與規格同步</th></tr></thead>
           <tbody>
-            <tr><td>需求／變更</td><td>PM、PO</td><td>PO／業主</td><td>範圍、決策、Issue、待確認規則；新增需求先進 Change 草稿</td></tr>
-            <tr><td>流程／契約</td><td>SA、UX/UI、後端</td><td>SA／業務權責</td><td>流程、角色、狀態、Scenario、OpenAPI 與 Mock 差異；確認意圖再更新規格</td></tr>
-            <tr><td>設計／實作</td><td>前端設計、前後端工程</td><td>技術與設計負責人</td><td>功能 Worktree、Diff、元件／契約檢查、測試；需求改動時連同 Change 同步</td></tr>
-            <tr><td>品質／風險</td><td>QA、資安</td><td>QA／資安／業務</td><td>Scenario、測試矩陣、缺陷與風險複驗；未執行項目標 NOT_RUN／BLOCKED</td></tr>
-            <tr><td>上線／維運</td><td>DevOps、客服／系統管理</td><td>有權責的上線主管</td><td>PR、核准、部署、回復方案、監控、交接；已驗證現況才成為現行 Spec</td></tr>
+            <tr><td data-label="階段">需求／變更</td><td data-label="主要執行">PM、PO</td><td data-label="人工決策／核准">PO／業主</td><td data-label="必要證據與規格同步">範圍、決策、Issue、待確認規則；新增需求先進 Change 草稿</td></tr>
+            <tr><td data-label="階段">流程／契約</td><td data-label="主要執行">SA、UX/UI、後端</td><td data-label="人工決策／核准">SA／業務權責</td><td data-label="必要證據與規格同步">流程、角色、狀態、Scenario、OpenAPI 與 Mock 差異；確認意圖再更新規格</td></tr>
+            <tr><td data-label="階段">設計／實作</td><td data-label="主要執行">前端設計、前後端工程</td><td data-label="人工決策／核准">技術與設計負責人</td><td data-label="必要證據與規格同步">功能 Worktree、Diff、元件／契約檢查、測試；需求改動時連同 Change 同步</td></tr>
+            <tr><td data-label="階段">品質／風險</td><td data-label="主要執行">QA、資安</td><td data-label="人工決策／核准">QA／資安／業務</td><td data-label="必要證據與規格同步">Scenario、測試矩陣、缺陷與風險複驗；未執行項目標 NOT_RUN／BLOCKED</td></tr>
+            <tr><td data-label="階段">上線／維運</td><td data-label="主要執行">DevOps、客服／系統管理</td><td data-label="人工決策／核准">有權責的上線主管</td><td data-label="必要證據與規格同步">PR、核准、部署、回復方案、監控、交接；已驗證現況才成為現行 Spec</td></tr>
           </tbody>
         </table></div>
       </div>

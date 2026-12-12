@@ -37,12 +37,12 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-nav a,.lab-page-header nav a {display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.12em;font-weight:600;text-decoration:none}
 .lab-nav a[aria-current=page] {color:#111;border-bottom:2px solid #111}
 .lab-wordmark {font-size:22px!important;font-weight:800!important;flex:none;white-space:nowrap}
-/* 手機（<480px）導覽分兩列：品牌一列、五個連結一列均分；單列在 360px 放不下 learn. 加五個連結（需約 367px），Luna 會被切到視窗外。html body 前綴用來壓過各頁把導覽鎖死 44px 高度的規則 */
+/* 手機（<480px）導覽分兩列：品牌一列、五個連結一列均分；單列在 360px 放不下 learn. 加五個連結（需約 367px），Luna 會被切到視窗外。html body nav 與重複 class 用來壓過各頁（含 Nuxt 以 html[data-page] 前綴的版本）把導覽鎖死 44px 高度的規則 */
 @media(max-width:479px) {
- html body .lab-nav {flex-wrap:wrap;height:auto;row-gap:0;column-gap:0}
- html body .lab-nav>div {flex:1 0 100%;justify-content:space-between;gap:8px;overflow:visible}
- html body .site-nav:not(.lab-nav) {overflow:visible;justify-content:space-between}
- html body .site-nav:not(.lab-nav) a {padding-inline:8px}
+ html body nav.lab-nav.lab-nav {flex-wrap:wrap;height:auto;row-gap:0;column-gap:0}
+ html body nav.lab-nav.lab-nav>div {flex:1 0 100%;justify-content:space-between;gap:8px;overflow:visible}
+ html body nav.site-nav.site-nav:not(.lab-nav) {overflow:visible;justify-content:space-between}
+ html body nav.site-nav.site-nav:not(.lab-nav) a {padding-inline:8px}
 }
 .lab-page-header {min-height:44px}.lab-page-header>a {font-size:14px;font-weight:600}.lab-page-header small,.lab-next span {display:block}.lab-page-header small {color:#4a4a48;font-size:12px;line-height:1.5}
 .lab-page-header nav a {border:0;background:transparent;text-transform:uppercase}.lab-page-header nav a::after {content:'↗';margin-left:.45em}
@@ -78,10 +78,20 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
  .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr}
  .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
- .table-scroll-hint {display:block;position:sticky;left:0;width:max-content;margin:8px 0}
  :root {--lab-text-min:15px}
- /* 手機表格橫向捲動時，第一欄（列名）釘在左側，重點欄位不會被切掉；只套用在 3 欄以上且有 2 列以上資料的查表型表格——兩欄表不需要固定，單列比較表的第一欄是長句，固定並限寬會變成高窄欄；html body 前綴用來壓過各頁 th/td 的 transparent 背景 */
- html body :is(.lab-table,.table-wrap,.frame-table) table:has(tr>:nth-child(3)):has(tbody>tr:nth-child(2)) :is(th,td):first-child {position:sticky;left:0;z-index:1;min-width:5.5em;max-width:9em;background:#e4e4e2;box-shadow:1px 0 0 #c4c4c1}
+ /* 手機表格一律不橫向捲動：2 欄改為 100% 寬自然換行（第一欄保留 6em 避免被擠成 2 字寬）；3 欄以上手機寬度下每欄不到 6 字，堆疊成卡片，欄名取自 td 的 data-label。[role=region] 重複是為了壓過各頁（含 Nuxt 的 html[data-page] 前綴）寫死的 36rem 最小寬度 */
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) {overflow-x:visible}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) .table-scroll-hint {display:none}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) table {min-width:0;width:100%;table-layout:auto}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) :is(th,td) {overflow-wrap:anywhere;padding-inline:8px}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) :is(th,td):first-child {min-width:6em}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) table:has(thead th:nth-child(3)) :is(tbody,tr,td) {display:block;width:100%}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) table:has(thead th:nth-child(3)) {display:block}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) table:has(thead th:nth-child(3)) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) table:has(thead th:nth-child(3)) tr {border:1px solid #111;margin:0 0 12px}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) table:has(thead th:nth-child(3)) td {padding:10px 12px;border-bottom:1px solid #c4c4c1}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) table:has(thead th:nth-child(3)) td:last-child {border-bottom:0}
+ html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) table:has(thead th:nth-child(3)) td::before {content:attr(data-label);display:block;margin-bottom:2px;color:#4a4a48;font:600 12px/1.6 var(--font-sans);letter-spacing:.04em}
 }
 @media(max-width:1180px) {.lab-hero-descriptions {grid-template-columns:minmax(0,24em)}}
 @media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}

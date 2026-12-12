@@ -25,11 +25,11 @@ orca agent hooks on --json</pre></div>
         <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
           <thead><tr><th scope="col">判斷狀態</th><th scope="col">要看什麼證據</th><th scope="col">建議處理</th></tr></thead>
           <tbody>
-            <tr><td><b>Healthy｜正常</b></td><td>收到 preamble 要求的 heartbeat／checkpoint；Task、Dispatch、Process 狀態一致。</td><td>繼續執行；在完成重要工作切片時更新 Worktree checkpoint。</td></tr>
-            <tr><td><b>Slow｜進度偏慢</b></td><td>有心跳但長時間沒有可驗證進展；Terminal 仍有輸出或正在跑長指令。</td><td>先要求 Worker 回報目前步驟、阻塞與下一個 checkpoint；不要直接殺程序。</td></tr>
-            <tr><td><b>Stale｜疑似失聯</b></td><td>超過團隊自行設定的觀察門檻沒有 heartbeat；Dashboard、Dispatch 與 Terminal 狀態可能不一致。<code>worker-show</code> 的存活判斷可能是 <code>unverifiable</code>（無法確認）。</td><td>先查 Worker／Dispatch 與 terminal output，再決定通知、等待或停止。不要把沒有心跳直接等同死亡；無法確認存活時，不要再啟動第二個 Agent。</td></tr>
-            <tr><td><b>Failed｜執行失敗</b></td><td>Worker 明確回報 failed、Agent process 已退出（Orca 會寄 escalation 給 Coordinator）或出現可重現錯誤。</td><td>保存輸出與 Diff，定位原因；原因排除後，才明確建立 retry Dispatch。同一個 retry 鏈連續失敗三次，Orca 會停止重試並把 Task 標為失敗。</td></tr>
-            <tr><td><b>Blocked｜等待決策</b></td><td>Worker ask、question、escalation 或 Task blocked。</td><td>交給 Coordinator／有權責的人回答；未解決前不要重複派工。</td></tr>
+            <tr><td data-label="判斷狀態"><b>Healthy｜正常</b></td><td data-label="要看什麼證據">收到 preamble 要求的 heartbeat／checkpoint；Task、Dispatch、Process 狀態一致。</td><td data-label="建議處理">繼續執行；在完成重要工作切片時更新 Worktree checkpoint。</td></tr>
+            <tr><td data-label="判斷狀態"><b>Slow｜進度偏慢</b></td><td data-label="要看什麼證據">有心跳但長時間沒有可驗證進展；Terminal 仍有輸出或正在跑長指令。</td><td data-label="建議處理">先要求 Worker 回報目前步驟、阻塞與下一個 checkpoint；不要直接殺程序。</td></tr>
+            <tr><td data-label="判斷狀態"><b>Stale｜疑似失聯</b></td><td data-label="要看什麼證據">超過團隊自行設定的觀察門檻沒有 heartbeat；Dashboard、Dispatch 與 Terminal 狀態可能不一致。<code>worker-show</code> 的存活判斷可能是 <code>unverifiable</code>（無法確認）。</td><td data-label="建議處理">先查 Worker／Dispatch 與 terminal output，再決定通知、等待或停止。不要把沒有心跳直接等同死亡；無法確認存活時，不要再啟動第二個 Agent。</td></tr>
+            <tr><td data-label="判斷狀態"><b>Failed｜執行失敗</b></td><td data-label="要看什麼證據">Worker 明確回報 failed、Agent process 已退出（Orca 會寄 escalation 給 Coordinator）或出現可重現錯誤。</td><td data-label="建議處理">保存輸出與 Diff，定位原因；原因排除後，才明確建立 retry Dispatch。同一個 retry 鏈連續失敗三次，Orca 會停止重試並把 Task 標為失敗。</td></tr>
+            <tr><td data-label="判斷狀態"><b>Blocked｜等待決策</b></td><td data-label="要看什麼證據">Worker ask、question、escalation 或 Task blocked。</td><td data-label="建議處理">交給 Coordinator／有權責的人回答；未解決前不要重複派工。</td></tr>
           </tbody>
         </table></div>
       </div>
