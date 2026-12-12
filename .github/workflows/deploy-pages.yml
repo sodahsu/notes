@@ -30,15 +30,26 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build immutable pre-migration design reference
+      - name: Verify release patch matches HEAD
+        # 補丁與 HEAD 的建置輸入不一致時直接失敗，避免 baseline 漂移被靜默放行。
+        run: node tests/ssg-reference-release-check.mjs
+      - name: Build previous-release baseline (parity and geometry reference)
+        # baseline = 上一個已通過本閘門並上線的版本 + 本次已審核改動補丁；
+        # 下次發布把 commit 前移到本次發布 commit 並清空 tests/ssg-reference-release.patch。
         run: |
           mkdir -p "$RUNNER_TEMP/notes-reference"
-          git archive d4d173a834687fba7f9b6d8d5f77937895d94f92 | tar -x -C "$RUNNER_TEMP/notes-reference"
+          git archive 8d8482be5a6112d3164680c860a96f995e8d3a1e | tar -x -C "$RUNNER_TEMP/notes-reference"
           cd "$RUNNER_TEMP/notes-reference"
+          if [ -s "$GITHUB_WORKSPACE/tests/ssg-reference-release.patch" ]; then git apply "$GITHUB_WORKSPACE/tests/ssg-reference-release.patch"; fi
           npm ci --no-audit --no-fund
           npm run build
-          mv dist dist-original
-          node "$GITHUB_WORKSPACE/tests/ssg-reference-68.mjs" "$RUNNER_TEMP/notes-reference"
+      - name: Build pre-migration original design (screenshot evidence only)
+        # 遷移前原始設計僅作 ssg-visual 的對照截圖，不當 parity 或幾何驗收基準。
+        run: |
+          mkdir -p "$RUNNER_TEMP/notes-original"
+          git archive d4d173a834687fba7f9b6d8d5f77937895d94f92 | tar -x -C "$RUNNER_TEMP/notes-original"
+          cd "$RUNNER_TEMP/notes-original"
+          npm ci --no-audit --no-fund
           npm run build
       - name: Install pinned pnpm
         run: npm install --global pnpm@10.34.9
@@ -63,7 +74,7 @@ jobs:
           SSG_VISUAL_OUTPUT: pilot/nuxt/artifacts/visual
         run: |
           node tests/ssg-parity.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes
-          node tests/ssg-visual.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes "$RUNNER_TEMP/notes-reference/dist-original"
+          node tests/ssg-visual.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes "$RUNNER_TEMP/notes-original/dist"
       - name: Save release gate evidence
         if: always()
         uses: actions/upload-artifact@v4
