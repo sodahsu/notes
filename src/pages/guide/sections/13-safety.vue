@@ -9,7 +9,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <p>Orca 可提高 Agent 自主性；Worktree 只隔離 Git 工作目錄，不是完整作業系統安全沙箱。對政府與客戶專案，權限、資料與部署核准仍要獨立把關。</p>
       </div>
       <div class="grid three">
-        <div class="card accent"><strong>啟動權限</strong><p>Orca 對支援的 Agent 可能預設帶入高自主權啟動參數。先到 Settings → Agents 檢查各 Agent 的 launch arguments，依專案敏感度調整為最小權限；不要假設每次工具操作都會再詢問。</p></div>
+        <div class="card accent"><strong>啟動權限</strong><p>Orca 對支援的 Agent 可能預設帶入高自主權啟動參數。先到 Settings → Agents → Agent Permissions 檢查權限預設與各 Agent 的 launch arguments，依專案敏感度調整為最小權限；不要假設每次工具操作都會再詢問。你自己填過的自訂值，Orca 不會覆蓋。</p></div>
         <div class="card"><strong>資料與憑證</strong><p>正式 API Key、Token、個資、機敏客戶檔案、未授權連接器不得提供給 Agent。使用去識別化資料、最小權限、獨立測試環境。</p></div>
         <div class="card"><strong>不可逆操作</strong><p>正式部署、刪除資料、權限調整、強制推送、資料庫 migration、對外寄送與付款相關動作都要指定人審核，不能因 Worker 回報完成而自動放行。</p></div>
       </div>
@@ -33,7 +33,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 沒有批准和驗證的規則不得寫入 openspec/specs/。
 只回報差異；經批准後才更新 Change、程式、文件與驗收測試。</pre>
       </div>
-      <p class="note">官方權限參考：<a href="https://www.onorca.dev/docs/agents/supported" target="_blank" rel="noopener noreferrer">Supported agents &amp; permission defaults</a>、<a href="https://www.onorca.dev/docs/settings" target="_blank" rel="noopener noreferrer">Settings</a>。請依實際 Orca 版本確認設定名稱。</p>
+      <p class="note">官方權限參考：<a href="https://orca.dev/docs/agents/supported" target="_blank" rel="noopener noreferrer">Supported agents &amp; permission defaults</a>、<a href="https://orca.dev/docs/settings" target="_blank" rel="noopener noreferrer">Settings</a>。請依實際 Orca 版本確認設定名稱。</p>
     </div>
   </section>
 

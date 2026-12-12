@@ -13,7 +13,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card">
           <strong>① 下載並安裝 Orca</strong>
           <p>從官方下載對應 macOS、Windows 或 Linux 的版本。</p>
-          <div class="cta-row"><a class="btn primary" href="https://www.onorca.dev/download" target="_blank" rel="noopener noreferrer">官方下載 ↗</a></div>
+          <div class="cta-row"><a class="btn primary" href="https://orca.dev/download" target="_blank" rel="noopener noreferrer">官方下載 ↗</a></div>
         </div>
         <div class="card">
           <strong>② 準備你已使用的 Agent</strong>

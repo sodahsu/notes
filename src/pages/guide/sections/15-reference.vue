@@ -42,8 +42,8 @@ orca screenshot --worktree active --json</pre>
       </div>
 
       <div class="cta-row">
-        <a class="btn primary" href="https://www.onorca.dev/download" target="_blank" rel="noopener noreferrer">下載 Orca ↗</a>
-        <a class="btn" href="https://www.onorca.dev/docs" target="_blank" rel="noopener noreferrer">Orca 官方文件 ↗</a>
+        <a class="btn primary" href="https://orca.dev/download" target="_blank" rel="noopener noreferrer">下載 Orca ↗</a>
+        <a class="btn" href="https://orca.dev/docs" target="_blank" rel="noopener noreferrer">Orca 官方文件 ↗</a>
       </div>
     </div>
   </section>
