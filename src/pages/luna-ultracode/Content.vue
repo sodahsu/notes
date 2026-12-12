@@ -14,7 +14,7 @@ const next = [{
 
 <template>
   
-  <PageHeader title="Luna × UltraCode" subtitle="AI 開發派工參考 · 2026.12.01" href="luna-ultracode-guide.html" :links="[{ href: 'learning.html', label: '返回學習中心' }]" />
+  <PageHeader title="Luna × UltraCode" subtitle="AI 開發派工參考 · 2026.12" href="luna-ultracode-guide.html" :links="[{ href: 'learning.html', label: '返回學習中心' }]" />
   <Hero eyebrow="MODEL × ORCHESTRATION" title="Luna × UltraCode" description="有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。" marker="LUNA × ULTRACODE / 2026" :hero-words="['Luna', 'Ultra']" href="#definition-title" cta="查看派工指南">
     <span id="main-title" class="sr-only">Luna × UltraCode</span>
     <div class="luna-grade"><div class="lab-eyebrow">實務派工定位｜暫定評級</div><strong>B–B+</strong><b>執行任務的 Worker</b><p>團隊試行用的建議定位，不是官方 benchmark；尚未經同條件實測驗證。</p></div>

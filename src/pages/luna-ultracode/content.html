@@ -12,7 +12,7 @@
 <div class="notice"><b>別混淆</b><span>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式，並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</span></div></section>
 <div class="two">
 <section class="lab-section" aria-labelledby="models-title"><div class="lab-section-head"><span class="lab-section-no">02</span><small class="lab-section-eyebrow">MODEL SELECTION</small><div><h2 id="models-title">模型怎麼選？</h2><p class="sub">以任務類型決定，不是每次都開最強模型。</p></div></div><div class="compare">
-<div class="model"><div><strong>GPT-6.2 Astra</strong><p>複雜架構、跨服務問題、高難度決策</p></div><span class="pill">深度決策</span></div>
+<div class="model"><div><strong>GPT-6.3 Astra</strong><p>複雜架構、跨服務問題、高難度決策</p></div><span class="pill">深度決策</span></div>
 <div class="model"><div><strong>GPT-6.2 Sol</strong><p>一般工程開發、測試、整合及審查</p></div><span class="pill">主力模型</span></div>
 <div class="model"><div><strong>GPT-6.1 Terra</strong><p>視覺理解、介面操作、局部修復</p></div><span class="pill">視覺任務</span></div>
 <div class="model luna"><div><strong>GPT-6 Luna</strong><p>小型修改、資料處理、重複執行</p></div><span class="pill">高頻 Worker</span></div>
@@ -21,9 +21,9 @@
 <section class="lab-section" aria-labelledby="effort-title"><div class="lab-section-head"><span class="lab-section-no">03</span><small class="lab-section-eyebrow">REASONING EFFORT</small><div><h2 id="effort-title">推理強度怎麼開？</h2><p class="sub">先用低成本設定，不足再逐級提高。</p></div></div><div class="effort">
 <div class="effort-row"><b>Low</b><div><p>明確小修改、資料抽取、格式整理</p><small>官方 Luna 範例</small></div></div>
 <div class="effort-row"><b>Medium</b><div><p>需要少量判斷的局部任務</p><small>如環境支援，可作為試行設定</small></div></div>
-<div class="effort-row"><b class="highlight">High</b><div><p>需要分析、修正及驗證的 Worker</p><small>先確認支援與實測成本，不必全員預設 High</small></div></div>
+<div class="effort-row"><b class="highlight">High</b><div><p>需要分析、修正及驗證的 Worker</p><small>官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</small></div></div>
 <div class="effort-row"><b>Extra High</b><div><p>有清楚限制條件的較困難問題</p><small>官方 Luna 範例；可在結果不足時升級</small></div></div>
-<div class="effort-row"><b>Max / Ultra</b><div><p>高強度或多代理模式，依模型及客戶端支援而定</p><small>官方 API 的 Luna 支援 Max；未確認 Luna 在 Codex 介面中的 Max / Ultra 原生可用性</small></div></div>
+<div class="effort-row"><b>Max / Ultra</b><div><p>Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</p><small>官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</small></div></div>
 </div><p class="footnote">推理越高不一定越划算；UltraCode 亦不是 Luna 的原生推理等級。以實際 Codex 模型選單與版本為準。</p></section>
 </div>
 <section class="lab-section" aria-labelledby="tasks-title"><div class="lab-section-head"><span class="lab-section-no">04</span><small class="lab-section-eyebrow">TASK FIT</small><div><h2 id="tasks-title">哪些任務適合先交給 Luna？</h2><p class="sub">先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p></div></div><div class="task-grid">
