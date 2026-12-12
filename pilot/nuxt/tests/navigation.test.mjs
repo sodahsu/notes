@@ -285,7 +285,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         await nav.locator('a').filter({hasText:/^Orca$/}).click();await page.waitForURL(base+'index.html');
         await page.locator('#mission-design').click();
         assert.equal(await page.locator('#missionPanel').getAttribute('aria-labelledby'),'mission-design');
-        await page.locator('#revealMission').click();assert.equal(await page.locator('#missionResult').isVisible(),true);
+        assert.equal(await page.locator('#missionResult').isVisible(),true);
         await page.locator('#missionPromptDetails summary').click();
         assert.ok((await page.locator('#missionPrompt').inputValue()).length>30);
         await page.locator('#missionGuide').click();await page.waitForURL(base+'guide.html?case=tutorial-design#tutorialLab');
@@ -440,11 +440,14 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         const tabs=page.locator('.mission-tab');
         for(let i=0;i<3;i++){
           await tabs.nth(i).click();assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');
-          assert.equal(await page.locator('#missionResult').isVisible(),false);
+          assert.equal(await page.locator('#missionResult').isVisible(),true);
+          const mission=JSON.parse(await page.locator('#missionData').textContent())[i];
+          assert.equal(await page.locator('#missionAfterTitle').innerText(),mission.afterTitle);
+          assert.deepEqual(await page.locator('#missionOutputs li').allTextContents(),mission.outputs.map(([label,text])=>label+text));
+          assert.equal(await page.locator('#'+'reveal' + 'Mission').count(),0);assert.equal(await page.locator('.'+'skele' + 'ton').count(),0);
           verify(await measure());
-          await page.locator('#revealMission').click();assert.equal(await page.locator('#missionResult').isVisible(),true);
         }
-        await tabs.nth(2).focus();await tabs.nth(2).press('Home');assert.equal(await tabs.nth(0).getAttribute('aria-selected'),'true');assert.equal(await page.locator('#missionResult').isVisible(),false);
+        await tabs.nth(2).focus();await tabs.nth(2).press('Home');assert.equal(await tabs.nth(0).getAttribute('aria-selected'),'true');assert.equal(await page.locator('#missionResult').isVisible(),true);
         verify(await measure());
         await writeFile(resolve(out,label+'.json'),JSON.stringify({initial,final:await measure()},null,2));
         assert.equal(documents.length,1);assert.deepEqual(errors,[]);
@@ -488,8 +491,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         await page.goto(base+'index.html#journey');await ready(page);
         const tabs=page.locator('.mission-tab');
         for(let i=0;i<3;i++){
-          await tabs.nth(i).click();await assertJourneyReflow(page,label+'-'+i+'-closed');
-          await page.locator('#revealMission').click();await assertJourneyReflow(page,label+'-'+i+'-open');
+          await tabs.nth(i).click();await assertJourneyReflow(page,label+'-'+i);
         }
         await page.locator('#missionPromptDetails summary').click();await assertJourneyReflow(page,label+'-prompt');
         await page.locator('#journey').scrollIntoViewIfNeeded();await page.screenshot({path:resolve(out,label+'-viewport.png')});
@@ -511,8 +513,8 @@ for(const zoom of [1.25,1.5,2]){
       await page.goto(base+'index.html#journey');await ready(page);
       const m=await assertJourneyReflow(page,label+'-initial');
       assert.ok(Math.abs(m.dpr-zoom)<.05&&m.visual.scale===1&&m.cssZoom==='1','real browser zoom not applied: '+JSON.stringify({dpr:m.dpr,visual:m.visual,cssZoom:m.cssZoom}));
-      await page.locator('.mission-tab').nth(2).click();await page.locator('#revealMission').click();
-      await assertJourneyReflow(page,label+'-expanded');
+      await page.locator('.mission-tab').nth(2).click();
+      await assertJourneyReflow(page,label+'-selected');
       await page.evaluate(()=>document.querySelector('#journey').scrollIntoView({block:'start',inline:'nearest'}));
       const cdp=await context.newCDPSession(page);
       try{

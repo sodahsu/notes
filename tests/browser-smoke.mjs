@@ -265,24 +265,22 @@ for (const device of viewports) {
       const tabs = page.locator('.mission-tab');
       assert.equal(await tabs.count(), 3);
       assert.equal(await tabs.nth(0).getAttribute('aria-selected'), 'true');
-      assert.equal(await page.locator('#missionResult').isHidden(), true);
-      assert.equal(await page.locator('#missionWaiting').isVisible(), true);
-      assert.equal(await page.locator('#revealMission').getAttribute('aria-expanded'), 'false');
-
-      // The first click demonstrates a concrete before/after without executing real AI.
-      await page.locator('#revealMission').click();
-      assert.equal(await page.locator('#missionResult').isVisible(), true);
-      assert.equal(await page.locator('#missionOutputs li').count(), 3);
-      assert.equal(await page.locator('#revealMission').getAttribute('aria-expanded'), 'true');
-      await page.locator('#revealMission').click();
-      assert.equal(await page.locator('#missionResult').isHidden(), true);
+      const missions = JSON.parse(await page.locator('#missionData').textContent());
+      assert.equal(await page.locator('#' + 'reveal' + 'Mission').count(), 0);
+      assert.equal(await page.locator('.' + 'skele' + 'ton').count(), 0);
+      for (let i = 0; i < missions.length; i++) {
+        await tabs.nth(i).click();
+        assert.equal(await page.locator('#missionResult').isVisible(), true);
+        assert.equal(await page.locator('#missionAfterTitle').innerText(), missions[i].afterTitle);
+        assert.deepEqual(await page.locator('#missionOutputs li').allTextContents(), missions[i].outputs.map(([label, text]) => label + text));
+      }
 
       await tabs.nth(1).click();
       assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true');
       assert.equal(await tabs.nth(0).getAttribute('aria-selected'), 'false');
       assert.equal(await page.locator('#missionPanel').getAttribute('aria-labelledby'), 'mission-design');
       assert.ok((await page.locator('#missionBefore').innerText()).includes('手機版'));
-      assert.equal(await page.locator('#missionResult').isHidden(), true);
+      assert.equal(await page.locator('#missionResult').isVisible(), true);
       assert.ok((await page.locator('#missionGuide').getAttribute('href')).includes('case=tutorial-design'));
 
       // Keyboard navigation changes the mission and preserves focus.
