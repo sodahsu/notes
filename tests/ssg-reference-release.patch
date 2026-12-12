@@ -1112,7 +1112,7 @@ index 4e601cc..61edb0a 100644
  /* 章節編號與眉標同列：桌機在左側欄，手機在標題上方（與 codex-models 一致）。 */
  .lab-section-head>.lab-section-no,.lab-section-head>.lab-section-eyebrow{grid-column:1/4;grid-row:1;margin:0;align-self:start}
 diff --git a/src/styles/main.css b/src/styles/main.css
-index a717dbf..173a27b 100644
+index a717dbf..cb6bda9 100644
 --- a/src/styles/main.css
 +++ b/src/styles/main.css
 @@ -13,10 +13,14 @@
@@ -1130,13 +1130,20 @@ index a717dbf..173a27b 100644
  a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decoration-color:#a82c0c}
  :focus-visible {outline:2px solid #111;outline-offset:3px}
  .lab-container {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin-inline:auto}
-@@ -32,19 +36,19 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -32,19 +36,26 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  .lab-nav>div,.lab-page-header nav {display:flex;overflow-x:auto;white-space:nowrap;gap:16px}
  .lab-nav a,.lab-page-header nav a {display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.12em;font-weight:600;text-decoration:none}
  .lab-nav a[aria-current=page] {color:#111;border-bottom:2px solid #111}
 -.lab-wordmark {font-size:22px!important;font-weight:800!important}
 -.lab-page-header {min-height:44px}.lab-page-header>a {font-size:14px;font-weight:600}.lab-page-header small,.lab-next span {display:block}.lab-page-header small {color:#4a4a48}
 +.lab-wordmark {font-size:22px!important;font-weight:800!important;flex:none;white-space:nowrap}
++/* 手機（<480px）導覽分兩列：品牌一列、五個連結一列均分；單列在 360px 放不下 learn. 加五個連結（需約 367px），Luna 會被切到視窗外。html body 前綴用來壓過各頁把導覽鎖死 44px 高度的規則 */
++@media(max-width:479px) {
++ html body .lab-nav {flex-wrap:wrap;height:auto;row-gap:0;column-gap:0}
++ html body .lab-nav>div {flex:1 0 100%;justify-content:space-between;gap:8px;overflow:visible}
++ html body .site-nav:not(.lab-nav) {overflow:visible;justify-content:space-between}
++ html body .site-nav:not(.lab-nav) a {padding-inline:8px}
++}
 +.lab-page-header {min-height:44px}.lab-page-header>a {font-size:14px;font-weight:600}.lab-page-header small,.lab-next span {display:block}.lab-page-header small {color:#4a4a48;font-size:12px;line-height:1.5}
  .lab-page-header nav a {border:0;background:transparent;text-transform:uppercase}.lab-page-header nav a::after {content:'↗';margin-left:.45em}
  .lab-hero {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;overflow:hidden;padding-top:64px}
@@ -1154,7 +1161,7 @@ index a717dbf..173a27b 100644
  .lab-button {display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:12px 16px;border:1px solid #111;text-decoration:none;cursor:pointer}.lab-button-primary {background:#111;color:white}.lab-button-secondary {background:transparent;color:#111}
  .lab-card {background:transparent;border:0;border-top:1px solid #111;padding:20px 0}.lab-card:hover h2,.lab-card:hover h3 {text-decoration:underline;text-underline-offset:4px}
  .lab-badge {display:inline-block;border:1px solid #111;padding:4px 8px}
-@@ -56,7 +60,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -56,7 +67,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  .lab-accordion[open]>summary::after {content:'−'}
  .lab-accordion>:not(summary) {margin-top:16px}.lab-accordion>:last-child {margin-bottom:16px}
  .lab-code,.lab-prompt {background:#111;color:white;padding:16px;font-family:var(--font-mono)}.lab-prompt textarea {width:100%;min-height:128px;background:#111;color:white}.lab-prompt button {border:1px solid white;padding:8px}
@@ -1163,7 +1170,7 @@ index a717dbf..173a27b 100644
  .table-scroll-hint {display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
  .lab-quote {background:transparent;border:0;padding:0;margin:40px 0;font:700 20px/1.8 var(--lab-cjk);color:#111}
  .lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px}
-@@ -65,10 +69,14 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -65,10 +76,14 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  @media(max-width:767px) {
   .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
   .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
