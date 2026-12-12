@@ -20,7 +20,7 @@
 @keyframes lab-rise { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
 html {line-break:strict} h1,h2 {text-wrap:balance} p {text-wrap:pretty}
 /* :where 零權重：頁面自訂過 max-width 的區塊（如 68ch）仍以頁面為準 */
-:where(main,.lab-footer) :where(p,li,dd,blockquote,.lab-callout,.callout,.note,.detail-body,.sources,.check,.guide-footnote) {max-width:var(--lab-measure)}
+:where(main,.lab-footer) :where(p,li,dd,blockquote,.lab-callout,.callout,.note,.detail-body,.sources,.check,.guide-footnote,.lab-next a span,.next-topic a span) {max-width:var(--lab-measure)}
 a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decoration-color:#a82c0c}
 :focus-visible {outline:2px solid #111;outline-offset:3px}
 .lab-container {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin-inline:auto}
