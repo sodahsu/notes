@@ -2,7 +2,10 @@
 
 User requirement: do not damage current design. No redesign, palette/font changes, header/hero redesign, changed copy or page ordering is approved.
 
-- Reference: immutable pre-migration dev commit `d4d173a834687fba7f9b6d8d5f77937895d94f92`, separately built outside workspace; current refactored Vite is not the acceptance reference; visual compare all six pages at 390, 768, 1280px, Chromium + WebKit, external fonts blocked equally, animation disabled equally. Compare nav/header/hero title/hero band/main/footer geometry (2px rounding allowance), typography/color/display, background and horizontal overflow. Store paired screenshots and machine-readable differences. No blanket acceptance of CSS differences.
+- Reference（2026-12 起分兩份，用途不同）：
+  - **baseline（parity 與幾何驗收基準）**＝上一個已通過本閘門並上線的版本 `8d8482be5a6112d3164680c860a96f995e8d3a1e`（已含 #68／#72 已審核 CSS）加 `tests/ssg-reference-release.patch`（上次發布後、本次發布前已審核的內容與版面改動）。`tests/ssg-reference-release-check.mjs` 驗證「baseline＋補丁＝HEAD 建置輸入」，不一致即失敗，避免漂移被靜默放行。**下次發布**要把 baseline commit 前移到本次發布 commit（同步改檢查腳本與兩個 workflow），並清空補丁。`tests/ssg-reference-68.mjs` 不再對 baseline 執行，僅留作 #68／#72 審核紀錄。
+  - **原始設計（僅作 ssg-visual 對照截圖證據）**＝凍結的遷移前 dev commit `d4d173a834687fba7f9b6d8d5f77937895d94f92`，另外 build 於 `$RUNNER_TEMP/notes-original`，不當 parity 基準；目前重構後的 Vite 不是驗收基準。
+  - 原文要求維持：visual compare all six pages at 390, 768, 1280px, Chromium + WebKit, external fonts blocked equally, animation disabled equally。Compare nav/header/hero title/hero band/main/footer geometry (2px rounding allowance), typography/color/display, background and horizontal overflow. Store paired screenshots and machine-readable differences. No blanket acceptance of CSS differences.
 - Existing page wrappers (index-page/guide-page/claude-page), page CSS and legacy head CSS retained in route-scoped form. The one intentional interaction change is removing auto hero entrance animation to address flash.
 - SSG content parity remains exact for authored content/IDs, links, metadata, images and controls; mirror byte-identical.
 - Existing original site's root regression suite retained. New Nuxt scenarios exercise mission tabs, tutorial query, details, Claude image dialog focus, old aliases and redirects, client nav identity.

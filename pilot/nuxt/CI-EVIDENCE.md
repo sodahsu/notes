@@ -54,3 +54,10 @@ Inspected the actual green #59 static candidate ZIP (artifact 16523124603): Code
 
 ## Navigation intent prefetch
 The custom NuxtLink slot in PilotLink preserved authored aria-current, but had no prefetch handlers. Nuxt v4 custom slots require explicit prefetch wiring (https://nuxt.com/docs/4.x/api/components/nuxt-link). Use slot shouldPrefetch/prefetch on pointerenter, focus, and passive touchstart; no animation, style, SSR markup, or URL changes. Two browser tests verify a destination-specific module arrives before click, document identity remains, and errors are absent. This is an identified optimization, not a proven cause of the user's visual residue. CI NOT_RUN at submission; no physical Safari claim.
+
+## 發布閘門 baseline 改用上一個已發布版本
+- 起因：Deploy Pages run 48924116857 在「Verify original content and design」失敗；凍結的 d4d173a 是 Nuxt 遷移前結構，套不上 8d8482b..899838f 的刻意內容與版面改動，ssg-parity 回報 index／orca 鏡像 links 與 learning mainText 差異。
+- 做法（使用者已核准）：parity／visual 的 baseline 改為 `8d8482b`（#72 已通過此閘門並上線）加 `tests/ssg-reference-release.patch`；d4d173a 另外 build，只當 ssg-visual 的原始設計截圖證據。`tests/ssg-reference-release-check.mjs` 在兩個 workflow 先跑，補丁與 HEAD 建置輸入不一致即失敗。閘門門檻（像素 <0.1%、geometry 2px）與測試皆未改動。
+- Nuxt 端同步：`pilot/nuxt/app/layouts/default.vue` index footer 官方連結仍寫死 `www.onorca.dev`，改為與 src 一致的 `orca.dev`。
+- 下次發布：baseline 前移到本次發布 commit，清空補丁。
+- 本機重現結果見 worker 回報；GitHub Actions 新 run 尚未執行（NOT_RUN）。
