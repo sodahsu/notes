@@ -16,3 +16,8 @@
 .guide-page a.card.entry{display:block}
 @media(min-width:768px){.guide-page .section-card> :not(.section-head){margin-left:calc(25% + 6px)}}
 .guide-page pre,.guide-page code,.guide-page textarea{font-family:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,monospace}
+.guide-page :is(.card,.problem-btn) small {font-size:var(--lab-text-min);line-height:var(--lab-leading)}
+.guide-page .step>span {max-width:var(--lab-measure)}
+.guide-page .wrap {padding-top:24px}
+.guide-page .lab-hero .lab-eyebrow {margin:0 0 16px}.guide-page .lab-hero-descriptions {margin-top:16px}
+.guide-page .section-card>h3 {font-weight:700}

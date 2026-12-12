@@ -17,7 +17,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card"><strong>Skills／MCP 與模型供應商</strong><p>先檢查套件來源、安裝指令、授權範圍、資料外傳路徑和供應商政策；產品遙測設定不等於模型服務資料保證。未經批准不要新增具有客戶資料寫入權的連接器。</p></div>
         <div class="card"><strong>前端資安與個資遮罩</strong><p>姓名遮罩、身分證部分隱碼、404／405／403 畫面及表單檢核是體驗與防護的一部分；真正的存取控制與敏感資料保護必須在後端可信任邊界落實。</p></div>
       </div>
-      <h3 style="margin:20px 0 12px;">規格與文件要同步修改，不能只修改 AI Prompt</h3>
+      <h3 style="margin-block:20px 12px;">規格與文件要同步修改，不能只修改 AI Prompt</h3>
       <div class="steps">
         <div class="step"><b>1</b><span><strong>先確認來源：</strong>業務意圖看核准需求，現行行為看 API、程式與實測。不同時標成 SPEC_DRIFT，交 SA／業務負責人判斷。</span></div>
         <div class="step"><b>2</b><span><strong>同一變更同步：</strong>需求或功能改變時，更新 Change／Scenario、受影響設計與 API／Mock 契約，以及測試案例；未實作／未確認規則留在 Change。</span></div>

@@ -16,7 +16,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <span class="node">PR／部署</span><span class="arrow">→</span>
         <span class="node">監控／維運</span>
       </div>
-      <h3 style="margin:18px 0 12px;">責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
+      <h3 style="margin-block:18px 12px;">責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
       <div class="table-scroll">
         <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
           <thead><tr><th scope="col">階段</th><th scope="col">主要執行</th><th scope="col">人工決策／核准</th><th scope="col">必要證據與規格同步</th></tr></thead>
@@ -43,7 +43,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
           <b>Agent Dashboard（若你的版本有）的 Working／Done／Needs You：</b>代表代理的執行或等待狀態，<b>不等於 PM 驗收或正式交付完成</b>。</p>
         </div>
       </div>
-      <h3 style="margin:20px 0 12px;">進階功能：何時使用？</h3>
+      <h3 style="margin-block:20px 12px;">進階功能：何時使用？</h3>
       <div class="grid three">
         <div class="card"><strong>Skills／MCP</strong><p>把公司重複的規格稽核、品牌檢查、前端資安與 API 對照流程標準化。檢查來源和權限，避免跨專案讀取不該看的資料。</p></div>
         <div class="card"><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目；仍須以 Issue、Git 與驗收證據作為實際交付依據。</p></div>

@@ -12,7 +12,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card accent"><strong>Orca 原生已有的能力</strong><p>Orchestration heartbeat 訊息、Agent Dashboard（實驗功能，已不再提供給新使用者）、Mobile companion 狀態同步、Worker inspect／stop／明確 retry、Worker 程序結束時通知 Coordinator、Agent 結束後 Restart chip，以及 Runtime Supervisor（特定平台）。</p></div>
         <div class="card"><strong>Orca 沒有明確保證的能力</strong><p>官方文件沒有承諾一個通用 Worker Watchdog 會因心跳逾時而自動判定死亡、殺掉程序並重派。Orca 只在能證明 Worker 程序已結束時，才把該次 Dispatch 標為失敗並通知 Coordinator；連續失敗三次會停止重試。這一層應先採用「偵測 → 查證 → 人工／Coordinator 決策 → 明確恢復」的策略。</p></div>
       </div>
-      <h3 style="margin:20px 0 12px;">先分清楚四種「心跳／狀態」</h3>
+      <h3 style="margin-block:20px 12px;">先分清楚四種「心跳／狀態」</h3>
       <div class="grid two">
         <div class="card"><strong>1. Worker Heartbeat｜Orchestration 訊息</strong><p>Orchestration 支援 heartbeat 訊息；只有目前 Worker preamble 明確要求時才送出，且需關聯正確的 <code>taskId</code> 與 <code>dispatchId</code>。不代表固定秒數的程序存活探針。</p></div>
         <div class="card"><strong>2. Agent Dashboard｜執行狀態</strong><p>Agent Dashboard 是實驗功能，官方說明已不再提供給新使用者；先前已啟用的人，仍可在 Settings → Experimental 看到。看板顯示 Needs You、Working、Done、Idle（約 30 分鐘沒回報的安靜 Agent，預設隱藏）。它是狀態視圖，不是 Worker 程序存活保證。你的版本沒有這個看板時，用下方 hooks 指令與 worker-show 查狀態即可。</p><pre class="code">orca agent hooks status --json
@@ -20,7 +20,7 @@ orca agent hooks on --json</pre></div>
         <div class="card"><strong>3. Mobile Heartbeat｜手機狀態同步</strong><p>手機 companion 顯示桌面 Worktree／Agent 狀態、近期終端輸出與通知。桌面已 Idle 而手機仍顯示 Working 時，強制刷新 Worktree row；這是狀態同步，不是自動恢復 Worker。</p></div>
         <div class="card"><strong>4. Runtime Supervisor｜Orca Server 程序監督</strong><p><code>orca serve --supervise</code> 可在 Orca Server 異常退出後重新啟動。它監督的是 Server，不是個別 Worker；官方 per-user service 支援 macOS LaunchAgent／Linux systemd user unit，Windows 尚不支援。</p></div>
       </div>
-      <h3 style="margin:20px 0 12px;">Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
+      <h3 style="margin-block:20px 12px;">Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
       <div class="table-scroll">
         <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
           <thead><tr><th scope="col">判斷狀態</th><th scope="col">要看什麼證據</th><th scope="col">建議處理</th></tr></thead>

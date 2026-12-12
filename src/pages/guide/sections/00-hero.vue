@@ -12,7 +12,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <div class="card"><strong>讓 AI 工作可管理</strong><p>用 Git Worktree 分開各功能的工作目錄，透過 Orchestration 分派任務，再檢查工作狀態、心跳與驗收證據。</p></div>
     </div>
 
-    <h3 style="margin:24px 0 12px;">你現在最想完成哪件事？</h3>
+    <h3 style="margin-block:24px 12px;">你現在最想完成哪件事？</h3>
     <div class="grid four">
       <a class="card entry role-jump" href="#role-pm"><strong>我是 PM／SA</strong><small>整理需求、服務流程、規格與待決策事項。</small></a>
       <a class="card entry role-jump" href="#role-ux"><strong>我是設計師</strong><small>檢查原型、改善互動、RWD 與無障礙。</small></a>

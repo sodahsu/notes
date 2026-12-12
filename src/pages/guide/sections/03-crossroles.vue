@@ -23,7 +23,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card"><strong>Lead｜主管／協調者</strong><p>多專案優先順序、AI 寫入邊界、審查 Gate 與交付決策。</p><a class="role-jump" href="#role-lead">查看情境與 Prompt</a></div>
       </div>
 
-      <h3 style="margin:22px 0 12px;">各職能可複製的 Prompt｜點選情境展開</h3>
+      <h3 style="margin-block:22px 12px;">各職能可複製的 Prompt｜點選情境展開</h3>
 
       <details class="lab-accordion" id="role-pm">
         <summary>PM｜專案需求新增：先排計畫、找依賴，不直接叫 AI 開發</summary>

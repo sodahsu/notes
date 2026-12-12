@@ -55,7 +55,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
 
       <Tutorial /><div v-html="tutorialDataScript"></div>
 
-      <h3 style="margin:24px 0 12px;">依你的熟悉程度，逐步學習</h3>
+      <h3 style="margin-block:24px 12px;">依你的熟悉程度，逐步學習</h3>
       <div class="grid four">
         <a class="card entry" href="#quickstart"><strong><span class="badge">LEVEL 1</span> 先完成一件事</strong><p>一個 Agent、一個任務。先學會開始、看成果與驗收。</p></a>
         <a class="card entry" href="#designer"><strong><span class="badge">LEVEL 2</span> 日常工作流</strong><p>Browser、Design Mode、Worktree、Diff 與測試。</p></a>
