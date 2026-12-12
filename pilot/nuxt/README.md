@@ -4,6 +4,7 @@
 
 - Node 22、pnpm 10.34.9、Nuxt 4.6.3、Tailwind 4.3.5。固定直接依賴；lockfile 由首次實際 CI 產生並入庫，後續只允許 frozen install。
 - 在 repo root：npm ci && npm run build（既有站的隔離基線）。
+- 改了建置輸入後執行 `npm run release-patch` 重產發布閘門補丁；此閘門以 HEAD 為準，請先提交建置輸入變更。
 - 在 pilot/nuxt：pnpm install --frozen-lockfile；pnpm generate；node scripts/stage.mjs；pnpm exec playwright install chromium webkit；pnpm test。
 - 預覽 site/（以 HTTP 掛載，網址 /notes/learning.html）；stage 僅覆蓋兩頁，其他頁原樣 fallback，不發布。
 - 無 JS 仍有靜態內容；兩個已遷移頁用 NuxtLink；其餘原網址為原生連結。沒有 SPA fallback，舊首頁與鏡像保持相同。

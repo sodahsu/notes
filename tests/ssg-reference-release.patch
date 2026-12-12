@@ -20,6 +20,18 @@ index d6d41d7..7181815 100644
  <aside class="next-topic" aria-labelledby="next-topic-title">
    <h2 id="next-topic-title">接著學</h2>
    <a href="codex-models.html"><strong>Codex 模型與推理程度</strong><span>工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。</span></a>
+diff --git a/package.json b/package.json
+index c2bcde7..bd5f764 100644
+--- a/package.json
++++ b/package.json
+@@ -6,6 +6,7 @@
+     "build": "node scripts/build.mjs",
+     "dev": "vite --host 127.0.0.1",
+     "preview": "vite preview --host 127.0.0.1",
++    "release-patch": "node scripts/release-patch.mjs",
+     "test": "npm run build && node --test tests/*.test.mjs"
+   },
+   "dependencies": { "vue": "^3.5.0" },
 diff --git a/src/components/ModelReasoningTable.vue b/src/components/ModelReasoningTable.vue
 index 86edd32..71d7c2a 100644
 --- a/src/components/ModelReasoningTable.vue
