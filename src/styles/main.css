@@ -73,8 +73,8 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
  .table-scroll-hint {display:block;position:sticky;left:0;width:max-content;margin:8px 0}
  :root {--lab-text-min:15px}
- /* 手機表格橫向捲動時，第一欄（列名）釘在左側，重點欄位不會被切掉；html body 前綴用來壓過各頁 th/td 的 transparent 背景 */
- html body :is(.lab-table,.table-wrap,.frame-table) table :is(th,td):first-child {position:sticky;left:0;z-index:1;min-width:5.5em;max-width:9em;background:#e4e4e2;box-shadow:1px 0 0 #c4c4c1}
+ /* 手機表格橫向捲動時，第一欄（列名）釘在左側，重點欄位不會被切掉；只套用在 3 欄以上且有 2 列以上資料的查表型表格——兩欄表不需要固定，單列比較表的第一欄是長句，固定並限寬會變成高窄欄；html body 前綴用來壓過各頁 th/td 的 transparent 背景 */
+ html body :is(.lab-table,.table-wrap,.frame-table) table:has(tr>:nth-child(3)):has(tbody>tr:nth-child(2)) :is(th,td):first-child {position:sticky;left:0;z-index:1;min-width:5.5em;max-width:9em;background:#e4e4e2;box-shadow:1px 0 0 #c4c4c1}
 }
 @media(max-width:1180px) {.lab-hero-descriptions {grid-template-columns:minmax(0,24em)}}
 @media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
