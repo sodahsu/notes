@@ -70,7 +70,7 @@
 
 ### Requirement: 保留 Codex 與 Luna 的區分
 
-Codex 與 Luna 的表格 SHALL 維持 HUB-03 的區分：模型、推理、Ultra、編排分開；表格 MUST NOT 把 Luna × UltraCode 寫成新的模型、Luna 的原生推理等級或保證原生 Ultra；評級 MUST 仍標示為暫定內部建議。
+Codex 與 Luna 的表格 SHALL 維持 HUB-03 的區分：模型、推理、Ultra、編排分開；表格 MUST NOT 把 Luna × UltraCode 寫成新的模型、Luna 的原生推理等級或保證原生 Ultra；頁面 MUST NOT 出現無實測依據的字母評級，適用範圍 MUST 以官方事實描述。
 
 #### Scenario: Luna 協作格不暗示新模型
 - **WHEN** 讀者閱讀 Luna 頁表格的「協作」格

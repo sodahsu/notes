@@ -9,7 +9,7 @@ import ultra from './ultra.vue';
 import cost from './cost.vue';
 import dispatch from './dispatch.vue';
 import sources from './sources.vue';
-const next = [{ href:'luna-ultracode-guide.html', title:'Luna × UltraCode', description:'有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工；評級仍是暫定。' }];
+const next = [{ href:'luna-ultracode-guide.html', title:'Luna × UltraCode', description:'有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工與驗收；複雜判斷仍交給更強的模型。' }];
 const sections = [
   { id: 'models', number: '01', eyebrow: 'CODEX / GUIDE', title: '手上的工作該用哪個模型？', content: models },
   { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理等級', content: effort },

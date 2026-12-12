@@ -73,7 +73,7 @@
 | 頁面 | 目標 | 連結標題 | 說明句 |
 | --- | --- | --- | --- |
 | `claude-guide.html` | `codex-models.html` | Codex 模型與推理程度 | 工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。 |
-| `codex-models.html` | `luna-ultracode-guide.html` | Luna × UltraCode | 有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工；評級仍是暫定。 |
+| `codex-models.html` | `luna-ultracode-guide.html` | Luna × UltraCode | 有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工與驗收；複雜判斷仍交給更強的模型。 |
 | `luna-ultracode-guide.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
 | `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。 |
 | `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |

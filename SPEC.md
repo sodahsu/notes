@@ -20,7 +20,7 @@
 ### 獨立補充教材
 
 - `luna-ultracode-guide.html` 為額外的模型與多代理派工參考頁，由 README 提供獨立入口；不改動短首頁、相容鏡像、完整手冊的章節或導覽契約。
-- 內容需區分模型、原生推理強度與外部編排方式，暫定實務評級與未確認版本支援不得表述為官方 benchmark 或已實測結果。頁面提供來源及適用範圍，支援桌面與手機閱讀。
+- 內容需區分模型、原生推理強度與外部編排方式，字母評級等無實測依據的分級不得出現，適用範圍只能依官方事實（Luna 為小型快速模型、推理最高到 Max、不支援 Ultra）描述，未確認版本支援不得表述為官方 benchmark 或已實測結果。頁面提供來源及適用範圍，支援桌面與手機閱讀。
 
 ## 2. 入門首頁與完整手冊分層契約
 
@@ -239,7 +239,7 @@
 
 - **HUB-01**：四個獨立專題可從學習中心進入；不新增後端或會員，前端以 Vue 3 + Tailwind CSS 在建置時預先產生靜態 HTML（見 HUB-06）。共用 editorial「lab」風格（淺灰紙面底、近黑文字、橘紅色塊、直角無陰影）、繁中無襯線正文與 Maple Mono NF CN 技術文字字體及系統字體備援，並有返回入口；各頁仍可獨立使用。
 - **HUB-02**：Claude 保留原 v3.0 單頁內容、15 張內嵌操作示意、三職務、引導式流程、內嵌下載素材與測驗；允許改善視覺、站內導覽及教學提示的閱讀性，但不得刪除或改變原教材的事實、互動、素材、答案與核對契約。四專題皆自由閱讀，不記錄學習進度、不設完成勾選或解鎖；練習可直接查看參考答案，不評分。操作示意不是實機截圖，學員自行確認成果。
-- **HUB-03**：Codex 頁根據 2026-12-01 五頁教材整理，並於 2026-12-12 依官方文件與 CLI 更新紀錄核對（模型陣容以 GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna 為準，Luna 支援到 Max、不支援 Ultra）；模型、推理、Ultra、速度及編排分開，官方舊版稽核數據標為特定實測、非通用額度比例；預設/可用性依版本，派工設定是建議。Luna × UltraCode 不是新的模型或保證原生 Ultra，評級為暫定內部建議。
+- **HUB-03**：Codex 頁根據 2026-12-01 五頁教材整理，並於 2026-12-12 依官方文件與 CLI 更新紀錄核對（模型陣容以 GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna 為準，Luna 支援到 Max、不支援 Ultra）；模型、推理、Ultra、速度及編排分開，官方舊版稽核數據標為特定實測、非通用額度比例；預設/可用性依版本，派工設定是建議。Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準。
 
 <!-- hub-frame-contract:start -->
 | 頁面 | 放置章節 id |
@@ -285,7 +285,7 @@
 | 頁面 | 目標 | 連結標題 | 說明句 |
 | --- | --- | --- | --- |
 | `claude-guide.html` | `codex-models.html` | Codex 模型與推理程度 | 工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。 |
-| `codex-models.html` | `luna-ultracode-guide.html` | Luna × UltraCode | 有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工；評級仍是暫定。 |
+| `codex-models.html` | `luna-ultracode-guide.html` | Luna × UltraCode | 有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工與驗收；複雜判斷仍交給更強的模型。 |
 | `luna-ultracode-guide.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
 | `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。 |
 | `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |

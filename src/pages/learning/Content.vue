@@ -16,7 +16,7 @@ const topics = [
   { category: '01 · 辦公應用', title: 'Claude App', question: '用 Claude 整理文件與核對資料', audience: '適合：行政、財務、人資', description: '從第一次對話開始，選擇行政、財務或人資的練習，照著操作畫面完成。熟悉後再選學 Cowork、Skills 與 MCP。', outcome: '能請 Claude 整理文件或核對資料，並知道哪些結果需要自己確認。', tags: ['初階入門', '引導式實作'], action: '開始 Claude 入門 →', href: 'claude-guide.html' },
   { category: '02 · 開發協作', title: 'Orca × OpenSpec', question: '把需求整理清楚，讓 AI 協助開發', audience: '適合：PM、SA、設計、工程', description: '先選一個常見問題：需求一直改、畫面有問題，或多個 AI 的工作難以管理。再到完整手冊學習規格、Worktree 與驗收。', outcome: '能說清楚要改什麼、交給誰處理，以及如何檢查成果。', tags: ['情境體驗', '完整手冊'], action: '選擇工作情境 →', href: 'index.html' },
   { category: '03 · 模型選型', title: 'Codex 模型與推理程度', question: '開發任務該用哪個模型？', audience: '適合：AI 開發使用者', description: '從切版、功能開發、除錯等工作出發，比較 Astra、Sol、Terra、Luna。再看推理等級（Effort）、Max、Ultra 與成本。', outcome: '能為手上的任務選擇模型和推理等級，並判斷是否值得提高成本。', tags: ['選型比較', '成本觀念'], action: '比較模型與推理等級 →', href: 'codex-models.html' },
-  { category: '04 · 進階派工', title: 'Luna × UltraCode', question: '讓多個 AI 分工完成獨立任務', audience: '適合：多代理開發者、團隊主管', description: '想讓 AI 同時整理文件、切版或測試？先判斷哪些任務可以分開做，再了解 Luna 的能力、派工方式、驗收與暫定評級。', outcome: '能決定何時讓 Luna 分工執行、何時交給更強的模型，以及如何核對成果。', tags: ['進階參考', '派工策略'], action: '查看派工指南 →', href: 'luna-ultracode-guide.html' },
+  { category: '04 · 進階派工', title: 'Luna × UltraCode', question: '讓多個 AI 分工完成獨立任務', audience: '適合：多代理開發者、團隊主管', description: '想讓 AI 同時整理文件、切版或測試？先判斷哪些任務可以分開做，再了解 Luna 的能力、派工方式、驗收與適用範圍。', outcome: '能決定何時讓 Luna 分工執行、何時交給更強的模型，以及如何核對成果。', tags: ['進階參考', '派工策略'], action: '查看派工指南 →', href: 'luna-ultracode-guide.html' },
 ];
 </script>
 

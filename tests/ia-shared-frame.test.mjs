@@ -100,7 +100,7 @@ test('Codex and Luna retain the distinctions in HUB-03', () => {
   assert.match(definition, /UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本/);
   assert.match(definition, /不表示 Luna 原生支援 Ultra/);
   assert.match(definition, /有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確/);
-  assert.match(luna.split(/<section\b[^>]*aria-labelledby="definition-title"/)[0], /實務派工定位｜暫定評級/);
+  assert.match(luna.split(/<section\b[^>]*aria-labelledby="definition-title"/)[0], /實務派工定位/);
   assert.match(spec, /模型、推理、Ultra、速度及編排分開/);
-  assert.match(spec, /Luna × UltraCode 不是新的模型或保證原生 Ultra，評級為暫定內部建議。/);
+  assert.match(spec, /Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準。/);
 });

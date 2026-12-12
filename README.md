@@ -11,7 +11,7 @@
 | [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 從第一次對話、模型與額度設定開始，選職務練習文件整理及資料核對；熟悉後再選學 Cowork、Projects、Skills、代理人、排程、MCP、Claude Code |
 | [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計、工程 | 先選需求、畫面或多 AI 協作的問題，查看示範成果，再依完整手冊操作並驗收；學習規格對齊與 Worktree |
 | [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者 | 從切版、功能開發及除錯選模型與推理等級，再比較 Max／Ultra 與成本 |
-| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 判斷哪些獨立小任務適合 Luna，如何分工並驗收，再比較成本；暫定評級非官方 benchmark |
+| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 判斷哪些獨立小任務適合 Luna，如何分工並驗收，再比較成本；適用範圍依官方事實說明，非 benchmark |
 
 原 Orca 入口仍保留。
 
@@ -56,7 +56,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 ### 延伸閱讀
 
-- **[Luna × UltraCode｜AI 開發派工指南](https://sodahsu.github.io/notes/luna-ultracode-guide.html)**：獨立補充教材，說明模型選擇、推理強度、Worker 分工與驗收；評級為暫定實務建議，非官方 benchmark。
+- **[Luna × UltraCode｜AI 開發派工指南](https://sodahsu.github.io/notes/luna-ultracode-guide.html)**：獨立補充教材，說明模型選擇、推理強度、Worker 分工與驗收；適用範圍依官方事實說明，非 benchmark。
 
 ---
 
