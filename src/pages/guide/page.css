@@ -21,3 +21,5 @@
 .guide-page .wrap {padding-top:24px}
 .guide-page .lab-hero .lab-eyebrow {margin:0 0 16px}.guide-page .lab-hero-descriptions {margin-top:16px}
 .guide-page .section-card>h3 {font-weight:700}
+/* hero 大字（Spec／Agent）往上凸出色帶，高度約 1.7 倍字級；把色帶下推這段超出量，001 與直排標記才不會被 Spec 蓋到。只在桌面生效，手機版 hero 是直向堆疊 */
+@media(min-width:768px){.guide-page .lab-hero-band{margin-top:max(0px,calc(clamp(72px,8vw,116px)*1.7 - 128px))}}
