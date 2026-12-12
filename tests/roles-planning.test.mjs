@@ -115,8 +115,8 @@ for (const page of pages) {
       "preamble 明確要求時", "不是個別 Worker", "沒有承諾"]) {
       assert.ok(html.includes(label), page + " missing guidance: " + label);
     }
-    assert.ok(html.includes('href="https://www.onorca.dev/docs/cli/orchestration"'));
-    assert.ok(html.includes('href="https://www.onorca.dev/docs/remote-servers"'));
+    assert.ok(html.includes('href="https://orca.dev/docs/cli/orchestration"'));
+    assert.ok(html.includes('href="https://orca.dev/docs/remote-servers"'));
     assert.ok(readFileSync('src/pages/guide/Content.vue', 'utf8').includes('function updateNav()'), "navigation state regression");
     assert.ok(readFileSync('src/pages/guide/Content.vue', 'utf8').includes('role-jump[href^='), "role jump opening regression");
   });

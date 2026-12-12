@@ -10,7 +10,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       </div>
       <div class="grid three">
         <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、接收提問與完成回報、檢查結果。必須持續處理收件匣，不是派工後就離開。</p></div>
-        <div class="card"><strong>Worker</strong><p>只負責明確 Task。只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId；阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
+        <div class="card"><strong>Worker</strong><p>只負責明確 Task。進度用 task-update --note 留註記；只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId。阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
         <div class="card"><strong>Run / Task / Dispatch</strong><p>Run 是協調空間與收件匣；Task 是工作項目；Dispatch 是一次實際執行。Worker 回報必須帶 taskId 與 dispatchId。</p></div>
       </div>
       <div class="sop" style="margin:16px 0 12px;" aria-label="Orchestration 執行流程">
@@ -44,7 +44,7 @@ orca orchestration worker-start \
       <details class="lab-accordion">
         <summary>B｜Worker 怎麼提問、回報心跳與完成？</summary>
         <div class="detail-body">
-          <p>Orchestration 的訊息類型包含 <code>question</code>、<code>escalation</code>、<code>worker_done</code> 與 <code>heartbeat</code>。Worker 只有在目前 preamble 明確要求時才送 heartbeat；心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
+          <p><code>orca orchestration send --type</code> 目前列出的訊息類型有 <code>status</code>、<code>question</code>、<code>escalation</code>、<code>worker_done</code>、<code>merge_ready</code>、<code>handoff</code>、<code>decision_gate</code> 與 <code>dispatch</code>。heartbeat 只屬於某次 Dispatch，Worker 只有在目前 preamble 明確要求時才送；平常回報進度，用 <code>task-update --note</code> 就好。心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
           <pre class="code"># Worker 阻塞時，依 preamble 將問題送給所屬 Run
 orca orchestration ask \
   --question "API 尚未完成，這個頁面可以先用 Mock 嗎？" \
@@ -53,23 +53,24 @@ orca orchestration ask \
 # 需要等待答案時，才加 --wait；也可用 --resume &lt;message_id&gt;
 orca orchestration ask --resume &lt;message_id&gt; --wait --json
 
-# 只有 preamble 明確要求心跳時才送；不要自行猜頻率
-orca orchestration send --type heartbeat --subject "alive" \
-  --payload '{"taskId":"&lt;taskId&gt;","dispatchId":"&lt;dispatchId&gt;","phase":"implementing"}' --json
+# 平常的進度：寫一則不會喚醒 Coordinator 的註記
+orca orchestration task-update --note "已完成手機版檢查，開始整理規格差異"
+
+# 只有 preamble 明確要求心跳時才送；不要自行猜頻率，指令格式以 preamble 為準
 
 # Worker 完成時，回報本次 Task／Dispatch
 orca orchestration send --type worker_done \
   --subject "報名流程 QA 完成" --body "已完成檢查，附測試證據。" \
   --task-id &lt;taskId&gt; --dispatch-id &lt;dispatchId&gt; \
   --outcome succeeded --files-modified "src/pages/registration"</pre>
-          <p><code>ask</code> 預設立即建立問題並回傳 pending；可加 <code>--wait</code> 或稍後以 <code>--resume</code> 等待答案。Worker 的 <code>worker_done</code> 必須帶 <code>--outcome succeeded|failed</code>、taskId 與 dispatchId。不要把 Worker 的 Done 當成整個需求已驗收。</p>
+          <p>Worker 用 <code>ask</code> 提問後會立刻回傳，這時結束本輪，Orca 會在 Coordinator 回答後喚醒 Worker。若一定要停在原地等，可加 <code>--wait</code> 或稍後用 <code>--resume</code>（單次最長 30 分鐘，逾時問題仍保持待回答）。Coordinator 用 <code>orchestration reply --id &lt;message_id&gt;</code> 回答。Worker 的 <code>worker_done</code> 必須帶 <code>--outcome succeeded|failed</code>、taskId 與 dispatchId。不要把 Worker 的 Done 當成整個需求已驗收。</p>
         </div>
       </details>
 
       <details class="lab-accordion">
         <summary>C｜Coordinator 如何監督與驗收？</summary>
         <div class="detail-body">
-          <p>目前官方建議採用事件喚醒式協作：Worker 回報、提問或停止時，Orca 會喚醒 Coordinator。派工後先結束本輪，不必讓 Coordinator 永遠輪詢；收到喚醒後再執行 <code>check --run</code>，逐則處理回傳訊息。新版預設 check 會取出最舊未讀郵件並標記已處理；舊版若回傳 deliveryId，依該版本要求再 ack。</p>
+          <p>目前官方建議採用事件喚醒式協作：Worker 回報、提問或停止時，Orca 會喚醒 Coordinator。派工後先結束本輪，不必讓 Coordinator 永遠輪詢；收到喚醒後再執行 <code>check --run</code>，逐則處理回傳訊息。目前版本的 check 會取出最舊一批未讀郵件並標記已處理，不必再 ack；舊版若回傳 deliveryId，才依該版本要求 ack。</p>
           <pre class="code"># Coordinator 被 Orca 喚醒後
 orca orchestration check --run &lt;runId&gt; --json
 
@@ -77,10 +78,11 @@ orca orchestration check --run &lt;runId&gt; --json
 orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
 orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50 --json
 
-# 完成後釋放，或依需要保留除錯
+# 收到 worker_done 約 2 分鐘後，Orca 會自動釋放該 Worker 的終端；想提早釋放才手動執行
 orca orchestration worker-release --dispatch &lt;dispatchId&gt;
-orca orchestration worker-retain --dispatch &lt;dispatchId&gt;</pre>
-          <p>檢查 Diff、測試與規格後，再決定是否完成。只有需要長時間等待收件匣時才使用 wait 模式；不要把 check 命令自己的等待心跳誤認為 Worker heartbeat。</p>
+# 想留著終端除錯，就改成保持開啟（舊名 worker-retain）
+orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;</pre>
+          <p>檢查 Diff、測試與規格後，再決定是否完成。只有需要長時間等待收件匣時才使用 wait 模式；不要把 check 命令自己的等待訊號（<code>_keepalive</code>）誤認為 Worker heartbeat。</p>
         </div>
       </details>
 
@@ -94,9 +96,9 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
 派工後不要無意義地永久輪詢；只有明確需要 wait 模式時才使用等待命令。
 遇到需求不明、重大範圍變更、個資或不可逆操作，回來向我確認。
 不要因為沒有新訊息就認定 Worker 已死亡；先檢查 Dispatch、Worker 輸出與實際程序。
-Worker 完成後檢查 Diff、測試與規格，再決定 release、retain 或明確 retry。</pre>
+Worker 完成後檢查 Diff、測試與規格，再決定 release、keep-open 或明確 retry。</pre>
       </div>
-      <p class="note">官方操作文件：<a href="https://www.onorca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://www.onorca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
+      <p class="note">官方操作文件：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
     </div>
   </section>
 

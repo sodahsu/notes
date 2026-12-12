@@ -56,10 +56,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   
   <PageHeader title="ORCA" subtitle="開發協作指南" href="./" :links="[
     {label:'AI 學習中心',href:'learning.html'}, {label:'看案例',href:'#journey'},
-    {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://www.onorca.dev/'}
+    {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://orca.dev/'}
   ]" />
   <div class="index-hero-wrap" aria-labelledby="heroTitle"><span class="sr-only" id="heroTitle">AI 開發協作與工作流程</span>
-  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026" href="#journey" cta="瀏覽應用案例" :hero-words="['Orca']">
+  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="瀏覽應用案例" :hero-words="['Orca']">
     <p class="hero-lede">需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker 與 OpenSpec。</p>
     <div class="hero-actions"><SiteLink href="guide.html#quickstart">快速入門 →</SiteLink><Callout>這是可互動的情境示範，不會真的操作你的專案。</Callout></div>
   </Hero></div>

@@ -40,7 +40,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card">
           <strong>狀態不能混為一談</strong>
           <p><b>Issue／Projects 狀態：</b>代表工作是否完成與誰負責。<br><b>Worktree／PR／CI：</b>代表程式版本、審查與測試證據。<br>
-          <b>Agent Dashboard 的 Working／Done／Needs You：</b>代表代理的執行或等待狀態，<b>不等於 PM 驗收或正式交付完成</b>。</p>
+          <b>Agent Dashboard（若你的版本有）的 Working／Done／Needs You：</b>代表代理的執行或等待狀態，<b>不等於 PM 驗收或正式交付完成</b>。</p>
         </div>
       </div>
       <h3 style="margin:20px 0 12px;">進階功能：何時使用？</h3>
@@ -49,7 +49,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card"><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目；仍須以 Issue、Git 與驗收證據作為實際交付依據。</p></div>
         <div class="card"><strong>Automations／SSH</strong><p>有固定節奏或遠端開發需求時才啟用；先確認觸發時間、執行主機、授權和是否可能修改正式環境。</p></div>
       </div>
-      <div class="callout"><b>版本與連線注意：</b>此流程是整合工作法，不代表所有提供者在你的 Orca 都已登入或已取得寫入權限。官方參考：<a href="https://www.onorca.dev/docs/review/github" target="_blank" rel="noopener noreferrer">GitHub Tasks／PR／Actions</a>、<a href="https://www.onorca.dev/docs/review/jira" target="_blank" rel="noopener noreferrer">Jira</a>、<a href="https://www.onorca.dev/docs/model/worktrees" target="_blank" rel="noopener noreferrer">Worktree 與 Issue 關聯</a>。</div>
+      <div class="callout"><b>版本與連線注意：</b>此流程是整合工作法，不代表所有提供者在你的 Orca 都已登入或已取得寫入權限。官方參考：<a href="https://orca.dev/docs/review/github" target="_blank" rel="noopener noreferrer">GitHub Tasks／PR／Actions</a>、<a href="https://orca.dev/docs/review/jira" target="_blank" rel="noopener noreferrer">Jira</a>、<a href="https://orca.dev/docs/model/worktrees" target="_blank" rel="noopener noreferrer">Worktree 與 Issue 關聯</a>。</div>
     </div>
   </section>
 
