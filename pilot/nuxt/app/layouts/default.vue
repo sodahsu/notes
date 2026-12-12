@@ -40,7 +40,7 @@ useHead(() => ({
   <footer :class="codex ? 'shell' : 'lab-footer'">
     <template v-if="codex"><span>AI Learning Hub · Codex 模型與推理比較</span><PilotLink href="learning.html">返回學習中心</PilotLink></template>
     <template v-else><strong>learn.</strong><div>
-    <template v-if="folder==='index'"><span>Orca 是 AI coding-agent 的工作環境；本頁為虛構情境示範，無執行、無登入、無資料傳送。</span><a href="https://www.onorca.dev/" target="_blank" rel="noopener noreferrer">Orca 官方網站 ↗</a></template>
+    <template v-if="folder==='index'"><span>Orca 是 AI coding-agent 的工作環境；本頁為虛構情境示範，無執行、無登入、無資料傳送。</span><a href="https://orca.dev/" target="_blank" rel="noopener noreferrer">Orca 官方網站 ↗</a></template>
     <template v-else-if="folder==='guide'"></template>
     <template v-else-if="folder==='claude-guide'"><div><strong>Claude App · 行政、財務、人資 AI 工作實務</strong><br />v3.0 引導式自學版｜2026.12｜以 Claude 官方說明及實際介面為準</div><div><a href="https://academy.claude.com/zh-TW/tutorials/navigating-the-claude-desktop-app" rel="noopener noreferrer" target="_blank">官方操作教學 ↗</a> · <a href="#ch16">來源與速查</a> · <a href="#top">回到頂端 ↑</a><br />本頁不連接 Claude 或收集工作資料；線上字體使用 CDN，離線時使用備援字體。</div></template>
     <template v-else-if="luna"><div v-html="lunaFooter"></div><PilotLink href="learning.html">返回學習中心</PilotLink></template>
