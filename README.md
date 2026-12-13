@@ -127,11 +127,11 @@ PW_CHANNEL=chrome node --test tests/browser-readability.mjs
 
 ### 部署與舊 HTML
 
-`main` 推送後由 `.github/workflows/deploy-pages.yml` 建置 `dist/` 並以 GitHub Pages artifact 部署。部署完成後，`verify-live` 會檢查線上頁面、引用資源及首頁相容鏡像是否與本次部署一致；CDN 尚未更新時會持續重試。根目錄舊 HTML 仍保留，移除另由 #45 處理。
+`main` 推送後由 `.github/workflows/deploy-pages.yml` 建置 Nuxt 靜態候選站 `pilot/nuxt/site/notes`，全部品質閘門通過後以 GitHub Pages artifact 部署。部署完成後，`verify-live` 會檢查線上頁面、引用資源及首頁相容鏡像是否與本次部署一致；CDN 尚未更新時會持續重試。根目錄舊 HTML 仍保留，移除另由 #45 處理。
 
 桌機主要版心上限為 1440px；Claude 操作區及比較表可使用較寬的畫面，保留既有手機排版與長文閱讀行長。
 
-CI 在 PR 進 `dev` 或 `main`、以及推送 `main` 時先 `npm ci && npm run build`（只改文件的 PR 會略過測試），再驗證網站契約與 Chromium 桌面／手機流程，並將窄視窗、200% 縮放與實際字體診斷保存為 `readability-evidence` 附件。字體或縮放未能確認時會在報告標明 BLOCKED／NOT_RUN，不能只看測試程序通過就視為驗收完成。完整互動及人工試讀仍依 Issue #15、#17 逐項確認。
+自動 CI 僅在人工核准後推送 `main` 時執行；PR、feature/dev push 與排程不觸發。PR 前先依 [本機驗證與發布品質閘門](docs/ci-release.md) 執行測試並附證據。main CI 執行 Node、Chromium 桌面／手機、readability、Nuxt SSG、SEO、依賴稽核與體積預算；全部成功才封裝及部署同一候選站點，之後 verify-live。字體、縮放或人工試讀未確認仍須標 BLOCKED／NOT_RUN。
 
 本輪文案的原句、修改理由與未驗收範圍見 [閱讀性變更對照](docs/readability-review-17.md)。
 
@@ -153,4 +153,4 @@ CI 在 PR 進 `dev` 或 `main`、以及推送 `main` 時先 `npm ci && npm run b
 
 官方資源：[Claude](https://claude.com/) · [Orca](https://orca.dev/docs) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [OpenAI 開發文件](https://developers.openai.com/).
 
-Nuxt 發布候選站的 SEO 清冊位於 `seo-pages.json`；建置產生 sitemap 與指向它的 robots.txt，並在 PR 檢查實際產出的 metadata 和站內連結。GitHub Pages 專案路徑下的 robots.txt 不能取代網域根目錄設定；正式索引與 Search Console 驗證另由 #30 追蹤。
+Nuxt 發布候選站的 SEO 清冊位於 `seo-pages.json`；建置產生 sitemap 與指向它的 robots.txt，在 PR 前於本機檢查，並於 main 發布閘門檢查同一候選產物的 metadata 和站內連結。GitHub Pages 專案路徑下的 robots.txt 不能取代網域根目錄設定；正式索引與 Search Console 驗證另由 #30 追蹤。

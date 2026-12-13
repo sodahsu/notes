@@ -1,55 +1,13 @@
 name: Verify Orca Guide & Specs
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [dev, main, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex, feat/33-nuxt-all-lessons, fix/33-inline-navigation, fix/33-navigation-prefetch]
-
-concurrency:
-  group: verify-guide-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref != 'refs/heads/main' }}
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
-  changes:
-    runs-on: ubuntu-latest
-    outputs:
-      docs_only: ${{ steps.classify.outputs.docs_only }}
-      classification_ok: ${{ steps.classify.outputs.classification_ok }}
-    steps:
-      - name: Classify changed files (fail closed)
-        id: classify
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -eu
-          echo 'docs_only=false' >> "$GITHUB_OUTPUT"
-          echo 'classification_ok=false' >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" != "pull_request" ]; then exit 0; fi
-          files=$(gh api "repos/$GH_REPOSITORY/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename') || exit 0
-          [ -n "$files" ] || exit 0
-          docs_only=true
-          while IFS= read -r file; do
-            case "$file" in
-              *.md|docs/*|openspec/*|LICENSE) ;;
-              *) docs_only=false ;;
-            esac
-          done <<EOF
-          $files
-          EOF
-          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
-          echo 'classification_ok=true' >> "$GITHUB_OUTPUT"
-
   verify:
-    needs: [changes]
-    if: ${{ !cancelled() && (needs.changes.outputs.classification_ok != 'true' || needs.changes.outputs.docs_only != 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -70,8 +28,6 @@ jobs:
         run: node --test tests/*.test.mjs
 
   browser:
-    needs: [changes]
-    if: ${{ !cancelled() && (needs.changes.outputs.classification_ok != 'true' || needs.changes.outputs.docs_only != 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

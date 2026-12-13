@@ -6,7 +6,7 @@
 
 指令：`node scripts/dependency-audit.mjs`（需先 `npm ci`、`cd pilot/nuxt && pnpm install --frozen-lockfile`）。
 
-- 漏洞：根目錄跑 `npm audit`，`pilot/nuxt` 跑 `pnpm audit`。**high 以上**且不在 `security/audit-allowlist.json` 即失敗。allowlist 每項必須有理由與到期日；到期、或 advisory 已消失但項目還在，同樣失敗，避免變成永久豁免。每週一也會排程重跑，因為新公告不需要程式變更。
+- 漏洞：根目錄跑 `npm audit`，`pilot/nuxt` 跑 `pnpm audit`。**high 以上**且不在 `security/audit-allowlist.json` 即失敗。allowlist 每項必須有理由與到期日；到期、或 advisory 已消失但項目還在，同樣失敗，避免變成永久豁免。#85 起僅 main push 發布時自動稽核；已取消每週排程。未發布期間請手動執行 `node scripts/dependency-audit.mjs`（先完成兩套依賴安裝），新公告不一定即時被發現。
 - 授權：離線讀已安裝套件的 `package.json`，不在 `security/license-policy.json` 的 allow 清單即失敗；例外以套件名列出並附理由。
 
 ### 2026-12-13 結果
@@ -20,7 +20,7 @@
 - moderate／low 未擋 CI，但**值得處理**：`nuxt` 與 `@nuxt/*` 4.6.3 有 6 筆公告，修正版本都是 **4.6.4**（patch 升級，風險低）；另有 `minimatch` 2 筆。本 PR 不升級，建議另開 PR 升 nuxt 4.6.4，並確認 SSG 閘門全綠。
 - 授權：兩邊皆無強 copyleft。`(BSD-3-Clause OR GPL-2.0)` 為雙授權，可擇 BSD。唯一弱 copyleft 是 `lightningcss`（MPL-2.0，Tailwind v4 的建置期工具，未修改、不隨站發布），列為例外。
 
-## 2. 體積基線（自動化，`size` job）
+## 2. 體積基線（自動化，main 發布入口呼叫 `size` job）
 
 指令：`cd pilot/nuxt && pnpm build:static && cd ../.. && node scripts/size-baseline.mjs`。預算在 `size-baseline.json` 的 `budget`，為實測 ×1.1 進位到 KiB；超過即失敗。**刻意接受體積增加時**，在同一 PR 以 `--write` 重寫並在 PR 說明原因。
 
