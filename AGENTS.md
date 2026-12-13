@@ -54,3 +54,4 @@
 6. `node --test tests/browser-readability.mjs`（本機同樣可加 `PW_CHANNEL=chrome`）補充 320／375／390／768／1280px、真正瀏覽器 200% 縮放與 HTTP 字體診斷。查看 `readability-results.json` 各項狀態與截圖，不能把測試程序完成等同字體載入或縮放 PASS；代表讀者試讀仍需人工執行。
 
 - AI Learning Hub 文案、README、各頁導覽與共用 editorial lab 色票（HUB-06）／正文無襯線及技術文字 Maple Mono 字體契約依 SPEC HUB-05～07；頁面原始碼在 `src/`（約定見 `src/README.md`），不得載入第三方 JavaScript。功能 PR 先進 dev；正式發布仍需人工核准，不直接改 main。字體測試須區分實際載入與 fallback；不可宣稱無網路請求。閱讀性依 SPEC HUB-08；實際字體、RWD 與人工試讀不能由 CI 或編輯評分取代。
+- 依賴與體積閘門見 `docs/baselines/README.md`：`node scripts/dependency-audit.mjs`（high 以上漏洞與授權）、`node scripts/size-baseline.mjs`（Nuxt 產出體積預算）；Lighthouse 為手動基線，不接 CI。

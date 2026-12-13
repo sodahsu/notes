@@ -1,8 +1,9 @@
 import { ASSETS } from './data.js';
+import { OFFICE_SAFETY_ASSET } from './office-safety-asset.js';
 
 export function downloadAsset(assetId, notify) {
   try {
-    const asset = ASSETS[assetId];
+    const asset = assetId === 'office-safety' ? OFFICE_SAFETY_ASSET : ASSETS[assetId];
     if (!asset) throw new Error('Unknown asset');
     const raw = atob(asset.b64);
     const bytes = Uint8Array.from(raw, ch => ch.charCodeAt(0));

@@ -347,3 +347,10 @@
 - **SEO-01**：`seo-pages.json` 是 Nuxt 發布產出的 canonical 清冊；六個主頁各有獨立 title、description、繁中 lang、canonical 與 Open Graph title、description、url、type。首頁與相容鏡像逐字相同並指向 `/notes/`。
 - **SEO-02**：Nuxt 靜態產出之 sitemap 僅列清冊中的 HTTPS canonical URL，排除鏡像及重複項，不虛構 lastmod。產出 `robots.txt` 指向 sitemap，使用允許爬取的既有預設政策；GitHub Pages 專案路徑的 robots 並非網域根目錄，不能宣稱控制搜尋引擎政策。
 - **SEO-03**：dev／main PR 與 main push 均產生 Nuxt 站點並驗證 metadata、sitemap、robots 和站內連結；負向測試需驗證錯誤會被攔截。required checks 的實際強制狀態需另行確認，正式索引及 Search Console 驗證屬 #30。
+
+### Claude 桌面版安全入門（#25）
+
+- **HUB-16**：`claude-guide.html#office-safety` 為 Claude 教學前段的獨立安全入門區，主導覽可直接跳轉。以 Chat 為新手優先路徑、Cowork 為多檔案情境、Code 為技術人員選學；使用公司核准帳號、最小授權、專用工作資料夾、人工核對，不設學習 gating。保留原 16 章、15 張內嵌圖、18 案例、49 份原練習素材及 13 題，另增一份 Office Safety ZIP。
+- **HUB-17**：共用安全指示可使用原 copyPrompt 複製，失敗須提供手動選取；Office Safety ZIP 透過原 downloadAsset 下載，內容只含 `office-safety/SKILL.md`（含 name、description 及工作流程），無執行腳本、真實個資或外部資源。Node 檢查封裝與原素材數量；Chromium 檢查導覽、複製成功／回退、下載檔名與內容。
+- **HUB-18**：明確說明全域指示與 Skill 是提醒而非 DLP 或強制攔截，可能不觸發、不能阻止已提交資料的傳輸；去識別化必須在送出前於本機處理並人工確認殘留與回推風險。三職務練習均使用虛構情境，不要求上傳真實敏感資料。
+- **HUB-19**：產品設定路徑以當前 Anthropic 官方文件和適用版本／方案為準，標示操作示意而非實機截圖。Team／Enterprise 可集中發放指示及技能；Enterprise Inference Hooks 是組織端政策檢查，資料已進入服務，不是端點上傳前 DLP。Code 本機設定與 Hooks 不可描述為所有 Chat／Cowork 的通用防護；部分本機 Cowork 的設備政策須依官方文件及實際環境驗證。實際 Claude Desktop 匯入、觸發、公司管理設定及真人試讀須獨立驗收，未執行列 NOT_RUN，不宣稱安全已生效。官方來源與查證日期留在教材。

@@ -1,0 +1,48 @@
+name: Dependency audit and size budget
+# 依賴漏洞／授權與 Nuxt 產出體積預算；見 docs/baselines/README.md。
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [main]
+  schedule:
+    # 新漏洞公告不需要程式變更，每週重跑一次稽核。
+    - cron: '17 2 * * 1'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global pnpm@10.34.9
+      - run: npm ci --no-fund
+      - run: pnpm install --frozen-lockfile
+        working-directory: pilot/nuxt
+      - name: Audit (high+ fails unless allowlisted) and license inventory
+        run: node scripts/dependency-audit.mjs
+  size:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global pnpm@10.34.9
+      - run: pnpm install --frozen-lockfile
+        working-directory: pilot/nuxt
+      - run: pnpm build:static
+        working-directory: pilot/nuxt
+      - name: Size budget
+        run: node scripts/size-baseline.mjs
+      - run: node --test tests/baselines.test.mjs

@@ -14,7 +14,7 @@
     "build:static": "pnpm generate && node scripts/stage.mjs"
   },
   "dependencies": {
-    "nuxt": "4.6.3",
+    "nuxt": "4.6.4",
     "vue": "3.5.47"
   },
   "devDependencies": {

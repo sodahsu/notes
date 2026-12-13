@@ -1,0 +1,6 @@
+{
+  "allow": ["MIT", "ISC", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "BlueOak-1.0.0", "CC0-1.0", "CC-BY-4.0", "Python-2.0", "Unlicense", "MIT-0", "Zlib"],
+  "exceptions": {
+    "lightningcss": "MPL-2.0（檔案層級弱 copyleft）。Tailwind v4 的 build-time CSS 轉換器，未修改原始碼、不隨網站發布，2026-12-13 評估可接受。"
+  }
+}

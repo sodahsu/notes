@@ -23,7 +23,7 @@ const pages = [
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
   'learning.html': ['main.learning-main'],
-  'claude-guide.html': ['main.lab-container'],
+  'claude-guide.html': ['main.lab-container', '#office-safety'],
   'index.html': ['main.lab-container'],
   'guide.html': ['main.wrap'],
   'codex-models.html': ['main.shell'],
