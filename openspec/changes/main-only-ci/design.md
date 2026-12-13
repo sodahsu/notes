@@ -11,3 +11,6 @@ main push → guide(Node + Chromium smoke/readability)、SEO、audit/size、Nuxt
 
 ## Migration and rollback
 在 dev PR 審查本機證據；舊 workflow 仍可能在過渡 PR 執行。先由管理者確認 main/dev required checks（API 403，不修改設定），避免取消 PR CI 後無法合併。main release 須另行人工核准；發布後查 Actions run event、全部 gate 結果及 verify-live。回復：revert 本變更並由正常發布流程恢復觸發；不得直接變更保護或略過 gate。若發布失敗，保留既有正式站，不宣稱 main 合併等同上線。
+
+## 實作細化（不改核准範圍）
+保留四個 reusable workflows；Nuxt pilot 只建置一次並上傳驗證後的 candidate artifact，SEO 與 size 下載同一 artifact，package 等待 guide/build/seo/baselines 全成功後才上傳 Pages artifact。deploy 再明確依賴 package 及四個 gate。原 deploy build 的 parity/visual 等效集中於 Nuxt pilot，保留 lockfile、syntax、HTTP、瀏覽器與證據。只有 deploy job 擁有 Pages/OIDC 寫入權限。
