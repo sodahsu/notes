@@ -1,0 +1,14 @@
+{
+  "base": "https://sodahsu.github.io/notes/",
+  "pages": [
+    "index.html",
+    "learning.html",
+    "guide.html",
+    "claude-guide.html",
+    "codex-models.html",
+    "luna-ultracode-guide.html"
+  ],
+  "aliases": {
+    "orca-openspec-designer-guide-with-ui.html": "index.html"
+  }
+}

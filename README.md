@@ -11,13 +11,22 @@
 | [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 從第一次對話、模型與額度設定開始，選職務練習文件整理及資料核對；熟悉後再選學 Cowork、Projects、Skills、代理人、排程、MCP、Claude Code |
 | [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計、工程 | 先選需求、畫面或多 AI 協作的問題，查看示範成果，再依完整手冊操作並驗收；學習規格對齊與 Worktree |
 | [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者 | 從切版、功能開發及除錯選模型與推理等級，再比較 Max／Ultra 與成本 |
-| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 判斷哪些獨立小任務適合 Luna，如何分工並驗收，再比較成本；暫定評級非官方 benchmark |
+| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 判斷哪些獨立小任務適合 Luna，如何分工並驗收，再比較成本；適用範圍依官方事實說明，非 benchmark |
 
-以上是正式站規劃路徑；開發中的新頁需在對應分支合併及 GitHub Pages 發布後才可使用。原 Orca 入口仍保留。
+原 Orca 入口仍保留。
+
+### 每頁都長一樣的地方
+
+- **全站導覽**：最上方深褐色的一列，標示目前所在專題，可直接切換教材。
+- **頁首列**：全站導覽正下方，左側是頁面名稱，右側是本頁選單（返回入口與本頁章節）。六個頁面的位置、高度與樣式一致，手機上選單移到名稱下方並可橫向滑動。
+- **接著學**：專題頁結尾提供相關教材或章節連結。
+- **模型、推理、協作**：Claude、Codex、Luna 頁在相關章節開頭，用同一張三欄表區分這三件事。
+
+長教材另有章節分組：Orca 完整手冊在開頭提供「本頁目錄」（入門／每天怎麼用／遇到問題查這裡），章節改用短標題並保留原標題為副標，頁尾有「遇到問題查這裡」快速連結；Claude 教材的章節導覽分成入門、日常工作、進階、資安、速查五組。
 
 ## 學習方式
 
-1. 選一件你想完成的工作，再選適合的專題。
+1. 在學習中心從「我想做什麼」直達對應章節，或從專題卡進入整套教材。
 2. 將教材與 AI 工具並排，跟著畫面、提示詞與練習素材做一次。
 3. 對照預期成果，核對資料來源、權限與安全限制，再決定是否採用結果。
 
@@ -31,9 +40,13 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 ## 視覺與字體
 
-全站採 Claude 原始教材的薄荷綠色系（主色 `#087B70`、文字 `#173B39`、背景 `#F4FAF7`、輔助 `#A8DFD3`）。標題、正文、表格及操作控制項採 Noto Sans TC、PingFang TC、Microsoft JhengHei 或系統無襯線字體，依裝置可用字體選擇，無須另行下載或安裝。程式碼、指令及 Prompt 文字區保留 [Maple Mono](https://font.subf.dev/en/) 的繁中版本 Maple Mono NF CN，授權 SIL OFL-1.1，來源為[原始專案推薦的 ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)。
+全站採 editorial「lab」研究室標籤風格：冷靜、銳利、高對比、大量留白。色票為淺灰紙面 `#E4E4E2`、卡片與表格底 `#F4F4F2`、主文字與細線 `#111111`、次要文字 `#4A4A48`、弱分隔線 `#C4C4C1`。橘紅 `#FF4A1C` 只用於大面積色塊與粗橫帶，不作小字顏色，色塊上的文字用 `#111111`；需要橘色的小字、連結與焦點提示用 `#A82C0C`。白色只用於黑底上的文字與圖示。
 
-線上字體會向第三方靜態資源服務提出請求（可能包含一般連線資訊），不傳送教材輸入或練習資料；沒有額外的第三方 JavaScript。字體無法載入或離線時回退至本機／系統字體，核心教材與互動仍可使用。
+版面採 12 欄網格：Hero 為左側標題與副標加右側直排標記，下方橘紅橫帶延伸到右緣，帶上以超大黑色關鍵字作主視覺；章節以 1px 細線分段，左側欄顯示小型章節編號與眉標（手機改為標題上方橫排眉標）。橘紅色塊只出現在 Hero 橫帶。全站直角、無陰影、無漸層；教學截圖保留原色並加細框。動態只有橘紅橫帶展開、內容淡入上移、箭頭與卡片 hover 回饋，系統開啟「減少動態」時全部停用。
+
+標題、正文、表格及操作控制項採 Noto Sans TC、PingFang TC、Microsoft JhengHei 或系統無襯線字體，依裝置可用字體選擇，無須另行下載或安裝。程式碼、指令及 Prompt 文字區保留 [Maple Mono](https://font.subf.dev/en/) 的繁中版本 Maple Mono NF CN，授權 SIL OFL-1.1，來源為[原始專案推薦的 ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)。
+
+線上字體會向第三方靜態資源服務提出請求（可能包含一般連線資訊），不傳送教材輸入或練習資料；除同源打包的 JavaScript 外，沒有任何第三方 JavaScript，Vue 與 Tailwind 也不從 CDN 載入。字體無法載入或離線時回退至本機／系統字體，核心教材與互動仍可使用。
 
 ## Orca 專題｜實戰手冊與互動指南
 
@@ -49,7 +62,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 ### 延伸閱讀
 
-- **[Luna × UltraCode｜AI 開發派工指南](https://sodahsu.github.io/notes/luna-ultracode-guide.html)**：獨立補充教材，說明模型選擇、推理強度、Worker 分工與驗收；評級為暫定實務建議，非官方 benchmark。
+- **[Luna × UltraCode｜AI 開發派工指南](https://sodahsu.github.io/notes/luna-ultracode-guide.html)**：獨立補充教材，說明模型選擇、推理強度、Worker 分工與驗收；適用範圍依官方事實說明，非 benchmark。
 
 ---
 
@@ -90,26 +103,37 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 ---
 
 
-## 本機預覽與測試
+## 本機開發與測試
 
-純靜態 HTML／CSS／JavaScript，無需建置或後端服務。在功能分支執行：
+## 開發方式
+
+站台以 Vite + Vue 3 + Tailwind CSS 在 build 時預先產生每頁完整靜態 HTML（輸出到 `dist/`，沒有 JavaScript 也能閱讀），互動由同源打包的 JavaScript hydrate。頁面與共用元件的約定見 [src/README.md](src/README.md)。需要 Node.js 與 npm，在功能分支執行：
 
 ```bash
-python -m http.server 8080
-# 瀏覽器開啟 http://localhost:8080/learning.html
-node --test tests/*.test.mjs
-# 安裝既有 CI 指定的 Playwright、Chromium 及可用的繁中系統字型後：
-node --test tests/browser-smoke.mjs
-node --test tests/browser-readability.mjs
+npm ci            # 安裝相依套件
+npm run dev       # 本機開發伺服器 http://127.0.0.1:5173/
+npm run build     # 產生 dist/
+npm test          # 先 build，再執行 node --test tests/*.test.mjs
+# 瀏覽器測試需 Playwright；本機可用已安裝的 Chrome：
+PW_CHANNEL=chrome node --test tests/browser-smoke.mjs
+PW_CHANNEL=chrome node --test tests/browser-readability.mjs
 ```
+
+未設定 `PW_CHANNEL` 時使用 Playwright 自帶 Chromium（先執行 `npx playwright install chromium`）。
+
+### 部署與舊 HTML
+
+`main` 推送後由 `.github/workflows/deploy-pages.yml` 建置 `dist/` 並以 GitHub Pages artifact 部署。部署完成後，`verify-live` 會檢查線上頁面、引用資源及首頁相容鏡像是否與本次部署一致；CDN 尚未更新時會持續重試。根目錄舊 HTML 仍保留，移除另由 #45 處理。
 
 桌機主要版心上限為 1440px；Claude 操作區及比較表可使用較寬的畫面，保留既有手機排版與長文閱讀行長。
 
-CI 同時驗證網站契約與 Chromium 桌面／手機流程，並將窄視窗、200% 縮放與實際字體診斷保存為 `readability-evidence` 附件。字體或縮放未能確認時會在報告標明 BLOCKED／NOT_RUN，不能只看測試程序通過就視為驗收完成。完整互動及人工試讀仍依 Issue #15、#17 逐項確認。
+CI 在 PR 進 `dev` 或 `main`、以及推送 `main` 時先 `npm ci && npm run build`（只改文件的 PR 會略過測試），再驗證網站契約與 Chromium 桌面／手機流程，並將窄視窗、200% 縮放與實際字體診斷保存為 `readability-evidence` 附件。字體或縮放未能確認時會在報告標明 BLOCKED／NOT_RUN，不能只看測試程序通過就視為驗收完成。完整互動及人工試讀仍依 Issue #15、#17 逐項確認。
 
 本輪文案的原句、修改理由與未驗收範圍見 [閱讀性變更對照](docs/readability-review-17.md)。
 
 ## 檔案結構
+
+頁面原始碼在 `src/`（Vue 元件、Tailwind token、頁面登記），build 產物在 `dist/`；以下根目錄 HTML 是舊版靜態檔，切換 Pages 來源前仍供線上站使用，之後由後續 PR 移除。
 
 - `learning.html`：四專題共同入口。
 - `claude-guide.html`：Claude 引導式單頁教材。
@@ -123,4 +147,6 @@ CI 同時驗證網站契約與 Chromium 桌面／手機流程，並將窄視窗�
 
 功能修改先開 Issue，使用功能分支及 PR 至 `dev`；通過測試與人工驗收後，才依正式核准流程發布至 `main`。不要直接推送正式站，也不要將尚未驗證的項目標為完成。
 
-官方資源：[Claude](https://claude.com/) · [Orca](https://www.onorca.dev/docs) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [OpenAI 開發文件](https://developers.openai.com/).
+官方資源：[Claude](https://claude.com/) · [Orca](https://orca.dev/docs) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [OpenAI 開發文件](https://developers.openai.com/).
+
+Nuxt 發布候選站的 SEO 清冊位於 `seo-pages.json`；建置產生 sitemap 與指向它的 robots.txt，並在 PR 檢查實際產出的 metadata 和站內連結。GitHub Pages 專案路徑下的 robots.txt 不能取代網域根目錄設定；正式索引與 Search Console 驗證另由 #30 追蹤。

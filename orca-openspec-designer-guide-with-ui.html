@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4faf7">
+<meta name="theme-color" content="#f7efe4">
 <meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。">
 <link rel="canonical" href="https://sodahsu.github.io/notes/">
 <meta property="og:title" content="Orca｜AI 開發協作入門">
@@ -12,9 +12,9 @@
 <meta property="og:type" content="website">
 <title>Orca｜AI 開發協作入門</title>
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><style>
-:root{--ink:#173b39;--soft:#506b68;--blue:#087b70;--blue-soft:#e6f2ed;--line:#d8e8e3;--cream:#f4faf7;--mint:#a8dfd3;--shadow:0 22px 58px rgba(18,85,75,.075)}
+:root{--ink:#2a0e0a;--soft:#5b3d34;--blue:#b63b15;--blue-soft:#fbe6da;--line:#e9c9b4;--cream:#f7efe4;--mint:#f3b99c;--shadow:0 22px 58px rgba(42,14,10,.075)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #087b70;outline-offset:4px}
+a{color:inherit;text-decoration:none}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #b63b15;outline-offset:4px}
 [hidden]{display:none!important}.shell{width:min(1440px,calc(100% - 44px));margin:auto}
 .site-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 0}
 .logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:950;letter-spacing:-.07em}.logo-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:var(--ink);color:white;font-size:23px;transform:rotate(-9deg)}.logo small{font-size:11px;font-weight:750;letter-spacing:.04em;color:var(--soft);margin-left:3px}
@@ -23,58 +23,133 @@ a{color:inherit;text-decoration:none}button,textarea{font:inherit}button{cursor:
 .kicker{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}.kicker:before{content:"";width:26px;height:2px;background:var(--blue)}
 .hero h1{font-size:clamp(38px,5.1vw,66px);line-height:1.22;letter-spacing:-.075em;margin:22px 0 17px;font-weight:950}.hero h1 em{font-style:normal;color:var(--blue);display:block}
 .hero p{font-size:17px;color:var(--soft);line-height:1.9;max-width:470px;margin:0 0 26px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;background:var(--blue);color:#fff;border-radius:13px;font-size:14px;font-weight:850;box-shadow:0 9px 20px rgba(8,123,112,.20)}.cta:hover{background:#07584f}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;background:var(--blue);color:#fff;border-radius:13px;font-size:14px;font-weight:850;box-shadow:0 9px 20px rgba(200,67,27,.20)}.cta:hover{background:#8f2e12}
 .inline-link{font-size:14px;color:var(--ink);font-weight:800}.small-note{font-size:12px;color:var(--soft);margin-top:20px}
-.hero-visual{margin-right:36px;position:relative;border-radius:25px;background:#fff;border:1px solid #d8e8e3;padding:22px;box-shadow:var(--shadow);transform:rotate(2deg)}.hero-visual:before{content:"";position:absolute;z-index:-1;inset:25px -15px -20px 25px;background:#d4f1e8;border-radius:24px;transform:rotate(4deg)}
-.window-top{display:flex;align-items:center;justify-content:space-between;color:#506b68;font-size:11px;font-weight:750;border-bottom:1px solid #eef5f1;padding:0 0 15px}.dots{display:flex;gap:6px}.dots i{display:block;width:8px;height:8px;border-radius:99px;background:#d8e8e3}.dots i:first-child{background:#ff9f89}.dots i:nth-child(2){background:#f5ce7b}.dots i:last-child{background:#83dcb3}
-.msg{margin:24px 10px 10px 18px;background:#edf7f3;border-radius:16px 16px 5px 16px;padding:15px 19px;font-size:15px;line-height:1.6;color:#506b68}
+.hero-visual{margin-right:36px;position:relative;border-radius:25px;background:#fff;border:1px solid #e9c9b4;padding:22px;box-shadow:var(--shadow);transform:rotate(2deg)}.hero-visual:before{content:"";position:absolute;z-index:-1;inset:25px -15px -20px 25px;background:#f2e2d3;border-radius:24px;transform:rotate(4deg)}
+.window-top{display:flex;align-items:center;justify-content:space-between;color:#5b3d34;font-size:11px;font-weight:750;border-bottom:1px solid #f5f2ee;padding:0 0 15px}.dots{display:flex;gap:6px}.dots i{display:block;width:8px;height:8px;border-radius:99px;background:#e9c9b4}.dots i:first-child{background:#ff9f89}.dots i:nth-child(2){background:#f5ce7b}.dots i:last-child{background:#df9880}
+.msg{margin:24px 10px 10px 18px;background:#f7f2ec;border-radius:16px 16px 5px 16px;padding:15px 19px;font-size:15px;line-height:1.6;color:#5b3d34}
 .mid-arrow{display:block;text-align:center;margin:15px 0;font-size:26px;color:var(--blue);font-weight:800}
-.organized{margin:0 16px 18px 5px;padding:18px 20px;border:1px solid #d7ebdf;border-radius:16px;background:#f1fbf5}.organized-title{font-size:12px;font-weight:850;color:#327558;margin-bottom:10px}
-.organized-row{display:flex;gap:8px;align-items:baseline;font-size:13px;font-weight:730;padding:5px 0}.organized-row b{color:#2c9d71;font-weight:900}.organized-row:last-child b{color:#df9a39}
-.hero-visual small{display:block;text-align:right;color:#506b68;font-size:11px}
-.journey{background:#fff;border-top:1px solid #edf7f3;border-bottom:1px solid #edf7f3;padding:60px 0 70px;scroll-margin-top:10px}
+.organized{margin:0 16px 18px 5px;padding:18px 20px;border:1px solid #ece1d6;border-radius:16px;background:#fbf6f0}.organized-title{font-size:12px;font-weight:850;color:#863a21;margin-bottom:10px}
+.organized-row{display:flex;gap:8px;align-items:baseline;font-size:13px;font-weight:730;padding:5px 0}.organized-row b{color:#a14628;font-weight:900}.organized-row:last-child b{color:#df9a39}
+.hero-visual small{display:block;text-align:right;color:#5b3d34;font-size:11px}
+.journey{background:#fff;border-top:1px solid #f7f2ec;border-bottom:1px solid #f7f2ec;padding:60px 0 70px;scroll-margin-top:10px}
 .section-eyebrow{color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .section-title{font-size:clamp(26px,3.6vw,39px);letter-spacing:-.06em;line-height:1.35;margin:10px 0 6px}.section-desc{font-size:14px;color:var(--soft);margin:0 0 26px}
 .missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.mission-tab{position:relative;min-width:0;min-height:122px;background:#f4faf7;border:1px solid var(--line);border-radius:17px;padding:21px;text-align:left;transition:background .14s,border-color .14s,transform .14s}
-.mission-tab:hover{transform:translateY(-2px);border-color:#a8dfd3}
+.mission-tab{position:relative;min-width:0;min-height:122px;background:#f7efe4;border:1px solid var(--line);border-radius:17px;padding:21px;text-align:left;transition:background .14s,border-color .14s,transform .14s}
+.mission-tab:hover{transform:translateY(-2px);border-color:#f3b99c}
 .mission-tab[aria-selected="true"]{background:var(--blue-soft);border:2px solid var(--blue);padding:20px}
-.mission-n{display:block;font-size:11px;color:#506b68;font-weight:850;margin-bottom:6px}.mission-tab strong{display:block;font-size:18px;font-weight:900;line-height:1.35;letter-spacing:-.035em}.mission-tab small{display:block;font-size:12px;color:var(--soft);margin-top:6px}
-.try-panel{margin-top:15px;padding:29px;background:#f4faf7;border:1px solid var(--line);border-radius:20px;min-width:0}
-.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.panel-head h3{margin:2px 0 8px;font-size:25px;line-height:1.4;letter-spacing:-.05em}.panel-head .demo-tag{font-size:11px;font-weight:800;padding:5px 10px;border:1px solid #d8e8e3;border-radius:999px;background:#fff;color:#506b68;white-space:nowrap}
+.mission-n{display:block;font-size:11px;color:#5b3d34;font-weight:850;margin-bottom:6px}.mission-tab strong{display:block;font-size:18px;font-weight:900;line-height:1.35;letter-spacing:-.035em}.mission-tab small{display:block;font-size:12px;color:var(--soft);margin-top:6px}
+.try-panel{margin-top:15px;padding:29px;background:#f7efe4;border:1px solid var(--line);border-radius:20px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.panel-head h3{margin:2px 0 8px;font-size:25px;line-height:1.4;letter-spacing:-.05em}.panel-head .demo-tag{font-size:11px;font-weight:800;padding:5px 10px;border:1px solid #e9c9b4;border-radius:999px;background:#fff;color:#5b3d34;white-space:nowrap}
 .before-after{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-.example{min-width:0;padding:21px;border:1px solid #d8e8e3;border-radius:15px;background:#fff}.example h4{margin:0 0 11px;font-size:12px;letter-spacing:.03em;color:#506b68;font-weight:800}
-.before-text{margin:0;font-size:15px;line-height:1.85;color:#365653}
-.outcome{border-color:#b8deca;background:#f6fcf8}.outcome h4{color:#328463}.outcome-title{font-size:15px;font-weight:850;margin:0 0 8px}.outcome ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.outcome li{font-size:13px;display:flex;align-items:flex-start;gap:8px;line-height:1.6}
-.outcome li b{font-size:11px;flex:none;padding:2px 6px;border-radius:6px;background:#dff6e8;color:#287453;font-weight:850}
-.outcome .skeleton{height:9px;background:#e6f2ed;border-radius:100px;margin:13px 0}.outcome .skeleton:nth-child(2){width:76%}.outcome .skeleton:nth-child(3){width:56%}
-.result-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:0 18px;font-size:13px;font-weight:850}.result-button:hover{background:#173b39}.result-button[aria-expanded="true"]{background:#49755d}
+.example{min-width:0;padding:21px;border:1px solid #e9c9b4;border-radius:15px;background:#fff}.example h4{margin:0 0 11px;font-size:12px;letter-spacing:.03em;color:#5b3d34;font-weight:800}
+.before-text{margin:0;font-size:15px;line-height:1.85;color:#4a2e26}
+.outcome{border-color:#eabbac;background:#fcf9f6}.outcome h4{color:#924024}.outcome-title{font-size:15px;font-weight:850;margin:0 0 8px}.outcome ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.outcome li{font-size:13px;display:flex;align-items:flex-start;gap:8px;line-height:1.6}
+.outcome li b{font-size:11px;flex:none;padding:2px 6px;border-radius:6px;background:#f7ebde;color:#7d371f;font-weight:850}
+.outcome .skeleton{height:9px;background:#fbe6da;border-radius:100px;margin:13px 0}.outcome .skeleton:nth-child(2){width:76%}.outcome .skeleton:nth-child(3){width:56%}
+.result-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:0 18px;font-size:13px;font-weight:850}.result-button:hover{background:#2a0e0a}.result-button[aria-expanded="true"]{background:#984226}
 .panel-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
-.prompt-details{margin-top:19px;border-top:1px solid #d8e8e3;padding-top:16px}.prompt-details summary{font-size:13px;font-weight:850;cursor:pointer;display:list-item;margin-left:13px}.prompt-details p{font-size:12px;color:var(--soft);line-height:1.75;margin:10px 0}
-.prompt-details textarea{width:100%;margin-top:9px;resize:vertical;min-height:95px;max-height:200px;padding:13px 14px;border-radius:10px;border:1px solid #d8e8e3;background:#fff;color:#173b39;font-size:13px;line-height:1.7}
-.prompt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px}.copy-btn{background:#fff;border:1px solid #d8e8e3;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:850;color:var(--ink)}.copy-status{font-size:12px;color:#467355}
+.prompt-details{margin-top:19px;border-top:1px solid #e9c9b4;padding-top:16px}.prompt-details summary{font-size:13px;font-weight:850;cursor:pointer;display:list-item;margin-left:13px}.prompt-details p{font-size:12px;color:var(--soft);line-height:1.75;margin:10px 0}
+.prompt-details textarea{width:100%;margin-top:9px;resize:vertical;min-height:95px;max-height:200px;padding:13px 14px;border-radius:10px;border:1px solid #e9c9b4;background:#fff;color:#2a0e0a;font-size:13px;line-height:1.7}
+.prompt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px}.copy-btn{background:#fff;border:1px solid #e9c9b4;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:850;color:var(--ink)}.copy-status{font-size:12px;color:#944125}
 .more-guide{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:13px;font-weight:850;text-decoration:underline;text-underline-offset:4px}
 .next{display:flex;justify-content:space-between;gap:22px;align-items:center;padding:36px 0 45px}.next h2{font-size:20px;letter-spacing:-.05em;margin:0 0 5px}.next p{margin:0;color:var(--soft);font-size:13px}.next .actions{flex:none}
-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12px;color:#506b68;display:flex;justify-content:space-between;gap:14px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12px;color:#5b3d34;display:flex;justify-content:space-between;gap:14px}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:36px;padding:40px 0 65px}.hero-visual{max-width:100%;margin-right:0;transform:none}.hero-visual:before{display:none}.missions{grid-template-columns:1fr}.mission-tab{min-height:0;padding:15px 18px}.mission-tab[aria-selected="true"]{padding:14px 17px}.mission-n{margin-bottom:1px}.before-after{grid-template-columns:1fr}.next{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.shell{width:calc(100% - 30px)}.site-head{padding:14px 0}.links{gap:14px}.links .desktop-only{display:none}.logo{font-size:19px}.hero{padding-top:34px}.hero h1{font-size:40px}.hero p{font-size:15px}.journey{padding:44px 0 54px}.try-panel{padding:16px}.panel-head h3{font-size:21px}.panel-head{flex-direction:column}.panel-head .demo-tag{order:-1}.example{padding:15px}.hero-visual{padding:15px}.next{padding:29px 0}.links{font-size:12px}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mission-tab{transition:none}.mission-tab:hover{transform:none}}
 @media(max-width:520px){.site-head{flex-wrap:wrap;gap:9px}.links{flex-wrap:wrap;justify-content:flex-start}}
 
 /* notes: Claude visual identity; readable sans-serif UI and optional technical monospace */
-:root{--notes-accent:#087b70;--notes-ink:#173b39;--notes-muted:#506b68;--notes-paper:#f4faf7;--notes-line:#d8e8e3;--notes-mint:#a8dfd3;--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;--notes-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}
+:root{--notes-accent:#b63b15;--notes-ink:#2a0e0a;--notes-muted:#5b3d34;--notes-paper:#f7efe4;--notes-line:#e9c9b4;--notes-mint:#f3b99c;--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;--notes-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}
 body,button,input,textarea,select{font-family:var(--notes-font)}
 code,pre,kbd,samp,#missionPrompt{font-family:var(--notes-mono)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #087b70;outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b63b15;outline-offset:3px}
 
 @media(max-width:540px){.site-head .links{gap:7px 10px}.hero h1{font-size:clamp(32px,10vw,40px)}.hero-visual{overflow-wrap:anywhere}}
 </style>
 </head>
 <body id="top">
-<header class="shell site-head">
-  <a href="./" class="logo" aria-label="Orca 入門首頁"><span class="logo-mark" aria-hidden="true">◈</span>ORCA <small>開發協作指南</small></a>
-  <nav class="links" aria-label="主要導覽"><a href="learning.html">AI 學習中心</a><a href="#journey">看案例</a><a href="guide.html" class="pill-link">完整操作手冊</a><a class="desktop-only" href="https://www.onorca.dev/" target="_blank" rel="noopener noreferrer">Orca 官方 ↗</a></nav>
-</header>
+<style>
+/* #36 ia-cross-topic-nav */
+.site-nav{display:flex;gap:4px;overflow-x:auto;padding:6px max(16px,calc((100% - 1440px)/2));background:#2a0e0a;scrollbar-width:none}
+.site-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:#f7efe4;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.site-nav a:hover{background:#5b3d34}
+.site-nav a:focus-visible{outline:2px solid #f3b99c;outline-offset:2px}
+.site-nav a[aria-current="page"]{background:#b63b15;color:#fff;font-weight:700}
+
+.next-topic{max-width:1440px;margin:48px auto;padding:24px clamp(16px,3vw,32px);border:1px solid #f3b99c;border-radius:14px;background:#f7efe4}
+.next-topic h2{margin:0 0 12px;font-size:22px;color:#2a0e0a}
+.next-topic a{display:block;padding:14px 16px;border-radius:10px;background:#fff;border:1px solid #e9c9b4;color:#2a0e0a;text-decoration:none}
+.next-topic a+a{margin-top:10px}
+.next-topic a:hover,.next-topic a:focus-visible{border-color:#b63b15}
+.next-topic strong{display:block;color:#b63b15;font-size:17px}
+.next-topic span{display:block;font-size:15px;line-height:1.6;color:#5b3d34}
+</style>
+<nav class="site-nav" aria-label="全站導覽">
+  <a href="learning.html">學習中心</a>
+  <a href="claude-guide.html">Claude</a>
+  <a href="index.html" aria-current="page">Orca</a>
+  <a href="codex-models.html">Codex</a>
+  <a href="luna-ultracode-guide.html">Luna</a>
+</nav>
+<style>
+/* page-bar：各頁共用頁首列，位置、尺寸、樣式一致；左為頁名，右為本頁選單 */
+.page-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;min-height:68px;padding:12px max(16px,calc((100% - 1440px)/2));background:#f7efe4;border-bottom:1.5px solid #e9c9b4}
+.page-bar .page-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:#2a0e0a;text-decoration:none;font-size:18px;font-weight:800;line-height:1.2}
+.page-bar .page-brand small{display:block;margin-top:2px;color:#5b3d34;font-size:12px;font-weight:600;letter-spacing:.02em}
+.page-bar .page-mark{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:60% 40% 55% 45%;background:#b63b15;color:#fff;font-size:17px}
+.page-bar .page-menu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0;padding:2px}
+.page-bar .page-menu a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid #b63b15;border-radius:999px;background:#fff;color:#2a0e0a;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.page-bar .page-menu a:hover{background:#b63b15;color:#fff}
+.page-bar a:focus-visible{outline:3px solid #2a0e0a;outline-offset:2px}
+@media(max-width:700px){.page-bar{flex-direction:column;align-items:stretch}.page-bar .page-menu{width:100%}}
+@media print{.page-bar{display:none}}
+/* poster-layer：讓各專題頁沿用 learning 的海報語彙（橘紅大標、膠囊眉標、圓點標題、一角方的細框卡片、膠囊按鈕） */
+html body .hero{background:none;border:0;box-shadow:none}
+html body .hero h1,html body .hero h1 em,html body .hero h1 span{color:#e8532b}
+html body .hero .kicker:not(.grade .kicker),html body .hero .eyebrow{display:inline-block;width:auto;color:#2a0e0a;border:1.5px solid #e8532b;border-radius:999px;padding:4px 16px;font-size:12px;letter-spacing:.14em;background:transparent}
+html body .hero .kicker::before{display:none}
+html body .section-title::before,html body .section-head h2::before,html body .panel>h2::before,html body .guide-top h2::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.45em;vertical-align:.08em;background:#e8532b;border-radius:60% 40% 55% 45%}
+html body .panel,html body .section-card,html body .main>.section,html body .try-panel,html body .grade,html body .next-topic{position:relative;background:#fffaf3;border:1.5px solid #e8532b;border-radius:26px 26px 26px 6px;box-shadow:none}
+html body .panel::after,html body .section-card::after,html body .main>.section::after{content:"";position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:60% 40% 55% 45%;background:repeating-linear-gradient(135deg,#e8532b 0 1.5px,transparent 1.5px 6px);opacity:.5;pointer-events:none}
+html body .card:not(.task-card),html body .definition,html body .model,html body .compare-card,html body .lesson,html body .task-card{border:1.5px solid #f3b99c;border-radius:18px 18px 18px 4px;box-shadow:none}
+html body .card.accent{border-color:#e8532b;background:#fbe6da}
+html body .btn,html body .cta,html body .card-link,html body .hero-start,html body .result-button,html body .copy-btn,html body .more-guide{border-radius:999px}
+html body .pill,html body .tag,html body .badge,html body .tags span,html body .demo-tag{background:transparent;border:1px solid #e8532b;border-radius:999px;color:#2a0e0a}
+html body .help-panel{border:1.5px dashed #e8532b}
+html body footer{border-top:1.5px solid #e8532b}
+@media(max-width:700px){html body .panel::after,html body .section-card::after,html body .main>.section::after{width:30px;height:30px}}
+/* motion：可愛的小動態；只用 transform，不影響版面與可讀性；系統要求減少動態時全部關閉 */
+@media (prefers-reduced-motion:no-preference){
+@keyframes blob{0%,100%{border-radius:60% 40% 55% 45%}33%{border-radius:45% 55% 40% 60%}66%{border-radius:55% 45% 60% 40%}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+@keyframes pop-in{from{transform:translateY(18px) scale(.97)}to{transform:none}}
+.page-bar .page-mark{animation:blob 6s ease-in-out infinite}
+.page-bar .page-brand:hover .page-mark{animation:wiggle .5s ease-in-out 2,blob 6s ease-in-out infinite}
+.section-title::before,.section-head h2::before,.panel>h2::before,.guide-top h2::before,.learn-flow h2::before{animation:blob 5s ease-in-out infinite}
+.page-bar .page-menu a,.btn,.cta,.card-link,.hero-start,.task-card,.card,.panel,.section-card,.main>.section,.next-topic a,.site-nav a{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-color .2s,box-shadow .25s}
+.page-bar .page-menu a:hover,.btn:hover,.cta:hover,.card-link:hover,.hero-start:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.page-bar .page-menu a:active,.btn:active,.cta:active,.card-link:active,.hero-start:active{transform:scale(.95)}
+.site-nav a:hover{transform:translateY(-1px)}
+.task-card:hover,.card:hover,.next-topic a:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:4px 6px 0 #f3b99c}
+.card:hover::after,.panel:hover::after,.section-card:hover::after,.main>.section:hover::after{animation:spin-slow 4s linear infinite}
+.poster-art{animation:bob 4.5s ease-in-out infinite}
+.poster-art .bubbles circle{transform-box:fill-box;transform-origin:center;animation:bob 3s ease-in-out infinite}
+.poster-art .bubbles circle:nth-child(2n){animation-duration:3.8s;animation-delay:-1.2s}
+.poster-art .bubbles circle:nth-child(3n){animation-duration:2.6s;animation-delay:-.6s}
+.poster-art .pencil{transform-box:fill-box;transform-origin:100% 100%;animation:wiggle 1.6s ease-in-out infinite}
+.poster-art .screen-smile{transform-box:fill-box;transform-origin:center;animation:bob 2s ease-in-out infinite}
+@supports (animation-timeline:view()){
+.card,.task-card,.panel,.section-card,.main>.section,.lesson,.definition,.model{animation:pop-in linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+}
+</style>
+<header class="page-bar"><a class="page-brand" href="./"><span class="page-mark" aria-hidden="true">◈</span><span>ORCA<small>開發協作指南</small></span></a><nav class="page-menu" aria-label="本頁選單"><a href="learning.html">AI 學習中心</a><a href="#journey">看案例</a><a href="guide.html">完整操作手冊</a><a href="https://www.onorca.dev/" target="_blank" rel="noopener noreferrer">Orca 官方 ↗</a></nav></header>
+
 <main>
   <section class="shell hero" aria-labelledby="heroTitle">
     <div>
@@ -160,6 +235,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="actions"><a href="guide.html" class="cta">查看完整操作手冊 →</a></div>
   </section>
 </main>
+<aside class="next-topic" aria-labelledby="next-topic-title">
+  <h2 id="next-topic-title">接著學</h2>
+  <a href="guide.html#quickstart"><strong>第一次開始</strong><span>準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。</span></a>
+  <a href="claude-guide.html"><strong>Claude App 辦公應用入門</strong><span>工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。</span></a>
+</aside>
+
 <footer class="shell">
   <span>Orca 是 AI coding-agent 的工作環境；本頁為虛構情境示範，無執行、無登入、無資料傳送。</span>
   <a href="https://www.onorca.dev/" target="_blank" rel="noopener noreferrer">Orca 官方網站 ↗</a>

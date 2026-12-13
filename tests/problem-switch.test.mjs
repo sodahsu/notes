@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, pagePath } from "./helpers.mjs";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { dirname, resolve, extname } from "node:path";
+import { chromium } from "playwright";
+import { after } from "node:test";
 import { test } from "node:test";
 
 const spec = readFileSync("SPEC.md", "utf8");
@@ -14,6 +19,11 @@ const roleCount = spec.slice(roleBlockStart, roleBlockEnd).split("\n").filter(li
 import { Script } from "node:vm";
 
 const pages = ["guide.html"];
+const root = dirname(pagePath('guide.html'));
+const server = createServer(async (req,res)=>{const p=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+'/'))return res.writeHead(403).end();try{const data=await readFile(p);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'}[extname(p)]||'application/octet-stream')}).end(data)}catch{res.writeHead(404).end()}});
+await new Promise(done=>server.listen(0,'127.0.0.1',done));after(()=>server.close());
+async function withPage(mobile,fn){let browser;try{browser=await chromium.launch(process.env.PW_CHANNEL?{headless:true,channel:process.env.PW_CHANNEL}:{headless:true})}catch(error){if(process.env.PW_CHANNEL)throw error;browser=await chromium.launch({headless:true,channel:'chrome'})}try{const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800}});await page.route('https://fontsapi.zeoseven.com/**',route=>route.abort());await page.goto(`http://127.0.0.1:${server.address().port}/guide.html`,{waitUntil:'networkidle'});await fn(page)}finally{await browser.close()}}
+
 const ids = [
   "problemNav", "problemPanel", "problemTitle", "problemFeature",
   "problemPlain", "problemEngineer", "problemLocation", "problemMedia",
@@ -131,42 +141,17 @@ function mountPage(html, { mobile = false } = {}) {
 }
 
 test("Short landing and its legacy alias remain byte-identical", () => {
-  assert.equal(readFileSync("index.html", "utf8"), readFileSync("orca-openspec-designer-guide-with-ui.html", "utf8"));
+  assert.equal(readFileSync("dist/index.html", "utf8"), readFileSync("dist/orca-openspec-designer-guide-with-ui.html", "utf8"));
 });
 
 for (const page of pages) {
-  test(page + ": switching cases changes content without recreating buttons", () => {
-    const html = readFileSync(page, "utf8");
-    const nodes = mountPage(html);
-    const nav = nodes.problemNav;
-    const buttons = [...nav.children];
-    assert.equal(buttons.length, problemCaseCount);
-    assert.equal(nodes.problemKicker.textContent, "痛點 1");
-
-    const titles = new Set();
-    for (let i = buttons.length - 1; i >= 0; i--) {
-      buttons[i].click();
-      assert.equal(nodes.problemKicker.textContent, "痛點 " + (i + 1));
-      titles.add(nodes.problemTitle.textContent);
-      assert.ok(nodes.problemFeature.textContent, "case feature is populated");
-      assert.strictEqual(nav.children[i], buttons[i], "button must remain mounted");
-      assert.equal(nav.children.length, buttons.length);
-      assert.equal(buttons[i].attributes.get("aria-controls"), "problemPanel");
-      buttons.forEach((button, j) => {
-        assert.equal(button.attributes.get("aria-current"), String(j === i));
-      });
-    }
-    assert.equal(titles.size, buttons.length, "each button displays a distinct case");
-    assert.match(nodes.problemTitle.textContent, /AI 做到一半/);
-    assert.equal(nodes.problemPanel.scrollCalls, 0, "desktop must not jump");
-  });
-
-  test(page + ": switching on mobile brings the new content into view", () => {
-    const nodes = mountPage(readFileSync(page, "utf8"), { mobile: true });
-    nodes.problemNav.children[3].click();
-    assert.equal(nodes.problemKicker.textContent, "痛點 4");
-    assert.equal(nodes.problemPanel.scrollCalls, 1);
-  });
+  test(page + ": switching cases changes content without recreating buttons", async () => withPage(false, async p => {
+    const buttons=p.locator('#problemNav button');assert.equal(await buttons.count(),problemCaseCount);
+    await buttons.first().evaluate(el=>el.dataset.identity='kept');const titles=new Set();
+    for(let i=problemCaseCount-1;i>=0;i--){await buttons.nth(i).click();assert.equal((await p.locator('#problemKicker').innerText()).trim(),'痛點 '+(i+1));titles.add(await p.locator('#problemTitle').innerText());assert.ok(await p.locator('#problemFeature').innerText());assert.equal(await buttons.nth(i).getAttribute('aria-controls'),'problemPanel');for(let j=0;j<problemCaseCount;j++)assert.equal(await buttons.nth(j).getAttribute('aria-current'),String(i===j))}
+    assert.equal(titles.size,problemCaseCount);assert.match(await p.locator('#problemTitle').innerText(),/AI 做到一半/);assert.equal(await buttons.first().getAttribute('data-identity'),'kept');
+  }));
+  test(page + ": switching on mobile brings the new content into view", async () => withPage(true,async p=>{await p.locator('#problemNav button').nth(3).click();assert.equal((await p.locator('#problemKicker').innerText()).trim(),'痛點 4');assert.ok(Math.abs((await p.locator('#problemPanel').boundingBox()).y)<100)}));
 }
 
 test("All internal navigation links resolve and navigation stays stable", () => {
@@ -182,7 +167,7 @@ test("All internal navigation links resolve and navigation stays stable", () => 
   assert.equal(new Set(linkedSections).size, linkedSections.length, "navigation targets must be unique");
   for (const id of linkedSections) assert.ok(sectionIds.has(id), "navigation must target a section: #" + id);
   for (const id of links) assert.ok(allIds.has(id), "missing anchor target: " + id);
-  assert.match(html, /html\{scroll-behavior:auto\}/, "avoid unstable animated jumps");
+  assert.match(readFileSync("src/pages/guide/Problems.vue", "utf8"), /behavior:\s*["']auto["']/, "avoid unstable animated jumps");
   assert.match(html, /id="problemTitle" aria-live="polite"/);
 });
 
@@ -209,36 +194,6 @@ test("External and button-styled links have valid destinations", () => {
 });
 
 for (const page of pages) {
-  test(page + ": each section link highlights when selected", () => {
-    const nodes = mountPage(readFileSync(page, "utf8"));
-    const html = readFileSync(page, "utf8");
-    const navHtml = html.match(/<nav class="topnav"[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
-    const expectedLinks = [...navHtml.matchAll(/href="#([^"]+)"/g)].length;
-    assert.equal(nodes.sectionLinks.length, expectedLinks);
-    for (const active of nodes.sectionLinks) {
-      nodes.setHash(active.getAttribute("href"));
-      nodes.sectionLinks.forEach((link) => {
-        assert.equal(link.getAttribute("aria-current"), link === active ? "location" : null);
-      });
-    }
-    nodes.setHash("");
-    assert.ok(nodes.sectionLinks.every((link) => link.getAttribute("aria-current") === null));
-  });
-}
-
-for (const page of pages) {
-  test(page + ": role links expand the matching prompt on desktop and mobile", () => {
-    for (const mobile of [false, true]) {
-      const nodes = mountPage(readFileSync(page, "utf8"), { mobile });
-      assert.equal(nodes.roleJumps.length, roleCount, "all contracted role shortcuts exist");
-      for (const link of nodes.roleJumps) {
-        const roleId = link.getAttribute("href").slice(1);
-        const target = nodes.roleDetails[roleId];
-        assert.ok(target, "missing details " + roleId);
-        assert.equal(target.open, false, "details initially collapsed");
-        link.click();
-        assert.equal(target.open, true, "role shortcut must open " + roleId);
-      }
-    }
-  });
+ test(page + ": each section link highlights when selected", async () => withPage(false,async p=>{const links=p.locator('.topnav a');for(let i=0;i<await links.count();i++){const href=await links.nth(i).getAttribute('href');await links.nth(i).click();await p.waitForFunction(hash=>location.hash===hash&&document.querySelector(`.topnav a[href="${hash}"]`)?.getAttribute('aria-current')==='location',href);for(let j=0;j<await links.count();j++)assert.equal(await links.nth(j).getAttribute('aria-current'),i===j?'location':null)}}));
+ test(page + ": role links expand the matching prompt on desktop and mobile", async () => {for(const mobile of [false,true])await withPage(mobile,async p=>{const links=p.locator('#crossroles a.role-jump[href^="#role-"]');assert.equal(await links.count(),roleCount);for(let i=0;i<roleCount;i++){const link=links.nth(i),href=await link.getAttribute('href');await link.click();assert.equal(await p.locator(href).evaluate(el=>el.open),true)}})});
 }

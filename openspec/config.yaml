@@ -1,0 +1,6 @@
+schema: spec-driven
+
+context: |
+  OpenSpec-owned 治理內容位於 openspec/：project.md、config.yaml、specs/、changes/、governance/ 與 scripts/。
+  AGENTS.md 或 CLAUDE.md、.gitignore、.specgov/attestations/ 與 scripts/openspec-archive-check.sh 只作為 repository-level 整合入口，
+  相關變更應在同一個 branch／PR 一起交付；root 入口不得承載與 openspec/ 不一致的第二份完整治理內容。
