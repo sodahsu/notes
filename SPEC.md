@@ -354,3 +354,5 @@
 - **HUB-17**：共用安全指示可使用原 copyPrompt 複製，失敗須提供手動選取；Office Safety ZIP 透過原 downloadAsset 下載，內容只含 `office-safety/SKILL.md`（含 name、description 及工作流程），無執行腳本、真實個資或外部資源。Node 檢查封裝與原素材數量；Chromium 檢查導覽、複製成功／回退、下載檔名與內容。
 - **HUB-18**：明確說明全域指示與 Skill 是提醒而非 DLP 或強制攔截，可能不觸發、不能阻止已提交資料的傳輸；去識別化必須在送出前於本機處理並人工確認殘留與回推風險。三職務練習均使用虛構情境，不要求上傳真實敏感資料。
 - **HUB-19**：產品設定路徑以當前 Anthropic 官方文件和適用版本／方案為準，標示操作示意而非實機截圖。Team／Enterprise 可集中發放指示及技能；Enterprise Inference Hooks 是組織端政策檢查，資料已進入服務，不是端點上傳前 DLP。Code 本機設定與 Hooks 不可描述為所有 Chat／Cowork 的通用防護；部分本機 Cowork 的設備政策須依官方文件及實際環境驗證。實際 Claude Desktop 匯入、觸發、公司管理設定及真人試讀須獨立驗收，未執行列 NOT_RUN，不宣稱安全已生效。官方來源與查證日期留在教材。
+
+- **HUB-20**（#83）：Claude 第 2 章 `#ch2` 增補 `#claude-model-effort` 進階選型教材，含當期 API 規格、App／Code／API Effort、Adaptive Thinking、選擇矩陣、具名 benchmark、費用、Ultracode 與 Agent 調度。查核日期、來源、官方數據及教材建議明確分開；沿用可聚焦表格、原章節索引與自由閱讀，不增加章節、學習追蹤或工具權限。Node／Chromium 驗證靜態內容、章節直達、鍵盤與窄螢幕無頁面溢出；未實機執行的 CLI 及真人試讀標 NOT_RUN。
