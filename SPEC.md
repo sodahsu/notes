@@ -341,3 +341,9 @@
 <!-- claude-chapter-group-contract:end -->
 
 - **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。快速導覽與章節順序、既有錨點及章節編號依原契約保留。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引，搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。
+
+## 10. SEO P0 契約
+
+- **SEO-01**：`seo-pages.json` 是 Nuxt 發布產出的 canonical 清冊；六個主頁各有獨立 title、description、繁中 lang、canonical 與 Open Graph title、description、url、type。首頁與相容鏡像逐字相同並指向 `/notes/`。
+- **SEO-02**：Nuxt 靜態產出之 sitemap 僅列清冊中的 HTTPS canonical URL，排除鏡像及重複項，不虛構 lastmod。產出 `robots.txt` 指向 sitemap，使用允許爬取的既有預設政策；GitHub Pages 專案路徑的 robots 並非網域根目錄，不能宣稱控制搜尋引擎政策。
+- **SEO-03**：dev／main PR 與 main push 均產生 Nuxt 站點並驗證 metadata、sitemap、robots 和站內連結；負向測試需驗證錯誤會被攔截。required checks 的實際強制狀態需另行確認，正式索引及 Search Console 驗證屬 #30。

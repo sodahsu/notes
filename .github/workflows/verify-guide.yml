@@ -32,6 +32,7 @@ jobs:
           set -eu
           echo 'docs_only=false' >> "$GITHUB_OUTPUT"
           echo 'classification_ok=false' >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" != "pull_request" ]; then exit 0; fi
           files=$(gh api "repos/$GH_REPOSITORY/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename') || exit 0
           [ -n "$files" ] || exit 0
           docs_only=true
