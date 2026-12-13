@@ -19,8 +19,10 @@
 
 ## 驗證證據
 
-- GitHub Actions `verify-guide.yml`：Node 及 Chromium Browser Smoke Test 均 PASS／FAIL／NOT_RUN／BLOCKED（附證據）
-- `node --test tests/*.test.mjs` 本機（若執行）：PASS／FAIL／NOT_RUN／BLOCKED
+- 本機驗證 commit SHA：＿＿＿；指令、結果與證據（PASS／FAIL／NOT_RUN／BLOCKED）：＿＿＿
+- `npm ci && npm run build`、`node --test tests/*.test.mjs`、`node --test tests/browser-smoke.mjs`、`node --test tests/browser-readability.mjs`：＿＿＿
+- Nuxt frozen install/build/test、release patch/parity/visual、SEO、audit/size（依變更範圍，未執行說明原因）：＿＿＿
+- GitHub Actions：PR 不觸發 CI（過渡期間可能仍使用舊設定）；正式發布 main push 才執行，附發布 run 證據。未執行不可標 PASS。
 - 短首頁情境切換／成果展開／複製與回退／舊深連結轉送／手冊角色、教學與問題切換：PASS／FAIL／NOT_RUN／BLOCKED
 - Desktop／Mobile：PASS／FAIL／NOT_RUN／BLOCKED
 - 官網功能來源與人工審查：PASS／FAIL／NOT_RUN／BLOCKED

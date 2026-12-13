@@ -49,7 +49,7 @@
 1. `node --test tests/*.test.mjs`。
 2. `node --test tests/browser-smoke.mjs` 必須通過桌面 1280×800 與手機 390×844（CI 用 Playwright 自帶 Chromium，需 `npx playwright install --with-deps chromium`；本機可用 `PW_CHANNEL=chrome` 改用已安裝的 Google Chrome）。
 3. 同時驗證短首頁與完整手冊：3 個短情境的切換、鍵盤、成果展開、Prompt 複製成功與失敗回退、導至正確的完整案例；完整手冊的 13 步教學、12 職能、6 痛點、Watchdog、舊錨點轉址、手機版、JS 例外與非預期水平溢出。
-4. PR 使用 `.github/pull_request_template.md` 並提供 CI 證據。
+4. PR 使用 `.github/pull_request_template.md`，附本機測試 commit SHA、指令及真實結果。僅 main push 觸發自動 CI；PR、feature/dev push、排程不觸發。正式部署須等全部發布閘門成功。Nuxt／SEO／依賴與體積相關變更的本機指令及證據見 `docs/ci-release.md`。未發布期間的漏洞稽核須手動執行，不以未觸發 CI 視為通過。
 5. 未執行的測試標 NOT_RUN；不可宣稱完成。
 6. `node --test tests/browser-readability.mjs`（本機同樣可加 `PW_CHANNEL=chrome`）補充 320／375／390／768／1280px、真正瀏覽器 200% 縮放與 HTTP 字體診斷。查看 `readability-results.json` 各項狀態與截圖，不能把測試程序完成等同字體載入或縮放 PASS；代表讀者試讀仍需人工執行。
 
