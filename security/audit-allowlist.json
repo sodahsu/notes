@@ -1,0 +1,151 @@
+{
+  "entries": [
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-25mm-r35j-6hgm",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-gvrf-jx37-rjv5",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-6wwr-g865-f46r",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-3wwj-8j6r-q339",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-98v3-7xjr-fg83",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-rgjp-p5j7-w36x",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-qv2w-fc3h-pm27",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-7c32-79xj-j3jp",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-72fp-85cc-g945",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-xm6h-2993-3ch9",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-9hmx-4f52-v64x",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-9239-v992-p74f",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    },
+    {
+      "target": "pilot/nuxt (pnpm)",
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar@7.5.24",
+      "reason": "build-time 傳遞依賴（nuxt>…>@vercel/nft>@mapbox/node-pre-gyp>tar），僅在建置機解壓原生二進位，不處理外部不受信 tarball，也不進入發布產物。待 nuxt 上游升級 tar≥8；2026-12-13 評估。",
+      "expires": "2027-03-13"
+    }
+  ]
+}
