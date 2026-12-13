@@ -14,7 +14,7 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'zh-Hant-TW' },
       style: [{ innerHTML: 'html{background:#e4e4e2}' }],
-      link: [{ rel: 'stylesheet', href: 'https://fontsapi.zeoseven.com/442/main/result.css', referrerpolicy: 'no-referrer', media: 'print', onload: "this.media='all'" }]
+      link: [{ rel: 'icon', href: '/notes/favicon.ico', sizes: '32x32' }, { rel: 'icon', href: '/notes/favicon.svg', type: 'image/svg+xml' }, { rel: 'stylesheet', href: 'https://fontsapi.zeoseven.com/442/main/result.css', referrerpolicy: 'no-referrer', media: 'print', onload: "this.media='all'" }]
     }
   },
   css: ['~/generated/pilot.css'],

@@ -54,12 +54,9 @@ body:has(.index-page){background:#e4e4e2;color:#111}
 .index-page .outcome ul{margin:0;padding:0;list-style:none}
 .index-page .outcome li{display:flex;gap:12px;padding:4px 0;line-height:1.7}
 .index-page .outcome li b{flex:0 0 5.5em;font-weight:600}
-.index-page .skeleton{height:1px;background:#c4c4c1;margin:14px 0;width:85%}
-.index-page .skeleton:nth-child(2){width:70%}.index-page .skeleton:nth-child(3){width:55%}
-.index-page .small-note{margin:12px 0 0;color:#4a4a48;font-size:var(--lab-text-min)}
 .index-page .panel-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.index-page .result-button,.index-page .primary-link{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:0;background:#111;color:#fff;text-decoration:none;cursor:pointer;font-size:var(--lab-text-min)}
-.index-page .result-button:hover,.index-page .primary-link:hover{background:#4a4a48}
+.index-page .primary-link{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:0;background:#111;color:#fff;text-decoration:none;cursor:pointer;font-size:var(--lab-text-min)}
+.index-page .primary-link:hover{background:#4a4a48}
 .index-page .more-guide{font-size:var(--lab-text-min)}
 .index-page .prompt-details{margin-top:32px;border-top:1px solid #c4c4c1}
 .index-page .lab-accordion{border-color:#c4c4c1}

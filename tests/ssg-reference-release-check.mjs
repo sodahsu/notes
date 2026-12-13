@@ -4,6 +4,7 @@
 //
 // 下次發布流程：把 BASELINE_COMMIT（本檔與兩個 workflow 的 REFERENCE_COMMIT）前移到
 // 本次發布 commit，並把 tests/ssg-reference-release.patch 清空（0 byte）。
+// 改了建置輸入後，先讓變更成為 HEAD，再執行 `npm run release-patch` 重產補丁；本檢查只比對 HEAD。
 // 需要 fetch-depth: 0，baseline commit 不在歷史中時會明確失敗。
 import {execFileSync} from 'node:child_process';
 import {mkdtempSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';

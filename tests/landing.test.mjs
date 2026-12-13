@@ -21,7 +21,8 @@ const pageSource = readFileSync("src/pages/index/Content.vue", "utf8");
 
 test("short homepage preserves detailed guide and legacy alias", () => {
   assert.equal(home, alias, "alias must remain identical to the short homepage");
-  assert.ok(guide.length > 100_000, "full technical guide must remain available");
+  // 圖片已外移為獨立檔案，HTML 不再含 base64；門檻以純內容長度為準。
+  assert.ok(guide.length > 60_000, "full technical guide must remain available");
   assert.ok(home.length < 32_000, "landing should be dramatically shorter than the original guide");
   assert.ok(home.length * 4 < guide.length, "home should not repeat a long technical article");
   assert.ok(home.includes('href="guide.html"'), "full guide should be one click away");
@@ -45,7 +46,10 @@ test("pages expose canonical and text Open Graph metadata", () => {
   assert.match(guide, /<meta property="og:description" content="Orca 使用指南：從實際工作案例與職能入口開始，學習 AI 開發、Worktree、多 Agent、Worker 心跳、Watchdog 與安全交付。">/);
   assert.match(guide, /<meta property="og:url" content="https:\/\/sodahsu\.github\.io\/notes\/guide\.html">/);
   assert.match(guide, /<meta property="og:type" content="website">/);
-  assert.doesNotMatch(home + guide, /property="og:image"|rel="icon"|rel="shortcut icon"/);
+  assert.doesNotMatch(home + guide, /property="og:image"|rel="shortcut icon"/);
+  for (const page of [home, alias, guide]) {
+    assert.match(page, /<link rel="icon" href="\.\/favicon\.svg" type="image\/svg\+xml">/, "favicon must resolve under the /notes/ base path");
+  }
 });
 
 test("exactly three mission tabs match the SPEC and have specific short examples", () => {
@@ -66,13 +70,12 @@ test("exactly three mission tabs match the SPEC and have specific short examples
   for (let i = 1; i <= 8; i++) assert.ok(spec.includes("LANDING-0" + i));
 });
 
-test("short home uses progressive reveal without pretending to execute AI", () => {
+test("short home shows results immediately without pretending to execute AI", () => {
   assert.match(home, /示範情境，不是真實執行/);
   assert.match(home, /不會真的操作你的專案/);
-  assert.match(home, /id="missionResult"[^>]*style="display:\s*none/);
-  assert.ok(home.includes('id="missionWaiting"'));
-  assert.ok(home.includes('id="revealMission"'));
-  assert.ok(home.includes('aria-expanded="false"'));
+  assert.match(home, /id="missionResult"(?![^>]*style="display:\s*none)/);
+  assert.ok(!home.includes('id="reveal' + 'Mission"'));
+  assert.ok(!home.includes('class="' + 'skele' + 'ton"'));
   assert.ok(home.includes('role="tabpanel"'));
   assert.ok(home.includes('role="tablist"'));
   assert.match(home, /id="missionCopyStatus"[^>]*role="status" aria-live="polite"/);
