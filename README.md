@@ -32,6 +32,10 @@
 
 Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練習資料留在同頁。Orca 提供短情境體驗與完整手冊兩層；Codex 及 Luna 頁面可獨立查閱。教材不會直接操作 AI 帳號或公司系統，四個專題皆可自由閱讀，不設完成勾選、不記錄學習進度，模型、額度及權限依實際版本與公司規範。
 
+## Claude 模型與推理強度
+
+[選擇模型與推理程度](https://sodahsu.github.io/notes/claude-guide.html#ch2) 包含官方規格與費用、模型 × Effort 矩陣、App／Code／API 差異、Benchmark、Ultracode 與跨工具 Agent 派工；進階內容依需要查閱，不代表實測訂閱額度或固定效能排名。
+
 ## Claude 桌面版｜使用前的安全入門
 
 [辦公安全入門](https://sodahsu.github.io/notes/claude-guide.html#office-safety) 提供行政、人資、財務共用的桌面版設定步驟、可複製安全指示、可下載的 Office Safety Skill ZIP、三個虛構情境練習，以及 Team／Enterprise 管理說明。使用者依公司政策選擇功能與資料夾；不需終端機或手動修改設定檔。

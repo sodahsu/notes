@@ -444,6 +444,17 @@ for (const device of viewports) {
           assert.ok((await page.locator('#expected-answer').innerText()).trim());
           await page.locator('[data-guide-stage="0"]').click();
           assert.equal(await page.locator('#roles').isVisible(),true,'topic navigation can jump back directly');
+          await page.goto(getPageUrl(path)+'#ch2',{waitUntil:'domcontentloaded'});
+          const modelSection=page.locator('#claude-model-effort');
+          await modelSection.waitFor({state:'visible'});
+          assert.equal(await page.locator('#ch2').getAttribute('open')!==null,true);
+          const matrix=modelSection.locator('[aria-labelledby="claude-effort-matrix"]');
+          await matrix.focus();
+          assert.equal(await matrix.evaluate(el=>document.activeElement===el),true);
+          const modelSize=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+          assert.ok(modelSize.s<=modelSize.w+2,'Claude model comparison overflows '+JSON.stringify(modelSize));
+          await page.locator('.lab-page-header nav a[href="#guide"]').click();
+          await page.locator('#step-title').waitFor({state:'visible'});
           const before=await page.locator('#step-title').innerText();
           await page.locator('#guide-next').click();
           assert.notEqual(await page.locator('#step-title').innerText(),before);
