@@ -1,4 +1,4 @@
-# ADDED Requirements
+## ADDED Requirements
 
 ### Requirement: Pilot static routing
 兩個試點路由 MUST 產生同 URL 靜態 HTML，維持 canonical 與原文；無 JS 可讀。其他頁 MUST 保持既有輸出；首頁及鏡像一致。
