@@ -20,6 +20,18 @@ index d6d41d7..7181815 100644
  <aside class="next-topic" aria-labelledby="next-topic-title">
    <h2 id="next-topic-title">接著學</h2>
    <a href="codex-models.html"><strong>Codex 模型與推理程度</strong><span>工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。</span></a>
+diff --git a/package.json b/package.json
+index c2bcde7..bd5f764 100644
+--- a/package.json
++++ b/package.json
+@@ -6,6 +6,7 @@
+     "build": "node scripts/build.mjs",
+     "dev": "vite --host 127.0.0.1",
+     "preview": "vite preview --host 127.0.0.1",
++    "release-patch": "node scripts/release-patch.mjs",
+     "test": "npm run build && node --test tests/*.test.mjs"
+   },
+   "dependencies": { "vue": "^3.5.0" },
 diff --git a/src/components/ModelReasoningTable.vue b/src/components/ModelReasoningTable.vue
 index 86edd32..71d7c2a 100644
 --- a/src/components/ModelReasoningTable.vue
@@ -1040,10 +1052,25 @@ index c90a0b1..cb42a16 100644
      </div>
    </section>
 diff --git a/src/pages/index/Content.vue b/src/pages/index/Content.vue
-index 45b5c55..e00b252 100644
+index 45b5c55..2afa081 100644
 --- a/src/pages/index/Content.vue
 +++ b/src/pages/index/Content.vue
-@@ -56,10 +56,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
+@@ -9,14 +9,12 @@ import NextTopic from '../../components/NextTopic.vue';
+ import { missions, oldSections } from './data.js';
+ const selectedId = ref(missions[0].id);
+ const selected = computed(() => missions.find(item => item.id === selectedId.value));
+-const expanded = ref(false);
+ const copyStatus = ref('');
+ const promptField = ref(null);
+ const promptDetails = ref(null);
+ const tabs = ref([]);
+ function choose(id, focus = false) {
+   selectedId.value = id;
+-  expanded.value = false;
+   copyStatus.value = '';
+   if (promptDetails.value) promptDetails.value.open = false;
+   if (focus) nextTick(() => tabs.value.find(tab => tab?.id === id)?.focus());
+@@ -56,10 +54,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
    
    <PageHeader title="ORCA" subtitle="開發協作指南" href="./" :links="[
      {label:'AI 學習中心',href:'learning.html'}, {label:'看案例',href:'#journey'},
@@ -1056,6 +1083,20 @@ index 45b5c55..e00b252 100644
      <p class="hero-lede">需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker 與 OpenSpec。</p>
      <div class="hero-actions"><SiteLink href="guide.html#quickstart">快速入門 →</SiteLink><Callout>這是可互動的情境示範，不會真的操作你的專案。</Callout></div>
    </Hero></div>
+@@ -80,11 +78,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
+           <div class="example"><h4>現在卡住的樣子</h4><p id="missionBefore" class="before-text">{{ selected.before }}</p></div>
+           <div class="example outcome" id="missionOutcome">
+             <h4>AI 可以先整理成…</h4>
+-            <div id="missionWaiting" v-show="!expanded"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><p class="small-note">按下方按鈕，看看示範成果。</p></div>
+-            <div id="missionResult" v-show="expanded"><p id="missionAfterTitle" class="outcome-title">{{ selected.afterTitle }}</p><ul id="missionOutputs"><li v-for="([label,text]) in selected.outputs" :key="label"><b>{{ label }}</b>{{ text }}</li></ul></div>
++            <div id="missionResult"><p id="missionAfterTitle" class="outcome-title">{{ selected.afterTitle }}</p><ul id="missionOutputs"><li v-for="([label,text]) in selected.outputs" :key="label"><b>{{ label }}</b>{{ text }}</li></ul></div>
+           </div>
+         </div>
+-        <div class="panel-actions"><button id="revealMission" type="button" class="result-button" aria-controls="missionResult" :aria-expanded="expanded" @click="expanded = !expanded">{{ expanded ? '收起示範成果　↑' : '看看整理後的成果　→' }}</button><SiteLink id="missionGuide" class="more-guide" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">想真的做一次？看完整 {{ selected.steps }} ↗</SiteLink></div>
++        <div class="panel-actions"><SiteLink id="missionGuide" class="more-guide" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">想真的做一次？看完整 {{ selected.steps }} ↗</SiteLink></div>
+         <details id="missionPromptDetails" ref="promptDetails" class="lab-accordion prompt-details">
+           <summary>查看可複製的 AI 指令</summary>
+           <div>
 diff --git a/src/pages/index/FooterContent.vue b/src/pages/index/FooterContent.vue
 index fa7829e..554a478 100644
 --- a/src/pages/index/FooterContent.vue
@@ -1067,7 +1108,7 @@ index fa7829e..554a478 100644
 -<template><SiteFooter><span>Orca 是 AI coding-agent 的工作環境；本頁為虛構情境示範，無執行、無登入、無資料傳送。</span><a href="https://www.onorca.dev/" target="_blank" rel="noopener noreferrer">Orca 官方網站 ↗</a></SiteFooter></template>
 +<template><SiteFooter><span>Orca 是 AI coding-agent 的工作環境；本頁為虛構情境示範，無執行、無登入、無資料傳送。</span><a href="https://orca.dev/" target="_blank" rel="noopener noreferrer">Orca 官方網站 ↗</a></SiteFooter></template>
 diff --git a/src/pages/index/page.css b/src/pages/index/page.css
-index 108f637..9730425 100644
+index 108f637..6bf78a9 100644
 --- a/src/pages/index/page.css
 +++ b/src/pages/index/page.css
 @@ -21,7 +21,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
@@ -1079,7 +1120,7 @@ index 108f637..9730425 100644
  .index-page .lab-hero-marker{grid-column:12;grid-row:1;align-self:start;padding-left:8px;color:#4a4a48;border-color:#c4c4c1}
  .index-page .lab-hero-number{grid-column:1/4;grid-row:2;align-self:end;color:#111}
  .index-page .lab-hero-band{grid-column:4/13;grid-row:2;min-height:144px;margin:48px 0 0;width:calc(100% + max(clamp(20px,5vw,64px),(100vw - 1200px)/2));background:#ff4a1c}
-@@ -41,14 +41,14 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -41,37 +41,34 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  .index-page .mission-tab[aria-selected=true]{border-top:2px solid #111;padding-top:15px}
  .index-page .mission-n{display:block;color:#4a4a48;font-size:12px;letter-spacing:.08em;margin-bottom:8px}
  .index-page .mission-tab strong{display:block;font-size:20px;line-height:1.4;font-weight:700}
@@ -1097,17 +1138,17 @@ index 108f637..9730425 100644
  .index-page .before-text{margin:0;color:#111;line-height:1.8}
  .index-page .outcome-title{font-weight:700;margin:0 0 8px}
  .index-page .outcome ul{margin:0;padding:0;list-style:none}
-@@ -56,22 +56,22 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+ .index-page .outcome li{display:flex;gap:12px;padding:4px 0;line-height:1.7}
  .index-page .outcome li b{flex:0 0 5.5em;font-weight:600}
- .index-page .skeleton{height:1px;background:#c4c4c1;margin:14px 0;width:85%}
- .index-page .skeleton:nth-child(2){width:70%}.index-page .skeleton:nth-child(3){width:55%}
+-.index-page .skeleton{height:1px;background:#c4c4c1;margin:14px 0;width:85%}
+-.index-page .skeleton:nth-child(2){width:70%}.index-page .skeleton:nth-child(3){width:55%}
 -.index-page .small-note{margin:12px 0 0;color:#4a4a48;font-size:14px}
-+.index-page .small-note{margin:12px 0 0;color:#4a4a48;font-size:var(--lab-text-min)}
  .index-page .panel-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 -.index-page .result-button,.index-page .primary-link{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:0;background:#111;color:#fff;text-decoration:none;cursor:pointer;font-size:14px}
-+.index-page .result-button,.index-page .primary-link{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:0;background:#111;color:#fff;text-decoration:none;cursor:pointer;font-size:var(--lab-text-min)}
- .index-page .result-button:hover,.index-page .primary-link:hover{background:#4a4a48}
+-.index-page .result-button:hover,.index-page .primary-link:hover{background:#4a4a48}
 -.index-page .more-guide{font-size:14px}
++.index-page .primary-link{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:0;background:#111;color:#fff;text-decoration:none;cursor:pointer;font-size:var(--lab-text-min)}
++.index-page .primary-link:hover{background:#4a4a48}
 +.index-page .more-guide{font-size:var(--lab-text-min)}
  .index-page .prompt-details{margin-top:32px;border-top:1px solid #c4c4c1}
  .index-page .lab-accordion{border-color:#c4c4c1}
@@ -1128,7 +1169,7 @@ index 108f637..9730425 100644
  .index-page .nojs-missions{grid-column:4/13;margin-top:24px}
  .index-page .nojs-missions article{border-top:1px solid #c4c4c1;padding:20px 0}
  .index-page .index-next-step{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;border-top:1px solid #111;padding-top:32px;margin-top:128px}
-@@ -84,7 +84,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -84,7 +81,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  .index-page .lab-next h2{font-size:0}.index-page .lab-next h2::after{content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}
  .index-page .lab-next a{position:relative;padding:0 64px 24px 0;border:0;text-decoration:none}
  .index-page .lab-next a strong{font:700 clamp(24px,3vw,32px)/1.2 var(--lab-cjk)}
@@ -1137,7 +1178,7 @@ index 108f637..9730425 100644
  .index-page .lab-next a::after{content:'→';position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:44px;background:#111;color:white}
  .index-page .lab-footer{margin-top:64px;padding:32px clamp(20px,5vw,64px);background:#111;color:white}
  .index-page .lab-footer strong{font:800 64px/.9 var(--font-display);letter-spacing:-.04em}
-@@ -120,7 +120,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -120,7 +117,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
   .index-page .lab-footer{flex-direction:column;margin-top:48px}
   .index-page .lab-footer>div{align-items:flex-start;flex-direction:column}
  }

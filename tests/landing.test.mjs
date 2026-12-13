@@ -66,13 +66,12 @@ test("exactly three mission tabs match the SPEC and have specific short examples
   for (let i = 1; i <= 8; i++) assert.ok(spec.includes("LANDING-0" + i));
 });
 
-test("short home uses progressive reveal without pretending to execute AI", () => {
+test("short home shows results immediately without pretending to execute AI", () => {
   assert.match(home, /示範情境，不是真實執行/);
   assert.match(home, /不會真的操作你的專案/);
-  assert.match(home, /id="missionResult"[^>]*style="display:\s*none/);
-  assert.ok(home.includes('id="missionWaiting"'));
-  assert.ok(home.includes('id="revealMission"'));
-  assert.ok(home.includes('aria-expanded="false"'));
+  assert.match(home, /id="missionResult"(?![^>]*style="display:\s*none)/);
+  assert.ok(!home.includes('id="reveal' + 'Mission"'));
+  assert.ok(!home.includes('class="' + 'skele' + 'ton"'));
   assert.ok(home.includes('role="tabpanel"'));
   assert.ok(home.includes('role="tablist"'));
   assert.match(home, /id="missionCopyStatus"[^>]*role="status" aria-live="polite"/);

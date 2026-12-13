@@ -9,14 +9,12 @@ import NextTopic from '../../components/NextTopic.vue';
 import { missions, oldSections } from './data.js';
 const selectedId = ref(missions[0].id);
 const selected = computed(() => missions.find(item => item.id === selectedId.value));
-const expanded = ref(false);
 const copyStatus = ref('');
 const promptField = ref(null);
 const promptDetails = ref(null);
 const tabs = ref([]);
 function choose(id, focus = false) {
   selectedId.value = id;
-  expanded.value = false;
   copyStatus.value = '';
   if (promptDetails.value) promptDetails.value.open = false;
   if (focus) nextTick(() => tabs.value.find(tab => tab?.id === id)?.focus());
@@ -80,11 +78,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
           <div class="example"><h4>現在卡住的樣子</h4><p id="missionBefore" class="before-text">{{ selected.before }}</p></div>
           <div class="example outcome" id="missionOutcome">
             <h4>AI 可以先整理成…</h4>
-            <div id="missionWaiting" v-show="!expanded"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><p class="small-note">按下方按鈕，看看示範成果。</p></div>
-            <div id="missionResult" v-show="expanded"><p id="missionAfterTitle" class="outcome-title">{{ selected.afterTitle }}</p><ul id="missionOutputs"><li v-for="([label,text]) in selected.outputs" :key="label"><b>{{ label }}</b>{{ text }}</li></ul></div>
+            <div id="missionResult"><p id="missionAfterTitle" class="outcome-title">{{ selected.afterTitle }}</p><ul id="missionOutputs"><li v-for="([label,text]) in selected.outputs" :key="label"><b>{{ label }}</b>{{ text }}</li></ul></div>
           </div>
         </div>
-        <div class="panel-actions"><button id="revealMission" type="button" class="result-button" aria-controls="missionResult" :aria-expanded="expanded" @click="expanded = !expanded">{{ expanded ? '收起示範成果　↑' : '看看整理後的成果　→' }}</button><SiteLink id="missionGuide" class="more-guide" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">想真的做一次？看完整 {{ selected.steps }} ↗</SiteLink></div>
+        <div class="panel-actions"><SiteLink id="missionGuide" class="more-guide" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">想真的做一次？看完整 {{ selected.steps }} ↗</SiteLink></div>
         <details id="missionPromptDetails" ref="promptDetails" class="lab-accordion prompt-details">
           <summary>查看可複製的 AI 指令</summary>
           <div>

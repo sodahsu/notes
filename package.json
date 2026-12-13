@@ -6,6 +6,7 @@
     "build": "node scripts/build.mjs",
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
+    "release-patch": "node scripts/release-patch.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
   "dependencies": { "vue": "^3.5.0" },
