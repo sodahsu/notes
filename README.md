@@ -142,3 +142,5 @@ CI 在 PR 進 `dev` 或 `main`、以及推送 `main` 時先 `npm ci && npm run b
 功能修改先開 Issue，使用功能分支及 PR 至 `dev`；通過測試與人工驗收後，才依正式核准流程發布至 `main`。不要直接推送正式站，也不要將尚未驗證的項目標為完成。
 
 官方資源：[Claude](https://claude.com/) · [Orca](https://orca.dev/docs) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [OpenAI 開發文件](https://developers.openai.com/).
+
+Nuxt 發布候選站的 SEO 清冊位於 `seo-pages.json`；建置產生 sitemap 與指向它的 robots.txt，並在 PR 檢查實際產出的 metadata 和站內連結。GitHub Pages 專案路徑下的 robots.txt 不能取代網域根目錄設定；正式索引與 Search Console 驗證另由 #30 追蹤。
