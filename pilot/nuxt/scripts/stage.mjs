@@ -23,6 +23,11 @@ for(const {filename:name} of pilotRoutes){
 await cp(resolve(target,'index.html'),resolve(target,'orca-openspec-designer-guide-with-ui.html'));
 await cp(resolve(output,'_nuxt-pilot'),resolve(target,'_nuxt-pilot'),{recursive:true});
 await writeFile(resolve(target,'.nojekyll'),'');
+const seo = JSON.parse(await readFile(resolve(repo, 'seo-pages.json'), 'utf8'));
+const xmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+const urls = seo.pages.map(page => new URL(page === 'index.html' ? '' : page, seo.base).href);
+await writeFile(resolve(target, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${xmlEscape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
+await writeFile(resolve(target, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${seo.base}sitemap.xml\n`);
 // Manifest is evidence only, kept outside the site. Check staged static assets
 // byte-for-byte, including the screenshots used in interactive Claude lessons.
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
