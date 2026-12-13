@@ -102,7 +102,7 @@
 - **WEB-03**：桌面與窄螢幕可閱讀；`details/summary` 支援滑鼠與鍵盤；職能捷徑會自動展開對應 Prompt。
 - **WEB-04**：`index.html` 與鏡像 HTML 必須逐字一致；`guide.html` 保存完整手冊，不得破壞原有 JavaScript。
 - **WEB-05**：完整手冊的頂部導覽、頁面章節、職能數量以本檔契約為準；首頁三個情境以 landing-mission-contract 為準，測試不可寫死互相矛盾的數字。
-- **WEB-06**：PR 需執行 Node 測試與真實 Chromium Browser Smoke Test；未執行標記 NOT_RUN。
+- **WEB-06**：PR 須在本機執行 Node 測試與真實 Chromium Browser Smoke Test、readability，附 commit SHA、指令及結果；未執行標 NOT_RUN／BLOCKED，不等於通過。自動 CI 僅 main push 啟動，正式部署前所有必要閘門必須成功。
 - **WEB-07**：Browser Smoke Test 至少覆蓋契約中的導覽、所有職能捷徑、所有痛點案例、鍵盤展開、無 JS 例外與非預期橫向溢出；桌面 1280×800、手機 390×844。
 - **WEB-08**：完整手冊主導覽只顯示 navigation-contract；所有 page-section-contract 章節仍需可由手冊主導覽、職能卡、CTA 或內容連結到達。
 - **WEB-09**：首頁只提供三種生活化的工作成果示意，先吸引探索再連至完整操作手冊；不可將技術名詞與長篇操作文字放在第一層。
@@ -267,7 +267,7 @@
 
 - **HUB-13**：學習中心在「學習專題」說明與四張既有工具卡之間，依 hub-task-entry-contract 提供「我想做什麼」入口。各入口以 `a.task-card` 呈現工作情境並直連教材章節，保留原有工具卡內容與連結。1280px 寬度採並排或格狀，390px 寬度採單欄，頁面不得出現非預期水平溢出。連結可用鍵盤聚焦且焦點可見。Claude 的收合章節沿用既有深層連結展開行為。
 - **HUB-06**：六個頁面及相容鏡像以 editorial「lab」風格色票為基準：底色 #E4E4E2、卡片／表格底 #F4F4F2、主文字與細線 #111111、次要文字 #4A4A48、弱分隔線 #C4C4C1、橘紅 #FF4A1C 與小字橘色 #A82C0C。#FF4A1C 只用於大面積色塊、粗橫帶與大標裝飾，不得作小字顏色，色塊上的文字用 #111111；需要橘色的小字、連結與焦點提示用 #A82C0C。白色只用於黑底上的文字與圖示。全站直角（border-radius 0）、無陰影、無漸層；保留語意警告色（無圓角、細框）。裝飾圖形為灰階，教學截圖保留原色並加 1px 細框；橘紅色塊只出現在 Hero 橫帶。正文、標題、表格、按鈕與一般輸入控制項以 Noto Sans TC／PingFang TC／Microsoft JhengHei／system-ui 為首選，不以 Maple Mono 作為一般文字字體；顯示字（頁尾 `learn.`、Hero 的 `001` 與關鍵字等少數裝飾）可用 Avenir Next／Futura／Century Gothic 後接上述中文字體。程式碼、指令、Prompt 文字區使用 Maple Mono NF CN，由官方推薦靜態 CDN 選用，離線以系統等寬及繁中字體備援。建置：以 Vite + Vue 3 + Tailwind CSS 在 build 時預先產生每頁完整靜態 HTML 輸出到 `dist/`，不做純 SPA；無 JavaScript 時內容仍完整。允許同源打包的 JavaScript 供互動 hydrate；不得載入第三方 JavaScript，亦不用 CDN 載入 Vue 或 Tailwind。部署：GitHub Actions 建置後以 Pages artifact 發布 `dist/`，僅 push main 觸發；Pages 來源由分支切換為 Actions 屬人工發布步驟，切換前根目錄舊 HTML 暫時保留。部署後由 verify-live 自動驗證線上 7 頁、引用資源與首頁鏡像一致；CDN 冷啟動時最多重試約 10 分鐘。字體載入失敗不能阻斷教學；需實測字體實際載入而非僅檢查宣告；外部字體請求與連線資訊限制須揭露。
-- **HUB-07**：Issue #15 管理主題、互動回歸與預覽；#17 追蹤全站文案閱讀性、操作引導及人工試讀。功能分支以 PR 進入 dev；正式發布需人工驗收、核准及 main/GitHub Pages 驗證。不得以舊版 CI 結果宣稱新版通過。
+- **HUB-07**：Issue #15 管理主題、互動回歸與預覽；#17 追蹤全站文案閱讀性、操作引導及人工試讀。功能分支以 PR 進入 dev；正式發布需人工驗收、核准及 main/GitHub Pages 驗證。不得以舊版 CI 結果宣稱新版通過。#85 起唯一自動觸發為 main push；PR、dev push 與排程均不觸發。Node／Chromium、Nuxt SSG／parity／visual、SEO、依賴稽核／授權與體積預算必須全部成功才可封裝及部署；任何失敗、取消、略過不得發布，保留 verify-live。
 
 - **HUB-09**：六個教材頁的桌機主要可用版心上限為 1440px；保留適當外邊距及既有窄螢幕、手機與列印規則。Claude 的引導式操作、進階與參考區不得再限制為 1060px；示意圖保留比例，長文保留閱讀行長。Orca 入門鏡像須逐字一致。以 1440px、1920px 真實瀏覽器直接量測各主要容器的可用寬度，保留既有窄螢幕與互動回歸，並附桌機截圖（#19）。
 
@@ -346,7 +346,7 @@
 
 - **SEO-01**：`seo-pages.json` 是 Nuxt 發布產出的 canonical 清冊；六個主頁各有獨立 title、description、繁中 lang、canonical 與 Open Graph title、description、url、type。首頁與相容鏡像逐字相同並指向 `/notes/`。
 - **SEO-02**：Nuxt 靜態產出之 sitemap 僅列清冊中的 HTTPS canonical URL，排除鏡像及重複項，不虛構 lastmod。產出 `robots.txt` 指向 sitemap，使用允許爬取的既有預設政策；GitHub Pages 專案路徑的 robots 並非網域根目錄，不能宣稱控制搜尋引擎政策。
-- **SEO-03**：dev／main PR 與 main push 均產生 Nuxt 站點並驗證 metadata、sitemap、robots 和站內連結；負向測試需驗證錯誤會被攔截。required checks 的實際強制狀態需另行確認，正式索引及 Search Console 驗證屬 #30。
+- **SEO-03**：dev／main PR 於本機建置及驗證 Nuxt 站點；main push 由發布 CI 對同一候選產物驗證 metadata、sitemap、robots 和站內連結；負向測試需驗證錯誤會被攔截。required checks 的實際強制狀態需另行確認，正式索引及 Search Console 驗證屬 #30。
 
 ### Claude 桌面版安全入門（#25）
 
@@ -354,3 +354,5 @@
 - **HUB-17**：共用安全指示可使用原 copyPrompt 複製，失敗須提供手動選取；Office Safety ZIP 透過原 downloadAsset 下載，內容只含 `office-safety/SKILL.md`（含 name、description 及工作流程），無執行腳本、真實個資或外部資源。Node 檢查封裝與原素材數量；Chromium 檢查導覽、複製成功／回退、下載檔名與內容。
 - **HUB-18**：明確說明全域指示與 Skill 是提醒而非 DLP 或強制攔截，可能不觸發、不能阻止已提交資料的傳輸；去識別化必須在送出前於本機處理並人工確認殘留與回推風險。三職務練習均使用虛構情境，不要求上傳真實敏感資料。
 - **HUB-19**：產品設定路徑以當前 Anthropic 官方文件和適用版本／方案為準，標示操作示意而非實機截圖。Team／Enterprise 可集中發放指示及技能；Enterprise Inference Hooks 是組織端政策檢查，資料已進入服務，不是端點上傳前 DLP。Code 本機設定與 Hooks 不可描述為所有 Chat／Cowork 的通用防護；部分本機 Cowork 的設備政策須依官方文件及實際環境驗證。實際 Claude Desktop 匯入、觸發、公司管理設定及真人試讀須獨立驗收，未執行列 NOT_RUN，不宣稱安全已生效。官方來源與查證日期留在教材。
+
+- **HUB-20**（#83）：Claude 第 2 章 `#ch2` 增補 `#claude-model-effort` 進階選型教材，含當期 API 規格、App／Code／API Effort、Adaptive Thinking、選擇矩陣、具名 benchmark、費用、Ultracode 與 Agent 調度。查核日期、來源、官方數據及教材建議明確分開；沿用可聚焦表格、原章節索引與自由閱讀，不增加章節、學習追蹤或工具權限。Node／Chromium 驗證靜態內容、章節直達、鍵盤與窄螢幕無頁面溢出；未實機執行的 CLI 及真人試讀標 NOT_RUN。

@@ -1,8 +1,6 @@
 name: Nuxt SSG pilot
 on:
-  pull_request:
-    branches: [dev, feat/33-nuxt-ssg-pilot, refactor/33-native-shared-content, feat/33-nuxt-codex, feat/33-nuxt-all-lessons, fix/33-inline-navigation, fix/33-navigation-prefetch]
-    paths: ['pilot/nuxt/**', 'src/**', 'tests/ssg-*.mjs', 'tests/ssg-reference-release.patch', '.github/workflows/nuxt-pilot.yml']
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -79,7 +77,7 @@ jobs:
           SSG_PARITY_PACKAGE_JSON: pilot/nuxt/package.json
           SSG_VISUAL_OUTPUT: pilot/nuxt/artifacts/visual
         run: node tests/ssg-visual.mjs "$RUNNER_TEMP/notes-reference/dist" pilot/nuxt/site/notes "$RUNNER_TEMP/notes-original/dist"
-      - name: Save static release candidate (not deployed)
+      - name: Save verified static release candidate (not deployed)
         if: success()
         uses: actions/upload-artifact@v4
         with:

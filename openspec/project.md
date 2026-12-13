@@ -18,7 +18,7 @@ AI Learning Hub（sodahsu/notes）：繁體中文 AI 實務教材的靜態網站
 
 - 規格驅動開發：使用 OpenSpec CLI 管理能力規格（`specs/`）與進行中變更（`changes/`）。
 - 整合分支模型：Preview 整合：功能 PR 進 `dev`，發布時由 `dev` 推進 `main`（需人工核准）；`soda` 為本機暫存整合分支，驗證後由它開 PR 進 `dev`。
-- 驗證機制：`node --test tests/*.test.mjs`，以及 CI 的 `tests/browser-smoke.mjs`、`tests/browser-readability.mjs`（見 `AGENTS.md`〈驗證〉）；spec-truth-gate 預設為 AUDIT/report-only，除非專案政策另行指定。
+- 驗證機制：`node --test tests/*.test.mjs`，以及本機與 main 發布 CI 的 `tests/browser-smoke.mjs`、`tests/browser-readability.mjs`（見 `AGENTS.md`〈驗證〉）；PR 附本機驗證證據，只有 main push 自動啟動 CI；全部品質閘門成功才部署（#85）。spec-truth-gate 預設為 AUDIT/report-only，除非專案政策另行指定。
 
 ## 慣例
 

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "change_id": "main-only-ci",
+  "verified_against": "69787764904f184b8d427b91995f92273193a5cd",
+  "verdict": "pass",
+  "affected_capabilities": [
+    "ci-release-governance"
+  ],
+  "verification_items": [
+    {
+      "requirement": "僅 main push 啟動自動 CI",
+      "scenario": "開發與審查不觸發",
+      "evidence_type": "automated_test",
+      "evidence_reference": "node --test tests/ci-release.test.mjs；唯一 push main 與 PR/schedule/workflow_dispatch 負向 fixture；靜態契約 PASS，非所有實際事件實測",
+      "result": "pass"
+    },
+    {
+      "requirement": "僅 main push 啟動自動 CI",
+      "scenario": "正式發布",
+      "evidence_type": "automated_test",
+      "evidence_reference": "node --test tests/ci-release.test.mjs；main 入口及必要 reusable gates 連線 PASS；main 實際 run NOT_RUN",
+      "result": "pass"
+    },
+    {
+      "requirement": "品質閘門先於部署",
+      "scenario": "任一閘門未成功",
+      "evidence_type": "automated_test",
+      "evidence_reference": "node --test tests/ci-release.test.mjs；缺少依賴、always() 放行、移除稽核命令等負向 fixture PASS；實際 runner 失敗注入 NOT_RUN",
+      "result": "pass"
+    },
+    {
+      "requirement": "品質閘門先於部署",
+      "scenario": "全部閘門成功",
+      "evidence_type": "automated_test",
+      "evidence_reference": "PR #86 本機 27/27 步驟 exit 0；靜態 package/deploy/verify-live needs 契約 PASS；正式部署 NOT_RUN",
+      "result": "pass"
+    },
+    {
+      "requirement": "本機驗證與人工發布核准",
+      "scenario": "本機測試未執行",
+      "evidence_type": "manual_review",
+      "evidence_reference": "PR #86 原先 BLOCKED/NOT_RUN 如實記錄；後補本機完整驗證；docs/ci-release.md 與 PR template 審查",
+      "result": "pass"
+    },
+    {
+      "requirement": "本機驗證與人工發布核准",
+      "scenario": "分支保護未知",
+      "evidence_type": "manual_review",
+      "evidence_reference": "PR #86 詳細 protection API 403 如實記錄；branch summary main/dev protected=false、required checks 空；未擅改設定",
+      "result": "pass"
+    }
+  ],
+  "scope": "dev integration implementation/static contract and local checks only; production main release not authorized or executed",
+  "deferred_verification": [
+    {
+      "item": "main event and reusable workflow runtime/artifact transfer; Pages deploy and verify-live",
+      "result": "not_run",
+      "tracking": "https://github.com/sodahsu/notes/issues/85"
+    }
+  ],
+  "evidence_pr": "https://github.com/sodahsu/notes/pull/86"
+}
