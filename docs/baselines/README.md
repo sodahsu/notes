@@ -68,7 +68,22 @@
 
 三頁 CLS 皆為 0，TBT 小於 170 ms。
 
-發現：
+### 2026-12-13 修正後（Refs #33：favicon、guide 圖片外移、heading-order）
+
+同一流程、同一台機器、每頁 3 次；括號內為原始三次（Performance／Best Practices）。
+
+| 頁面 | Performance 中位數 | Best Practices 中位數 | Accessibility | LCP 中位數 |
+|---|---|---|---|---|
+| 首頁 | 99 → 100（88／99／99 → 100／100／100） | 96 → 96（三次 96 → 100／96／96） | 100 → 100 | 1.59 s → 1.51 s |
+| `learning.html` | 100 → 100 | 96 → 100（三次皆 100） | 100 → 100 | 1.37 s → 1.38 s |
+| `guide.html` | 71 → 80（68／72／71 → 80／98／76） | 96 → 96（三次 96 → 100／96／96） | 99 → 100 | 6.21 s → 4.84 s |
+
+- **`favicon.ico` 404 已消除**：修正後 9 次量測都沒有 favicon 的 console 錯誤。Best Practices 仍有 96 的幾次，是本機 `python3 -m http.server` 在 Lighthouse 並行抓取時對 JS／CSS 回 `ERR_CONNECTION_RESET`（修正前的 learning 也有出現），屬量測環境雜訊，不是站點問題。
+- **`guide.html` HTML 337 KB → 115 KB（gzip 207 KB → 35 KB）**：主因是 `src/pages/guide/problems.json` 內嵌一張 111 KB 的 base64 PNG，而該圖在 SSR 輸出的 `<img>` 與 `<noscript>` 各出現一次（約 222 KB，且 base64 幾乎無法壓縮）。圖片改成 `public/guide-assets/problem-orca-zh-ui.png`（83 KB 二進位，瀏覽器可獨立快取），畫面與內容不變。
+- Performance 的變異仍大（76～98），剩餘原因尚未逐項驗證（推測為外部字型與約 200 KB gzip 的 JS 在模擬節流下的載入時間），本次沒有處理，屬另一項工作。
+- Accessibility 100：hero 的 `h3`（緊接 `h1`）改為 `h2`，並以 inline style 維持原外觀（computed style 與文件高度與修正前相同）。
+
+原始基線的發現（修正前，保留作紀錄）：
 
 - **`favicon.ico` 回 404**，造成三頁 Best Practices 的 errors-in-console 扣分（96）。補一個 favicon 即可，本 PR 不改站點內容。
 - **`guide.html` 效能偏低**：FCP／LCP 在 3～6 秒，主因是 337 KB 的 HTML 與 200 KB gzip 的 JS。這是現況紀錄，不是本 PR 要修的項目。
