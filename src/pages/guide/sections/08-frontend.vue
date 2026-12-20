@@ -7,7 +7,7 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
 <section id="frontend" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="09" eyebrow="BUILD / 前端工程" title="前端工程流程" /><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
+        <div><SectionHeading number="08" eyebrow="BUILD / 前端工程" title="前端工程流程" /><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
         <p>工程師不需要另外一套教學。白話層往下一層，就是 branch、worktree、dev server、test、diff、commit。</p>
       </div>
 

@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="planning" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="06" eyebrow="PLAN / 計畫與規格" title="計畫與規格" /><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
+        <div><SectionHeading number="05" eyebrow="PLAN / 計畫與規格" title="計畫與規格" /><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
         <p>Planning 是一種工作方法，不是 Orca 內建的專案管理模組。PM／SA、設計師與工程師都可用 Agent 整理證據、範圍、依賴、風險與驗收；計畫仍須由有權責的人核准。</p>
       </div>
       <div class="sop" aria-label="AI 計畫審查流程">

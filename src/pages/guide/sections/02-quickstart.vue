@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="quickstart" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="05" eyebrow="START / 第一次開始" title="第一次開始" /><p class="chapter-subtitle">第一次使用：選擇需求整理或程式開發</p></div>
+        <div><SectionHeading number="02" eyebrow="START / 第一次開始" title="第一次開始" /><p class="chapter-subtitle">第一次使用：選擇需求整理或程式開發</p></div>
         <p>共通前提是 Orca 與你要使用的 Agent CLI／帳號已安裝並完成登入。第一次設定可能超過五分鐘，先完成一個小任務即可。</p>
       </div>
 

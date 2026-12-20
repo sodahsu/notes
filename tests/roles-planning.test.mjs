@@ -68,9 +68,11 @@ for (const page of pages) {
     for (const target of ["role-pm", "role-ux", "role-frontend", "watchdog", "journey", "quickstart"]) {
       assert.ok(hero.includes('href="#' + target + '"'), "hero missing first action: #" + target);
     }
+    // HUB-22：手冊 hero 不重複價值說明卡（同樣三個成果在 #journey 以完整案例呈現），主要行動是第一個任務
     for (const label of ["把需求變清楚", "把畫面做出來", "讓 AI 工作可管理"]) {
-      assert.ok(hero.includes(label), "hero missing value proposition: " + label);
+      assert.ok(!hero.includes(label), "hero must not repeat the value cards: " + label);
     }
+    assert.match(hero, /<a class="btn primary" href="#quickstart">/, "primary hero action starts the first task");
     const journeyStart = html.indexOf('<section id="journey"');
     const journeyEnd = html.indexOf('<section id="crossroles"', journeyStart);
     const journey = html.slice(journeyStart, journeyEnd);

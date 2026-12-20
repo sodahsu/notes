@@ -8,7 +8,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
 <section id="journey" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="02" eyebrow="SEE THE RESULT / 看實際案例" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
+        <div><SectionHeading number="03" eyebrow="SEE THE RESULT / 看實際案例" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
         <p>先看你熟悉的工作，再理解背後用了哪些 Orca 功能。每個案例都標出 Agent 能做的事，以及仍需由人決定的部分。</p>
       </div>
 

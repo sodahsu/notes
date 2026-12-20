@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="safety" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="13" eyebrow="GOVERNANCE / 安全與權限" title="安全與權限" /><p class="chapter-subtitle">先確認 Agent 能做什麼，再決定放手到什麼程度</p></div>
+        <div><SectionHeading number="12" eyebrow="GOVERNANCE / 安全與權限" title="安全與權限" /><p class="chapter-subtitle">先確認 Agent 能做什麼，再決定放手到什麼程度</p></div>
         <p>Orca 可提高 Agent 自主性；Worktree 只隔離 Git 工作目錄，不是完整作業系統安全沙箱。對政府與客戶專案，權限、資料與部署核准仍要獨立把關。</p>
       </div>
       <div class="grid three">
