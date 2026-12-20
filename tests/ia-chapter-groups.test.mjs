@@ -84,7 +84,8 @@ const sectionIds = contract("page-section-contract").map(([id]) => id);
 test("Orca chapter index covers the section contract in DOM order within each group", () => {
   const toc = nav(orca, "chapter-toc");
   assert.match(toc, /aria-label="本頁目錄"/);
-  assert.match(toc, /<details class="lab-accordion">\s*<summary>本頁目錄<\/summary>/);
+  // 預設展開：本頁目錄是唯一章節導覽，無 JavaScript 時桌機也要看得到；窄螢幕由腳本收合（HUB-12）
+  assert.match(toc, /<details class="lab-accordion" open(?:="")?>\s*<summary>本頁目錄<\/summary>/);
   const heroStart = orca.indexOf('<section class="lab-hero">');
   assert.ok(heroStart >= 0, "missing Orca hero");
   const heroEnd = orca.indexOf("</section>", heroStart);
