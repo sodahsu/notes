@@ -19,7 +19,7 @@ function onReset() {
 <template>
   <section class="lab-section claude-collapsible-section">
     <div class="lab-section-meta">
-      <span>04</span>
+      <span>05</span>
       <small>KNOWLEDGE CHECK</small>
     </div>
     <details class="lab-accordion library-panel" id="quiz-panel">

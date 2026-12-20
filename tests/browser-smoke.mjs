@@ -20,7 +20,7 @@ function contractIds(name, pattern) {
   return spec.slice(start + startTag.length, end).split('\n')
     .map(line => line.split('|')[1]?.trim()).filter(value => value && pattern.test(value));
 }
-const navigation = contractIds('navigation-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
+const navigation = contractIds('chapter-group-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const sections = contractIds('page-section-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const roles = contractIds('role-contract', /^role-[a-z0-9-]+$/);
 const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
@@ -79,16 +79,19 @@ for (const device of viewports) {
       page.on('pageerror', error => exceptions.push(error.message));
       await page.goto(pageUrl, { waitUntil: 'networkidle' });
 
-      const nav = page.locator('.topnav a[href^="#"]');
+      const nav = page.locator('.chapter-toc a[href^="#"]');
       assert.equal(await nav.count(), navigation.length);
       for (let i = 0; i < navigation.length; i++) {
+        // 窄螢幕的本頁目錄預設收合；每次跳轉後回到目錄重新展開
+        const toc = page.locator('.chapter-toc details');
+        if (!(await toc.evaluate(el => el.open))) await toc.locator('summary').click();
         const link = nav.nth(i);
         const fragment = await link.getAttribute('href');
         assert.equal(fragment, '#' + navigation[i]);
         assert.ok(await page.locator(fragment).count(), 'missing destination ' + fragment);
         await link.click();
         await page.waitForFunction(hash => {
-          const current = document.querySelector('.topnav a[href="' + hash + '"]');
+          const current = document.querySelector('.chapter-toc a[href="' + hash + '"]');
           return location.hash === hash && current?.getAttribute('aria-current') === 'location';
         }, fragment);
         assert.equal(await link.getAttribute('aria-current'), 'location', 'active nav ' + fragment);

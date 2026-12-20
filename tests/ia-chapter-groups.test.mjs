@@ -117,14 +117,12 @@ test("Orca headings and quick links use contract labels and preserve the origina
   assert.ok(orca.indexOf(quickLinks) > orca.lastIndexOf("</section>"), "quick links belong below the chapters");
 });
 
-test("Orca quick navigation labels match the chapter headings", () => {
-  const shortLabels = new Map(orcaContract.map(([id, , label]) => [id, label]));
-  const topnav = links(nav(orca, "topnav"));
-  const navigationContract = contract("navigation-contract");
-  assert.deepEqual(topnav.map(([id]) => id), navigationContract.map(([id]) => id));
-  for (const [id, label] of topnav) {
-    assert.equal(label, shortLabels.get(id), `#${id} quick navigation label`);
-  }
+test("Orca chapter index is the only chapter navigation (HUB-21)", () => {
+  assert.doesNotMatch(orca, /<nav[^>]*class="(?:[^"]* )?topnav[ "]/, "duplicate quick navigation must stay removed");
+  const sectionNavs = [...orca.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)].map(([html]) => html)
+    .filter(html => links(html).filter(([id]) => sectionIds.includes(id)).length >= 5);
+  assert.equal(sectionNavs.length, 1, "one navigation lists the chapters");
+  assert.match(sectionNavs[0], /class="chapter-toc/);
 });
 
 test("Claude index groups exactly the reference lessons and retains their anchor targets", () => {

@@ -53,7 +53,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   
   
   <PageHeader title="ORCA" subtitle="開發協作指南" href="./" :links="[
-    {label:'AI 學習中心',href:'learning.html'}, {label:'看案例',href:'#journey'},
+    {label:'看案例',href:'#journey'},
     {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://orca.dev/'}
   ]" />
   <div class="index-hero-wrap" aria-labelledby="heroTitle"><span class="sr-only" id="heroTitle">AI 開發協作與工作流程</span>

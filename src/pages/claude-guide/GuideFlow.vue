@@ -119,7 +119,7 @@ defineExpose({ setStep });
 <template>
   <section id="guide" class="lab-section guide-shell" aria-labelledby="guide-title">
     <span id="guide-title" class="sr-only">從第一次操作開始</span>
-    <SectionHeading number="01" eyebrow="GUIDED LEARNING" title="從第一次操作開始" />
+    <SectionHeading number="02" eyebrow="GUIDED LEARNING" title="從第一次操作開始" />
 
     <div class="guide-column">
       <div class="callout warning">
