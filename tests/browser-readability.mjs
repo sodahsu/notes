@@ -309,3 +309,62 @@ test('readability: report real HTTP font loading separately from fallback', { ti
   }
   t.diagnostic(`Maple Mono actual rendering: ${result.status}. See readability-results.json; diagnostic completion is not font PASS.`);
 });
+
+// HUB-24：要讀的句子 16px 以上、每行不超過 40 個中文字、對比至少 4.5:1。
+// 只量 main 內有 30 字以上的段落、清單、定義與表格儲存格；註解類（.small、.footnote 等）屬輔助文字，計入比例但不逐一要求 16px。
+async function typeScale(page) {
+  return page.evaluate(() => {
+    const luminance = color => {
+      const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map(value => {
+        value /= 255;
+        return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const background = element => {
+      for (let node = element; node; node = node.parentElement) {
+        const parts = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
+        if (parts && (parts.length < 4 || Number(parts[3]) > 0.5)) return getComputedStyle(node).backgroundColor;
+      }
+      return 'rgb(228, 228, 226)';
+    };
+    let total = 0, body = 0;
+    const longLines = [], lowContrast = [];
+    for (const element of document.querySelectorAll('main :is(p, li, dd, td)')) {
+      if (!element.getClientRects().length || element.closest('[aria-hidden="true"], pre, textarea')) continue;
+      const characters = (element.innerText.match(/[\u3400-\u9fff]/g) || []).length;
+      if (characters < 30) continue;
+      const style = getComputedStyle(element);
+      const size = parseFloat(style.fontSize);
+      total += characters;
+      if (size >= 16) body += characters;
+      const perLine = element.getBoundingClientRect().width / size;
+      if (element.matches('p, li, dd') && perLine > 40) longLines.push(`${element.className || element.tagName} ${Math.round(perLine)}字`);
+      const [light, dark] = [luminance(style.color), luminance(background(element))].sort((a, b) => b - a);
+      if ((light + 0.05) / (dark + 0.05) < 4.5) lowContrast.push(element.className || element.tagName);
+    }
+    return { bodyShare: total ? body / total : 1, longLines: longLines.slice(0, 5), lowContrast: lowContrast.slice(0, 5) };
+  });
+}
+
+test('readability: body type scale, line length and contrast (HUB-24)', { timeout: 120000 }, async () => {
+  const browser = await chromium.launch(browserOptions({ headless: true }));
+  report.typeScale = [];
+  try {
+    for (const width of [390, 1280]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 } });
+      await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+      const page = await context.newPage();
+      for (const [path] of pages) {
+        await page.goto(pageUrl(path), { waitUntil: 'domcontentloaded' });
+        await page.evaluate(() => document.querySelectorAll('details').forEach(detail => { detail.open = true; }));
+        const result = { path, width, ...await typeScale(page) };
+        report.typeScale.push(result);
+        assert.ok(result.bodyShare >= 0.8, `${path} at ${width}px: only ${Math.round(result.bodyShare * 100)}% of reading text is 16px or larger`);
+        assert.deepEqual(result.longLines, [], `${path} at ${width}px: lines longer than 40 Chinese characters`);
+        assert.deepEqual(result.lowContrast, [], `${path} at ${width}px: text below 4.5:1 contrast`);
+      }
+      await context.close();
+    }
+  } finally { await browser.close(); }
+});
