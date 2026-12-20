@@ -6,15 +6,9 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <div class="guide-intro hero">
 
 
-    <h2 style="margin-block:24px 12px;font-size:inherit;font-weight:inherit;text-wrap:wrap;">你現在最想完成哪件事？</h2>
-    <div class="grid four">
-      <a class="card entry role-jump" href="#role-pm"><strong>我是 PM／SA</strong><small>整理需求、服務流程、規格與待決策事項。</small></a>
-      <a class="card entry role-jump" href="#role-ux"><strong>我是設計師</strong><small>檢查原型、改善互動、RWD 與無障礙。</small></a>
-      <a class="card entry role-jump" href="#role-frontend"><strong>我是工程師</strong><small>開功能 Worktree、實作、測試與 Review。</small></a>
-      <a class="card entry" href="#watchdog"><strong>我是團隊主管</strong><small>監督多個 Agent，及早發現卡住與失聯。</small></a>
-    </div>
     <div class="cta-row">
       <a class="btn primary" href="#quickstart">從第一個任務開始 →</a>
+      <a class="btn" href="#crossroles">依職能找用法 →</a>
       <a class="btn" href="#journey">看一個任務如何完成 →</a>
       <a class="btn" href="#problems">我遇到問題，需要排查 →</a>
     </div>

@@ -65,9 +65,11 @@ for (const page of pages) {
     const headings = [...hero.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
     assert.equal(headings.length, 1, "hero needs one main heading");
     assert.ok(headings[0][1].replace(/<[^>]*>/g, "").trim(), "hero heading must be readable text");
-    for (const target of ["role-pm", "role-ux", "role-frontend", "watchdog", "journey", "quickstart"]) {
+    for (const target of ["quickstart", "crossroles", "journey", "problems"]) {
       assert.ok(hero.includes('href="#' + target + '"'), "hero missing first action: #" + target);
     }
+    // HUB-22：依角色進入改由「依職能找用法」一個按鈕帶到 12 種職能，不在 hero 另列 4 張角色卡
+    assert.doesNotMatch(hero, /href="#role-/, "hero must not duplicate the role chapter");
     // HUB-22：手冊 hero 不重複價值說明卡（同樣三個成果在 #journey 以完整案例呈現），主要行動是第一個任務
     for (const label of ["把需求變清楚", "把畫面做出來", "讓 AI 工作可管理"]) {
       assert.ok(!hero.includes(label), "hero must not repeat the value cards: " + label);

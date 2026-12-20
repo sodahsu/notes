@@ -52,7 +52,7 @@ export const ADVANCED_TOPICS = [
 
 export const CHAPTER_GROUPS = [
   {
-    "title": "入門",
+    "title": "初階",
     "items": [
       {
         "id": "ch1",
@@ -68,17 +68,22 @@ export const CHAPTER_GROUPS = [
         "id": "ch3",
         "num": "03",
         "label": "認識 5 小時與每週額度"
-      }
-    ]
-  },
-  {
-    "title": "日常工作",
-    "items": [
+      },
       {
         "id": "ch4",
         "num": "04",
         "label": "讓 Claude 聽懂你的工作需求"
       },
+      {
+        "id": "ch5",
+        "num": "05",
+        "label": "附件、資料安全與基本驗收"
+      }
+    ]
+  },
+  {
+    "title": "進階",
+    "items": [
       {
         "id": "ch6",
         "num": "06",
@@ -89,16 +94,6 @@ export const CHAPTER_GROUPS = [
         "num": "07",
         "label": "文件比對、試算表與資料查證"
       },
-      {
-        "id": "ch15",
-        "num": "15",
-        "label": "完成一個可重複的工作流程"
-      }
-    ]
-  },
-  {
-    "title": "進階",
-    "items": [
       {
         "id": "ch8",
         "num": "08",
@@ -128,26 +123,21 @@ export const CHAPTER_GROUPS = [
         "id": "ch13",
         "num": "13",
         "label": "MCP：連接 Claude 與外部工具"
-      }
-    ]
-  },
-  {
-    "title": "資安",
-    "items": [
-      {
-        "id": "ch5",
-        "num": "05",
-        "label": "附件、資料安全與基本驗收"
       },
       {
         "id": "ch14",
         "num": "14",
         "label": "資安必修：授權、外傳與異常處理"
+      },
+      {
+        "id": "ch15",
+        "num": "15",
+        "label": "完成一個可重複的工作流程"
       }
     ]
   },
   {
-    "title": "速查",
+    "title": "參考",
     "items": [
       {
         "id": "ch16",

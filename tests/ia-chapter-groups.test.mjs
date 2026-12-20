@@ -157,3 +157,11 @@ test("Claude compare table starts collapsed below the visible selection rule (HU
   assert.ok(rule > -1 && rule < section.indexOf(table), "selection rule stays visible above the table");
   assert.ok(section.indexOf("compare-grid") > section.indexOf(table), "both cards stay inside the collapsed table");
 });
+
+test("Claude chapter index runs 01–16 in order and its groups match each chapter's difficulty (HUB-12)", () => {
+  const ids = [...nav(claude, "chapter-nav").matchAll(/data-chapter="(ch\d+)"/g)].map(([, id]) => id);
+  assert.deepEqual(ids, Array.from({ length: 16 }, (_, i) => `ch${i + 1}`));
+  for (const [id, group] of claudeContract) {
+    assert.match(claude, new RegExp(`data-stage="${group}" id="${id}"`), `#${id} group must equal its stage label`);
+  }
+});

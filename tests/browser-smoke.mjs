@@ -97,19 +97,9 @@ for (const device of viewports) {
         assert.equal(await link.getAttribute('aria-current'), 'location', 'active nav ' + fragment);
       }
 
-      const heroEntries = page.locator('.hero a.entry');
-      assert.equal(await heroEntries.count(), 4);
-      const expectedEntryTargets = ['#role-pm', '#role-ux', '#role-frontend', '#watchdog'];
-      for (let i = 0; i < expectedEntryTargets.length; i++) {
-        const entry = heroEntries.nth(i);
-        assert.equal(await entry.getAttribute('href'), expectedEntryTargets[i]);
-        await entry.click();
-        await page.waitForFunction(hash => location.hash === hash, expectedEntryTargets[i]);
-        if (expectedEntryTargets[i].startsWith('#role-')) {
-          assert.equal(await page.locator(expectedEntryTargets[i]).evaluate(el => el.open), true);
-        }
-      }
-      for (const target of ['#journey', '#quickstart']) {
+      // HUB-22：hero 不再列角色卡，依角色進入由「依職能找用法」帶到 #crossroles
+      assert.equal(await page.locator('.hero a.entry').count(), 0);
+      for (const target of ['#crossroles', '#journey', '#problems', '#quickstart']) {
         const cta = page.locator('.hero .cta-row a[href="' + target + '"]');
         assert.equal(await cta.count(), 1, 'hero CTA to ' + target);
         await cta.click();

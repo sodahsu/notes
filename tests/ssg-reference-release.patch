@@ -2056,6 +2056,98 @@ index 99b619c..4922077 100644
 \ No newline at end of file
 +輸出：① 主管摘要 100 字內；② 待辦（事項、負責人、期限、狀態）；③ 提醒信；④ 待確認清單。</pre></div><h3 class="heading-2">2. 進階驗收標準</h3><p class="normal">□ 能建立一個專案或固定提示詞範本。<br/>□ 能根據附件完成比對、整理或報告，並留下查核依據。<br/>□ 能說明哪些資訊是原文事實、哪些仍須確認。<br/>□ 能獨立完成從資料準備到人工驗收的流程。<br/>□ 能區分 Chat、Cowork 與 Code，並說明權限風險。<br/>□ 能以測試資料規劃 Cowork 任務或 Code 小工具。<br/>□ 能說明 Skill、代理人與排程差異，試行週報技能及草稿排程。<br/>□ 能辨識 MCP 授權、唯讀測試與中斷連接方式，說明異常通報流程。</p><div class="v2-block"><h3>三職務完整工作閉環</h3><p>選本職務最後一個報告案例：下載素材 → 用 Chat 小量驗證 → 用 Cowork 計畫及執行 → 比對標準答案與原始資料 → 依核准流程使用 Skill → 可用時手動試跑排程。下方捷徑提供行政週報、財務月報、人資月報；一律只產出草稿。沒有實際帳號授權的功能，請以文字標示「未實作」，不可視為已執行。</p></div><div class="role-context" data-context="15"><h4>依職務練習（行政／財務／人資）</h4><p class="small context-text">行政｜行政週報 · Sonnet／中。下載素材、操作、比對解答與人工驗收。</p><button class="btn context-go" data-case="admin-weekly" type="button">前往本職務案例 →</button></div><div class="check"> <strong>核對方式</strong>｜能產出週報草稿、核對資料、留下人工驗收結果。</div></div></details><details class="lab-accordion lesson" data-stage="參考" id="ch16"><summary><span class="lesson-index">16</span><span class="lesson-label"><span class="lesson-stage">參考</span><h2>官方操作參考與速查</h2></span></summary><div class="lesson-body"><p class="path"><strong>介面對照</strong> 官方說明與功能速查</p><p class="subtitle">模型、權限及介面會更新，請以官方文件與實際帳號設定為準。</p><h3 class="heading-2">1. 官方操作參考</h3><p class="small">Claude 下載：<a href="https://claude.com/download" rel="noopener noreferrer" target="_blank">https://claude.com/download</a></p><p class="small">安裝桌面版（繁中）：<a href="https://support.claude.com/zh-TW/articles/10065433" rel="noopener noreferrer" target="_blank">https://support.claude.com/zh-TW/articles/10065433</a></p><p class="small">附件上傳：<a href="https://support.claude.com/en/articles/8241126" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/8241126</a></p><p class="small">建立專案：<a href="https://support.claude.com/en/articles/9519177" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/9519177</a></p><p class="small">檔案建立：<a href="https://support.claude.com/en/articles/12111783" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/12111783</a></p><p class="small">網路搜尋：<a href="https://support.claude.com/en/articles/10684626" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/10684626</a></p><p class="small">模型、努力程度與思考：<a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/8664678</a></p><p class="small">Cowork 入門：<a href="https://support.claude.com/en/articles/13345190" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/13345190</a></p><p class="small">Claude Code 桌面版入門：<a href="https://code.claude.com/docs/en/desktop-quickstart" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs/en/desktop-quickstart</a></p><p class="small">Claude Code 模型與推理：<a href="https://code.claude.com/docs/en/model-config" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs/en/model-config</a></p><p class="small">語言設定：<a href="https://support.claude.com/en/articles/10769299" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/10769299</a></p><p class="small">使用額度：<a href="https://support.claude.com/en/articles/11647753" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/11647753</a></p><p class="small">使用技能：<a href="https://support.claude.com/en/articles/12512180" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/12512180</a></p><p class="small">自訂技能：<a href="https://support.claude.com/en/articles/12512198" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/12512198</a></p><p class="small">外掛與子代理人：<a href="https://support.claude.com/en/articles/13837440" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/13837440</a></p><p class="small">Cowork 排程：<a href="https://support.claude.com/en/articles/13854387" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/13854387</a></p><h3 class="heading-2">2. 行政新人速查</h3><div class="table-wrap lab-table" role="region" tabindex="0" aria-label="表格，可左右捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table><thead><tr><th scope="col">我要做什麼</th><th scope="col">建議使用</th></tr></thead><tbody><tr><td data-label="我要做什麼">寫通知、會議紀錄、摘要</td><td data-label="建議使用">聊天＋Sonnet／中</td></tr><tr><td data-label="我要做什麼">翻譯、簡單修正</td><td data-label="建議使用">聊天＋Haiku／低或中</td></tr><tr><td data-label="我要做什麼">比對多份複雜文件</td><td data-label="建議使用">聊天＋Sonnet／高；必要時 Opus</td></tr><tr><td data-label="我要做什麼">處理多份檔案並交付報表</td><td data-label="建議使用">Cowork＋手動核准，先確認計畫與資料權限</td></tr><tr><td data-label="我要做什麼">建立可重複使用的小工具</td><td data-label="建議使用">Code＋規劃／手動核准，須經 IT 核准與驗證</td></tr><tr><td data-label="我要做什麼">固定行政作業與週報</td><td data-label="建議使用">Skill＋Cowork；必要時委派子代理人</td></tr><tr><td data-label="我要做什麼">定期產出草稿</td><td data-label="建議使用">排程任務；先手動測試並確認額度及權限</td></tr></tbody></table></div><p class="small">查核：2026/12/12。中文術語為近期桌面版實測與官方繁中教學對照；未必所有按鈕皆已翻譯。以實際版本及公司權限為準。</p><div class="v2-block"><h3>v2.0 更新紀錄與查核範圍</h3><p>2026/12/01：新增 18 個職務案例、練習素材與參考解答，調整答案核對、搜尋與圖解放大。新增新版整合介面、Verified Ultra、上下文長度、Skill／Code／MCP 實作與安全界線。產品資訊以官方文件及公司實際版本為準；教材所有操作圖仍為重繪示意，不是實機截圖。</p><p><a href="https://support.claude.com/en/articles/16761823" rel="noopener noreferrer" target="_blank">新版整合介面</a> · <a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">模型設定</a> · <a href="https://support.claude.com/en/articles/11647753" rel="noopener noreferrer" target="_blank">額度與長度</a></p></div><div class="check"> <strong>核對方式</strong>｜能依任務查找對應章節及官方操作說明。</div></div></details>
 \ No newline at end of file
+diff --git a/src/pages/claude-guide/data.js b/src/pages/claude-guide/data.js
+index e3320f3..a9c8aea 100644
+--- a/src/pages/claude-guide/data.js
++++ b/src/pages/claude-guide/data.js
+@@ -52,7 +52,7 @@ export const ADVANCED_TOPICS = [
+ 
+ export const CHAPTER_GROUPS = [
+   {
+-    "title": "入門",
++    "title": "初階",
+     "items": [
+       {
+         "id": "ch1",
+@@ -68,17 +68,22 @@ export const CHAPTER_GROUPS = [
+         "id": "ch3",
+         "num": "03",
+         "label": "認識 5 小時與每週額度"
+-      }
+-    ]
+-  },
+-  {
+-    "title": "日常工作",
+-    "items": [
++      },
+       {
+         "id": "ch4",
+         "num": "04",
+         "label": "讓 Claude 聽懂你的工作需求"
+       },
++      {
++        "id": "ch5",
++        "num": "05",
++        "label": "附件、資料安全與基本驗收"
++      }
++    ]
++  },
++  {
++    "title": "進階",
++    "items": [
+       {
+         "id": "ch6",
+         "num": "06",
+@@ -89,16 +94,6 @@ export const CHAPTER_GROUPS = [
+         "num": "07",
+         "label": "文件比對、試算表與資料查證"
+       },
+-      {
+-        "id": "ch15",
+-        "num": "15",
+-        "label": "完成一個可重複的工作流程"
+-      }
+-    ]
+-  },
+-  {
+-    "title": "進階",
+-    "items": [
+       {
+         "id": "ch8",
+         "num": "08",
+@@ -128,26 +123,21 @@ export const CHAPTER_GROUPS = [
+         "id": "ch13",
+         "num": "13",
+         "label": "MCP：連接 Claude 與外部工具"
+-      }
+-    ]
+-  },
+-  {
+-    "title": "資安",
+-    "items": [
+-      {
+-        "id": "ch5",
+-        "num": "05",
+-        "label": "附件、資料安全與基本驗收"
+       },
+       {
+         "id": "ch14",
+         "num": "14",
+         "label": "資安必修：授權、外傳與異常處理"
++      },
++      {
++        "id": "ch15",
++        "num": "15",
++        "label": "完成一個可重複的工作流程"
+       }
+     ]
+   },
+   {
+-    "title": "速查",
++    "title": "參考",
+     "items": [
+       {
+         "id": "ch16",
 diff --git a/src/pages/claude-guide/head.html b/src/pages/claude-guide/head.html
 index 1ca33a9..f2792c0 100644
 --- a/src/pages/claude-guide/head.html
@@ -2852,10 +2944,10 @@ index 213f2e1..2dd63e1 100644
 +[{"title":"AI 做到一半沒額度，不想全部重講一次","feature":"在新會話中繼續…","plain":"同一張工作桌不要丟掉，只把正在做事的 AI 換掉。下一個 AI 先看規格與目前修改，再接著做。","engineer":"同一個 Worktree / branch 繼續。dirty changes 仍在工作目錄；換 session 不等於開新 feature。接手前先看 git status、git diff、目前驗證狀態。","location":"Agent Terminal → 目前 Session 右鍵 / 標題選單 →「在新會話中繼續…」","openspec":"OpenSpec 是交接時的共同規格。新 Agent 先讀同一份 spec，再看 Diff，避免只靠上一個聊天 session 的記憶。","steps":["右鍵目前 Agent Session。","選「在新會話中繼續…」。","選另一個 Agent。","先要求新 Agent 唯讀檢查 spec / status / diff，再繼續。"],"prompt":"接手目前這個功能。先不要修改。\n先讀 OpenSpec，再檢查 git status 與 git diff。\n整理：已完成、未完成、與規格不一致的地方、下一步。\n不要重做已完成部分。","verify":"完成判斷：Worktree / branch 沒換、已完成修改還在、新 Agent 能指出目前未完成項目後才繼續。","image":"./guide-assets/problem-orca-zh-ui.png","imageLabel":"你的 Orca 中文介面"},{"title":"同時做好幾個功能，開始互相踩到","feature":"Worktree","plain":"一個完整功能一張工作桌。會員管理、報名流程、設定頁，各自開自己的空間。","engineer":"以可獨立驗收的 feature 為切分單位；UI / Mock / Interaction 通常同一 Worktree。基準從工作整合分支開出，完成後再整合回去。","location":"Orca 左側 Sidebar → Project → 建立 / 切換 Worktree","openspec":"每個 Worktree 對應清楚的 capability / change 範圍。spec 寫明「這次只做什麼」，AI 比較不會順手動其他功能。","steps":["確認工作整合分支是你要的基準。","建立功能 Worktree。","名稱直接用功能名。","UI、Mock、互動、驗證都留在同一個功能裡。"],"prompt":"這個 Worktree 只處理「會員管理」。\n先讀相關 OpenSpec，列出允許修改的範圍與待確認事項。\n不要處理其他功能。","verify":"完成判斷：這個 feature 的 diff 可獨立 Review、可獨立驗收，沒有混入其他功能。","image":"https://orca.dev/whats-new/posters/agent-statuses.jpg","imageLabel":"Orca 官方 · Worktrees / Agent Status"},{"title":"AI 很努力，但順便改了一堆你沒叫它改的東西","feature":"Diff Review","plain":"不要只聽 AI 說「完成」。直接看它實際改了什麼；怪的地方就在那一行留言叫它修。","engineer":"先 Review changed files / hunks，再 Stage。不要把無關的 global style、router、shared component 一起收進 feature commit。","location":"Worktree → Diff / All Changes → 變更行 → Comment → Send to agent","openspec":"OpenSpec 告訴你『應該改什麼』，Diff 告訴你『實際改了什麼』。兩個對起來，就能抓 scope creep 與漏做。","steps":["開 Diff / All Changes。","先看改了哪些檔案。","對可疑變更直接留 comment。","送回 Agent 修，再重看一次 Diff。"],"prompt":"只修我在 Diff 裡標記的問題。\n不要順手重構其他區域。\n修完逐項說明 comment 對應修改，並列出仍未符合 OpenSpec 的項目。","verify":"完成判斷：Diff 只剩需求需要的變更；相關測試 / Browser flow 已驗證；再 Stage。","image":"https://orca.dev/whats-new/posters/annotate-ai-diff.jpg","imageLabel":"Orca 官方 · Annotate AI Diff"},{"title":"只想改一顆按鈕，卻要找 DOM、CSS、Component","feature":"Browser + Design Mode","plain":"你看得到哪裡怪，就直接點哪裡，再用設計語言說你想要的結果。","engineer":"Design Mode 提供元素的 DOM / CSS / screenshot / source context；仍要沿用現有 component、token、responsive pattern，不要因為能直接點就製造另一套 CSS。","location":"Worktree → Browser → localhost → Browser Toolbar → Design Mode","openspec":"Design Mode 解決『是哪個元件』；OpenSpec 解決『它應該怎麼表現』。例如手機滿寬、desktop 靠右、error state 不關閉。","steps":["在 Browser 打開 localhost。","開 Design Mode。","點要改的元件。","描述 desktop / mobile / state 行為，再讓 AI 修改。"],"prompt":"針對我剛剛點選的元件調整：\ndesktop 維持右側；mobile 移到標題下方並滿寬。\n沿用既有 spacing token，並確認符合 OpenSpec responsive 規則。","verify":"完成判斷：Browser 實際操作符合需求，手機尺寸重驗，Diff 沒新增不必要的 design token / global rule。","image":"https://orca.dev/whats-new/posters/orca-design-mode.jpg","imageLabel":"Orca 官方 · Design Mode"},{"title":"昨天做得很順，今天回來完全忘記做到哪","feature":"Checkpoint / Handoff","plain":"每做完一段，就留一張『接下來從這裡繼續』的小紙條：完成什麼、卡在哪、下一步是什麼。","engineer":"Checkpoint 不取代 Git。要分開記錄 committed state、dirty diff、validation status、blocker。不要把 TODO 當成已批准需求。","location":"功能 Worktree 的進度紀錄 / handoff；換 Session 前特別適合補一份","openspec":"Checkpoint 記『目前做到哪』；OpenSpec 記『原本應該做到哪』。兩個用途不同，但接手時要一起看。","steps":["完成一個主要 slice。","記已完成 / 進行中 / 下一步。","記不要動的限制與 blocker。","標出 test：PASS / FAIL / NOT_RUN / BLOCKED。"],"prompt":"幫我整理目前 Worktree 的交接快照。\n請分成：目標、已完成、進行中、下一步、不要動、git 狀態、驗證結果、未知事項。\n只整理，不要繼續實作。","verify":"完成判斷：下一個人不需要翻完整聊天，就能知道從哪裡安全接手。","image":"","imageLabel":""},{"title":"Worker 沒回應，不知道是慢、卡住還是已經停止","feature":"Heartbeat + Watchdog","plain":"不要看到 AI 沒回話就直接重開。先確認它有沒有持續回報、終端機是否還在執行，再決定要等待、詢問、停止或重新派工。","engineer":"對照 taskId、dispatchId、Worker 狀態、Terminal 輸出與 Worktree Diff。Heartbeat 是訊號，不是程序存活保證；Watchdog 的判斷門檻依任務類型設定。","location":"Orchestration → Coordinator inbox / Agent Dashboard / Worker Terminal","openspec":"任務規格要寫清楚完成條件、可重試性、寫入範圍與驗收方式。重試不能讓兩個 Dispatch 同時修改同一份檔案。","steps":["確認 Coordinator 是否仍在監督 Run。","查看 Worker 與 Dispatch 的狀態、最新輸出和 heartbeat。","區分 Slow、Stale、Failed 或 Blocked。","保存目前 Diff 與輸出，確認舊 Dispatch 已安全結束。","由 Coordinator 決定等待、回答、停止或明確 retry。"],"prompt":"請先唯讀診斷目前 Worker，不要立即停止或重派。\n檢查 Run、Task、Dispatch、heartbeat、Agent Dashboard、Terminal 最近輸出與 Worktree git status / diff。\n將狀態判定為 Healthy、Slow、Stale、Failed 或 Blocked，逐項附證據。\n若疑似失聯，先說明還需要哪些證據確認；若建議 retry，必須先確認舊 Dispatch 已停止且不會再寫入，並重新指定 Worktree / host placement。\n不要只因沒有新訊息就判定 Worker 死亡。","verify":"完成判斷：有 Dispatch 身分、狀態判斷附證據、未發生重複 Writer；若重試，舊 Dispatch 已安全結束且新 Dispatch 有明確 retry-of 關聯。","image":"","imageLabel":""}]
 \ No newline at end of file
 diff --git a/src/pages/guide/sections/00-hero.vue b/src/pages/guide/sections/00-hero.vue
-index 811c87e..d20221e 100644
+index 811c87e..74a921b 100644
 --- a/src/pages/guide/sections/00-hero.vue
 +++ b/src/pages/guide/sections/00-hero.vue
-@@ -6,13 +6,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+@@ -6,40 +6,26 @@ import SectionHeading from "../../../components/SectionHeading.vue";
  <div class="guide-intro hero">
  
  
@@ -2866,17 +2958,17 @@ index 811c87e..d20221e 100644
 -    </div>
 -
 -    <h3 style="margin:24px 0 12px;">你現在最想完成哪件事？</h3>
-+    <h2 style="margin-block:24px 12px;font-size:inherit;font-weight:inherit;text-wrap:wrap;">你現在最想完成哪件事？</h2>
-     <div class="grid four">
-       <a class="card entry role-jump" href="#role-pm"><strong>我是 PM／SA</strong><small>整理需求、服務流程、規格與待決策事項。</small></a>
-       <a class="card entry role-jump" href="#role-ux"><strong>我是設計師</strong><small>檢查原型、改善互動、RWD 與無障礙。</small></a>
-@@ -20,26 +14,24 @@ import SectionHeading from "../../../components/SectionHeading.vue";
-       <a class="card entry" href="#watchdog"><strong>我是團隊主管</strong><small>監督多個 Agent，及早發現卡住與失聯。</small></a>
-     </div>
+-    <div class="grid four">
+-      <a class="card entry role-jump" href="#role-pm"><strong>我是 PM／SA</strong><small>整理需求、服務流程、規格與待決策事項。</small></a>
+-      <a class="card entry role-jump" href="#role-ux"><strong>我是設計師</strong><small>檢查原型、改善互動、RWD 與無障礙。</small></a>
+-      <a class="card entry role-jump" href="#role-frontend"><strong>我是工程師</strong><small>開功能 Worktree、實作、測試與 Review。</small></a>
+-      <a class="card entry" href="#watchdog"><strong>我是團隊主管</strong><small>監督多個 Agent，及早發現卡住與失聯。</small></a>
+-    </div>
      <div class="cta-row">
 -      <a class="btn primary" href="#journey">先看 Orca 能完成什麼 →</a>
 -      <a class="btn" href="#quickstart">直接開始第一個任務 →</a>
 +      <a class="btn primary" href="#quickstart">從第一個任務開始 →</a>
++      <a class="btn" href="#crossroles">依職能找用法 →</a>
 +      <a class="btn" href="#journey">看一個任務如何完成 →</a>
        <a class="btn" href="#problems">我遇到問題，需要排查 →</a>
      </div>
@@ -2901,7 +2993,7 @@ index 811c87e..d20221e 100644
            </ul>
          </div>
          <div class="chapter-toc-group">
-@@ -49,9 +41,15 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+@@ -49,9 +35,15 @@ import SectionHeading from "../../../components/SectionHeading.vue";
              <li><a href="#openspec">OpenSpec 同步</a></li>
              <li><a href="#designer">設計師工作法</a></li>
              <li><a href="#frontend">前端工程流程</a></li>
