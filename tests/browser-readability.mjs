@@ -18,7 +18,6 @@ const pages = [
   ['index.html', '.lab-hero-band .lab-arrow'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
   ['codex-models.html', '.page-menu a[href="#models"]'],
-  ['luna-ultracode-guide.html', '.lab-hero-band .lab-arrow'],
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
@@ -27,7 +26,6 @@ const wideContainers = {
   'index.html': ['main.lab-container'],
   'guide.html': ['main.wrap'],
   'codex-models.html': ['main.shell'],
-  'luna-ultracode-guide.html': ['main.luna-main'],
 };
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
 after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringify(report, null, 2) + '\n'));
@@ -68,7 +66,7 @@ async function chineseBodyFonts(page, context) {
   } finally { await cdp.detach(); }
 }
 
-test('readability: six pages at seven widths with font CDN unavailable', { timeout: 180000 }, async () => {
+test('readability: five pages at seven widths with font CDN unavailable', { timeout: 180000 }, async () => {
   const browser = await chromium.launch(browserOptions({ headless: true }));
   report.browser = browser.version();
   try {
@@ -121,7 +119,7 @@ test('readability: six pages at seven widths with font CDN unavailable', { timeo
               return { selector, usableWidth };
             }), wideContainers[path]);
             for (const container of result.contentWidths) {
-              // All six pages share the one 1200px max grid.
+              // All five pages share the one 1200px max grid.
               const minimum = 1000;
               const maximum = 1200;
               assert.ok(container.usableWidth >= minimum && container.usableWidth <= maximum,

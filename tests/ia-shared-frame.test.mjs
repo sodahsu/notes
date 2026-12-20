@@ -9,7 +9,6 @@ const headings = ['模型', '推理', '協作'];
 const sourceSections = {
   'claude-guide.html': [['ch2'], ['ch2'], ['ch8', 'ch11']],
   'codex-models.html': [['models'], ['effort'], ['ultra']],
-  'luna-ultracode-guide.html': [['definition-title'], ['effort-title'], ['definition-title']],
 };
 
 function sectionFor(html, id) {
@@ -91,19 +90,20 @@ for (const [, path, id] of pages) {
   });
 }
 
-test('Codex and Luna retain the distinctions in HUB-03', () => {
+test('Codex keeps Luna × UltraCode as its own sections with the HUB-03 distinctions (HUB-23)', () => {
   const codex = read('codex-models.html');
-  const luna = read('luna-ultracode-guide.html');
   assert.match(sectionFor(codex, 'ultra'), /Ultra 不等於 Ultrafast/);
-  assert.match(sectionFor(luna, 'models-title'), /模型怎麼選/);
-  // HUB-23：Luna 只講自己的位置與用法，通則交給 Codex
-  assert.match(sectionFor(luna, 'models-title'), /href="codex-models\.html#models"/);
-  assert.match(sectionFor(luna, 'effort-title'), /href="codex-models\.html#effort"/);
-  const definition = sectionFor(luna, 'definition-title').replace(/<div class="frame-table"[\s\S]*?<\/div>/, '');
-  assert.match(definition, /UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本/);
-  assert.match(definition, /不表示 Luna 原生支援 Ultra/);
-  assert.match(definition, /有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確/);
-  assert.match(luna.split(/<section\b[^>]*aria-labelledby="definition-title"/)[0], /實務派工定位/);
+  const luna = sectionFor(codex, 'luna');
+  assert.match(luna, /UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本/);
+  assert.match(luna, /不表示 Luna 原生支援 Ultra/);
+  assert.match(luna, /有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確/);
+  assert.match(sectionFor(codex, 'effort'), /Luna 支援到 Max，不支援 Ultra/);
+  assert.match(sectionFor(codex, 'effort'), /UltraCode 亦不是 Luna 的原生推理等級/);
+  for (const id of ['luna-tasks', 'luna-fleet', 'luna-rules']) sectionFor(codex, id);
+  assert.match(sectionFor(codex, 'luna-fleet'), /拆解：Sol High[\s\S]*執行：Luna × UltraCode[\s\S]*審查：Sol High/);
+  // 同一句選型建議只留一處；三欄表的模型欄依 HUB-14 取自同章原文，不算重複
+  assert.equal(codex.split('一般功能先用 Sol；畫面問題可試 Terra').length - 1, 1);
+  assert.doesNotMatch(codex, /以下比較表可用來核對選擇/);
   assert.match(spec, /模型、推理、Ultra、速度及編排分開/);
-  assert.match(spec, /Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準。/);
+  assert.match(spec, /Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準/);
 });

@@ -149,11 +149,14 @@ def validate(root):
     manifest = json.loads((ROOT / "seo-pages.json").read_text(encoding="utf-8"))
     canonical_pages = manifest["pages"]
     aliases = manifest["aliases"]
-    all_paths = canonical_pages + list(aliases)
+    # 舊網址轉址頁：canonical 指向目標頁、不進 sitemap、不參與 title／description 重複檢查（SEO-01）。
+    redirects = manifest.get("redirects", {})
+    all_paths = canonical_pages + list(aliases) + list(redirects)
     errors = []
     if (manifest["base"] != BASE or len(all_paths) != len(set(all_paths))
             or "index.html" not in canonical_pages
             or any(target not in canonical_pages for target in aliases.values())
+            or any(target not in canonical_pages for target in redirects.values())
             or set(all_paths) != {p.name for p in root.glob("*.html")}):
         return ["seo-pages.json: incorrect base, duplicate/invalid entry or untracked root HTML"]
     pages = {}
@@ -161,7 +164,7 @@ def validate(root):
     for path in all_paths:
         source = (root / path).read_text(encoding="utf-8")
         page = pages[path] = Page(source)
-        errors.extend(check_page(path, page, aliases.get(path, path)))
+        errors.extend(check_page(path, page, aliases.get(path, redirects.get(path, path))))
         if path in canonical_pages:
             for field in seen:
                 try:

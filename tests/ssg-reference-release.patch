@@ -1705,6 +1705,16 @@ index 86edd32..71d7c2a 100644
  </script>
 -<template><div class="frame-table lab-table" role="region" tabindex="0" :aria-labelledby="id"><h3 :id="id">模型、推理、協作：三件不同的事</h3><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table :aria-labelledby="id"><thead><tr><th scope="col">模型</th><th scope="col">推理</th><th scope="col">協作</th></tr></thead><tbody><tr><td>{{ model }}</td><td>{{ reasoning }}</td><td>{{ collaboration }}</td></tr></tbody></table></div></template>
 +<template><div class="frame-table lab-table" role="region" tabindex="0" :aria-labelledby="id"><h3 :id="id">模型、推理、協作：三件不同的事</h3><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table :aria-labelledby="id"><thead><tr><th scope="col">模型</th><th scope="col">推理</th><th scope="col">協作</th></tr></thead><tbody><tr><td data-label="模型">{{ model }}</td><td data-label="推理">{{ reasoning }}</td><td data-label="協作">{{ collaboration }}</td></tr></tbody></table></div></template>
+diff --git a/src/navigation.js b/src/navigation.js
+index fef18cf..7c558f8 100644
+--- a/src/navigation.js
++++ b/src/navigation.js
+@@ -4,5 +4,4 @@ export const topicLinks = [
+   ['claude','Claude','claude-guide.html'],
+   ['orca','Orca','index.html'],
+   ['codex','Codex','codex-models.html'],
+-  ['luna','Luna','luna-ultracode-guide.html'],
+ ];
 diff --git a/src/pages/claude-guide/AdvancedPanel.vue b/src/pages/claude-guide/AdvancedPanel.vue
 index f67b4d1..5bd21d0 100644
 --- a/src/pages/claude-guide/AdvancedPanel.vue
@@ -1719,7 +1729,7 @@ index f67b4d1..5bd21d0 100644
      </div>
      <details class="lab-accordion library-panel advanced-panel" id="advanced">
 diff --git a/src/pages/claude-guide/Content.vue b/src/pages/claude-guide/Content.vue
-index c6d2bfb..cb0b413 100644
+index c6d2bfb..a392d51 100644
 --- a/src/pages/claude-guide/Content.vue
 +++ b/src/pages/claude-guide/Content.vue
 @@ -3,6 +3,8 @@ import { nextTick, onMounted, onUnmounted, reactive, ref } from 'vue';
@@ -1741,6 +1751,15 @@ index c6d2bfb..cb0b413 100644
    { href: '#guide', label: '跟著學' },
    { href: '#advanced', label: '進階選學' },
    { href: '#library', label: '完整教材' },
+@@ -19,7 +22,7 @@ const menu = [
+ const next = [
+   {
+     href: 'codex-models.html',
+-    title: 'Codex 模型與推理程度',
++    title: 'Codex 模型與派工',
+     description: '工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。',
+   },
+ ];
 @@ -59,6 +62,12 @@ function reveal(id) {
      return;
    }
@@ -2528,20 +2547,39 @@ index fdc02a5..ecd0e18 100644
    }
    .claude-page .lab-hero-marker {
 diff --git a/src/pages/codex-models/Content.vue b/src/pages/codex-models/Content.vue
-index ed92994..1e6e7ef 100644
+index ed92994..6ed9067 100644
 --- a/src/pages/codex-models/Content.vue
 +++ b/src/pages/codex-models/Content.vue
-@@ -9,7 +9,7 @@ import ultra from './ultra.vue';
+@@ -8,15 +8,23 @@ import effort from './effort.vue';
+ import ultra from './ultra.vue';
  import cost from './cost.vue';
  import dispatch from './dispatch.vue';
++import luna from './luna.vue';
++import lunaTasks from './luna-tasks.vue';
++import lunaFleet from './luna-fleet.vue';
++import lunaRules from './luna-rules.vue';
  import sources from './sources.vue';
 -const next = [{ href:'luna-ultracode-guide.html', title:'Luna × UltraCode', description:'有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工；評級仍是暫定。' }];
-+const next = [{ href:'luna-ultracode-guide.html', title:'Luna × UltraCode', description:'有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工與驗收；複雜判斷仍交給更強的模型。' }];
++const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。' }];
  const sections = [
    { id: 'models', number: '01', eyebrow: 'CODEX / GUIDE', title: '手上的工作該用哪個模型？', content: models },
-   { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理等級', content: effort },
+-  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理等級', content: effort },
++  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理程度', content: effort },
+   { id: 'ultra', number: '03', eyebrow: 'CODEX / GUIDE', title: '什麼時候需要 Max 或 Ultra？', content: ultra },
+   { id: 'cost', number: '04', eyebrow: 'CODEX / GUIDE', title: '成本與有效成果', content: cost },
+-  { id: 'dispatch', number: '05', eyebrow: 'CODEX / GUIDE', title: 'Orca 派工建議', content: dispatch },
+-  { id: 'sources', number: '06', eyebrow: 'CODEX / GUIDE', title: '官方來源', content: sources }
++  { id: 'dispatch', number: '05', eyebrow: 'CODEX / DISPATCH', title: 'Orca 派工建議', content: dispatch },
++  { id: 'luna', number: '06', eyebrow: 'LUNA × ULTRACODE', title: 'Luna × UltraCode：把小任務分給多個 AI', content: luna },
++  { id: 'luna-tasks', number: '07', eyebrow: 'LUNA × ULTRACODE', title: '哪些任務適合先交給 Luna？', content: lunaTasks },
++  { id: 'luna-fleet', number: '08', eyebrow: 'LUNA × ULTRACODE', title: '派工配置：Sol 拆解、Luna 執行、Sol 審查', content: lunaFleet },
++  { id: 'luna-rules', number: '09', eyebrow: 'LUNA × ULTRACODE', title: '何時值得開 UltraCode，怎麼證明划算？', content: lunaRules },
++  { id: 'sources', number: '10', eyebrow: 'CODEX / GUIDE', title: '官方來源', content: sources }
+ ];
+ </script>
+ <template><main class="shell"><PageHero /><section v-for="section in sections" :id="section.id" :key="section.id" class="panel"><SectionHeading :number="section.number" :eyebrow="section.eyebrow" :title="section.title" /><div class="lesson-body"><ModelReasoningTable v-if="section.id === 'models'" model="官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。" reasoning="推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。" collaboration="如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。" /><div class="lesson-html"><component :is="section.content" /></div></div></section></main><NextTopic class-name="next-topic" :links="next" /></template>
 diff --git a/src/pages/codex-models/PageBar.vue b/src/pages/codex-models/PageBar.vue
-index 5391e35..1384f0e 100644
+index 5391e35..5c9e585 100644
 --- a/src/pages/codex-models/PageBar.vue
 +++ b/src/pages/codex-models/PageBar.vue
 @@ -1,4 +1,4 @@
@@ -2549,7 +2587,7 @@ index 5391e35..1384f0e 100644
  import SiteLink from '../../components/SiteLink.vue';
  </script>
 -<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與推理程度<small>模型選型 · 2026.12.01</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="learning.html">返回學習中心</SiteLink><SiteLink href="./">Orca 首頁</SiteLink></nav></header></template>
-+<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與推理程度<small>模型選型 · 2026.12</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="#models">選模型</SiteLink><SiteLink href="#effort">推理等級</SiteLink><SiteLink href="#ultra">Max／Ultra</SiteLink><SiteLink href="#dispatch">派工建議</SiteLink><SiteLink href="#sources">官方來源</SiteLink></nav></header></template>
++<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與派工<small>模型選型與派工 · 2026.12</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="#models">選模型</SiteLink><SiteLink href="#effort">推理程度</SiteLink><SiteLink href="#ultra">Max／Ultra</SiteLink><SiteLink href="#dispatch">派工建議</SiteLink><SiteLink href="#luna">Luna 分工</SiteLink><SiteLink href="#sources">官方來源</SiteLink></nav></header></template>
 diff --git a/src/pages/codex-models/PageTop.vue b/src/pages/codex-models/PageTop.vue
 index a94440f..23276de 100644
 --- a/src/pages/codex-models/PageTop.vue
@@ -2560,6 +2598,13 @@ index a94440f..23276de 100644
  </script>
 -<template><div><SiteNav current="codex" legacy /><PageBar /></div></template>
 +<template><div><SiteNav current="codex" /><PageBar /></div></template>
+diff --git a/src/pages/codex-models/bottom.vue b/src/pages/codex-models/bottom.vue
+index cf7a54b..60a768f 100644
+--- a/src/pages/codex-models/bottom.vue
++++ b/src/pages/codex-models/bottom.vue
+@@ -1 +1 @@
+-<template><div><footer class="shell"><span>AI Learning Hub · Codex 模型與推理比較</span><a href="learning.html">返回學習中心</a></footer></div></template>
++<template><div><footer class="shell"><span>AI Learning Hub · Codex 模型與派工</span><a href="learning.html">返回學習中心</a></footer></div></template>
 diff --git a/src/pages/codex-models/cost.vue b/src/pages/codex-models/cost.vue
 index fcaa3a3..4524740 100644
 --- a/src/pages/codex-models/cost.vue
@@ -2570,7 +2615,7 @@ index fcaa3a3..4524740 100644
 +<p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型（GPT-6 Astra、GPT-6.1 Sol）在該特定任務的 API 實測，不含 GPT-6.3 Astra，也不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th>有效發現</th><th>每項發現 API 成本</th></tr></thead><tbody><tr><td data-label="模型／推理">GPT-6 Astra Ultra</td><td data-label="有效發現">142</td><td data-label="每項發現 API 成本">US$0.77</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Ultra</td><td data-label="有效發現">131</td><td data-label="每項發現 API 成本">US$0.12</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Medium</td><td data-label="有效發現">86</td><td data-label="每項發現 API 成本">US$0.06</td></tr></tbody></table></div><p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
  </template>
 diff --git a/src/pages/codex-models/dispatch.vue b/src/pages/codex-models/dispatch.vue
-index 098d6bd..6cff12f 100644
+index 098d6bd..813161b 100644
 --- a/src/pages/codex-models/dispatch.vue
 +++ b/src/pages/codex-models/dispatch.vue
 @@ -2,5 +2,5 @@
@@ -2578,48 +2623,85 @@ index 098d6bd..6cff12f 100644
  </script>
  <template>
 -<div class="table-wrap" tabindex="0" role="region" aria-label="角色派工建議"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>角色／任務</th><th>建議模型</th></tr></thead><tbody><tr><td>Commander 規劃整合</td><td>GPT-6.2 Sol · Medium</td></tr><tr><td>完整功能、複雜 Review</td><td>GPT-6.2 Sol · Medium／High</td></tr><tr><td>Vue／PrimeVue 切版、局部修正</td><td>GPT-6.1 Terra · Low／Medium</td></tr><tr><td>文件、分類、例行驗證</td><td>GPT-6 Luna · Low 起步</td></tr><tr><td>架構、高風險專項分析</td><td>GPT-6.2 Astra · Medium／High</td></tr></tbody></table></div><p>先選一個可獨立驗收的小任務，依表格指定模型與推理程度，完成後檢查變更及測試結果。Ultra 適合能分開調查、需要更深入驗證且有額度預算的工作。避免層層派出子代理造成重複讀取；預設唯讀、限制可修改的檔案，不讓多個代理同時修改同一份檔案，高風險變更仍由人員審查。</p><p><SiteLink href="luna-ultracode-guide.html">延伸：Luna × UltraCode 派工指南 →</SiteLink> · <SiteLink href="guide.html#orchestration">Orca 完整協作教學 →</SiteLink></p>
-+<div class="table-wrap" tabindex="0" role="region" aria-label="角色派工建議"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>角色／任務</th><th>建議模型</th></tr></thead><tbody><tr><td data-label="角色／任務">Commander 規劃整合</td><td data-label="建議模型">GPT-6.2 Sol · Medium</td></tr><tr><td data-label="角色／任務">完整功能、複雜 Review</td><td data-label="建議模型">GPT-6.2 Sol · Medium／High</td></tr><tr><td data-label="角色／任務">Vue／PrimeVue 切版、局部修正</td><td data-label="建議模型">GPT-6.1 Terra · Low／Medium</td></tr><tr><td data-label="角色／任務">文件、分類、例行驗證</td><td data-label="建議模型">GPT-6 Luna · Low 起步</td></tr><tr><td data-label="角色／任務">架構、高風險專項分析</td><td data-label="建議模型">GPT-6.3 Astra · Medium／High</td></tr></tbody></table></div><p>先選一個可獨立驗收的小任務，依表格指定模型與推理程度，完成後檢查變更及測試結果。Ultra 適合能分開調查、需要更深入驗證且有額度預算的工作。避免層層派出子代理造成重複讀取；預設唯讀、限制可修改的檔案，不讓多個代理同時修改同一份檔案，高風險變更仍由人員審查。</p><p><SiteLink href="luna-ultracode-guide.html">延伸：Luna × UltraCode 派工指南 →</SiteLink> · <SiteLink href="guide.html#orchestration">Orca 完整協作教學 →</SiteLink></p>
++<div class="table-wrap" tabindex="0" role="region" aria-label="角色派工建議"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>角色／任務</th><th>建議模型</th></tr></thead><tbody><tr><td data-label="角色／任務">Commander 規劃整合</td><td data-label="建議模型">GPT-6.2 Sol · Medium</td></tr><tr><td data-label="角色／任務">完整功能、複雜 Review</td><td data-label="建議模型">GPT-6.2 Sol · Medium／High</td></tr><tr><td data-label="角色／任務">Vue／PrimeVue 切版、局部修正</td><td data-label="建議模型">GPT-6.1 Terra · Low／Medium</td></tr><tr><td data-label="角色／任務">文件、分類、例行驗證</td><td data-label="建議模型">GPT-6 Luna · Low 起步</td></tr><tr><td data-label="角色／任務">架構、高風險專項分析</td><td data-label="建議模型">GPT-6.3 Astra · Medium／High</td></tr></tbody></table></div><p>先選一個可獨立驗收的小任務，依表格指定模型與推理程度，完成後檢查變更及測試結果。Ultra 適合能分開調查、需要更深入驗證且有額度預算的工作。避免層層派出子代理造成重複讀取；預設唯讀、限制可修改的檔案，不讓多個代理同時修改同一份檔案，高風險變更仍由人員審查。</p><p><SiteLink href="#luna">延伸：Luna × UltraCode 分工 →</SiteLink> · <SiteLink href="guide.html#orchestration">Orca 完整協作教學 →</SiteLink></p>
  </template>
 diff --git a/src/pages/codex-models/effort.vue b/src/pages/codex-models/effort.vue
-index 6e04884..caefdbe 100644
+index 6e04884..36ea25c 100644
 --- a/src/pages/codex-models/effort.vue
 +++ b/src/pages/codex-models/effort.vue
-@@ -1,3 +1,3 @@
+@@ -1,3 +1,4 @@
  <template>
 -<p>推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理等級比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td>None</td><td>部分模型的最輕量任務</td><td>依支援而定</td></tr><tr><td>Low</td><td>切版、明確局部修改、格式整理</td><td>低</td></tr><tr><td>Medium</td><td>一般功能開發、除錯</td><td>均衡</td></tr><tr><td>High</td><td>複雜功能、審查</td><td>較高</td></tr><tr><td>Extra High / xhigh</td><td>跨模組除錯、深入驗證</td><td>高</td></tr><tr><td>Max</td><td>棘手問題、架構權衡</td><td>最高單次推理投入</td></tr><tr><td>Ultra</td><td>適合拆解為平行子任務的複雜工作</td><td>可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 支援 Low 至 Max；Terra、Luna 另支援 None。Codex 介面實際顯示的選項可能不同，Ultra 不是每個模型都可用。</p>
-+<p>推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理等級比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td data-label="等級">None</td><td data-label="適用情境">部分模型的最輕量任務</td><td data-label="相對投入">依支援而定</td></tr><tr><td data-label="等級">Low</td><td data-label="適用情境">切版、明確局部修改、格式整理</td><td data-label="相對投入">低</td></tr><tr><td data-label="等級">Medium</td><td data-label="適用情境">一般功能開發、除錯</td><td data-label="相對投入">均衡</td></tr><tr><td data-label="等級">High</td><td data-label="適用情境">複雜功能、審查</td><td data-label="相對投入">較高</td></tr><tr><td data-label="等級">Extra High / xhigh</td><td data-label="適用情境">跨模組除錯、深入驗證</td><td data-label="相對投入">高</td></tr><tr><td data-label="等級">Max</td><td data-label="適用情境">棘手問題、架構權衡</td><td data-label="相對投入">最高單次推理投入</td></tr><tr><td data-label="等級">Ultra</td><td data-label="適用情境">適合拆解為平行子任務的複雜工作</td><td data-label="相對投入">可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.3 Astra、GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 都支援 Low 至 Max；Terra、Luna 另支援 None。Luna 最高到 Max，不支援 Ultra。桌面版與 ChatGPT 介面把 Low 顯示成 Light；若看不到 Max 或 Ultra，要先到設定打開。Codex 介面實際顯示的選項可能不同，在 CLI 用 /model 再選「More reasoning…」查看。</p>
++<p>推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理程度比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td data-label="等級">None</td><td data-label="適用情境">部分模型的最輕量任務</td><td data-label="相對投入">依支援而定</td></tr><tr><td data-label="等級">Low</td><td data-label="適用情境">切版、明確局部修改、格式整理</td><td data-label="相對投入">低</td></tr><tr><td data-label="等級">Medium</td><td data-label="適用情境">一般功能開發、除錯</td><td data-label="相對投入">均衡</td></tr><tr><td data-label="等級">High</td><td data-label="適用情境">複雜功能、審查</td><td data-label="相對投入">較高</td></tr><tr><td data-label="等級">Extra High / xhigh</td><td data-label="適用情境">跨模組除錯、深入驗證</td><td data-label="相對投入">高</td></tr><tr><td data-label="等級">Max</td><td data-label="適用情境">棘手問題、架構權衡</td><td data-label="相對投入">最高單次推理投入</td></tr><tr><td data-label="等級">Ultra</td><td data-label="適用情境">適合拆解為平行子任務的複雜工作</td><td data-label="相對投入">可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.3 Astra、GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 都支援 Low 至 Max；Terra、Luna 另支援 None。Luna 最高到 Max，不支援 Ultra。桌面版與 ChatGPT 介面把 Low 顯示成 Light；若看不到 Max 或 Ultra，要先到設定打開。Codex 介面實際顯示的選項可能不同，在 CLI 用 /model 再選「More reasoning…」查看。</p>
++<p><strong>GPT-6 Luna 的推理程度：</strong>先用低成本設定，不足再逐級提高。推理越高不一定越划算；UltraCode 亦不是 Luna 的原生推理等級。以實際 Codex 模型選單與版本為準。</p><div class="table-wrap" tabindex="0" role="region" aria-label="GPT-6 Luna 推理程度用法"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>推理程度</th><th>Luna 適用情境</th><th>說明</th></tr></thead><tbody><tr><td data-label="推理程度">Low</td><td data-label="Luna 適用情境">明確小修改、資料抽取、格式整理</td><td data-label="說明">官方 Luna 範例</td></tr><tr><td data-label="推理程度">Medium</td><td data-label="Luna 適用情境">需要少量判斷的局部任務</td><td data-label="說明">如環境支援，可作為試行設定</td></tr><tr><td data-label="推理程度">High</td><td data-label="Luna 適用情境">需要分析、修正及驗證的 Worker</td><td data-label="說明">官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</td></tr><tr><td data-label="推理程度">Extra High</td><td data-label="Luna 適用情境">有清楚限制條件的較困難問題</td><td data-label="說明">官方 Luna 範例；可在結果不足時升級</td></tr><tr><td data-label="推理程度">Max／Ultra</td><td data-label="Luna 適用情境">Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</td><td data-label="說明">官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</td></tr></tbody></table></div>
  </template>
 diff --git a/src/pages/codex-models/head.html b/src/pages/codex-models/head.html
-index f838045..512dc6f 100644
+index f838045..b309a36 100644
 --- a/src/pages/codex-models/head.html
 +++ b/src/pages/codex-models/head.html
 @@ -1,4 +1,6 @@
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7efe4"><meta name="description" content="模型選型、推理強度、Ultra 多代理、額度成本與 Orca 派工原則。"><link rel="canonical" href="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:title" content="Codex 模型、推理程度與 Ultra｜AI Learning Hub"><meta property="og:description" content="模型選型、推理強度、Ultra 多代理、額度成本與 Orca 派工原則。"><meta property="og:url" content="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:type" content="website"><title>Codex 模型、推理程度與 Ultra｜AI Learning Hub</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><style>
-+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7efe4"><meta name="description" content="模型選型、推理強度、Ultra 多代理、額度成本與 Orca 派工原則。"><link rel="icon" href="./favicon.ico" sizes="32x32">
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7efe4"><meta name="description" content="模型選型、推理程度、Ultra 多代理、額度成本、Orca 派工原則與 Luna × UltraCode 分工。"><link rel="icon" href="./favicon.ico" sizes="32x32">
 +<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-+<link rel="canonical" href="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:title" content="Codex 模型、推理程度與 Ultra｜AI Learning Hub"><meta property="og:description" content="模型選型、推理強度、Ultra 多代理、額度成本與 Orca 派工原則。"><meta property="og:url" content="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:type" content="website"><title>Codex 模型、推理程度與 Ultra｜AI Learning Hub</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><style>
++<link rel="canonical" href="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:title" content="Codex 模型與派工｜AI Learning Hub"><meta property="og:description" content="模型選型、推理程度、Ultra 多代理、額度成本、Orca 派工原則與 Luna × UltraCode 分工。"><meta property="og:url" content="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:type" content="website"><title>Codex 模型與派工｜AI Learning Hub</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><style>
  /* #36 ia-shared-frame */
  .frame-table { max-width: 100%; contain: inline-size; overflow-x: auto; margin: 16px 0; }
  .frame-table #frame-title { margin: 0 0 8px; color: #2a0e0a; }
 diff --git a/src/pages/codex-models/hero.vue b/src/pages/codex-models/hero.vue
-index a55333e..e85a1c0 100644
+index a55333e..da0f8b2 100644
 --- a/src/pages/codex-models/hero.vue
 +++ b/src/pages/codex-models/hero.vue
 @@ -1 +1 @@
 -<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12.01</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>推理程度</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。</p><p>需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊派工建議，不代表官方固定用量。</p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="查看模型比較">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
-+<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>推理程度</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。</p><p>需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊派工建議，不代表官方固定用量。</p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="查看模型比較">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
++<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。</p><p>需要更深入分析時，比較 Max、Ultra 與成本；有多個邊界明確的小任務時，看 Luna × UltraCode 怎麼分工與驗收。以下為團隊派工建議，不代表官方固定用量。</p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="查看模型比較">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
+diff --git a/src/pages/codex-models/luna-fleet.vue b/src/pages/codex-models/luna-fleet.vue
+new file mode 100644
+index 0000000..548c68b
+--- /dev/null
++++ b/src/pages/codex-models/luna-fleet.vue
+@@ -0,0 +1,3 @@
++<template>
++<p>先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p><div class="flow" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查"><div><strong>01 拆解：Sol High</strong><p>拆解任務、訂定邊界與驗收條件。</p></div><div><strong>02 執行：Luna × UltraCode</strong><p>平行處理版面、Mock、測試、文件等獨立任務，避免同時修改相同檔案。</p></div><div><strong>03 審查：Sol High</strong><p>獨立審查、回歸測試、判斷是否通過。</p></div></div><div class="note"><strong>升級原則：</strong>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</div>
++</template>
+diff --git a/src/pages/codex-models/luna-rules.vue b/src/pages/codex-models/luna-rules.vue
+new file mode 100644
+index 0000000..a38fe37
+--- /dev/null
++++ b/src/pages/codex-models/luna-rules.vue
+@@ -0,0 +1,3 @@
++<template>
++<div class="flow"><div><strong>能拆分</strong><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div><strong>能控制</strong><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div><strong>能驗收</strong><p>有明確成功條件與測試方式。</p></div></div><p>三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p><div class="table-wrap" tabindex="0" role="region" aria-label="UltraCode 成本驗證指標"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>指標</th><th>看什麼</th></tr></thead><tbody><tr><td data-label="指標">首次通過率</td><td data-label="看什麼">首次驗收是否成功</td></tr><tr><td data-label="指標">重工次數</td><td data-label="看什麼">修改與修正的輪數</td></tr><tr><td data-label="指標">端到端耗時</td><td data-label="看什麼">含排隊、編排與審查</td></tr><tr><td data-label="指標">總額度消耗</td><td data-label="看什麼">含全部代理及重試</td></tr></tbody></table></div><p>第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p>
++</template>
+diff --git a/src/pages/codex-models/luna-tasks.vue b/src/pages/codex-models/luna-tasks.vue
+new file mode 100644
+index 0000000..ecb88f3
+--- /dev/null
++++ b/src/pages/codex-models/luna-tasks.vue
+@@ -0,0 +1,3 @@
++<template>
++<p>先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p><div class="flow"><div><strong>✓ 優先使用｜明確、局部、可驗證</strong><p>CSS 批次修改、Vue 局部切版；Mock 資料、單元測試初稿；文件整理、規格差異盤點。</p></div><div><strong>△ 有條件使用｜先拆解，再驗收</strong><p>跨檔案功能實作；低風險 SonarQube 修復；局部 Bug 修復、元件改造。</p></div><div><strong>× 不宜獨立承擔｜高風險、需要理解整體系統</strong><p>系統架構與重大重構；複雜 Bug 根因分析；高風險資安審查與核准。</p></div></div>
++</template>
+diff --git a/src/pages/codex-models/luna.vue b/src/pages/codex-models/luna.vue
+new file mode 100644
+index 0000000..0fbae7b
+--- /dev/null
++++ b/src/pages/codex-models/luna.vue
+@@ -0,0 +1,3 @@
++<template>
++<p>GPT-6 Luna 是小型、快速的模型，推理程度最高到 Max、不支援 Ultra；適合範圍清楚、可獨立驗收的任務，複雜架構判斷交給 Sol 或 Astra。UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本，也不是第五種模型。</p><div class="flow"><div><strong>模型｜GPT-6 Luna</strong><p>負責執行任務，擅長範圍明確的小型工作。</p></div><div><strong>協作｜UltraCode</strong><p>由編排工具拆分任務、指派 AI 同時處理，再整合結果；實際行為依工具而異。</p></div><div><strong>成果｜批次處理能力</strong><p>有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p></div></div><div class="note"><strong>別混淆：</strong>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式，並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</div>
++</template>
 diff --git a/src/pages/codex-models/models-after-frame.vue b/src/pages/codex-models/models-after-frame.vue
-index f833a7b..fc91715 100644
+index f833a7b..4fe4e12 100644
 --- a/src/pages/codex-models/models-after-frame.vue
 +++ b/src/pages/codex-models/models-after-frame.vue
 @@ -1,4 +1,4 @@
  <template>
  
 -<blockquote class="lab-quote pilot-code">一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra。</blockquote><p class="note">第一次選模型：一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra。以下比較表可用來核對選擇。</p><div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型</th><th>主要優勢</th><th>建議工作</th><th>推理起步</th></tr></thead><tbody><tr><td><strong>GPT-6.2 Astra</strong></td><td>高難度工程</td><td>架構、跨系統除錯、重大重構</td><td>Low–Medium，再依難度升級</td></tr><tr><td><strong>GPT-6.2 Sol</strong></td><td>日常主力</td><td>功能開發、除錯、整合、程式碼審查（Code Review）</td><td>Medium</td></tr><tr><td><strong>GPT-6.1 Terra</strong></td><td>視覺理解、局部修改</td><td>畫面、介面操作、局部修正</td><td>Low 起步，必要時 Medium</td></tr><tr><td><strong>GPT-6 Luna</strong></td><td>高頻、小型任務</td><td>分類、資料擷取、文件整理、規則比對</td><td>Low–High 依任務調整</td></tr></tbody></table></div><p>官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。以上推理起步為教材的使用策略，非宣稱每個客戶端的預設值。GPT-6.2 需 Codex CLI 0.166.0 或更新；可用模型依方案、工作區及客戶端而異。</p><div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
-+<blockquote class="lab-quote pilot-code">一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra（選單有 GPT-6.3 Astra 才選得到）。</blockquote><p class="note">第一次選模型：一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra。以下比較表可用來核對選擇。</p><div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型</th><th>主要優勢</th><th>建議工作</th><th>推理起步</th></tr></thead><tbody><tr><td data-label="模型"><strong>GPT-6.3 Astra</strong></td><td data-label="主要優勢">高難度工程</td><td data-label="建議工作">架構、跨系統除錯、重大重構</td><td data-label="推理起步">Low–Medium，再依難度升級</td></tr><tr><td data-label="模型"><strong>GPT-6.2 Sol</strong></td><td data-label="主要優勢">日常主力</td><td data-label="建議工作">功能開發、除錯、整合、程式碼審查（Code Review）</td><td data-label="推理起步">Medium</td></tr><tr><td data-label="模型"><strong>GPT-6.1 Terra</strong></td><td data-label="主要優勢">視覺理解、局部修改</td><td data-label="建議工作">畫面、介面操作、局部修正</td><td data-label="推理起步">Low 起步，必要時 Medium</td></tr><tr><td data-label="模型"><strong>GPT-6 Luna</strong></td><td data-label="主要優勢">高頻、小型任務</td><td data-label="建議工作">分類、資料擷取、文件整理、規則比對</td><td data-label="推理起步">Low–High 依任務調整</td></tr></tbody></table></div><p>官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。以上推理起步為教材的使用策略，非宣稱每個客戶端的預設值。Codex CLI 要先更新：GPT-6.2 是 0.171.0 才進內建模型清單，GPT-6.3 Astra 則在 0.177.3 成為預設（本機查到的最新版是 0.177.x）。官方文件只明確寫出 Terra 需 0.159.0 以上；Astra 6.3 的最低版本官方沒寫，請以最新版為準。可用模型依方案、工作區及客戶端而異，在 CLI 可用 /model 查看。</p><div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
++<blockquote class="lab-quote pilot-code">第一次選模型：一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra（選單有 GPT-6.3 Astra 才選得到）。</blockquote><div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型</th><th>主要優勢</th><th>建議工作</th><th>推理起步</th></tr></thead><tbody><tr><td data-label="模型"><strong>GPT-6.3 Astra</strong></td><td data-label="主要優勢">高難度工程</td><td data-label="建議工作">架構、跨系統除錯、重大重構</td><td data-label="推理起步">Low–Medium，再依難度升級</td></tr><tr><td data-label="模型"><strong>GPT-6.2 Sol</strong></td><td data-label="主要優勢">日常主力</td><td data-label="建議工作">功能開發、除錯、整合、程式碼審查（Code Review）</td><td data-label="推理起步">Medium</td></tr><tr><td data-label="模型"><strong>GPT-6.1 Terra</strong></td><td data-label="主要優勢">視覺理解、局部修改</td><td data-label="建議工作">畫面、介面操作、局部修正</td><td data-label="推理起步">Low 起步，必要時 Medium</td></tr><tr><td data-label="模型"><strong>GPT-6 Luna</strong></td><td data-label="主要優勢">高頻、小型任務</td><td data-label="建議工作">分類、資料擷取、文件整理、規則比對</td><td data-label="推理起步">Low–High 依任務調整</td></tr></tbody></table></div><p>官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。以上推理起步為教材的使用策略，非宣稱每個客戶端的預設值。Codex CLI 要先更新：GPT-6.2 是 0.171.0 才進內建模型清單，GPT-6.3 Astra 則在 0.177.3 成為預設（本機查到的最新版是 0.177.x）。官方文件只明確寫出 Terra 需 0.159.0 以上；Astra 6.3 的最低版本官方沒寫，請以最新版為準。可用模型依方案、工作區及客戶端而異，在 CLI 可用 /model 查看。</p><div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
  </template>
 diff --git a/src/pages/codex-models/page.css b/src/pages/codex-models/page.css
-index 6287dc3..4ce88f6 100644
+index 6287dc3..c6c3bb1 100644
 --- a/src/pages/codex-models/page.css
 +++ b/src/pages/codex-models/page.css
 @@ -9,15 +9,15 @@ html[data-page="codex-models.html"] .page-bar .page-menu a {color:#111;border:0;
@@ -2660,14 +2742,20 @@ index 6287dc3..4ce88f6 100644
   html[data-page="codex-models.html"] .panel {display:block;margin-top:72px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
  html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.html"] .lesson-html {display:contents}
  @media(max-width:767px){html[data-page="codex-models.html"] .lesson-body>* {margin-top:16px}}
+@@ -50,3 +50,5 @@ html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.ht
+ .next-topic strong{display:block}
+ @media print{.page-bar{display:none}}
+ .panel,.next-topic{position:relative}
++/* Luna 併入後有三項並列的 .flow（定義、任務、派工階段、開啟條件）；沿用原區塊樣式，只讓三項在桌機同列。 */
++@media (min-width:768px){html[data-page="codex-models.html"] .flow:has(>:nth-child(3)) {grid-template-columns:repeat(3,minmax(0,1fr))}}
 diff --git a/src/pages/codex-models/sources.vue b/src/pages/codex-models/sources.vue
-index da5117d..9cf3b37 100644
+index da5117d..369ec9a 100644
 --- a/src/pages/codex-models/sources.vue
 +++ b/src/pages/codex-models/sources.vue
 @@ -1,3 +1,3 @@
  <template>
 -<ul class="source-list"><li><a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI Model selection</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist" target="_blank" rel="noopener noreferrer">API reasoning effort 支援範圍</a></li><li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener noreferrer">Work and Codex 模型可用性</a></li><li><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">GPT-5.6 發布：Max 與 Ultra</a></li><li><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family" target="_blank" rel="noopener noreferrer">過時實驗稽核成本實測</a></li></ul><p class="muted">依 2026-12-01 原五頁教材轉為網頁，補充官方支援範圍。不是帳號即時用量或性能保證。</p>
-+<ul class="source-list"><li><a href="https://developers.openai.com/codex/models" target="_blank" rel="noopener noreferrer">Codex 模型與 CLI 版本</a></li><li><a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener noreferrer">Codex 更新紀錄</a></li><li><a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI Model selection</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist" target="_blank" rel="noopener noreferrer">API reasoning effort 支援範圍</a></li><li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener noreferrer">Work and Codex 模型可用性</a></li><li><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">GPT-5.6 發布：Max 與 Ultra</a></li><li><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family" target="_blank" rel="noopener noreferrer">過時實驗稽核成本實測</a></li></ul><p class="muted">2026-12-12 對照官方文件與 Codex CLI 更新紀錄重新核對。模型陣容變動快，請以你帳號的模型選單為準；這不是帳號即時用量或性能保證。</p>
++<ul class="source-list"><li><a href="https://developers.openai.com/codex/models" target="_blank" rel="noopener noreferrer">Codex 模型與 CLI 版本</a></li><li><a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener noreferrer">Codex 更新紀錄</a></li><li><a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI Model selection</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist" target="_blank" rel="noopener noreferrer">API reasoning effort 支援範圍</a></li><li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener noreferrer">Work and Codex 模型可用性</a></li><li><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">GPT-5.6 發布：Max 與 Ultra</a></li><li><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family" target="_blank" rel="noopener noreferrer">過時實驗稽核成本實測</a></li><li><a href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener noreferrer">ChatGPT Learn — Models</a></li><li><a href="https://openai.com/index/practical-guide-building-gpt-6/" target="_blank" rel="noopener noreferrer">GPT-6 model guide</a></li></ul><p class="muted">2026-12-12 對照官方文件與 Codex CLI 更新紀錄重新核對。模型陣容變動快，請以你帳號的模型選單為準；這不是帳號即時用量或性能保證。</p><p class="muted">Luna × UltraCode 的派工建議以 Codex／AI 艦隊派工為情境，不是官方 benchmark，也沒有實測效能或節省額度數據。UltraCode 的具體實作及 Luna 支援設定需依實際工具版本確認。</p>
  </template>
 diff --git a/src/pages/codex-models/ultra.vue b/src/pages/codex-models/ultra.vue
 index 99c9cb5..6b9c3e7 100644
@@ -4854,17 +4942,70 @@ index 108f637..4ad94be 100644
  /* Keep all three text rows aligned, including wrapped titles, on wide screens. */
  @supports (grid-template-rows:subgrid){
 diff --git a/src/pages/learning/Content.vue b/src/pages/learning/Content.vue
-index 936dd3a..6b6baf5 100644
+index 936dd3a..acdedc1 100644
 --- a/src/pages/learning/Content.vue
 +++ b/src/pages/learning/Content.vue
-@@ -16,7 +16,7 @@ const topics = [
-   { category: '01 · 辦公應用', title: 'Claude App', question: '用 Claude 整理文件與核對資料', audience: '適合：行政、財務、人資', description: '從第一次對話開始，選擇行政、財務或人資的練習，照著操作畫面完成。熟悉後再選學 Cowork、Skills 與 MCP。', outcome: '能請 Claude 整理文件或核對資料，並知道哪些結果需要自己確認。', tags: ['初階入門', '引導式實作'], action: '開始 Claude 入門 →', href: 'claude-guide.html' },
-   { category: '02 · 開發協作', title: 'Orca × OpenSpec', question: '把需求整理清楚，讓 AI 協助開發', audience: '適合：PM、SA、設計、工程', description: '先選一個常見問題：需求一直改、畫面有問題，或多個 AI 的工作難以管理。再到完整手冊學習規格、Worktree 與驗收。', outcome: '能說清楚要改什麼、交給誰處理，以及如何檢查成果。', tags: ['情境體驗', '完整手冊'], action: '選擇工作情境 →', href: 'index.html' },
-   { category: '03 · 模型選型', title: 'Codex 模型與推理程度', question: '開發任務該用哪個模型？', audience: '適合：AI 開發使用者', description: '從切版、功能開發、除錯等工作出發，比較 Astra、Sol、Terra、Luna。再看推理等級（Effort）、Max、Ultra 與成本。', outcome: '能為手上的任務選擇模型和推理等級，並判斷是否值得提高成本。', tags: ['選型比較', '成本觀念'], action: '比較模型與推理等級 →', href: 'codex-models.html' },
+@@ -6,17 +6,15 @@ import SectionHeading from '../../components/SectionHeading.vue';
+ import Card from '../../components/Card.vue';
+ import Callout from '../../components/Callout.vue';
+ 
+-const tasks = [
+-  { title: '整理文件', situation: '手上有兩版文件，想找出改了哪些地方並核對原文', href: 'claude-guide.html#ch7' },
+-  { title: '改畫面', situation: '手機版的按鈕太擠，想指出需要調整的位置並確認修改結果', href: 'guide.html#designer' },
+-  { title: '開發功能', situation: '要加入一項新功能，想先選適合這個開發任務的 Codex 模型', href: 'codex-models.html#models' },
+-  { title: '多 AI 分工', situation: '想把文件整理、局部切版和測試初稿分開做，先判斷哪些任務適合交給 Luna', href: 'luna-ultracode-guide.html#tasks-title' },
+-];
+-const topics = [
+-  { category: '01 · 辦公應用', title: 'Claude App', question: '用 Claude 整理文件與核對資料', audience: '適合：行政、財務、人資', description: '從第一次對話開始，選擇行政、財務或人資的練習，照著操作畫面完成。熟悉後再選學 Cowork、Skills 與 MCP。', outcome: '能請 Claude 整理文件或核對資料，並知道哪些結果需要自己確認。', tags: ['初階入門', '引導式實作'], action: '開始 Claude 入門 →', href: 'claude-guide.html' },
+-  { category: '02 · 開發協作', title: 'Orca × OpenSpec', question: '把需求整理清楚，讓 AI 協助開發', audience: '適合：PM、SA、設計、工程', description: '先選一個常見問題：需求一直改、畫面有問題，或多個 AI 的工作難以管理。再到完整手冊學習規格、Worktree 與驗收。', outcome: '能說清楚要改什麼、交給誰處理，以及如何檢查成果。', tags: ['情境體驗', '完整手冊'], action: '選擇工作情境 →', href: 'index.html' },
+-  { category: '03 · 模型選型', title: 'Codex 模型與推理程度', question: '開發任務該用哪個模型？', audience: '適合：AI 開發使用者', description: '從切版、功能開發、除錯等工作出發，比較 Astra、Sol、Terra、Luna。再看推理等級（Effort）、Max、Ultra 與成本。', outcome: '能為手上的任務選擇模型和推理等級，並判斷是否值得提高成本。', tags: ['選型比較', '成本觀念'], action: '比較模型與推理等級 →', href: 'codex-models.html' },
 -  { category: '04 · 進階派工', title: 'Luna × UltraCode', question: '讓多個 AI 分工完成獨立任務', audience: '適合：多代理開發者、團隊主管', description: '想讓 AI 同時整理文件、切版或測試？先判斷哪些任務可以分開做，再了解 Luna 的能力、派工方式、驗收與暫定評級。', outcome: '能決定何時讓 Luna 分工執行、何時交給更強的模型，以及如何核對成果。', tags: ['進階參考', '派工策略'], action: '查看派工指南 →', href: 'luna-ultracode-guide.html' },
-+  { category: '04 · 進階派工', title: 'Luna × UltraCode', question: '讓多個 AI 分工完成獨立任務', audience: '適合：多代理開發者、團隊主管', description: '想讓 AI 同時整理文件、切版或測試？先判斷哪些任務可以分開做，再了解 Luna 的能力、派工方式、驗收與適用範圍。', outcome: '能決定何時讓 Luna 分工執行、何時交給更強的模型，以及如何核對成果。', tags: ['進階參考', '派工策略'], action: '查看派工指南 →', href: 'luna-ultracode-guide.html' },
++// 依讀者的工作分兩組；每張卡先寫讀者手上的工作，再寫這套教材教什麼。
++const groups = [
++  { id: 'office', title: '辦公應用', topics: [
++    { category: '01 · 辦公應用', title: 'Claude App', question: '比對兩版文件、整理會議紀錄、核對報表資料', audience: '適合：行政、財務、人資', description: '從第一次對話開始，選擇行政、財務或人資的練習，照著操作畫面完成。熟悉後再選學 Cowork、Skills 與 MCP。', outcome: '能請 Claude 整理文件或核對資料，並知道哪些結果需要自己確認。', tags: ['初階入門', '引導式實作'], action: '開始 Claude 入門 →', href: 'claude-guide.html' },
++  ] },
++  { id: 'dev', title: 'AI 開發', topics: [
++    { category: '02 · 開發流程', title: 'Orca × OpenSpec', question: '需求一直改、畫面要調整、多個 AI 同時開工難管理', audience: '適合：PM、SA、設計、工程', description: '先選一個常見問題，看整理前後的差異；再到完整手冊學習規格、Worktree、多 Agent 協作與驗收。', outcome: '能說清楚要改什麼、交給誰處理，以及如何檢查成果。', tags: ['情境體驗', '完整手冊'], action: '選擇工作情境 →', href: 'index.html' },
++    { category: '03 · 模型與派工', title: 'Codex 模型與派工', question: '這個開發任務該用哪個模型？一批小任務能不能分給多個 AI？', audience: '適合：AI 開發使用者、團隊主管', description: '從切版、功能開發、除錯等工作出發，比較 Astra、Sol、Terra、Luna，再看推理程度（Effort）、Max、Ultra 與成本；有多個邊界明確的小任務時，看 Luna × UltraCode 怎麼分工與驗收。', outcome: '能為手上的任務選擇模型和推理程度，判斷何時讓 Luna 分工、何時交給更強的模型。', tags: ['選型比較', '派工策略'], action: '比較模型與派工方式 →', href: 'codex-models.html' },
++  ] },
  ];
  </script>
+ 
+@@ -24,7 +22,7 @@ const topics = [
+   
+   <PageHeader title="AI Learning Hub" subtitle="AI 實務學習中心" href="learning.html" :links="[{label:'學習專題',href:'#topics'},{label:'使用說明',href:'#how'},{label:'GitHub',href:'https://github.com/sodahsu/notes'}]" />
+   <main class="learning-main">
+-    <Hero id="hub-title" eyebrow="AI 實務學習中心" title="AI 實務學習與應用指南" subtitle="從手上的工作，選一套教材開始。" description="想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" :hero-words="['Claude','Orca','Codex','Luna']">
++    <Hero id="hub-title" eyebrow="AI 實務學習中心" title="AI 實務學習與應用指南" subtitle="從手上的工作，選一套教材開始。" description="想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" :hero-words="['Claude','Orca','Codex']">
+       <template #description-end> 不確定怎麼用這些教材？先看<SiteLink class="learning-hero-link" href="#how">學習方式</SiteLink>。</template>
+     </Hero>
+     <div class="learning-intro" aria-label="建議學習方式"><p><strong>第一次來，這樣開始</strong></p><ol><li>選一件你想完成的工作。</li><li>跟著畫面或範例練習一次。</li><li>檢查結果，有需要再學進階功能。</li></ol></div>
+@@ -32,18 +30,15 @@ const topics = [
+     <section id="topics" class="learning-section" aria-label="學習專題">
+       <SectionHeading number="01" eyebrow="LEARNING TOPICS" title="學習專題" />
+       <div class="learning-content">
+-        <p class="section-desc">四套教材可以分開學習，不必依序讀完。先找與你工作最相關的一套。</p>
+-        <section class="task-entry" aria-labelledby="task-entry-title">
+-          <h3 id="task-entry-title">我想做什麼</h3>
+-          <div class="task-grid">
+-            <SiteLink v-for="task in tasks" :key="task.href" class="task-card" :href="task.href"><strong>{{ task.title }}</strong><span>{{ task.situation }}</span></SiteLink>
++        <p class="section-desc">三套教材分成辦公應用與 AI 開發兩組，可以分開學習，不必依序讀完。先找與你手上工作最相關的一套。</p>
++        <section v-for="group in groups" :key="group.id" class="topic-group" :aria-labelledby="'group-' + group.id">
++          <h3 :id="'group-' + group.id">{{ group.title }}</h3>
++          <div class="learning-grid">
++            <Card v-for="topic in group.topics" :key="topic.category" class="topic-card">
++              <span class="category">{{ topic.category }}</span><h4>{{ topic.title }}</h4><p class="question">{{ topic.question }}</p><p class="audience">{{ topic.audience }}</p><p>{{ topic.description }}</p><p class="outcome"><strong>學習成果：</strong>{{ topic.outcome }}</p><div class="tags"><span v-for="tag in topic.tags" :key="tag">{{ tag }}</span></div><SiteLink class="topic-link" :href="topic.href">{{ topic.action }}</SiteLink>
++            </Card>
+           </div>
+         </section>
+-        <div class="learning-grid">
+-          <Card v-for="topic in topics" :key="topic.category" class="topic-card">
+-            <span class="category">{{ topic.category }}</span><h3>{{ topic.title }}</h3><p class="question">{{ topic.question }}</p><p class="audience">{{ topic.audience }}</p><p>{{ topic.description }}</p><p class="outcome"><strong>學習成果：</strong>{{ topic.outcome }}</p><div class="tags"><span v-for="tag in topic.tags" :key="tag">{{ tag }}</span></div><SiteLink class="topic-link" :href="topic.href">{{ topic.action }}</SiteLink>
+-          </Card>
+-        </div>
+       </div>
+     </section>
  
 diff --git a/src/pages/learning/head.html b/src/pages/learning/head.html
 index 084cb09..cdb56bf 100644
@@ -4874,7 +5015,7 @@ index 084cb09..cdb56bf 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI Learning Hub｜AI 實務學習中心"><meta property="og:description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI Learning Hub｜AI 實務學習中心</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI Learning Hub｜AI 實務學習中心"><meta property="og:description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI Learning Hub｜AI 實務學習中心</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/learning/page.css b/src/pages/learning/page.css
-index c84c172..f1d344e 100644
+index c84c172..5628a89 100644
 --- a/src/pages/learning/page.css
 +++ b/src/pages/learning/page.css
 @@ -21,7 +21,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
@@ -4886,25 +5027,33 @@ index c84c172..f1d344e 100644
  .learning-main .lab-hero-words { bottom:0; display:grid; grid-template-columns:repeat(2,max-content); justify-content:end; column-gap:12px; color:#111; font:800 clamp(54px,5vw,64px)/.85 var(--font-display); }
  .learning-main .learning-hero-link { color:#111; text-underline-offset:4px; }
  .learning-intro { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px; margin:64px 0 128px; padding-top:24px; border-top:1px solid #111; }
-@@ -34,7 +34,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
+@@ -34,19 +34,15 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
  .learning-section .lab-section-meta small { color:#4a4a48; font-size:12px; letter-spacing:.12em; }
  .learning-section > .lab-section-title { grid-column:4/13; grid-row:1; margin:0; color:#111; font:700 32px/1.2 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
  .learning-content { grid-column:4/13; min-width:0; }
 -.section-desc { max-width:68ch; margin:0 0 32px; color:#4a4a48; font-size:16px; }
+-.task-entry { margin:0 0 48px; }
+-.task-entry h3 { margin:0 0 16px; font-size:20px; font-weight:700; }
+-.task-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+-.task-card { min-width:0; display:block; padding:16px 0; border-top:1px solid #111; color:#111; text-decoration:none; }
+-.task-card strong { display:block; margin-bottom:8px; font-weight:600; }
+-.task-card span { display:block; color:#4a4a48; font-size:16px; }
+-.task-card:hover strong,.topic-link:hover { text-decoration:underline; text-decoration-color:#a82c0c; text-underline-offset:4px; }
 +.section-desc { max-width: var(--lab-measure); margin:0 0 32px; color:#4a4a48; font-size:16px; }
- .task-entry { margin:0 0 48px; }
- .task-entry h3 { margin:0 0 16px; font-size:20px; font-weight:700; }
- .task-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
-@@ -46,7 +46,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
++.topic-group { margin:0 0 48px; }
++.topic-group > h3 { margin:0 0 16px; font-size:20px; font-weight:700; }
++.topic-link:hover { text-decoration:underline; text-decoration-color:#a82c0c; text-underline-offset:4px; }
+ .learning-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; row-gap:48px; }
  .learning-grid .lab-card { min-width:0; padding:16px 0 0; border:0; border-top:1px solid #111; background:transparent; }
  .learning-grid .category { display:block; color:#4a4a48; font-size:12px; letter-spacing:.12em; }
- .learning-grid h3 { margin:16px 0; color:#111; font-size:20px; line-height:1.4; font-weight:700; text-wrap:balance; }
+-.learning-grid h3 { margin:16px 0; color:#111; font-size:20px; line-height:1.4; font-weight:700; text-wrap:balance; }
 -.learning-grid p { max-width:68ch; margin:8px 0 16px; color:#111; font-size:16px; text-wrap:pretty; line-break:strict; }
++.learning-grid h4 { margin:16px 0; color:#111; font-size:20px; line-height:1.4; font-weight:700; text-wrap:balance; }
 +.learning-grid p { max-width: var(--lab-measure); margin:8px 0 16px; color:#111; font-size:16px; text-wrap:pretty; line-break:strict; }
  .learning-grid .question { font-weight:600; }
  .learning-grid .audience,.learning-grid .outcome { color:#4a4a48; }
  .learning-grid .outcome strong { color:#111; }
-@@ -54,7 +54,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
+@@ -54,7 +50,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
  .learning-grid .tags span { padding:2px 8px; border:1px solid #4a4a48; color:#4a4a48; font-size:12px; }
  .topic-link { display:inline-flex; min-height:44px; align-items:center; color:#111; text-underline-offset:4px; }
  .how-section { margin-bottom:128px; }
@@ -4913,83 +5062,160 @@ index c84c172..f1d344e 100644
  .anchor-proxy { position:absolute; }
  body:has(.learning-main) .lab-footer { margin-top:0; }
  body:has(.learning-main) .lab-footer > div { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+@@ -73,8 +69,7 @@ body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px;
+   .learning-section { display:block; margin-bottom:72px; padding-top:24px; }
+   .learning-section > .lab-section-meta { display:flex; flex-direction:row; align-items:center; margin:0 0 8px; }
+   .learning-section > .lab-section-title { margin:0 0 24px; font-size:24px; }
+-  .task-grid,.learning-grid { grid-template-columns:1fr; }
+-  .task-grid { gap:8px; }
++  .learning-grid { grid-template-columns:1fr; }
+   .learning-grid { row-gap:32px; }
+   .how-section .lab-accordion { margin-top:0; }
+   body:has(.learning-main) .lab-footer { padding:32px 20px; }
 diff --git a/src/pages/luna-ultracode/Content.vue b/src/pages/luna-ultracode/Content.vue
-index 2ff75e8..d5b3175 100644
+index 2ff75e8..7df68e3 100644
 --- a/src/pages/luna-ultracode/Content.vue
 +++ b/src/pages/luna-ultracode/Content.vue
-@@ -14,10 +14,10 @@ const next = [{
+@@ -1,26 +1,46 @@
+ <script setup>
++import { onMounted } from 'vue';
+ import SiteLink from "../../components/SiteLink.vue";
+-import content from './content.html?raw';
+ import PageHeader from '../../components/PageHeader.vue';
+-import Hero from '../../components/Hero.vue';
+-import NextTopic from '../../components/NextTopic.vue';
+ 
+-const next = [{
+-  href: 'guide.html#orchestration',
+-  title: '多 Agent 協作',
+-  description: '要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。',
+-}];
++// 本頁已併入 codex-models.html；舊錨點對到新章節，外部書籤與分享連結才不會失效。
++const moved = {
++  'definition-title': 'luna',
++  'models-title': 'models',
++  'effort-title': 'effort',
++  'tasks-title': 'luna-tasks',
++  'fleet-title': 'luna-fleet',
++  'rules-title': 'luna-rules',
++  'metrics-title': 'luna-rules',
++};
++const links = [
++  { href: 'codex-models.html#luna', label: 'Luna × UltraCode 是什麼' },
++  { href: 'codex-models.html#effort', label: 'Luna 的推理程度' },
++  { href: 'codex-models.html#luna-tasks', label: '哪些任務適合先交給 Luna' },
++  { href: 'codex-models.html#luna-fleet', label: '派工配置：Sol 拆解、Luna 執行、Sol 審查' },
++  { href: 'codex-models.html#luna-rules', label: '何時值得開 UltraCode，怎麼證明划算' },
++];
++onMounted(() => {
++  const id = moved[decodeURIComponent(location.hash.slice(1))] || 'luna';
++  location.replace('codex-models.html#' + id);
++});
+ </script>
  
  <template>
-   
+-  
 -  <PageHeader title="Luna × UltraCode" subtitle="AI 開發派工參考 · 2026.12.01" href="luna-ultracode-guide.html" :links="[{ href: 'learning.html', label: '返回學習中心' }]" />
-+  <PageHeader title="Luna × UltraCode" subtitle="AI 開發派工參考 · 2026.12" href="luna-ultracode-guide.html" :links="[{ href: '#models-title', label: '模型怎麼選' }, { href: '#tasks-title', label: '適合的任務' }, { href: '#rules-title', label: '何時開 UltraCode' }, { href: '#metrics-title', label: '驗證成本' }]" />
-   <Hero eyebrow="MODEL × ORCHESTRATION" title="Luna × UltraCode" description="有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。" marker="LUNA × ULTRACODE / 2026" :hero-words="['Luna', 'Ultra']" href="#definition-title" cta="查看派工指南">
-     <span id="main-title" class="sr-only">Luna × UltraCode</span>
+-  <Hero eyebrow="MODEL × ORCHESTRATION" title="Luna × UltraCode" description="有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。" marker="LUNA × ULTRACODE / 2026" :hero-words="['Luna', 'Ultra']" href="#definition-title" cta="查看派工指南">
+-    <span id="main-title" class="sr-only">Luna × UltraCode</span>
 -    <div class="luna-grade"><div class="lab-eyebrow">實務派工定位｜暫定評級</div><strong>B–B+</strong><b>執行任務的 Worker</b><p>團隊試行用的建議定位，不是官方 benchmark；尚未經同條件實測驗證。</p></div>
-+    <div class="luna-grade"><div class="lab-eyebrow">實務派工定位</div><strong>輕量執行</strong><b>執行任務的 Worker</b><p>Luna 是小型、快速的模型，推理強度最高到 Max、不支援 Ultra；適合範圍清楚、可獨立驗收的任務，複雜架構判斷交給 Sol 或 Astra。</p></div>
-     <div class="luna-advantages"><div><b>優勢：高效率</b><span>適合頻繁、邊界明確的工作</span></div><div><b>增益：平行執行</b><span>可拆分任務更有機會受益</span></div><div><b>限制：複雜決策</b><span>不宜獨立承擔高風險工作</span></div></div>
-   </Hero>
-   <main class="luna-main lab-container" v-html="content"></main>
+-    <div class="luna-advantages"><div><b>優勢：高效率</b><span>適合頻繁、邊界明確的工作</span></div><div><b>增益：平行執行</b><span>可拆分任務更有機會受益</span></div><div><b>限制：複雜決策</b><span>不宜獨立承擔高風險工作</span></div></div>
+-  </Hero>
+-  <main class="luna-main lab-container" v-html="content"></main>
+-  <NextTopic :links="next" />
+-  
++  <PageHeader title="Luna × UltraCode" subtitle="已併入 Codex 模型與派工" href="codex-models.html#luna" />
++  <main class="luna-main lab-container">
++    <section class="lab-section" aria-labelledby="main-title">
++      <div class="lab-section-head">
++        <span class="lab-section-no">→</span>
++        <small class="lab-section-eyebrow">MOVED</small>
++        <div>
++          <h1 id="main-title">Luna × UltraCode 已併入「Codex 模型與派工」</h1>
++          <p class="sub">Luna 是 Codex 的四個模型之一，模型怎麼選、推理程度怎麼開與怎麼分工，現在都在同一頁。頁面會自動前往新位置；沒有跳轉時，請點下方連結。</p>
++        </div>
++      </div>
++      <ul>
++        <li v-for="link in links" :key="link.href"><SiteLink :href="link.href">{{ link.label }} →</SiteLink></li>
++      </ul>
++    </section>
++  </main>
+ </template>
+diff --git a/src/pages/luna-ultracode/Page.vue b/src/pages/luna-ultracode/Page.vue
+index 0d57ca7..7db748e 100644
+--- a/src/pages/luna-ultracode/Page.vue
++++ b/src/pages/luna-ultracode/Page.vue
+@@ -3,10 +3,9 @@ import './page.css';
+ import SiteNav from '../../components/SiteNav.vue';
+ import SiteFooter from '../../components/SiteFooter.vue';
+ import Content from './Content.vue';
+-import footerContent from './footer.html?raw';
+ </script>
+ <template>
+-  <SiteNav current="luna" />
++  <SiteNav current="codex" />
+   <Content />
+-  <SiteFooter><div v-html="footerContent"></div><a href="learning.html">返回學習中心</a></SiteFooter>
++  <SiteFooter><span>AI Learning Hub · Codex 模型與派工</span><a href="learning.html">返回學習中心</a></SiteFooter>
+ </template>
 diff --git a/src/pages/luna-ultracode/content.html b/src/pages/luna-ultracode/content.html
-index 1aa474f..49aac31 100644
+deleted file mode 100644
+index 1aa474f..0000000
 --- a/src/pages/luna-ultracode/content.html
-+++ b/src/pages/luna-ultracode/content.html
-@@ -4,26 +4,26 @@
-   <span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span>
-   <table aria-labelledby="frame-title">
-     <thead><tr><th scope="col">模型</th><th scope="col">推理</th><th scope="col">協作</th></tr></thead>
++++ /dev/null
+@@ -1,36 +0,0 @@
+-<section class="lab-section" aria-labelledby="definition-title"><div class="lab-section-head"><span class="lab-section-no">01</span><small class="lab-section-eyebrow">MODEL GUIDE</small><div><h2 id="definition-title">先分清楚：模型、推理、協作不是同一件事</h2><p class="sub">UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本。</p></div></div>
+-<div class="lab-table frame-table" role="region" tabindex="0" aria-labelledby="frame-title">
+-  <h3 id="frame-title" class="lab-table-title">模型、推理、協作：三件不同的事</h3>
+-  <span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span>
+-  <table aria-labelledby="frame-title">
+-    <thead><tr><th scope="col">模型</th><th scope="col">推理</th><th scope="col">協作</th></tr></thead>
 -    <tbody><tr><td>GPT-6 Luna 負責執行任務，擅長範圍明確的小型工作。</td><td>先用低成本設定，不足再逐級提高。UltraCode 亦不是 Luna 的原生推理等級。</td><td>UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本；由編排工具拆分任務、指派 AI 同時處理，再整合結果，實際行為依工具而異。</td></tr></tbody>
-+    <tbody><tr><td data-label="模型">GPT-6 Luna 負責執行任務，擅長範圍明確的小型工作。</td><td data-label="推理">先用低成本設定，不足再逐級提高。UltraCode 亦不是 Luna 的原生推理等級。</td><td data-label="協作">UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本；由編排工具拆分任務、指派 AI 同時處理，再整合結果，實際行為依工具而異。</td></tr></tbody>
-   </table>
- </div>
- 
- <div class="definition-grid"><div class="definition"><div class="tag">MODEL</div><h3>GPT-6 Luna</h3><p>負責執行任務，擅長範圍明確的小型工作。</p></div><div class="symbol" aria-hidden="true">+</div><div class="definition"><div class="tag">ORCHESTRATION</div><h3>UltraCode</h3><p>由編排工具拆分任務、指派 AI 同時處理，再整合結果；實際行為依工具而異。</p></div><div class="symbol" aria-hidden="true">=</div><div class="definition result"><div class="tag">OUTCOME</div><h3>批次處理能力</h3><p>有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p></div></div>
- <div class="notice"><b>別混淆</b><span>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式，並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</span></div></section>
- <div class="two">
+-  </table>
+-</div>
+-
+-<div class="definition-grid"><div class="definition"><div class="tag">MODEL</div><h3>GPT-6 Luna</h3><p>負責執行任務，擅長範圍明確的小型工作。</p></div><div class="symbol" aria-hidden="true">+</div><div class="definition"><div class="tag">ORCHESTRATION</div><h3>UltraCode</h3><p>由編排工具拆分任務、指派 AI 同時處理，再整合結果；實際行為依工具而異。</p></div><div class="symbol" aria-hidden="true">=</div><div class="definition result"><div class="tag">OUTCOME</div><h3>批次處理能力</h3><p>有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p></div></div>
+-<div class="notice"><b>別混淆</b><span>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式，並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</span></div></section>
+-<div class="two">
 -<section class="lab-section" aria-labelledby="models-title"><div class="lab-section-head"><span class="lab-section-no">02</span><small class="lab-section-eyebrow">MODEL SELECTION</small><div><h2 id="models-title">模型怎麼選？</h2><p class="sub">以任務類型決定，不是每次都開最強模型。</p></div></div><div class="compare">
 -<div class="model"><div><strong>GPT-6.2 Astra</strong><p>複雜架構、跨服務問題、高難度決策</p></div><span class="pill">深度決策</span></div>
-+<section class="lab-section" aria-labelledby="models-title"><div class="lab-section-head"><span class="lab-section-no">02</span><small class="lab-section-eyebrow">MODEL SELECTION</small><div><h2 id="models-title">模型怎麼選？</h2><p class="sub">Luna 在四個模型中的位置。以任務類型決定，不是每次都開最強模型；各模型的完整比較與推理起步見 <a href="codex-models.html#models">Codex 模型與推理程度</a>。</p></div></div><div class="compare">
-+<div class="model"><div><strong>GPT-6.3 Astra</strong><p>複雜架構、跨服務問題、高難度決策</p></div><span class="pill">深度決策</span></div>
- <div class="model"><div><strong>GPT-6.2 Sol</strong><p>一般工程開發、測試、整合及審查</p></div><span class="pill">主力模型</span></div>
- <div class="model"><div><strong>GPT-6.1 Terra</strong><p>視覺理解、介面操作、局部修復</p></div><span class="pill">視覺任務</span></div>
- <div class="model luna"><div><strong>GPT-6 Luna</strong><p>小型修改、資料處理、重複執行</p></div><span class="pill">高頻 Worker</span></div>
- <div class="model tentative"><div><strong>Luna × UltraCode</strong><p>多個獨立任務同時執行，集中驗收</p></div><span class="pill">編排策略</span></div>
- </div><p class="footnote">前四項參考 OpenAI 官方定位；最後一項為團隊派工建議，不是第五種模型，也不能直接視為能力排名。</p></section>
+-<div class="model"><div><strong>GPT-6.2 Sol</strong><p>一般工程開發、測試、整合及審查</p></div><span class="pill">主力模型</span></div>
+-<div class="model"><div><strong>GPT-6.1 Terra</strong><p>視覺理解、介面操作、局部修復</p></div><span class="pill">視覺任務</span></div>
+-<div class="model luna"><div><strong>GPT-6 Luna</strong><p>小型修改、資料處理、重複執行</p></div><span class="pill">高頻 Worker</span></div>
+-<div class="model tentative"><div><strong>Luna × UltraCode</strong><p>多個獨立任務同時執行，集中驗收</p></div><span class="pill">編排策略</span></div>
+-</div><p class="footnote">前四項參考 OpenAI 官方定位；最後一項為團隊派工建議，不是第五種模型，也不能直接視為能力排名。</p></section>
 -<section class="lab-section" aria-labelledby="effort-title"><div class="lab-section-head"><span class="lab-section-no">03</span><small class="lab-section-eyebrow">REASONING EFFORT</small><div><h2 id="effort-title">推理強度怎麼開？</h2><p class="sub">先用低成本設定，不足再逐級提高。</p></div></div><div class="effort">
-+<section class="lab-section" aria-labelledby="effort-title"><div class="lab-section-head"><span class="lab-section-no">03</span><small class="lab-section-eyebrow">REASONING EFFORT</small><div><h2 id="effort-title">推理強度怎麼開？</h2><p class="sub">這裡只列 Luna 的用法：先用低成本設定，不足再逐級提高。各等級的通用說明見 <a href="codex-models.html#effort">Codex 推理等級</a>。</p></div></div><div class="effort">
- <div class="effort-row"><b>Low</b><div><p>明確小修改、資料抽取、格式整理</p><small>官方 Luna 範例</small></div></div>
- <div class="effort-row"><b>Medium</b><div><p>需要少量判斷的局部任務</p><small>如環境支援，可作為試行設定</small></div></div>
+-<div class="effort-row"><b>Low</b><div><p>明確小修改、資料抽取、格式整理</p><small>官方 Luna 範例</small></div></div>
+-<div class="effort-row"><b>Medium</b><div><p>需要少量判斷的局部任務</p><small>如環境支援，可作為試行設定</small></div></div>
 -<div class="effort-row"><b class="highlight">High</b><div><p>需要分析、修正及驗證的 Worker</p><small>先確認支援與實測成本，不必全員預設 High</small></div></div>
-+<div class="effort-row"><b class="highlight">High</b><div><p>需要分析、修正及驗證的 Worker</p><small>官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</small></div></div>
- <div class="effort-row"><b>Extra High</b><div><p>有清楚限制條件的較困難問題</p><small>官方 Luna 範例；可在結果不足時升級</small></div></div>
+-<div class="effort-row"><b>Extra High</b><div><p>有清楚限制條件的較困難問題</p><small>官方 Luna 範例；可在結果不足時升級</small></div></div>
 -<div class="effort-row"><b>Max / Ultra</b><div><p>高強度或多代理模式，依模型及客戶端支援而定</p><small>官方 API 的 Luna 支援 Max；未確認 Luna 在 Codex 介面中的 Max / Ultra 原生可用性</small></div></div>
-+<div class="effort-row"><b>Max / Ultra</b><div><p>Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</p><small>官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</small></div></div>
- </div><p class="footnote">推理越高不一定越划算；UltraCode 亦不是 Luna 的原生推理等級。以實際 Codex 模型選單與版本為準。</p></section>
- </div>
- <section class="lab-section" aria-labelledby="tasks-title"><div class="lab-section-head"><span class="lab-section-no">04</span><small class="lab-section-eyebrow">TASK FIT</small><div><h2 id="tasks-title">哪些任務適合先交給 Luna？</h2><p class="sub">先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p></div></div><div class="task-grid">
-@@ -32,5 +32,5 @@
- <div class="task-card no"><div class="status"><span aria-hidden="true">×</span> 不宜獨立承擔</div><h3>高風險、需要理解整體系統</h3><ul><li>系統架構與重大重構</li><li>複雜 Bug 根因分析</li><li>高風險資安審查與核准</li></ul></div>
- </div></section>
- <section class="lab-section" aria-labelledby="fleet-title"><div class="lab-section-head"><span class="lab-section-no">05</span><small class="lab-section-eyebrow">FLEET DESIGN</small><div><h2 id="fleet-title">AI 艦隊｜推薦配置</h2><p class="sub">先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p></div></div><div class="fleet" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查">
+-</div><p class="footnote">推理越高不一定越划算；UltraCode 亦不是 Luna 的原生推理等級。以實際 Codex 模型選單與版本為準。</p></section>
+-</div>
+-<section class="lab-section" aria-labelledby="tasks-title"><div class="lab-section-head"><span class="lab-section-no">04</span><small class="lab-section-eyebrow">TASK FIT</small><div><h2 id="tasks-title">哪些任務適合先交給 Luna？</h2><p class="sub">先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p></div></div><div class="task-grid">
+-<div class="task-card good"><div class="status"><span aria-hidden="true">✓</span> 優先使用</div><h3>明確、局部、可驗證</h3><ul><li>CSS 批次修改、Vue 局部切版</li><li>Mock 資料、單元測試初稿</li><li>文件整理、規格差異盤點</li></ul></div>
+-<div class="task-card conditional"><div class="status"><span aria-hidden="true">△</span> 有條件使用</div><h3>先拆解，再驗收</h3><ul><li>跨檔案功能實作</li><li>低風險 SonarQube 修復</li><li>局部 Bug 修復、元件改造</li></ul></div>
+-<div class="task-card no"><div class="status"><span aria-hidden="true">×</span> 不宜獨立承擔</div><h3>高風險、需要理解整體系統</h3><ul><li>系統架構與重大重構</li><li>複雜 Bug 根因分析</li><li>高風險資安審查與核准</li></ul></div>
+-</div></section>
+-<section class="lab-section" aria-labelledby="fleet-title"><div class="lab-section-head"><span class="lab-section-no">05</span><small class="lab-section-eyebrow">FLEET DESIGN</small><div><h2 id="fleet-title">AI 艦隊｜推薦配置</h2><p class="sub">先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p></div></div><div class="fleet" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查">
 -<div class="fleet-stage"><div class="step">01 COMMANDER</div><h3>Sol High</h3><p>拆解任務、訂定邊界與驗收條件</p></div><div class="arrow" aria-hidden="true">→</div><div class="fleet-stage workers"><div class="step">02 PARALLEL WORKERS</div><h3>Luna × UltraCode</h3><p>獨立任務、避免同時修改相同檔案</p><div class="worker-items"><span>版面</span><span>Mock</span><span>測試</span><span>文件</span></div></div><div class="arrow" aria-hidden="true">→</div><div class="fleet-stage"><div class="step">03 REVIEWER</div><h3>Sol High</h3><p>獨立審查、回歸測試、判斷是否通過</p></div></div><div class="notice"><b>升級原則</b><span>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</span></div></section>
-+<div class="fleet-stage"><div class="step">01 COMMANDER</div><h3>拆解：Sol High</h3><p>拆解任務、訂定邊界與驗收條件</p></div><div class="arrow" aria-hidden="true">→</div><div class="fleet-stage workers"><div class="step">02 PARALLEL WORKERS</div><h3>執行：Luna × UltraCode</h3><p>獨立任務、避免同時修改相同檔案</p><div class="worker-items"><span>版面</span><span>Mock</span><span>測試</span><span>文件</span></div></div><div class="arrow" aria-hidden="true">→</div><div class="fleet-stage"><div class="step">03 REVIEWER</div><h3>審查：Sol High</h3><p>獨立審查、回歸測試、判斷是否通過</p></div></div><div class="notice"><b>升級原則</b><span>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</span></div></section>
- <div class="bottom-grid"><section class="lab-section" aria-labelledby="rules-title"><div class="lab-section-head"><span class="lab-section-no">06</span><small class="lab-section-eyebrow">PARALLEL WORK</small><div><h2 id="rules-title">何時值得開 UltraCode？</h2></div></div><div class="rule-grid"><div class="rule"><b>能拆分</b><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div class="rule"><b>能控制</b><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div class="rule"><b>能驗收</b><p>有明確成功條件與測試方式。</p></div></div><p class="footnote">三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p></section><section class="lab-section" aria-labelledby="metrics-title"><div class="lab-section-head"><span class="lab-section-no">07</span><small class="lab-section-eyebrow">MEASUREMENT</small><div><h2 id="metrics-title">怎麼證明真的划算？</h2></div></div><div class="metric-grid"><div class="metric"><b>首次通過率</b><p>首次驗收是否成功</p></div><div class="metric"><b>重工次數</b><p>修改與修正的輪數</p></div><div class="metric"><b>端到端耗時</b><p>含排隊、編排與審查</p></div><div class="metric"><b>總額度消耗</b><p>含全部代理及重試</p></div></div><p class="footnote">第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p></section></div>
+-<div class="bottom-grid"><section class="lab-section" aria-labelledby="rules-title"><div class="lab-section-head"><span class="lab-section-no">06</span><small class="lab-section-eyebrow">PARALLEL WORK</small><div><h2 id="rules-title">何時值得開 UltraCode？</h2></div></div><div class="rule-grid"><div class="rule"><b>能拆分</b><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div class="rule"><b>能控制</b><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div class="rule"><b>能驗收</b><p>有明確成功條件與測試方式。</p></div></div><p class="footnote">三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p></section><section class="lab-section" aria-labelledby="metrics-title"><div class="lab-section-head"><span class="lab-section-no">07</span><small class="lab-section-eyebrow">MEASUREMENT</small><div><h2 id="metrics-title">怎麼證明真的划算？</h2></div></div><div class="metric-grid"><div class="metric"><b>首次通過率</b><p>首次驗收是否成功</p></div><div class="metric"><b>重工次數</b><p>修改與修正的輪數</p></div><div class="metric"><b>端到端耗時</b><p>含排隊、編排與審查</p></div><div class="metric"><b>總額度消耗</b><p>含全部代理及重試</p></div></div><p class="footnote">第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p></section></div>
 diff --git a/src/pages/luna-ultracode/footer.html b/src/pages/luna-ultracode/footer.html
-index 91c4a16..5335307 100644
+deleted file mode 100644
+index 91c4a16..0000000
 --- a/src/pages/luna-ultracode/footer.html
-+++ b/src/pages/luna-ultracode/footer.html
-@@ -1 +1 @@
++++ /dev/null
+@@ -1 +0,0 @@
 -<div class="endnote"><div class="sources"><strong>參考來源與適用範圍</strong><br>OpenAI：<a href="https://learn.chatgpt.com/docs/models">ChatGPT Learn — Models</a>、<a href="https://developers.openai.com/api/docs/guides/model-selection">Model selection</a>、<a href="https://openai.com/index/practical-guide-building-gpt-6/">GPT-6 model guide</a>、<a href="https://developers.openai.com/api/docs/guides/deployment-checklist">API reasoning effort</a>、<a href="https://openai.com/index/gpt-5-6/">Ultra 發布說明</a>。<br>本文使用繁體中文、以 Codex / AI 艦隊派工為情境。B–B+ 屬暫定內部評估，沒有實測效能或節省額度數據。UltraCode 的具體實作及 Luna 支援設定需依實際工具版本確認。</div><span class="stamp">FIELD GUIDE / 01</span></div>
-+<div class="endnote"><div class="sources"><strong>參考來源與適用範圍</strong><br>OpenAI：<a href="https://learn.chatgpt.com/docs/models">ChatGPT Learn — Models</a>、<a href="https://developers.openai.com/api/docs/guides/model-selection">Model selection</a>、<a href="https://openai.com/index/practical-guide-building-gpt-6/">GPT-6 model guide</a>、<a href="https://developers.openai.com/api/docs/guides/deployment-checklist">API reasoning effort</a>、<a href="https://openai.com/index/gpt-5-6/">Ultra 發布說明</a>、<a href="https://developers.openai.com/codex/models">Codex 模型與 CLI</a>（2026-12-12 核對）。<br>本文使用繁體中文、以 Codex / AI 艦隊派工為情境。派工建議不是官方 benchmark，也沒有實測效能或節省額度數據。UltraCode 的具體實作及 Luna 支援設定需依實際工具版本確認。</div><span class="stamp">FIELD GUIDE / 01</span></div>
 diff --git a/src/pages/luna-ultracode/head.html b/src/pages/luna-ultracode/head.html
-index b03d3b9..5fd57a7 100644
+index b03d3b9..9bc2c39 100644
 --- a/src/pages/luna-ultracode/head.html
 +++ b/src/pages/luna-ultracode/head.html
 @@ -1,2 +1,4 @@
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="Luna 與 UltraCode 的任務派工、推理強度與驗收策略。"><link rel="canonical" href="https://sodahsu.github.io/notes/luna-ultracode-guide.html"><meta property="og:title" content="Luna × UltraCode｜AI 開發派工指南"><meta property="og:description" content="Luna 與 UltraCode 的任務派工、推理強度與驗收策略。"><meta property="og:url" content="https://sodahsu.github.io/notes/luna-ultracode-guide.html"><meta property="og:type" content="website"><title>Luna × UltraCode｜AI 開發派工指南</title>
-+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="Luna 與 UltraCode 的任務派工、推理強度與驗收策略。"><link rel="icon" href="./favicon.ico" sizes="32x32">
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="Luna × UltraCode 已併入 Codex 模型與派工，本頁會自動前往新位置。"><link rel="icon" href="./favicon.ico" sizes="32x32">
 +<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-+<link rel="canonical" href="https://sodahsu.github.io/notes/luna-ultracode-guide.html"><meta property="og:title" content="Luna × UltraCode｜AI 開發派工指南"><meta property="og:description" content="Luna 與 UltraCode 的任務派工、推理強度與驗收策略。"><meta property="og:url" content="https://sodahsu.github.io/notes/luna-ultracode-guide.html"><meta property="og:type" content="website"><title>Luna × UltraCode｜AI 開發派工指南</title>
++<link rel="canonical" href="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:title" content="Luna × UltraCode 已併入 Codex 模型與派工"><meta property="og:description" content="Luna × UltraCode 已併入 Codex 模型與派工，本頁會自動前往新位置。"><meta property="og:url" content="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:type" content="website"><title>Luna × UltraCode 已併入 Codex 模型與派工</title>
  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><style>:root{--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;--notes-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}body,button,input,textarea,select{font-family:var(--notes-font)}code,pre,kbd,samp{font-family:var(--notes-mono)}</style>
 diff --git a/src/pages/luna-ultracode/page.css b/src/pages/luna-ultracode/page.css
 index 4e601cc..45d92e1 100644

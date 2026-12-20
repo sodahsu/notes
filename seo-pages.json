@@ -5,10 +5,12 @@
     "learning.html",
     "guide.html",
     "claude-guide.html",
-    "codex-models.html",
-    "luna-ultracode-guide.html"
+    "codex-models.html"
   ],
   "aliases": {
     "orca-openspec-designer-guide-with-ui.html": "index.html"
+  },
+  "redirects": {
+    "luna-ultracode-guide.html": "codex-models.html"
   }
 }

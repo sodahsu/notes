@@ -35,17 +35,13 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-section > .lab-section-title { grid-column:4/13; grid-row:1; margin:0; color:#111; font:700 32px/1.2 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
 .learning-content { grid-column:4/13; min-width:0; }
 .section-desc { max-width: var(--lab-measure); margin:0 0 32px; color:#4a4a48; font-size:16px; }
-.task-entry { margin:0 0 48px; }
-.task-entry h3 { margin:0 0 16px; font-size:20px; font-weight:700; }
-.task-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
-.task-card { min-width:0; display:block; padding:16px 0; border-top:1px solid #111; color:#111; text-decoration:none; }
-.task-card strong { display:block; margin-bottom:8px; font-weight:600; }
-.task-card span { display:block; color:#4a4a48; font-size:16px; }
-.task-card:hover strong,.topic-link:hover { text-decoration:underline; text-decoration-color:#a82c0c; text-underline-offset:4px; }
+.topic-group { margin:0 0 48px; }
+.topic-group > h3 { margin:0 0 16px; font-size:20px; font-weight:700; }
+.topic-link:hover { text-decoration:underline; text-decoration-color:#a82c0c; text-underline-offset:4px; }
 .learning-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; row-gap:48px; }
 .learning-grid .lab-card { min-width:0; padding:16px 0 0; border:0; border-top:1px solid #111; background:transparent; }
 .learning-grid .category { display:block; color:#4a4a48; font-size:12px; letter-spacing:.12em; }
-.learning-grid h3 { margin:16px 0; color:#111; font-size:20px; line-height:1.4; font-weight:700; text-wrap:balance; }
+.learning-grid h4 { margin:16px 0; color:#111; font-size:20px; line-height:1.4; font-weight:700; text-wrap:balance; }
 .learning-grid p { max-width: var(--lab-measure); margin:8px 0 16px; color:#111; font-size:16px; text-wrap:pretty; line-break:strict; }
 .learning-grid .question { font-weight:600; }
 .learning-grid .audience,.learning-grid .outcome { color:#4a4a48; }
@@ -73,8 +69,7 @@ body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px;
   .learning-section { display:block; margin-bottom:72px; padding-top:24px; }
   .learning-section > .lab-section-meta { display:flex; flex-direction:row; align-items:center; margin:0 0 8px; }
   .learning-section > .lab-section-title { margin:0 0 24px; font-size:24px; }
-  .task-grid,.learning-grid { grid-template-columns:1fr; }
-  .task-grid { gap:8px; }
+  .learning-grid { grid-template-columns:1fr; }
   .learning-grid { row-gap:32px; }
   .how-section .lab-accordion { margin-top:0; }
   body:has(.learning-main) .lab-footer { padding:32px 20px; }

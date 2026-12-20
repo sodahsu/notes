@@ -372,9 +372,10 @@ for (const device of viewports) {
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       const local=getPageUrl('learning.html');
       await page.goto(local,{waitUntil:'domcontentloaded'});
-      const paths=['claude-guide.html','index.html','codex-models.html','luna-ultracode-guide.html'];
+      const paths=['claude-guide.html','index.html','codex-models.html'];
       assert.equal(await page.locator('.topic-link').count(),paths.length);
-      assert.equal(await page.locator('.task-card').count(),4);
+      assert.equal(await page.locator('.task-card').count(),0);
+      assert.deepEqual(await page.locator('.topic-group > h3').allInnerTexts(),['辦公應用','AI 開發']);
       assert.equal(await page.locator('.lab-nav a[aria-current="page"]').count(),1);
       const useAccordion=page.locator('#how .lab-accordion');
       const accordionSummary=useAccordion.locator('summary');
@@ -475,6 +476,15 @@ for (const device of viewports) {
       for(const path of ['guide.html','orca-openspec-designer-guide-with-ui.html']){
         await page.goto(getPageUrl(path),{waitUntil:'domcontentloaded'});
         await assertReadableTypography(page,path);
+      }
+      // HUB-23：舊 Luna 網址帶著舊錨點進來，要落在 Codex 頁的對應章節，且不留在瀏覽紀錄裡
+      for(const [from,to] of [['','luna'],['#tasks-title','luna-tasks'],['#metrics-title','luna-rules'],['#models-title','models']]){
+        await page.goto(local,{waitUntil:'domcontentloaded'});
+        await page.goto(getPageUrl('luna-ultracode-guide.html')+from);
+        await page.waitForURL(url=>url.pathname.endsWith('/codex-models.html')&&url.hash==='#'+to);
+        await page.locator('#'+to).waitFor({state:'attached'});
+        await page.goBack({waitUntil:'domcontentloaded'});
+        assert.ok(page.url().endsWith('/learning.html'),'redirect replaces the old URL in history: '+page.url());
       }
       assert.deepEqual(errors,[]);await context.close();
     } finally {await browser.close();}
