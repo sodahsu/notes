@@ -400,6 +400,12 @@ for (const device of viewports) {
         await assertReadableTypography(page,path);
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){
+          const compareTable=page.locator('#compare-table');
+          assert.equal(await compareTable.evaluate(el=>el.open),false,'compare table collapsed by default');
+          assert.equal(await page.locator('#compare .callout').isVisible(),true,'selection rule visible while collapsed');
+          await page.locator('.lab-page-header nav a[href="#compare"]').click();
+          await page.waitForURL(/#compare$/);
+          assert.equal(await compareTable.evaluate(el=>el.open),true,'page menu opens compare table');
           await page.locator('.lab-page-header nav a[href="#office-safety"]').click();
           await page.waitForURL(/#office-safety$/);
           assert.equal(await page.locator('#office-safety .lab-section-title').isVisible(),true);
