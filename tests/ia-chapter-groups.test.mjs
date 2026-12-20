@@ -147,3 +147,13 @@ test("Both pages preserve existing IDs and the Orca section order", () => {
   }
   assert.deepEqual([...orca.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id), sectionIds);
 });
+
+test("Claude compare table starts collapsed below the visible selection rule (HUB-21)", () => {
+  const section = claude.match(/<section id="compare"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const table = section.match(/<details\b[^>]*\sid="compare-table"[^>]*>/)?.[0];
+  assert.ok(table, "#compare-table exists inside #compare");
+  assert.doesNotMatch(table, /\sopen\b/, "#compare-table is collapsed by default");
+  const rule = section.indexOf('class="callout"');
+  assert.ok(rule > -1 && rule < section.indexOf(table), "selection rule stays visible above the table");
+  assert.ok(section.indexOf("compare-grid") > section.indexOf(table), "both cards stay inside the collapsed table");
+});

@@ -62,6 +62,12 @@ function reveal(id) {
     return;
   }
   if (id === 'guide') return;
+  // 比較表預設收合；從本頁選單進入代表讀者就是要比較，直接展開。
+  if (id === 'compare') {
+    const table = document.getElementById('compare-table');
+    if (table) table.open = true;
+    return;
+  }
   const target = document.getElementById(id);
   if (target) {
     let parent = target.parentElement;
