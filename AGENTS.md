@@ -33,7 +33,7 @@
 - 修改首頁情境時，更新 `SPEC.md` 的 LANDING-01～08、landing-mission-contract、首頁鏡像及 Browser Smoke Test；每個入口都必須展示具體成果和對應的詳細教學，不能只做裝飾卡片。
 - 修改完整手冊時，優先維持 `guide.html` 的契約及 15 章節；不要把首頁和完整手冊混為一談。
 
-- 新增／刪除／更名導覽或頁面章節：同一 PR 更新 `SPEC.md` 的 navigation-contract／page-section-contract、HTML、README（若適用）與測試。
+- 新增／刪除／更名導覽或頁面章節：同一 PR 更新 `SPEC.md` 的 page-section-contract／chapter-group-contract、HTML、README（若適用）與測試。
 - 新增／修改職能：更新 role-contract、角色卡、Prompt、交付物與人工驗收責任。
 - 新增／修改痛點案例：更新 problem-case-contract、互動按鈕與 Browser Smoke Test。
 - 新增／修改互動教學：更新 tutorial-contract、TUTORIAL 條文、靜態示例資料、首頁教學互動、README、Node 與 Chromium 測試。複製失敗須可選取原文，不提供學習完成勾選或進度紀錄，不可宣稱 Orca 已執行。

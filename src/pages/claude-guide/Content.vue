@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.vue';
 import Hero from '../../components/Hero.vue';
 import NextTopic from '../../components/NextTopic.vue';
 import OfficeSafety from './OfficeSafety.vue';
+import ModeCompare from './ModeCompare.vue';
 import GuideFlow from './GuideFlow.vue';
 import AdvancedPanel from './AdvancedPanel.vue';
 import LibrarySection from './LibrarySection.vue';
@@ -12,8 +13,8 @@ import { CASES } from './data.js';
 import fallback from './fallback.html?raw';
 import heroArt from './hero-art.html?raw';
 const menu = [
-  { href: 'learning.html', label: '學習中心' },
   { href: '#office-safety', label: '安全入門' },
+  { href: '#compare', label: 'Chat 或 Cowork' },
   { href: '#guide', label: '跟著學' },
   { href: '#advanced', label: '進階選學' },
   { href: '#library', label: '完整教材' },
@@ -160,6 +161,8 @@ onUnmounted(() => {
       </div>
 
       <OfficeSafety @notify="notify" />
+
+      <ModeCompare @reveal="reveal" />
 
       <GuideFlow
         ref="guideRef"

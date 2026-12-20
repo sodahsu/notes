@@ -84,7 +84,8 @@ const sectionIds = contract("page-section-contract").map(([id]) => id);
 test("Orca chapter index covers the section contract in DOM order within each group", () => {
   const toc = nav(orca, "chapter-toc");
   assert.match(toc, /aria-label="本頁目錄"/);
-  assert.match(toc, /<details class="lab-accordion">\s*<summary>本頁目錄<\/summary>/);
+  // 預設展開：本頁目錄是唯一章節導覽，無 JavaScript 時桌機也要看得到；窄螢幕由腳本收合（HUB-12）
+  assert.match(toc, /<details class="lab-accordion" open(?:="")?>\s*<summary>本頁目錄<\/summary>/);
   const heroStart = orca.indexOf('<section class="lab-hero">');
   assert.ok(heroStart >= 0, "missing Orca hero");
   const heroEnd = orca.indexOf("</section>", heroStart);
@@ -117,14 +118,12 @@ test("Orca headings and quick links use contract labels and preserve the origina
   assert.ok(orca.indexOf(quickLinks) > orca.lastIndexOf("</section>"), "quick links belong below the chapters");
 });
 
-test("Orca quick navigation labels match the chapter headings", () => {
-  const shortLabels = new Map(orcaContract.map(([id, , label]) => [id, label]));
-  const topnav = links(nav(orca, "topnav"));
-  const navigationContract = contract("navigation-contract");
-  assert.deepEqual(topnav.map(([id]) => id), navigationContract.map(([id]) => id));
-  for (const [id, label] of topnav) {
-    assert.equal(label, shortLabels.get(id), `#${id} quick navigation label`);
-  }
+test("Orca chapter index is the only chapter navigation (HUB-21)", () => {
+  assert.doesNotMatch(orca, /<nav[^>]*class="(?:[^"]* )?topnav[ "]/, "duplicate quick navigation must stay removed");
+  const sectionNavs = [...orca.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)].map(([html]) => html)
+    .filter(html => links(html).filter(([id]) => sectionIds.includes(id)).length >= 5);
+  assert.equal(sectionNavs.length, 1, "one navigation lists the chapters");
+  assert.match(sectionNavs[0], /class="chapter-toc/);
 });
 
 test("Claude index groups exactly the reference lessons and retains their anchor targets", () => {

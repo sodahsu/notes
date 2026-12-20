@@ -156,8 +156,8 @@ for (const page of pages) {
 
 test("All internal navigation links resolve and navigation stays stable", () => {
   const html = readFileSync(pages[0], "utf8");
-  const navigation = html.match(/<nav class="topnav"[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
-  assert.ok(navigation, "missing site navigation");
+  const navigation = html.match(/<nav class="chapter-toc[^"]*"[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
+  assert.ok(navigation, "missing chapter navigation");
   const sectionIds = new Set([...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]));
   const allIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   const linkedSections = [...navigation.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
@@ -194,6 +194,6 @@ test("External and button-styled links have valid destinations", () => {
 });
 
 for (const page of pages) {
- test(page + ": each section link highlights when selected", async () => withPage(false,async p=>{const links=p.locator('.topnav a');for(let i=0;i<await links.count();i++){const href=await links.nth(i).getAttribute('href');await links.nth(i).click();await p.waitForFunction(hash=>location.hash===hash&&document.querySelector(`.topnav a[href="${hash}"]`)?.getAttribute('aria-current')==='location',href);for(let j=0;j<await links.count();j++)assert.equal(await links.nth(j).getAttribute('aria-current'),i===j?'location':null)}}));
+ test(page + ": each section link highlights when selected", async () => withPage(false,async p=>{const links=p.locator('.chapter-toc a');for(let i=0;i<await links.count();i++){const href=await links.nth(i).getAttribute('href');await links.nth(i).click();await p.waitForFunction(hash=>location.hash===hash&&document.querySelector(`.chapter-toc a[href="${hash}"]`)?.getAttribute('aria-current')==='location',href);for(let j=0;j<await links.count();j++)assert.equal(await links.nth(j).getAttribute('aria-current'),i===j?'location':null)}}));
  test(page + ": role links expand the matching prompt on desktop and mobile", async () => {for(const mobile of [false,true])await withPage(mobile,async p=>{const links=p.locator('#crossroles a.role-jump[href^="#role-"]');assert.equal(await links.count(),roleCount);for(let i=0;i<roleCount;i++){const link=links.nth(i),href=await link.getAttribute('href');await link.click();assert.equal(await p.locator(href).evaluate(el=>el.open),true)}})});
 }

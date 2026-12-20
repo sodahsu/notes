@@ -21,7 +21,7 @@ function contractIds(name, pattern) {
   assert.equal(new Set(ids).size, ids.length, name + " IDs duplicated in SPEC.md");
   return ids;
 }
-const navigation = contractIds("navigation-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
+const navigation = contractIds("chapter-group-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
 const sections = contractIds("page-section-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
 const roles = contractIds("role-contract", /^role-[a-z0-9-]+$/);
 const problemCases = contractIds("problem-case-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
@@ -42,12 +42,12 @@ test("SPEC defines a user-first journey and all supported entry paths", () => {
 for (const page of pages) {
   test(page + ": primary navigation and all page sections match SPEC.md", () => {
     const html = readFileSync(page, "utf8");
-    const navStart = html.indexOf('<nav class="topnav"');
+    const navStart = html.indexOf('<nav class="chapter-toc');
     const navEnd = html.indexOf("</nav>", navStart);
-    assert.ok(navStart >= 0 && navEnd > navStart, "top navigation missing");
+    assert.ok(navStart >= 0 && navEnd > navStart, "chapter navigation missing");
     const topNav = html.slice(navStart, navEnd);
     const navLinks = [...topNav.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(navLinks, navigation, "primary nav does not match SPEC.md");
+    assert.deepEqual(navLinks, navigation, "chapter index does not match SPEC.md");
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(ids).size, ids.length, "duplicate IDs on page");
     const allAnchors = [...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);

@@ -17,7 +17,7 @@ const pages = [
   ['claude-guide.html', '.lab-hero-band .lab-arrow'],
   ['index.html', '.lab-hero-band .lab-arrow'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
-  ['codex-models.html', '.page-menu a[href="learning.html"]'],
+  ['codex-models.html', '.page-menu a[href="#models"]'],
   ['luna-ultracode-guide.html', '.lab-hero-band .lab-arrow'],
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
