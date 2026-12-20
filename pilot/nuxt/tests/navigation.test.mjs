@@ -245,7 +245,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         await page.waitForFunction(()=>document.documentElement.dataset.page==='codex-models.html');
         assert.equal(await nav.getAttribute('data-identity'),'nav');
         assert.equal(await footer.getAttribute('data-identity'),'footer');
-        assert.equal(await nav.getAttribute('class'),'site-nav');
+        assert.equal(await nav.getAttribute('class'),'lab-nav');
         assert.equal(await page.locator('.pilot-band').evaluate(el=>getComputedStyle(el).animationName),'none');
         assert.equal(await page.locator('.pilot-band').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 74, 28)');
         await page.screenshot({path:resolve(out,label+'.png')});

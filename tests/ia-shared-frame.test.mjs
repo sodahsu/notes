@@ -96,6 +96,9 @@ test('Codex and Luna retain the distinctions in HUB-03', () => {
   const luna = read('luna-ultracode-guide.html');
   assert.match(sectionFor(codex, 'ultra'), /Ultra 不等於 Ultrafast/);
   assert.match(sectionFor(luna, 'models-title'), /模型怎麼選/);
+  // HUB-23：Luna 只講自己的位置與用法，通則交給 Codex
+  assert.match(sectionFor(luna, 'models-title'), /href="codex-models\.html#models"/);
+  assert.match(sectionFor(luna, 'effort-title'), /href="codex-models\.html#effort"/);
   const definition = sectionFor(luna, 'definition-title').replace(/<div class="frame-table"[\s\S]*?<\/div>/, '');
   assert.match(definition, /UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本/);
   assert.match(definition, /不表示 Luna 原生支援 Ultra/);
