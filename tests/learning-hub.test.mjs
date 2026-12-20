@@ -29,7 +29,7 @@ test("shared Claude palette, optional font and unified introduction",()=>{
     assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
-  assert.match(hub,/<h1>AI 實務學習與應用指南<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,3);assert.match(hub,/教材使用說明/);
+  assert.match(hub,/<h1>AI 實務學習中心<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,3);assert.match(hub,/教材使用說明/);
   const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/Noto Sans TC/);assert.match(readme,/Maple Mono NF CN/);assert.match(readme,/dev/);assert.match(readme,/第三方靜態資源/);
 });
 

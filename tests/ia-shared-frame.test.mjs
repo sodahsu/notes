@@ -98,7 +98,7 @@ test('Codex keeps Luna × UltraCode as its own sections with the HUB-03 distinct
   assert.match(luna, /不表示 Luna 原生支援 Ultra/);
   assert.match(luna, /有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確/);
   assert.match(sectionFor(codex, 'effort'), /Luna 支援到 Max，不支援 Ultra/);
-  assert.match(sectionFor(codex, 'effort'), /UltraCode 亦不是 Luna 的原生推理等級/);
+  assert.match(sectionFor(codex, 'effort'), /UltraCode 亦不是 Luna 原生的推理程度/);
   for (const id of ['luna-tasks', 'luna-fleet', 'luna-rules']) sectionFor(codex, id);
   assert.match(sectionFor(codex, 'luna-fleet'), /拆解：Sol High[\s\S]*執行：Luna × UltraCode[\s\S]*審查：Sol High/);
   // 同一句選型建議只留一處；三欄表的模型欄依 HUB-14 取自同章原文，不算重複

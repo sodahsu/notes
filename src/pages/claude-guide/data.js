@@ -220,7 +220,7 @@ export const QUIZ_ITEMS = [
     "answer": "2",
     "question": "Thinking 與 Effort 有什麼差別？",
     "options": [
-      "努力程度能增加資料權限",
+      "推理程度能增加資料權限",
       "兩者是同一按鈕",
       "思考和投入程度不同；新模型可能不能關閉思考"
     ],
