@@ -11,14 +11,14 @@
 <div class="definition-grid"><div class="definition"><div class="tag">MODEL</div><h3>GPT-6 Luna</h3><p>負責執行任務，擅長範圍明確的小型工作。</p></div><div class="symbol" aria-hidden="true">+</div><div class="definition"><div class="tag">ORCHESTRATION</div><h3>UltraCode</h3><p>由編排工具拆分任務、指派 AI 同時處理，再整合結果；實際行為依工具而異。</p></div><div class="symbol" aria-hidden="true">=</div><div class="definition result"><div class="tag">OUTCOME</div><h3>批次處理能力</h3><p>有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p></div></div>
 <div class="notice"><b>別混淆</b><span>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式，並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</span></div></section>
 <div class="two">
-<section class="lab-section" aria-labelledby="models-title"><div class="lab-section-head"><span class="lab-section-no">02</span><small class="lab-section-eyebrow">MODEL SELECTION</small><div><h2 id="models-title">模型怎麼選？</h2><p class="sub">以任務類型決定，不是每次都開最強模型。</p></div></div><div class="compare">
+<section class="lab-section" aria-labelledby="models-title"><div class="lab-section-head"><span class="lab-section-no">02</span><small class="lab-section-eyebrow">MODEL SELECTION</small><div><h2 id="models-title">模型怎麼選？</h2><p class="sub">Luna 在四個模型中的位置。以任務類型決定，不是每次都開最強模型；各模型的完整比較與推理起步見 <a href="codex-models.html#models">Codex 模型與推理程度</a>。</p></div></div><div class="compare">
 <div class="model"><div><strong>GPT-6.3 Astra</strong><p>複雜架構、跨服務問題、高難度決策</p></div><span class="pill">深度決策</span></div>
 <div class="model"><div><strong>GPT-6.2 Sol</strong><p>一般工程開發、測試、整合及審查</p></div><span class="pill">主力模型</span></div>
 <div class="model"><div><strong>GPT-6.1 Terra</strong><p>視覺理解、介面操作、局部修復</p></div><span class="pill">視覺任務</span></div>
 <div class="model luna"><div><strong>GPT-6 Luna</strong><p>小型修改、資料處理、重複執行</p></div><span class="pill">高頻 Worker</span></div>
 <div class="model tentative"><div><strong>Luna × UltraCode</strong><p>多個獨立任務同時執行，集中驗收</p></div><span class="pill">編排策略</span></div>
 </div><p class="footnote">前四項參考 OpenAI 官方定位；最後一項為團隊派工建議，不是第五種模型，也不能直接視為能力排名。</p></section>
-<section class="lab-section" aria-labelledby="effort-title"><div class="lab-section-head"><span class="lab-section-no">03</span><small class="lab-section-eyebrow">REASONING EFFORT</small><div><h2 id="effort-title">推理強度怎麼開？</h2><p class="sub">先用低成本設定，不足再逐級提高。</p></div></div><div class="effort">
+<section class="lab-section" aria-labelledby="effort-title"><div class="lab-section-head"><span class="lab-section-no">03</span><small class="lab-section-eyebrow">REASONING EFFORT</small><div><h2 id="effort-title">推理強度怎麼開？</h2><p class="sub">這裡只列 Luna 的用法：先用低成本設定，不足再逐級提高。各等級的通用說明見 <a href="codex-models.html#effort">Codex 推理等級</a>。</p></div></div><div class="effort">
 <div class="effort-row"><b>Low</b><div><p>明確小修改、資料抽取、格式整理</p><small>官方 Luna 範例</small></div></div>
 <div class="effort-row"><b>Medium</b><div><p>需要少量判斷的局部任務</p><small>如環境支援，可作為試行設定</small></div></div>
 <div class="effort-row"><b class="highlight">High</b><div><p>需要分析、修正及驗證的 Worker</p><small>官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</small></div></div>

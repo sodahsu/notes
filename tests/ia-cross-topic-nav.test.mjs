@@ -30,6 +30,7 @@ for (const [page, owner] of owners) {
     assert.equal(navs.length, 1);
     const [nav, classes, links] = navs[0];
     assert.ok(!classes.split(/\s+/).includes('topnav'));
+    assert.ok(classes.split(/\s+/).includes('lab-nav'), 'every page uses the same lab-nav with the learn. wordmark (HUB-23)');
     const topicLinks = classes.split(/\s+/).includes('lab-nav') ? links.match(/<div>([\s\S]*?)<\/div>/)?.[1] ?? '' : links;
     assert.deepEqual(
       [...topicLinks.matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)]

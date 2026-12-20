@@ -31,10 +31,9 @@ useHead(() => ({
 <template>
   <div :id="folder==='index'?'top':undefined" :class="wrapperClass">
   <a v-if="folder==='claude-guide'" class="skip" href="#main">跳至主要內容</a>
-  <nav :class="codex ? 'site-nav' : folder==='guide' ? 'lab-nav site-nav' : 'lab-nav'" aria-label="全站導覽" :data-pilot-ready="ready ? 'true' : undefined">
-    <template v-if="codex"><PilotLink wordmark v-for="[id,label,href] in links" :key="id" :href="href" :aria-current="id===topic?'page':undefined">{{ label }}</PilotLink></template>
-    <template v-else><PilotLink wordmark class="lab-wordmark" href="learning.html">learn.</PilotLink>
-    <div><PilotLink wordmark v-for="[id,label,href] in links" :key="id" :href="href" :aria-current="id===topic?'page':undefined">{{ label }}</PilotLink></div></template>
+  <nav :class="folder==='guide' ? 'lab-nav site-nav' : 'lab-nav'" aria-label="全站導覽" :data-pilot-ready="ready ? 'true' : undefined">
+    <PilotLink wordmark class="lab-wordmark" href="learning.html">learn.</PilotLink>
+    <div><PilotLink wordmark v-for="[id,label,href] in links" :key="id" :href="href" :aria-current="id===topic?'page':undefined">{{ label }}</PilotLink></div>
   </nav>
   <slot />
   <footer :class="codex ? 'shell' : 'lab-footer'">
