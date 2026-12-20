@@ -20,7 +20,7 @@
 ### 獨立補充教材
 
 - Luna × UltraCode 派工教材併入 `codex-models.html` 第 06–09 節（`#luna`、`#luna-tasks`、`#luna-fleet`、`#luna-rules`），Luna 的推理程度用法在 `#effort`；`luna-ultracode-guide.html` 只保留為舊網址轉址頁（見 HUB-23）。不改動短首頁、相容鏡像、完整手冊的章節或導覽契約。
-- 內容需區分模型、原生推理強度與外部編排方式，字母評級等無實測依據的分級不得出現，適用範圍只能依官方事實（Luna 為小型快速模型、推理最高到 Max、不支援 Ultra）描述，未確認版本支援不得表述為官方 benchmark 或已實測結果。來源及適用範圍併入 Codex 頁的官方來源，支援桌面與手機閱讀。
+- 內容需區分模型、原生推理程度與外部編排方式，字母評級等無實測依據的分級不得出現，適用範圍只能依官方事實（Luna 為小型快速模型、推理最高到 Max、不支援 Ultra）描述，未確認版本支援不得表述為官方 benchmark 或已實測結果。來源及適用範圍併入 Codex 頁的官方來源，支援桌面與手機閱讀。
 
 ## 2. 入門首頁與完整手冊分層契約
 
@@ -261,7 +261,7 @@
 | `codex-models.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
 | `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。 |
 | `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |
-| `index.html` | `claude-guide.html` | Claude App 辦公應用入門 | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
+| `index.html` | `claude-guide.html` | Claude App | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
 <!-- hub-next-topic-contract:end -->
 
 - **HUB-11**：各教材頁、轉址頁與相容鏡像在頁首提供全站導覽（有跳至主要內容連結時置於其後），依 hub-site-nav-contract 列出專題並以唯一的 `aria-current="page"` 標示所在專題。返回學習中心由全站導覽的 `learn.` 字標與「學習中心」連結提供（本頁選單規則見 HUB-21），窄螢幕時導覽維持單行並可在導覽內橫向捲動，連結高度至少 44px，鍵盤焦點可見。學習中心與轉址頁以外各頁在主內容結尾、頁尾之前依 hub-next-topic-contract 提供「接著學」，至少一個連結通往其他專題，相容鏡像沿用首頁契約。兩區塊採 HUB-06 色票：全站導覽為細高頂列，「接著學」為無框的一行式「NEXT」眉標加大字連結與黑方塊箭頭，遵循 HUB-10 自由閱讀。
@@ -339,9 +339,13 @@
 
 ### 資訊架構收斂：Codex 與 Luna 合併為「模型與派工」（#91 C 階段，2026-12-21 重整）
 
-- **HUB-23**：Luna 是 Codex 的四個模型之一，不另成專題。`codex-models.html`「Codex 模型與派工」是模型選擇、推理程度與派工建議的唯一出處，章節依序為：01 選模型（`#models`）、02 推理程度（`#effort`，含 GPT-6 Luna 各推理程度用法表）、03 Max／Ultra（`#ultra`）、04 成本（`#cost`）、05 Orca 派工建議（`#dispatch`）、06 Luna × UltraCode 是什麼（`#luna`）、07 適合交給 Luna 的任務（`#luna-tasks`）、08 Sol 拆解／Luna 執行／Sol 審查的派工配置（`#luna-fleet`）、09 何時開 UltraCode 與成本驗證（`#luna-rules`）、10 官方來源（`#sources`，含原 Luna 頁來源與「派工建議不是官方 benchmark」的適用範圍）。Luna 內容只用 Codex 頁既有的表格、`.flow` 區塊與 `.note` 呈現，不新增樣式；同頁不得重複同一句選型建議。`luna-ultracode-guide.html` 為轉址頁：全站導覽標示 Codex、canonical 與 og:url 指向 `codex-models.html`，載入後把舊錨點對到新章節（`#definition-title`→`#luna`、`#models-title`→`#models`、`#effort-title`→`#effort`、`#tasks-title`→`#luna-tasks`、`#fleet-title`→`#luna-fleet`、`#rules-title`／`#metrics-title`→`#luna-rules`，無錨點時到 `#luna`）並取代目前網址；無 JavaScript 時列出新章節連結。Codex 頁的全站導覽與其他頁相同（`lab-nav`，含 `learn.` 字標）；本頁選單在未滿 768px 時移到頁面名稱下方，依 HUB-15 可在選單內橫向捲動。
+- **HUB-23**：Luna 是 Codex 的四個模型之一，不另成專題。`codex-models.html`「Codex 模型與派工」是模型選擇、推理程度與派工建議的唯一出處，章節依序為：01 選模型（`#models`）、02 推理程度（`#effort`，含 GPT-6 Luna 各推理程度用法表）、03 Max／Ultra（`#ultra`）、04 成本（`#cost`）、05 Orca 派工建議（`#dispatch`）、06 Luna × UltraCode 是什麼（`#luna`）、07 適合交給 Luna 的任務（`#luna-tasks`）、08 Sol 拆解／Luna 執行／Sol 審查的派工配置（`#luna-fleet`）、09 何時開 UltraCode 與成本驗證（`#luna-rules`）、10 官方來源（`#sources`，含原 Luna 頁來源與「派工建議不是官方 benchmark」的適用範圍）。Luna 內容只用 Codex 頁既有的表格、`.flow` 區塊與 `.note` 呈現，不新增色彩、字體或元件樣式；唯一的版面規則是三項並列的 `.flow` 在 768px 以上排成三欄；同頁不得重複同一句選型建議。`luna-ultracode-guide.html` 為轉址頁：全站導覽標示 Codex、canonical 與 og:url 指向 `codex-models.html`，載入後把舊錨點對到新章節（`#definition-title`→`#luna`、`#models-title`→`#models`、`#effort-title`→`#effort`、`#tasks-title`→`#luna-tasks`、`#fleet-title`→`#luna-fleet`、`#rules-title`／`#metrics-title`→`#luna-rules`，無錨點時到 `#luna`）並取代目前網址；無 JavaScript 時列出新章節連結。Codex 頁的全站導覽與其他頁相同（`lab-nav`，含 `learn.` 字標）；本頁選單在未滿 768px 時移到頁面名稱下方，依 HUB-15 可在選單內橫向捲動。
 
 ### 閱讀字級與行長（#91 D 階段）
 
 - **HUB-24**：各教材頁與相容鏡像的字級分三層，由 `src/styles/main.css` 的 token 統一：要讀的句子（段落、清單、說明、表格儲存格、步驟、檢查點、測驗選項與回饋）用 `--lab-text-body` 16px；註解、來源、路徑、表頭、按鈕與導覽等輔助文字用 `--lab-text-min`（桌機 14px、未滿 768px 為 15px）；12px 只用於全大寫眉標、標籤與導覽，不放完整句子。程式碼、指令與 Prompt 文字區維持等寬字體與既有字級。段落、清單與說明的行長上限為 `--lab-measure` 36em（約每行 36 個中文字），頁面樣式不得再以 68ch 等寫死值放寬。`tests/browser-readability.mjs` 在 390px 與 1280px 逐頁檢查：main 內 30 字以上的閱讀文字至少 80% 為 16px 以上、段落／清單／說明每行不超過 40 個中文字、文字對比至少 4.5:1；比例門檻以字數計，輔助文字計入分母。實際字體、200% 縮放與代表讀者試讀仍依 HUB-08 由人工驗收。
+
+### 全站名稱與用語（#91 E 階段）
+
+- **HUB-25**：每個專題全站只用一個名稱，學習中心卡片、頁首名稱、`<title>`／og:title 與全站導覽一致：學習中心為「AI 實務學習中心」（英文副名 AI Learning Hub，只作副標或網站名後綴）、Claude 為「Claude App」、Orca 為「Orca × OpenSpec」（入門頁與「Orca × OpenSpec 完整手冊」）、Codex 為「Codex 模型與派工」；專題頁不得自稱 Learning Hub。模型投入思考的設定全站稱「推理程度（Effort）」，不得改寫為推理等級、推理強度或努力程度；唯一例外是指認 Claude 介面上的實際標籤（操作圖、操作路徑、圖說與「介面上標示為『努力程度』」的說明），且同處須說明即推理程度。
 

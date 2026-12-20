@@ -52,7 +52,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
 <template>
   
   
-  <PageHeader title="ORCA" subtitle="開發協作指南" href="./" :links="[
+  <PageHeader title="Orca × OpenSpec" subtitle="入門情境" href="./" :links="[
     {label:'看案例',href:'#journey'},
     {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://orca.dev/'}
   ]" />
@@ -102,7 +102,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   </main>
   <NextTopic :links="[
     {href:'guide.html#quickstart',title:'第一次開始',description:'準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。'},
-    {href:'claude-guide.html',title:'Claude App 辦公應用入門',description:'工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。'}
+    {href:'claude-guide.html',title:'Claude App',description:'工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。'}
   ]" />
   
   <div id="missionData" class="sr-only" aria-hidden="true">{{ JSON.stringify(missions) }}</div>

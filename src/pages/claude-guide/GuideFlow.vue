@@ -342,7 +342,7 @@ defineExpose({ setStep });
                 <div><strong>Opus</strong><span>複雜比對、深度分析</span></div>
                 <div><strong>Fable</strong><span>特別複雜的長程工作（如可用）</span></div>
               </div>
-              <p class="guide-margin">在對話輸入框附近的模型選單，若可選擇，先選 Sonnet；「努力程度（Effort）」先使用預設值。不是每個方案都有所有模型或程度。</p>
+              <p class="guide-margin">在對話輸入框附近的模型選單，若可選擇，先選 Sonnet；「推理程度（Effort）」先使用預設值（介面上標示為「努力程度」）。不是每個方案都有所有模型或程度。</p>
             </template>
 
             <template v-else-if="state.guideStep === 6">

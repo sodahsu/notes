@@ -14,7 +14,7 @@ test('SSG output retains metadata, content and exact legacy URLs',async()=>{
   for (const [i,name] of names.entries()){
     const html=await readFile(resolve(root,'notes',name),'utf8');
     assert.match(html,/<h1\b/);
-    assert.match(html, i===0 ? /AI 實務學習與應用指南/ : /AI 開發協作與工作流程/);
+    assert.match(html, i===0 ? /AI 實務學習中心/ : /AI 開發協作與工作流程/);
     assert.ok(html.includes(canonicalOf(name)));
     assert.match(html, /_nuxt-pilot\//);
     assert.match(html, /rel="canonical"/);
@@ -222,7 +222,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         await page.screenshot({path:resolve(out,label+'-learning-before.png')});
         await sampleTransition(page,names[1],base+names[1],'AI 開發協作與工作流程',label+'-to-orca');
         await page.screenshot({path:resolve(out,label+'-orca.png')});
-        await sampleTransition(page,names[0],base+names[0],'AI 實務學習與應用指南',label+'-to-learning');
+        await sampleTransition(page,names[0],base+names[0],'AI 實務學習中心',label+'-to-learning');
         await page.screenshot({path:resolve(out,label+'-learning-after.png')});
         assert.equal(documents.length,1,'paint-continuity test must use client routing');
         assert.deepEqual(errors,[]);
