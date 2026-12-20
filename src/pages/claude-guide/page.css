@@ -82,7 +82,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .claude-page .lab-hero-descriptions p {
   margin: 0;
   color: #111111;
-  font: 400 var(--lab-text-min)/1.8 var(--lab-cjk);
+  font: 400 var(--lab-text-body)/1.8 var(--lab-cjk);
 }
 .claude-page .hero-links {
   grid-column: 1 / 7;
@@ -246,7 +246,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   color: #111111;
   font-size: 15px;
   line-height: 1.75;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
 }
 .claude-page .callout.warning,
 .claude-page .guide-safety {
@@ -362,7 +362,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 .claude-page .guide-heading > p {
   margin: 0;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
   color: #4a4a48;
   font-size: 16px;
 }
@@ -373,7 +373,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .claude-page .guide-actions-list {
   margin: 0 0 16px;
   padding-left: 24px;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
   line-height: 1.8;
 }
 .claude-page .guide-actions-list li {
@@ -467,7 +467,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   margin: 0;
   color: #4a4a48;
   font-size: 15px;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
 }
 
 /* Models & Quota Cards inside Guide Steps */
@@ -503,7 +503,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .claude-page .guide-models span,
 .claude-page .guide-quota p {
   margin: 0;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
   color: #4a4a48;
 }
 
@@ -531,7 +531,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 .claude-page .guide-instruction {
   margin: 0 0 16px;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
   color: #4a4a48;
   font-size: 15px;
 }
@@ -625,7 +625,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .claude-page .answer-box-body p,
 .claude-page .optional-notes-body p {
   margin: 8px 0 12px;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
   color: #111111;
 }
 
@@ -722,8 +722,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 .claude-page .guide-help p {
   margin: 0 0 8px;
   color: #4a4a48;
-  font-size: var(--lab-text-min);
-  max-width: 68ch;
+  font-size: var(--lab-text-body);
+  max-width: var(--lab-measure);
 }
 .claude-page .guide-footnote {
   margin: 16px 0 0;
@@ -760,7 +760,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 .claude-page .advanced-content > p {
   margin: 0 0 20px;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
   color: #4a4a48;
 }
 .claude-page .advanced-grid {
@@ -816,7 +816,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 .claude-page .section-head p:not(.eyebrow) {
   margin: 0;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
   color: #4a4a48;
   font-size: 15px;
 }
@@ -859,7 +859,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid #c4c4c1;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
 }
 .claude-page .compare-card dt { font-weight: 600; color: #111111; }
 .claude-page .compare-card dd { margin: 0; color: #4a4a48; }
@@ -1018,7 +1018,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 .claude-page .lesson-body p {
   margin: 12px 0;
-  max-width: 68ch;
+  max-width: var(--lab-measure);
   overflow-wrap: anywhere;
 }
 .claude-page .lesson-body h3 {
@@ -1060,7 +1060,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   width: 100%;
   min-width: 36rem;
   border-collapse: collapse;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
   color: #111111;
 }
 .frame-table th {
@@ -1098,7 +1098,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   vertical-align: top;
   background: transparent;
   color: #111111;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
   line-height: var(--lab-leading);
   font-variant-numeric: tabular-nums;
 }
@@ -1143,7 +1143,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   gap: 8px 14px;
   margin: 0 0 8px;
   padding: 0;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
 }
 .claude-page .screen-guide ol b {
   display: inline-grid;
@@ -1153,7 +1153,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   margin-right: 6px;
   background: #111111;
   color: #ffffff;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
 }
 
 /* Secondary Callout Blocks in Chapters */
@@ -1175,7 +1175,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   margin-top: 24px;
   padding-top: 14px;
   border-top: 1px solid #c4c4c1;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
   color: #111111;
 }
 
@@ -1209,7 +1209,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   align-items: flex-start;
   gap: 8px;
   margin: 8px 0;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
   cursor: pointer;
 }
 .claude-page .quiz-item input {
@@ -1223,7 +1223,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   margin: 10px 0 0;
   padding-left: 12px;
   border-left: 2px solid #111111;
-  font-size: var(--lab-text-min);
+  font-size: var(--lab-text-body);
   color: #111111;
 }
 .claude-page .quiz-feedback strong { display: block; margin-bottom: 4px; }
@@ -1303,7 +1303,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .claude-page .nojs-role { margin-top: 24px; padding-top: 20px; border-top: 1px solid #c4c4c1; }
 .claude-page .nojs-case { padding: 8px 0 16px; }
 .claude-page .nojs-quiz-answers { padding-left: 20px; }
-.claude-page .nojs-quiz-answers li { margin: 10px 0; font-size: var(--lab-text-min); }
+.claude-page .nojs-quiz-answers li { margin: 10px 0; font-size: var(--lab-text-body); }
 
 /* Tablet breakpoint */
 @media (max-width: 960px) {

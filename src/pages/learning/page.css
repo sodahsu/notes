@@ -34,7 +34,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-section .lab-section-meta small { color:#4a4a48; font-size:12px; letter-spacing:.12em; }
 .learning-section > .lab-section-title { grid-column:4/13; grid-row:1; margin:0; color:#111; font:700 32px/1.2 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
 .learning-content { grid-column:4/13; min-width:0; }
-.section-desc { max-width:68ch; margin:0 0 32px; color:#4a4a48; font-size:16px; }
+.section-desc { max-width: var(--lab-measure); margin:0 0 32px; color:#4a4a48; font-size:16px; }
 .task-entry { margin:0 0 48px; }
 .task-entry h3 { margin:0 0 16px; font-size:20px; font-weight:700; }
 .task-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
@@ -46,7 +46,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-grid .lab-card { min-width:0; padding:16px 0 0; border:0; border-top:1px solid #111; background:transparent; }
 .learning-grid .category { display:block; color:#4a4a48; font-size:12px; letter-spacing:.12em; }
 .learning-grid h3 { margin:16px 0; color:#111; font-size:20px; line-height:1.4; font-weight:700; text-wrap:balance; }
-.learning-grid p { max-width:68ch; margin:8px 0 16px; color:#111; font-size:16px; text-wrap:pretty; line-break:strict; }
+.learning-grid p { max-width: var(--lab-measure); margin:8px 0 16px; color:#111; font-size:16px; text-wrap:pretty; line-break:strict; }
 .learning-grid .question { font-weight:600; }
 .learning-grid .audience,.learning-grid .outcome { color:#4a4a48; }
 .learning-grid .outcome strong { color:#111; }
@@ -54,7 +54,7 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-grid .tags span { padding:2px 8px; border:1px solid #4a4a48; color:#4a4a48; font-size:12px; }
 .topic-link { display:inline-flex; min-height:44px; align-items:center; color:#111; text-underline-offset:4px; }
 .how-section { margin-bottom:128px; }
-.how-section .lab-callout { max-width:68ch; padding:0 0 0 16px; border:0; border-left:2px solid #a82c0c; background:transparent; }
+.how-section .lab-callout { max-width: var(--lab-measure); padding:0 0 0 16px; border:0; border-left:2px solid #a82c0c; background:transparent; }
 .anchor-proxy { position:absolute; }
 body:has(.learning-main) .lab-footer { margin-top:0; }
 body:has(.learning-main) .lab-footer > div { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
