@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="openspec" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="07" eyebrow="SPEC / Orca × OpenSpec" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 管工作上下文，OpenSpec 管規格與驗證同步</p></div>
+        <div><SectionHeading number="06" eyebrow="SPEC / Orca × OpenSpec" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 管工作上下文，OpenSpec 管規格與驗證同步</p></div>
         <p>OpenSpec 是與 Orca 搭配的規格工作流，不是 Orca 內建功能。它應出現在開工、AI 接手、UI 修改、Diff Review 與完成驗收。</p>
       </div>
 

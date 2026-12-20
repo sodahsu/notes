@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="watchdog" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="12" eyebrow="WATCH / 心跳與故障恢復" title="心跳與故障處理" /><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
+        <div><SectionHeading number="14" eyebrow="WATCH / 心跳與故障恢復" title="心跳與故障處理" /><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
         <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
       </div>
       <div class="grid two">

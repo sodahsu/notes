@@ -52,19 +52,19 @@
 | id | 章節目的 |
 | --- | --- |
 | why | Orca 定位、適用與不適用情境 |
+| quickstart | 第一次使用與第一個任務 |
 | journey | 以 PM／SA、設計、工程三個案例說明任務前後差異與可交付成果，並提供四階學習路徑 |
 | crossroles | 12 種職能入口與可複製 Prompt |
-| teamwork | 端到端交付流程、責任矩陣與任務來源 |
-| quickstart | 第一次使用與第一個任務 |
 | planning | 唯讀調查、計畫與人工核准 |
 | openspec | Change 與現行 Spec 的界線 |
 | designer | 設計師的 Browser／Design Mode 工作法 |
 | frontend | 前端工程流程 |
-| problems | 六種常見痛點的互動切換 |
-| orchestration | Run／Task／Dispatch／Worker／Coordinator |
-| watchdog | Heartbeat、狀態監控、Watchdog 與 Recovery |
-| safety | Agent 權限、資料與不可逆操作治理 |
 | mobile | 手機 companion、RWD、Emulator 與 WebView |
+| teamwork | 端到端交付流程、責任矩陣與任務來源 |
+| orchestration | Run／Task／Dispatch／Worker／Coordinator |
+| safety | Agent 權限、資料與不可逆操作治理 |
+| problems | 六種常見痛點的互動切換 |
+| watchdog | Heartbeat、狀態監控、Watchdog 與 Recovery |
 | reference | 名詞、CLI 與官方文件 |
 <!-- page-section-contract:end -->
 
@@ -288,17 +288,17 @@
 | id | 組別 | 短標籤 |
 | --- | --- | --- |
 | why | 入門 | Orca 能幫什麼 |
+| quickstart | 入門 | 第一次開始 |
 | journey | 入門 | 看一個任務如何完成 |
 | crossroles | 入門 | 依職能找用法 |
-| teamwork | 入門 | 從需求到交付 |
-| quickstart | 入門 | 第一次開始 |
 | planning | 每天怎麼用 | 計畫與規格 |
 | openspec | 每天怎麼用 | OpenSpec 同步 |
 | designer | 每天怎麼用 | 設計師工作法 |
 | frontend | 每天怎麼用 | 前端工程流程 |
-| orchestration | 每天怎麼用 | 多 Agent 協作 |
-| safety | 每天怎麼用 | 安全與權限 |
 | mobile | 每天怎麼用 | 手機與裝置測試 |
+| teamwork | 團隊協作 | 從需求到交付 |
+| orchestration | 團隊協作 | 多 Agent 協作 |
+| safety | 團隊協作 | 安全與權限 |
 | problems | 遇到問題查這裡 | 常見痛點 |
 | watchdog | 遇到問題查這裡 | 心跳與故障處理 |
 | reference | 遇到問題查這裡 | 名詞與指令速查 |
@@ -325,7 +325,7 @@
 | ch16 | 速查 |
 <!-- claude-chapter-group-contract:end -->
 
-- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；章節順序、既有錨點及章節編號依原契約保留。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引，搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。
+- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；既有錨點依原契約保留，章節順序與編號依 HUB-22。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引，搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。
 
 ## 10. SEO P0 契約
 
@@ -345,3 +345,7 @@
 ### 資訊架構收斂：導覽層級（#91 A 階段）
 
 - **HUB-21**：每頁只保留三層導覽，各有分工：全站導覽（切換專題、返回學習中心）、頁首本頁選單（本頁重點章節或同專題頁面）、頁內章節目錄（僅長篇手冊）。本頁選單不得重複全站導覽已有的學習中心或其他專題連結；學習中心的 GitHub、Orca 入門頁的完整手冊與官方網站、手冊的入門頁屬同專題或外部參考，可保留。各頁本頁選單：Orca 入門頁為「看案例、完整操作手冊、Orca 官方」；完整手冊為「Orca 入門頁、第一次開始、遇到問題、速查」；Claude 為「安全入門、Chat 或 Cowork、跟著學、進階選學、完整教材」；Codex 為「選模型、推理等級、Max／Ultra、派工建議、官方來源」；Luna 為「模型怎麼選、適合的任務、何時開 UltraCode、驗證成本」。Claude 的「對話（Chat）與 Cowork 怎麼選？」（`#compare`）為獨立章節，位於安全入門之後、引導式操作之前，讓讀者先選工作方式再開始練習；內容與 `#ch8` 連結不變。同一頁的標題不得同名；Luna 艦隊配置以「拆解／執行／審查」區分兩個 Sol High 階段。不刪除教材內容、錨點或互動。
+
+### 資訊架構收斂：Orca 手冊章節順序（#91 B 階段）
+
+- **HUB-22**：完整手冊的章節依讀者進度排成四組，頁面順序、章節編號（01–15）與本頁目錄一致：入門（Orca 能幫什麼 → 第一次開始 → 看一個任務如何完成 → 依職能找用法）、每天怎麼用（計畫與規格、OpenSpec 同步、設計師工作法、前端工程流程、手機與裝置測試）、團隊協作（從需求到交付、多 Agent 協作、安全與權限）、遇到問題查這裡（常見痛點、心跳與故障處理、名詞與指令速查），對應 WEB-11 的四階學習路徑。查問題用的章節集中在最後，不夾在學習章節之間。手冊 hero 不重複入門頁與「Orca 能幫什麼」的價值說明卡，只保留依角色進入、「從第一個任務開始」（主要行動）、「看一個任務如何完成」與「我遇到問題」三個行動。所有章節 id、角色與教學錨點、深層連結、教材內容與互動不變。

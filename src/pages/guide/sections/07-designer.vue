@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="designer" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="08" eyebrow="DESIGN / 設計師實作" title="設計師工作法" /><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
+        <div><SectionHeading number="07" eyebrow="DESIGN / 設計師實作" title="設計師工作法" /><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
         <p>設計師最有感的是 Browser、Design Mode、Diff Review、手機 QA。你負責判斷結果，AI 負責動程式。</p>
       </div>
 
