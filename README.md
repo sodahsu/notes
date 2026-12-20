@@ -6,21 +6,22 @@
 
 ## 學習專題
 
+三個專題分兩組：辦公應用（Claude App）與 AI 開發（Orca × OpenSpec、Codex 模型與派工）。
+
 | 專題 | 適用對象 | 學習內容與成果 |
 | --- | --- | --- |
 | [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 從第一次對話、模型與額度設定開始，選職務練習文件整理及資料核對；熟悉後再選學 Cowork、Projects、Skills、代理人、排程、MCP、Claude Code |
 | [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計、工程 | 先選需求、畫面或多 AI 協作的問題，查看示範成果，再依完整手冊操作並驗收；學習規格對齊與 Worktree |
-| [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者 | 從切版、功能開發及除錯選模型與推理等級，再比較 Max／Ultra 與成本 |
-| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 判斷哪些獨立小任務適合 Luna，如何分工並驗收，再比較成本；適用範圍依官方事實說明，非 benchmark |
+| [Codex 模型與派工](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者、團隊主管 | 從切版、功能開發及除錯選模型與推理程度，再比較 Max／Ultra 與成本；有多個獨立小任務時，看 Luna × UltraCode 怎麼分工並驗收（適用範圍依官方事實說明，非 benchmark） |
 
 原 Orca 入口仍保留。
 
 ### 每頁都長一樣的地方
 
 - **全站導覽**：最上方深褐色的一列，標示目前所在專題，可直接切換教材。
-- **頁首列**：全站導覽正下方，左側是頁面名稱，右側是本頁選單（本頁重點章節；返回學習中心與切換專題交給全站導覽）。六個頁面的位置、高度與樣式一致，手機上選單移到名稱下方並可橫向滑動。
+- **頁首列**：全站導覽正下方，左側是頁面名稱，右側是本頁選單（本頁重點章節；返回學習中心與切換專題交給全站導覽）。各頁的位置、高度與樣式一致，手機上選單移到名稱下方並可橫向滑動。
 - **接著學**：專題頁結尾提供相關教材或章節連結。
-- **模型、推理、協作**：Claude、Codex、Luna 頁在相關章節開頭，用同一張三欄表區分這三件事。
+- **模型、推理、協作**：Claude、Codex 頁在相關章節開頭，用同一張三欄表區分這三件事。
 
 長教材另有章節分組：Orca 完整手冊在開頭提供「本頁目錄」（入門／每天怎麼用／團隊協作／遇到問題查這裡，頁面章節依此順序排列），這是手冊唯一的章節導覽，章節改用短標題並保留原標題為副標，頁尾有「遇到問題查這裡」快速連結；Claude 教材的章節導覽分成入門、日常工作、進階、資安、速查五組。
 
@@ -30,7 +31,7 @@
 2. 將教材與 AI 工具並排，跟著畫面、提示詞與練習素材做一次。
 3. 對照預期成果，核對資料來源、權限與安全限制，再決定是否採用結果。
 
-Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練習資料留在同頁。Orca 提供短情境體驗與完整手冊兩層；Codex 及 Luna 頁面可獨立查閱。教材不會直接操作 AI 帳號或公司系統，四個專題皆可自由閱讀，不設完成勾選、不記錄學習進度，模型、額度及權限依實際版本與公司規範。
+Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練習資料留在同頁。Orca 提供短情境體驗與完整手冊兩層；Codex 模型與派工頁可獨立查閱。教材不會直接操作 AI 帳號或公司系統，三個專題皆可自由閱讀，不設完成勾選、不記錄學習進度，模型、額度及權限依實際版本與公司規範。
 
 ## Claude 模型與推理強度
 
@@ -66,7 +67,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 ### 延伸閱讀
 
-- **[Luna × UltraCode｜AI 開發派工指南](https://sodahsu.github.io/notes/luna-ultracode-guide.html)**：獨立補充教材，說明模型選擇、推理強度、Worker 分工與驗收；適用範圍依官方事實說明，非 benchmark。
+- **Luna × UltraCode**：已併入 [Codex 模型與派工](https://sodahsu.github.io/notes/codex-models.html#luna)；舊網址 https://sodahsu.github.io/notes/luna-ultracode-guide.html 會自動轉到對應章節。
 
 ---
 
@@ -139,12 +140,12 @@ PW_CHANNEL=chrome node --test tests/browser-readability.mjs
 
 頁面原始碼在 `src/`（Vue 元件、Tailwind token、頁面登記），build 產物在 `dist/`；以下根目錄 HTML 是舊版靜態檔，切換 Pages 來源前仍供線上站使用，之後由後續 PR 移除。
 
-- `learning.html`：四專題共同入口。
+- `learning.html`：三專題共同入口。
 - `claude-guide.html`：Claude 引導式單頁教材。
 - `index.html`、`orca-openspec-designer-guide-with-ui.html`：Orca 短情境首頁，逐字一致。
 - `guide.html`：Orca 完整操作手冊。
-- `codex-models.html`：模型與推理程度比較。
-- `luna-ultracode-guide.html`：Luna 與多代理派工。
+- `codex-models.html`：Codex 模型、推理程度與派工（含 Luna × UltraCode）。
+- `luna-ultracode-guide.html`：舊網址轉址頁，導向 `codex-models.html` 對應章節。
 - `SPEC.md`：網站資訊架構、內容與互動契約；`AGENTS.md`：維護規範；`tests/`：驗證。
 
 ## 維護與發布

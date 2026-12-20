@@ -22,7 +22,7 @@ const menu = [
 const next = [
   {
     href: 'codex-models.html',
-    title: 'Codex 模型與推理程度',
+    title: 'Codex 模型與派工',
     description: '工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。',
   },
 ];

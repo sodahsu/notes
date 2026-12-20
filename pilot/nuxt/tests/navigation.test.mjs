@@ -6,14 +6,16 @@ import { tmpdir } from 'node:os';
 import { resolve, extname, sep } from 'node:path';
 import { chromium, webkit } from 'playwright';
 const root=resolve('site'), out=resolve('artifacts');
-const names=['learning.html','luna-ultracode-guide.html'];
+// Luna 併入 Codex 後（HUB-23），第二頁改用 Orca 入門頁：同樣使用 lab-nav、lab-footer 與 Hero 橘帶。
+const names=['learning.html','index.html'];
+const canonicalOf=name=>'https://sodahsu.github.io/notes/'+(name==='index.html'?'':name);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
 test('SSG output retains metadata, content and exact legacy URLs',async()=>{
   for (const [i,name] of names.entries()){
     const html=await readFile(resolve(root,'notes',name),'utf8');
     assert.match(html,/<h1\b/);
-    assert.match(html, i===0 ? /AI 實務學習與應用指南/ : /Luna × UltraCode/);
-    assert.ok(html.includes('https://sodahsu.github.io/notes/'+name));
+    assert.match(html, i===0 ? /AI 實務學習與應用指南/ : /AI 開發協作與工作流程/);
+    assert.ok(html.includes(canonicalOf(name)));
     assert.match(html, /_nuxt-pilot\//);
     assert.match(html, /rel="canonical"/);
   }
@@ -77,20 +79,20 @@ async function exerciseInternal(page,base,errors,documents,label){
   await page.locator('.lab-nav').evaluate(el=>el.dataset.identity='nav');
   await page.locator('.lab-footer').evaluate(el=>el.dataset.identity='footer');
   await page.screenshot({path:resolve(out,label+'-learning.png')});
-  await page.locator('.lab-nav a').filter({hasText:/^Luna$/}).click();
+  await page.locator('.lab-nav a').filter({hasText:/^Orca$/}).click();
   await page.waitForURL(base+names[1]);
-  await page.locator('.luna-main').waitFor();
-  await page.waitForFunction(()=>document.documentElement.dataset.page==='luna-ultracode-guide.html');
+  await page.locator('#journey').waitFor();
+  await page.waitForFunction(()=>document.documentElement.dataset.page==='index.html');
   await assertShell(page);
   assert.equal(await page.locator('.lab-hero-band').evaluate(el=>getComputedStyle(el).animationName),'none');
   assert.equal(await page.locator('.lab-hero-band').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 74, 28)');
-  await page.screenshot({path:resolve(out,label+'-luna.png')});
+  await page.screenshot({path:resolve(out,label+'-orca.png')});
   await page.locator('.lab-nav a').filter({hasText:/^學習中心$/}).click();
   await page.waitForURL(base+names[0]);
   await page.locator('.learning-main').waitFor();
-  await page.locator('.task-card[href$="#tasks-title"]').click();
-  await page.waitForURL(base+names[1]+'#tasks-title');
-  await page.locator('#tasks-title').waitFor();
+  await page.locator('.topic-link[href$="codex-models.html"]').click();
+  await page.waitForURL(base+'codex-models.html');
+  await page.locator('#luna-tasks').waitFor();
   await page.goBack();
   await page.waitForURL(base+names[0]);
   await page.locator('.learning-main').waitFor();
@@ -107,12 +109,12 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
     test(label+' same-tab query/hash after history navigation',()=>withBrowser(launcher,viewport,(browser,base,v)=>
       withPage(browser,base,v,label+'-same-tab',async(page,errors,documents)=>{
         await exerciseInternal(page,base,errors,documents,label+'-same-tab');
-        const expected=base+names[1]+'?sample=1#tasks-title';
+        const expected=base+names[1]+'?sample=1#journey';
         await page.goto(expected);
         await checkUrl(page,expected);
         assert.deepEqual(errors,[]);
       },{delay:100})));
-    for(const [variant,suffix] of [['query','?sample=1'],['hash','#tasks-title'],['combined','?sample=1#tasks-title']]){
+    for(const [variant,suffix] of [['query','?sample=1'],['hash','#journey'],['combined','?sample=1#journey']]){
       test(label+' fresh '+variant+' and reload',()=>withBrowser(launcher,viewport,(browser,base,v)=>
         withPage(browser,base,v,label+'-fresh-'+variant,async(page,errors)=>{
           await page.addInitScript(()=>{
@@ -138,7 +140,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         for(const name of names){
           await page.goto(base+name);
           await page.locator('h1').waitFor();
-          assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sodahsu.github.io/notes/'+name);
+          assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),canonicalOf(name));
         }
       },{javaScriptEnabled:false})));
   }
@@ -152,7 +154,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     test(label+' same-tab query/hash after history navigation',()=>withBrowser(webkit,viewport,(browser,base,v)=>
       withPage(browser,base,v,label,async(page,errors,documents)=>{
         await exerciseInternal(page,base,errors,documents,label);
-        const expected=base+names[1]+'?sample=1#tasks-title';
+        const expected=base+names[1]+'?sample=1#journey';
         const response=await page.goto(expected);
         assert.equal(response?.status(),200);
         await checkUrl(page,expected);
@@ -218,8 +220,8 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         await page.goto(base+names[0]);
         await ready(page);
         await page.screenshot({path:resolve(out,label+'-learning-before.png')});
-        await sampleTransition(page,names[1],base+names[1],'Luna × UltraCode',label+'-to-luna');
-        await page.screenshot({path:resolve(out,label+'-luna.png')});
+        await sampleTransition(page,names[1],base+names[1],'AI 開發協作與工作流程',label+'-to-orca');
+        await page.screenshot({path:resolve(out,label+'-orca.png')});
         await sampleTransition(page,names[0],base+names[0],'AI 實務學習與應用指南',label+'-to-learning');
         await page.screenshot({path:resolve(out,label+'-learning-after.png')});
         assert.equal(documents.length,1,'paint-continuity test must use client routing');
@@ -249,9 +251,9 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         assert.equal(await page.locator('.pilot-band').evaluate(el=>getComputedStyle(el).animationName),'none');
         assert.equal(await page.locator('.pilot-band').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 74, 28)');
         await page.screenshot({path:resolve(out,label+'.png')});
-        await nav.locator('a').filter({hasText:/^Luna$/}).click();
+        await nav.locator('a').filter({hasText:/^Orca$/}).click();
         await page.waitForURL(base+names[1]);
-        await page.locator('.luna-main').waitFor();
+        await page.locator('#journey').waitFor();
         assert.equal(await nav.getAttribute('data-identity'),'nav');
         assert.equal(await footer.getAttribute('data-identity'),'footer');
         assert.equal(documents.length,1);
@@ -312,7 +314,10 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         await page.locator('#close-image').click();await page.locator('#image-dialog').waitFor({state:'hidden'});
         assert.equal(await image.evaluate(el=>el===document.activeElement),true);
         await nav.locator('a').filter({hasText:/^學習中心$/}).click();await page.waitForURL(base+names[0]);
-        await page.locator('.task-card[href$="#ch7"]').click();await page.waitForURL(base+'claude-guide.html#ch7');
+        // 學習中心不再有直達章節的任務卡（HUB-13）；改從專題卡進 Claude，再用章節索引直達 #ch7。
+        await page.locator('.topic-link[href$="claude-guide.html"]').click();await page.waitForURL(base+'claude-guide.html');
+        await page.locator('.lab-page-header nav a[href$="#library"]').click();await page.waitForURL(base+'claude-guide.html#library');
+        await page.locator('.chapter-nav a[href$="#ch7"]').click();await page.waitForURL(base+'claude-guide.html#ch7');
         await page.locator('#ch7').waitFor({state:'attached'});
         assert.equal(await page.locator('#ch7').evaluate(el=>el.tagName==='DETAILS'?el.open:!el.closest('details')||el.closest('details').open),true);
         assert.equal(await nav.getAttribute('data-identity'),'nav');assert.equal(documents.length,1);assert.deepEqual(errors,[]);
@@ -340,7 +345,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
 for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
   test(engine+' all static entries including home aliases without JavaScript',()=>withBrowser(launcher,{width:390,height:844},(browser,base,v)=>
     withPage(browser,base,v,engine+'-all-no-js',async page=>{
-      for(const [name,canonical] of [['',''],['index.html',''],['orca-openspec-designer-guide-with-ui.html',''],['guide.html','guide.html'],['claude-guide.html','claude-guide.html'],['codex-models.html','codex-models.html'],['learning.html','learning.html'],['luna-ultracode-guide.html','luna-ultracode-guide.html']]){
+      for(const [name,canonical] of [['',''],['index.html',''],['orca-openspec-designer-guide-with-ui.html',''],['guide.html','guide.html'],['claude-guide.html','claude-guide.html'],['codex-models.html','codex-models.html'],['learning.html','learning.html'],['luna-ultracode-guide.html','codex-models.html']]){
         await page.goto(base+name);
         await page.locator('h1').waitFor();
         assert.ok((await page.locator('main').textContent()).trim().length>100,name+' missing main content');
@@ -361,9 +366,9 @@ for (const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]) {
         const nav=page.locator('nav[aria-label="全站導覽"]');
         await nav.evaluate(el=>el.dataset.identity='inline-nav');
         await page.evaluate(()=>window.__notesInlineDocument=1);
-        await page.getByRole('link',{name:'延伸：Luna × UltraCode 派工指南 →',exact:true}).click();
-        await page.waitForURL(base+'luna-ultracode-guide.html');
-        await page.locator('.luna-main').waitFor();
+        await page.getByRole('link',{name:'延伸：Luna × UltraCode 分工 →',exact:true}).click();
+        await page.waitForURL(base+'codex-models.html#luna');
+        await page.locator('#luna').waitFor();
         assert.equal(await nav.getAttribute('data-identity'),'inline-nav');
         await page.goBack();await page.waitForURL(base+'codex-models.html');
         await page.getByRole('link',{name:'Orca 完整協作教學 →',exact:true}).click();
