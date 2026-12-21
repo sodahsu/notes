@@ -30,7 +30,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
           <figure style="margin:18px 0;">
             <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" alt="Orca 官方目前桌面主介面：左側 App rail 與 Sidebar、中間 Bot Chat、右側 Diff 與檔案變更，並展示手機協作" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
-            <figcaption><b>圖 1｜新版桌面總覽（官方 README 主視覺，固定於 v1.4.316 官方發布版本（2026-12-20））。</b>可辨識左側 App rail／Sidebar、中間 Structured Chat、右側 Diff／檔案清單，以及手機協作預覽。這張圖比舊版 split-screen 更接近目前主介面；但畫面內容是官方展示資料，不是本機使用者環境。來源：<a href="https://github.com/stablyai/orca/blob/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" target="_blank" rel="noopener noreferrer">Orca v1.4.316 官方發布版本圖片</a>。
+            <figcaption><b>圖 1｜新版桌面總覽（官方 README 主視覺，固定於 v1.4.316 官方發布版本（2026-12-20））。</b>可辨識左側 App rail／Sidebar、中間 Structured Chat、右側 Diff／檔案清單，以及手機協作預覽。這張圖比舊版 split-screen 更接近目前主介面；但畫面內容是官方展示資料，不是本機使用者環境。來源：<a href="https://github.com/stablyai/orca/blob/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" target="_blank" rel="noopener noreferrer">Orca v1.4.316 官方發布版本圖片</a>。</figcaption>
           </figure>
 
           <figure style="margin:18px 0;">
@@ -40,7 +40,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
           <figure style="margin:18px 0;">
             <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/chat-or-terminal.poster.jpg" alt="Orca 官方介面比較：同一個 Agent 工作階段以 Structured Chat 與 Terminal 顯示" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
-            <figcaption><b>圖 3｜Structured Chat 與 Terminal 的介面比較。</b>新工作階段可在 Settings → Chat UI／Agents 為支援的 Agent 選 Chat 或 CLI；Chat 呈現對話、工具活動、視覺化與檔案連結，Terminal 呈現完整 CLI 輸出。WSL／SSH 與不支援的 Agent 仍可能使用 terminal-backed Chat／Terminal。來源：<a href="https://orca.dev/docs/agents/native-chat" target="_blank" rel="noopener noreferrer">Chat UI 官方說明</a>；圖片取自v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
+            <figcaption><b>圖 3｜Structured Chat 與 Terminal 的介面比較。</b>新工作階段可在 Settings → Chat UI／Agents 為支援的 Agent 選 Chat 或 CLI；Chat 呈現對話、工具活動、視覺化與檔案連結，Terminal 呈現完整 CLI 輸出。WSL／SSH 與不支援的 Agent 仍可能使用 terminal-backed Chat／Terminal。來源：<a href="https://orca.dev/docs/agents/native-chat" target="_blank" rel="noopener noreferrer">Chat UI 官方說明</a>；圖片取自 v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
           </figure>
 
           <figure style="margin:18px 0;">
@@ -50,7 +50,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
           <figure style="margin:18px 0;">
             <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall/mobile-companion-app-showcase.jpg" alt="Orca 官方新版手機伴侶展示：Home、已連線桌面、工作區、工作階段與用量資訊" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
-            <figcaption><b>圖 5｜新版手機 Home 與多主機工作區（官方 Repo 產品展示圖）。</b>畫面可見手機上的 Home、配對桌面、工作區、工作階段及帳號用量；v1.4.314 起新版 Home 可跨配對電腦瀏覽 Sessions／Workspaces，Activity 可篩選未讀。實際可用功能仍取決於手機 App 與桌面 Host 版本相容性。來源：<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile 官方說明</a>；圖片取自v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall" target="_blank" rel="noopener noreferrer">官方 Feature Wall</a>。
+            <figcaption><b>圖 5｜新版手機 Home 與多主機工作區（官方 Repo 產品展示圖）。</b>畫面可見手機上的 Home、配對桌面、工作區、工作階段及帳號用量；v1.4.314 起新版 Home 可跨配對電腦瀏覽 Sessions／Workspaces，Activity 可篩選未讀。實際可用功能仍取決於手機 App 與桌面 Host 版本相容性。來源：<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile 官方說明</a>；圖片取自v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall" target="_blank" rel="noopener noreferrer">官方 Feature Wall</a>。</figcaption>
           </figure>
 
           <h4>三個容易混淆的入口</h4>
