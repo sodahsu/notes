@@ -211,6 +211,17 @@ for (const device of viewports) {
         'Agents Feed', 'Annotate AI Diff', 'Activity Center', 'Structured Chat']) {
         assert.ok((await uiGuide.innerText()).includes(term), 'current Orca UI guide missing ' + term);
       }
+      const visualGuide = page.locator('#orca-ui-visual-guide');
+      await visualGuide.locator('summary').click();
+      assert.equal(await visualGuide.locator('img').count(), 4, 'four official UI reference images should render');
+      for (const img of await visualGuide.locator('img').all()) {
+        assert.ok(await img.getAttribute('alt'), 'Orca screenshot must have alt text');
+        assert.ok((await img.getAttribute('src')).startsWith('https://media.orca.dev/'),
+          'Orca screenshots must use official media host');
+      }
+      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習']) {
+        assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
+      }
       const orchestration = page.locator('#orchestration');
       for (const term of ['模型中立的協調者', '禁止雙重派工', 'Orca Task 不等於 Git Task',
         'verified.sh', 'Hook Trust Preflight', '不是 Orca 原生 pre-dispatch hook']) {
