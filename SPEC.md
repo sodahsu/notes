@@ -358,3 +358,8 @@
 
 - **HUB-25**：每個專題全站只用一個名稱，學習中心卡片、頁首名稱、`<title>`／og:title 與全站導覽一致：學習中心為「AI 實務學習中心」（英文副名 AI Learning Hub，只作副標或網站名後綴）、Claude 為「Claude App」、Orca 為「Orca × OpenSpec」（入門頁與「Orca × OpenSpec 完整手冊」）、Codex 為「Codex 模型與派工」；專題頁不得自稱 Learning Hub。模型投入思考的設定全站稱「推理程度（Effort）」，不得改寫為推理等級、推理強度或努力程度；唯一例外是指認 Claude 介面上的實際標籤（操作圖、操作路徑、圖說與「介面上標示為『努力程度』」的說明），且同處須說明即推理程度。
 
+
+
+### Orca 新版介面圖解與新手練習（#102）
+
+- **HUB-26**：Orca 完整手冊的多 Agent 章節以 UI-first 教學為主，包含可追溯的官方介面圖、繁體中文操作目的／下一步／常見誤區，以及 15–20 分鐘的安全新手練習。官方圖片需提供 alt、caption、原始文件來源與版本限制；舊版手機圖不得冒充新版 Home 畫面。Agents Feed 是跨 Worktree 事件回顧；Activity Center 是 Experimental 待處理收件匣，不包含執行中的工作與已派發子 Worker；通知鈴鐺不被兩者取代。Structured Chat 的支援 Agent、平台與權限模式依官方文件標示，不把不支援的 WSL／SSH／Agent 描述為原生 Structured Chat。新手練習使用無機密、可丟棄的測試 Repo，要求建立獨立 Worktree、只修改單一 README、觀察 Feed、檢查 Diff；預設不 Push、不開 PR、不部署。官方圖片如非當前版本截圖，必須明確標註為概念參考，不可宣稱逐像素一致。
