@@ -26,18 +26,24 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <details open>
         <summary>A｜建立 Run、Task，再啟動 Worker（目前官方流程）</summary>
         <div class="detail-body">
-          <pre class="code">orca status --json
+          <pre class="code"># 先確認目前安裝版本、實際能力與可用 Worktree
+orca status --json
 orca skills get orchestration --full
+orca worktree list --json
 
+# 建立一個協調 Run，再建立可獨立驗收的 Task
 orca orchestration run-create --objective "完成報名流程的前端 QA 與規格差異整理" --json
-
 orca orchestration task-create \
   --spec "檢查報名流程的手機版互動、錯誤狀態與規格差異，回報證據" \
   --task-title "報名流程 QA" --json
 
+# 示意：使用已查證的 Worktree ID 與 Agent ID
 orca orchestration worker-start \
-  --task &lt;taskId&gt; --worktree current --agent codex --json</pre>
-          <p>若要讓 Worker 在獨立功能工作區執行，可使用 <code>--worktree new-child --name ... --setup run</code>。同一個功能的 UI、Mock、互動與測試通常留在同一個 Worktree；不要讓多個 Writer 同時修改相同檔案。</p>
+  --task &lt;taskId&gt; --worktree "id:&lt;repo-id&gt;::&lt;worktree-path&gt;" \
+  --agent &lt;verified-agent-id&gt; --json</pre>
+          <p>不要把 <code>current</code> 當成安全預設：先以 <code>orca worktree list --json</code> 取得完整 Worktree ID，並用 Git 核對實際路徑、branch、base 與 dirty 狀態。若要建立新工作區，依目前安裝版本的 Skill／wrapper 操作，建立後再次核對 branch 與 registry。多個 Worker 可以接手同一個功能 Worktree，但同一檔案只能有一位主要 Writer；Orca Task 不等於 Git Task，一個可獨立驗收的功能才對應一個功能 Worktree。</p>
+          <div class="callout"><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</div>
+          <div class="callout"><b>禁止雙重派工：</b>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher；不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</div>
         </div>
       </details>
 
@@ -86,6 +92,26 @@ orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;</pre>
         </div>
       </details>
 
+      <details class="lab-accordion">
+        <summary>D｜Codex Worker 的啟動前安全檢查</summary>
+        <div class="detail-body">
+          <p>透過 Orca 新啟動 Codex Worker 時，不能直接呼叫裸的 <code>worker-start --agent codex</code>。現行 Ai-agent 工作流以 <code>scripts/orca/orca-worker-start-verified.sh</code> 作為唯一啟動入口；它會先確認 Worktree registry 與 Codex Hook Trust Preflight，再執行原生派工。</p>
+          <pre class="code">bash scripts/orca/orca-worker-start-verified.sh \
+  --agent codex --task &lt;taskId&gt; \
+  --worktree "id:&lt;repo-id&gt;::&lt;absolute-worktree-path&gt;" --json</pre>
+          <p>Hook Trust 自動恢復只適用於能證明來源屬於目前 active Codex home 的 plugin cache，或符合登記／追蹤／整合線比對條件的 repo-local hook。來源混合、未知、狀態不符、畫面或回執無法驗證，一律停止；不可寫入 trusted hash、略過 hooks 或改走裸派工。這是本專案目前的安全入口，不代表所有 Orca 安裝都內建相同 wrapper；其他環境須先確認是否具備等效驗證。</p>
+        </div>
+      </details>
+      <details class="lab-accordion">
+        <summary>E｜額度與多帳號：派工前先確認，不要假設已自動整合</summary>
+        <div class="detail-body">
+          <p>Ai-agent 的 weekly quota pacer 目前由 Coordinator 在每次 <code>worker-start</code> 前手動執行唯讀檢查；它不是 Orca 原生 pre-dispatch hook。證據需指定帳號，並可能因 usage 狀態過期、沒有活躍 session 或來源屬 proxy 而回報 unknown。<code>hold</code>／<code>unknown</code> 代表暫停新增派工，不代表停止已執行中的 Worker。</p>
+          <pre class="code">python3 scripts/orca/quota-pacer-check.py \
+  --account &lt;verified-account-id&gt; \
+  --pending &lt;pending-task-count&gt; --from-orca --run &lt;run_id&gt;</pre>
+          <p>目前共享額度池、API Credits 與訂閱升級治理仍由 Ai-agent #1516／PR #1539 追蹤，需等待人工核准及實機證據；不得把提案寫成已整合功能。公司與個人帳號、不同計費來源及不同重置窗口不可混算；付費重置、API 超額與方案升級均須人工核准。</p>
+        </div>
+      </details>
       <div class="prompt">
         <div class="label">Coordinator 監督規則（可複製）</div>
         <pre>請使用 Orca 官方 Orchestration，不要用文字模擬 Worker。
