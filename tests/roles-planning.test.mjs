@@ -144,16 +144,16 @@ for (const page of pages) {
     const end = html.indexOf("</details>", start);
     const section = html.slice(start, end);
     for (const src of [
-      "https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-hero.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg",
       "https://media.orca.dev/docs/posters/default-agent-opening.jpg",
-      "https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features/chat-or-terminal.poster.jpg",
-      "https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features/annotate-ai-diffs.poster.jpg",
-      "https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/feature-wall/mobile-companion-app-showcase.jpg"
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/chat-or-terminal.poster.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/annotate-ai-diffs.poster.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall/mobile-companion-app-showcase.jpg"
     ]) assert.ok(section.includes(src), "missing official Orca screenshot: " + src);
     assert.equal((section.match(/<img\b/g) || []).length, 5, "five sourced official images expected");
     assert.equal((section.match(/alt="/g) || []).length, 5, "every image needs alt text");
     for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "15–20 分鐘新手練習",
-      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo"]) {
+      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "Threads view", "v1.4.316", "Agent Launcher"]) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
     }
     assert.match(spec, /HUB-26[\s\S]*?官方介面圖/);
