@@ -111,6 +111,22 @@ for (const page of pages) {
     }
   });
 
+  test(page + ": current Orca orchestration and safe dispatch boundaries remain visible", () => {
+    const html = readFileSync(page, "utf8");
+    for (const label of ["Coordinator 模型中立", "禁止雙重派工", "Orca Task 不等於 Git Task",
+      "verified.sh", "Hook Trust Preflight", "worker_done 只代表", "quota pacer",
+      "不是 Orca 原生 pre-dispatch hook", "consumer_fenced", "outcome_unknown",
+      "不得直接 release、stop 或 retry"]) {
+      assert.ok(html.includes(label), page + " missing current Orca guidance: " + label);
+    }
+    assert.match(spec, /PLAN-07[\\s\\S]*?外部 dispatcher/);
+    assert.match(spec, /FLOW-05[\\s\\S]*?Git branch/);
+    assert.match(spec, /FLOW-06[\\s\\S]*?Hook Trust Preflight/);
+    assert.match(spec, /WATCH-10[\\s\\S]*?consumer_fenced/);
+    assert.match(spec, /WATCH-11[\\s\\S]*?outcome_unknown/);
+    assert.match(spec, /SAFE-06[\\s\\S]*?fail closed/);
+  });
+
   test(page + ": watchdog product boundaries remain visible", () => {
     const html = readFileSync(page, "utf8");
     for (const label of ["Worker Heartbeat", "Agent Dashboard", "Mobile Heartbeat",
