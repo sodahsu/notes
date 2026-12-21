@@ -56,7 +56,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
           <h4>三個容易混淆的入口</h4>
           <ol>
             <li><b>Agents Feed：</b>Sidebar 的 Agents 入口，是跨 Worktree 的事件回顧面板；可看完成、阻塞問題、未讀狀態、回覆摘要及新 Worktree 事件。點選事件會跳到對應 Worktree／Pane。正在執行的 Agent 會固定在上方。</li>
-            <li><b>Activity Center：</b>需在 Settings → Experimental 啟用，是另一個待處理收件匣，彙整已完成回合、Needs you、Bot 項目與權限請求。它不顯示仍在執行中的工作與已派發子 Worker，不能拿來判斷整個 Agent Fleet 是否閒置。</li>
+            <li><b>Activity Center：</b>需同時啟用 Settings → Experimental 的 App rail 與 Activity Center，是另一個待處理收件匣，彙整已完成回合、Needs you、Bot 項目與權限請求。它不顯示仍在執行中的工作與已派發子 Worker，不能拿來判斷整個 Agent Fleet 是否閒置。</li>
             <li><b>通知鈴鐺：</b>系統通知與 header bell 仍存在；Agents Feed 是離開 Orca 一段時間後的跨工作區回顧入口，不會取代通知設定。</li>
           </ol>
 
@@ -101,7 +101,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
           <ul>
             <li><b>App rail：</b>新版導覽列可切換主要區域；v1.4.312 起提供導覽體驗，新使用者預設開啟，既有使用者可依導覽選擇保留或關閉。</li>
             <li><b>Agents Feed：</b>左側 Agents 入口集中查看各 Worktree 的完成、阻塞、回覆預覽與新工作區事件；這是日常回顧的主要入口。</li>
-            <li><b>Activity Center：</b>另一個實驗性收件匣，需在 Settings → Experimental 啟用。它整理完成回合、Needs you、Bot 權限請求；不包含仍在執行中的工作與已派發子 Worker，不可當作完整執行看板。</li>
+            <li><b>Activity Center：</b>另一個實驗性收件匣，需同時啟用 Settings → Experimental 的 App rail 與 Activity Center。它整理完成回合、Needs you、Bot 權限請求；不包含仍在執行中的工作與已派發子 Worker，不可當作完整執行看板。</li>
             <li><b>Chat UI：</b>在 Settings → Chat UI 或 Settings → Agents，逐個 Agent 選 Chat／CLI。Structured Chat 支援 inline visuals、slash skills、queued follow-ups、subagent 視圖與 terminal handoff；部分 SSH／WSL 或不支援的 Agent 仍使用 terminal-backed Chat／Terminal。</li>
             <li><b>Agent 與模型切換：</b>支援的 Chat 可在 Composer 內切換 Agent；Bot 可在 Bot Settings 設定專屬模型與 Effort。每個 Worker／Bot 的模型設定不應被誤認為整個 Orca 全域設定。</li>
             <li><b>多視窗與資料夾：</b>可把 Bot、Project、Workspace 或 Tab 拖出成獨立視窗；v1.4.315 起可將 Bots 與群組聊天整理到 Sidebar 資料夾，並從搜尋快速找到。</li>
@@ -109,7 +109,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <li><b>新版 Agent Launcher（v1.4.316）：</b>可在 Agent 旁的箭頭展開提示詞輸入，再選模型與啟動；新桌面設定檔的 Plugins 也會出現在 App rail。</li>
             <li><b>手機新 Home：</b>新版手機 Home 可跨配對電腦瀏覽 Sessions 與 Workspaces，Activity 可篩選未讀；手機端功能需搭配相容的 App 與桌面 Host 版本。</li>
           </ul>
-          <p class="note">v1.4.316 的 Threads view 與 Activity Center 都是 Experimental，但用途不同；Agents Feed 預設開啟且不會被兩者取代。若找不到入口，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找相同位置。官方目前未提供可確認版本的 Agents Feed／Activity Center 獨立完整截圖，因此本節不以第三方插件畫面或生成圖冒充內建介面。</p>
+          <p class="note">v1.4.316 的 Threads view 與 Activity Center 都是 Experimental，但用途不同；Activity Center 收件匣需要 App rail 與 Activity Center 兩項實驗設定同時開啟；Agents Feed 預設開啟且不會被兩者取代。若找不到入口，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找相同位置。官方目前未提供可確認版本的 Agents Feed／Activity Center 獨立完整截圖，因此本節不以第三方插件畫面或生成圖冒充內建介面。</p>
         </div>
       </details>
 
