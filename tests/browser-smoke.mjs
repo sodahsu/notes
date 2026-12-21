@@ -213,11 +213,12 @@ for (const device of viewports) {
       }
       const visualGuide = page.locator('#orca-ui-visual-guide');
       await visualGuide.locator('summary').click();
-      assert.equal(await visualGuide.locator('img').count(), 4, 'four official UI reference images should render');
+      assert.equal(await visualGuide.locator('img').count(), 5, 'five official UI reference images should render');
       for (const img of await visualGuide.locator('img').all()) {
         assert.ok(await img.getAttribute('alt'), 'Orca screenshot must have alt text');
-        assert.ok((await img.getAttribute('src')).startsWith('https://media.orca.dev/'),
-          'Orca screenshots must use official media host');
+        assert.ok(['https://media.orca.dev/', 'https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/']
+          .some(prefix => (img.getAttribute('src') || '').startsWith(prefix)),
+          'Orca screenshots must use official, version-pinned media sources');
       }
       for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習']) {
         assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
