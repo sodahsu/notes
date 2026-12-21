@@ -149,13 +149,13 @@ for (const page of pages) {
       "https://media.orca.dev/docs/posters/annotate-ai-diff.jpg",
       "https://media.orca.dev/docs/posters/orca-mobile.jpg"
     ]) assert.ok(section.includes(src), "missing official Orca screenshot: " + src);
-    assert.equal((section.match(/<img\\b/g) || []).length, 4, "four sourced official images expected");
+    assert.equal((section.match(/<img\b/g) || []).length, 4, "four sourced official images expected");
     assert.equal((section.match(/alt="/g) || []).length, 4, "every image needs alt text");
     for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "15–20 分鐘新手練習",
       "不需要 Push、開 PR 或部署", "較早期官方示意圖", "Manual／Auto／Yolo"]) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
     }
-    assert.match(spec, /HUB-26[\\s\\S]*?官方介面圖/);
+    assert.match(spec, /HUB-26[\s\\S]*?官方介面圖/);
   });
 
   test(page + ": watchdog product boundaries remain visible", () => {
