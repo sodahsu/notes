@@ -2191,7 +2191,7 @@ index 0000000..df33a4f
 +// Office Safety Skill 的獨立 ZIP 資料；不併入 ASSETS，以維持原 49 份練習素材不變。
 +export const OFFICE_SAFETY_ASSET = {"name":"office-safety.zip","mime":"application/zip","b64":"UEsDBBQAAAAIAAAAgl3OTL1AIQQAANYGAAAWAAAAb2ZmaWNlLXNhZmV0eS9TS0lMTC5tZGVUSW/iWBC+8yss5Uyk2S59nuNIM1L/glZPIuUw3aPpvswNCGCzxSQNJgbSBJrFOCyBkOA2jvkx7XrLKX9hqvyyMDOSD8/Wc9W3VSWTycS7N38cvNLeHx4evT1IfnhzePDx78TvBx/e/nX058ej9+9eaSIcQm4ibnRm2TArQM5hZlXmz4ShR74P64EY5tml9y2V4fW76H7La45I5ZhvQcYWdp1X86JbZrUts/Roc/ctlca/sJoqiK9i2YWSDZcL0XXwVdpZde2xYz/EM/QteexgL8itmWGx6RcIzOi+zQZTZmdUUwSQSCKhxJ72a8xGe63YJFh7woopcXzPzucKO5hFLEYFbtPcKbGyDkH9IShHXgXvaD//8hs2ZZOitKvsZMRnXWwKwRqMO1arMcPFXmDOsSL90D4Wuguluhh53A4eghZ+pGZnfWh9hvVSIn7d580sKgDTBpZ64pihm8M0PmyB5yJkbljdZNmO4h5tBsztsc5AyU4EE3t7mhJVIU8kvtvXpFWCUQkKFUXu2QMwXfwShS30D0wPTQI9jzjkxWc27mAn1UYh5j0fZk1UE9JtNu1F3lCMe4BoJkWxnJDTn7qE4Pt9TZQGSJSbIbdOoyCAVAkLkWOWSxW9HOSL5CRq3i2DdyPsDnk4z/NeQLrmT8W0QIe2i8gQvYqAQkP2jjt4GaoGX2XRFAWItzzZaCvuyimpV8T2Gk46qCsie3S27ZDd4w4fbaTdV3KySTa6r1DHWE7ZXIgGkRdOEZMg/Csw8ugVO3Fkz5FNl5rmK7y2UAFXwmELIh5TFm4fvSIY4YUSV6aaGGF0BHxTgSSxftjX4DinDMEkPDugwsfnWWhXXmKguzQpn1bQHzG3xroGIuZ3S7Gek5qpL+xkALZDAukFLEjNAlOllPjH8xV5U0paGc99MbR4xn8yOZYsfQuhq/IG23teH+Bg8qlF0qzGsr188UDBiIsT4NwIZl+J0o/7WrSdsdpXzJtwXXZ+wlszvIHrQPEh8UwLwgZUyyxrYpCi7QWv22gUphSJqbzhBSQceRuYZ6NtlwJiuORYPNt8lZLlLH3srFGUaHPOJiHBWlBK0ZbIL+EjL3OE6SfMZIDS+qJS4M4WW4LRwFfZTiHXFxOvKwg0CvPMrxLjuofjSD3SmIQpJuF5DJ5Lq050+aYOIR24k6OsGroKLQJC/TAqu3Milpd4fppXvl7x7dlDYOAMkx92i+G0Vi4xkk/eFBKJpKbW5EPQxJgpi1h9hUGC6tXuRNAAx/uDhN74YnqNZtDAq7rxHXZ6jhXijaipdfuvsvOaCI5xlUK1sjuz/yn4nFYe9uVVjd8uhGPgnceddG2q77uDozoqZXY7qt2GRHZ3AsXKu/l/X0VEzSyaIvVT2aVUPW632E05bvBZQ4V6NyIE4B9QSwECFAMUAAAACAAAAIJdzky9QCEEAADWBgAAFgAAAAAAAAAAAAAAgAEAAAAAb2ZmaWNlLXNhZmV0eS9TS0lMTC5tZFBLBQYAAAAAAQABAEQAAABVBAAAAAA="};
 diff --git a/src/pages/claude-guide/page.css b/src/pages/claude-guide/page.css
-index fdc02a5..ecd0e18 100644
+index fdc02a5..5be792a 100644
 --- a/src/pages/claude-guide/page.css
 +++ b/src/pages/claude-guide/page.css
 @@ -72,20 +72,23 @@ button:disabled { opacity: 0.45; cursor: default; }
@@ -2665,6 +2665,17 @@ index fdc02a5..ecd0e18 100644
      gap: 16px;
    }
    .claude-page .lab-hero-marker {
+@@ -1393,3 +1396,10 @@ button:disabled { opacity: 0.45; cursor: default; }
+   .claude-page #image-dialog { display: none !important; }
+   body { background: #ffffff; }
+ }
++
++/* 內文層級：步驟標題加粗並與上一段拉開；段落、框、清單各留固定間距，避免文字黏在一起。 */
++.claude-page .guide-column > p { margin: 0 0 12px; }
++.claude-page .guide-column > h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 700; line-height: 1.5; color: #111111; }
++.claude-page .guide-column > .callout { margin-top: 16px; }
++.claude-page #office-safety .guide-column > ol { margin: 12px 0 16px; padding-left: 1.5em; list-style: decimal; }
++.claude-page #office-safety .guide-column > ol > li { margin-bottom: 4px; padding-left: 4px; }
 diff --git a/src/pages/codex-models/Content.vue b/src/pages/codex-models/Content.vue
 index ed92994..6ed9067 100644
 --- a/src/pages/codex-models/Content.vue
@@ -2945,10 +2956,10 @@ index 69a0eee..b4917e9 100644
 -  </nav>
 -
 diff --git a/src/pages/guide/page.css b/src/pages/guide/page.css
-index d36d00b..50ad528 100644
+index d36d00b..b0baad3 100644
 --- a/src/pages/guide/page.css
 +++ b/src/pages/guide/page.css
-@@ -10,9 +10,17 @@
+@@ -10,9 +10,27 @@
  .guide-page .section-card> :not(.section-head),.guide-page .guide-intro,.guide-page .chapter-toc,.guide-page .chapter-quick-links {margin-top:24px}
  .guide-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page .grid.three,.guide-page .grid.four{grid-template-columns:repeat(3,minmax(0,1fr))}
  .guide-page .card,.guide-page details,.guide-page .problem-btn {border-top:1px solid #c4c4c1;padding:16px 0}
@@ -2968,6 +2979,16 @@ index d36d00b..50ad528 100644
 +/* hero 大字（Spec／Agent）往上凸出色帶，高度約 1.7 倍字級；把色帶下推這段超出量，001 與直排標記才不會被 Spec 蓋到。只在桌面生效，手機版 hero 是直向堆疊 */
 +@media(min-width:768px){.guide-page .lab-hero-band{margin-top:max(0px,calc(clamp(72px,8vw,116px)*1.7 - 128px))}}
 +.guide-page .chapter-toc a[aria-current=location] {font-weight:700;text-decoration-thickness:2px;text-decoration-color:#a82c0c}
++
++/* 內文層級：h3 原本是 16px／字重 400／邊距 0，清單無編號，步驟標題與內文分不出來。
++   間距用 8 的倍數；框與連結列和上一段之間留固定距離。 */
++.guide-page h3{font-weight:700;margin-bottom:8px}
++.guide-page .role h3{font-size:17px;line-height:1.5}
++.guide-page .role ol{margin:0;padding-left:1.5em;list-style:decimal}
++.guide-page .role ol li{margin-bottom:4px;padding-left:4px}
++.guide-page #designer .role+.role{margin-top:32px}
++.guide-page .hero .cta-row{margin-top:24px}
++.guide-page .hero .callout{margin-top:24px}
 diff --git a/src/pages/guide/problems.json b/src/pages/guide/problems.json
 index 213f2e1..2dd63e1 100644
 --- a/src/pages/guide/problems.json
@@ -5155,7 +5176,7 @@ index 3f866ec..1fd57b6 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><link rel="canonical" href="https://sodahsu.github.io/notes/"><meta property="og:title" content="Orca｜AI 開發協作入門"><meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><meta property="og:url" content="https://sodahsu.github.io/notes/"><meta property="og:type" content="website"><title>Orca｜AI 開發協作入門</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/"><meta property="og:title" content="Orca × OpenSpec｜AI 開發協作入門"><meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><meta property="og:url" content="https://sodahsu.github.io/notes/"><meta property="og:type" content="website"><title>Orca × OpenSpec｜AI 開發協作入門</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/index/page.css b/src/pages/index/page.css
-index 108f637..4ad94be 100644
+index 108f637..7261089 100644
 --- a/src/pages/index/page.css
 +++ b/src/pages/index/page.css
 @@ -21,7 +21,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
@@ -5242,6 +5263,62 @@ index 108f637..4ad94be 100644
  
  /* Keep all three text rows aligned, including wrapped titles, on wide screens. */
  @supports (grid-template-rows:subgrid){
+@@ -141,3 +138,55 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+ .index-page .index-journey .panel-head,.index-page .index-journey .prompt-actions{flex-wrap:wrap}
+ .index-page .index-journey .before-after{grid-template-columns:repeat(2,minmax(0,1fr))}
+ @media(max-width:767px){.index-page .index-journey .before-after{grid-template-columns:minmax(0,1fr)}}
++
++/* 情境區塊的閱讀層級：標題 > 說明 > 選項 > 示範面板，層與層之間用 8 的倍數留白。
++   選中狀態靠顏色與字重區分，兩種狀態的字級與總上方高度相同，切換時不會位移。 */
++.index-page .index-journey>.lab-section-title{margin:0 0 16px}
++.index-page .index-journey .section-desc{margin:0 0 40px}
++.index-page .index-journey .missions{margin:0 0 48px;column-gap:32px;row-gap:0}
++.index-page .index-journey .mission-tab{padding:19px 0 20px;color:#4a4a48}
++.index-page .index-journey .mission-tab:hover{color:#111}
++.index-page .index-journey .mission-tab[aria-selected=true]{padding-top:17px;border-top:3px solid #111;color:#111}
++.index-page .index-journey .mission-n{margin-bottom:12px;letter-spacing:.08em}
++.index-page .index-journey .mission-tab strong{font-weight:600}
++.index-page .index-journey .mission-tab[aria-selected=true] strong{font-weight:700}
++.index-page .index-journey .mission-tab small{margin-top:12px}
++.index-page .index-journey .try-panel{background:#fff;padding:24px 32px 8px}
++.index-page .index-journey .panel-head{padding-bottom:16px}
++/* 面板標題與選中的情境同字，畫面上不再重複；保留給螢幕閱讀器播報切換。 */
++.index-page .index-journey .panel-head h3{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
++.index-page .index-journey .demo-tag{display:inline-block;padding:2px 8px;border:1px solid #c4c4c1}
++.index-page .index-journey .before-after{gap:32px;margin:0 0 32px}
++.index-page .index-journey .example{padding-top:20px}
++.index-page .index-journey .example:not(.outcome) .before-text{color:#4a4a48}
++.index-page .index-journey .outcome{border-top:0;background:#f4f4f2;padding:20px 24px}
++.index-page .index-journey .outcome-title{font-size:18px;line-height:1.5}
++.index-page .index-journey .example h4{margin-bottom:12px}
++.index-page .index-journey .outcome-title{margin-bottom:12px}
++.index-page .index-journey .outcome li{padding:6px 0}
++.index-page .index-journey .panel-actions{margin-bottom:32px}
++@media(max-width:767px){
++  .index-page .index-journey .section-desc{margin-bottom:24px}
++  .index-page .index-journey .missions{margin-bottom:32px}
++  .index-page .index-journey .mission-tab{padding:16px 0}
++  .index-page .index-journey .mission-tab[aria-selected=true]{padding-top:14px}
++  .index-page .index-journey .before-after{gap:24px;margin-bottom:24px}
++  .index-page .index-journey .try-panel{padding:20px 16px 4px}
++  .index-page .index-journey .outcome{padding:16px}
++}
++
++/* 桌面版與其他區塊共用 12 欄網格：編號在左欄，標題、說明、選項、示範面板對齊同一條右欄線，
++   取代原本 1040px 置中造成的第二條左邊界。手機版維持單欄。 */
++@media(min-width:768px){
++  .index-page .index-journey{max-inline-size:none;margin-inline:0;margin-top:128px;grid-template-columns:repeat(12,minmax(0,1fr))}
++  .index-page .index-journey>.lab-section-meta{grid-column:1/4;grid-row:1;margin-bottom:0}
++  .index-page .index-journey>.lab-section-title{grid-column:4/13;grid-row:1}
++  .index-page .index-journey>.section-desc{grid-column:4/11;grid-row:2}
++  .index-page .index-journey>.missions{grid-column:4/13;grid-row:3}
++  .index-page .index-journey>.try-panel{grid-column:4/13;grid-row:4}
++}
++
++/* 頂部說明放在 1/12 的內層網格時欄寬比外層小，第 4 欄左緣差約 24px；桌面版改成同寬，與下方內容共用一條線。 */
++@media(min-width:768px){
++  .index-page .lab-hero-copy{grid-column:1/13}
++}
 diff --git a/src/pages/learning/Content.vue b/src/pages/learning/Content.vue
 index 936dd3a..fc16ce8 100644
 --- a/src/pages/learning/Content.vue
