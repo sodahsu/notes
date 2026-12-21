@@ -206,9 +206,21 @@ for (const device of viewports) {
         assert.ok((await page.locator('#' + roles[i] + ' pre.code').innerText()).length > 20);
       }
 
+      const orchestration = page.locator('#orchestration');
+      for (const term of ['Coordinator 模型中立', '禁止雙重派工', 'Orca Task 不等於 Git Task',
+        'verified.sh', 'Hook Trust Preflight', '不是 Orca 原生 pre-dispatch hook']) {
+        assert.ok((await orchestration.innerText()).includes(term), 'orchestration missing ' + term);
+      }
+      const orchestrationSize = await orchestration.evaluate(el => ({
+        scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
+      }));
+      assert.ok(orchestrationSize.scrollWidth <= orchestrationSize.clientWidth + 2,
+        device.name + ' orchestration horizontal overflow ' + JSON.stringify(orchestrationSize));
+
       const watchdog = page.locator('#watchdog');
       for (const term of ['Worker Heartbeat', 'Agent Dashboard', 'Mobile Heartbeat',
-        'Runtime Supervisor', 'Healthy', 'Stale', 'worker-stop', '--retry-of']) {
+        'Runtime Supervisor', 'Healthy', 'Stale', 'Unknown／Fenced', 'consumer_fenced',
+        'outcome_unknown', 'worker-stop', '--retry-of']) {
         assert.ok((await watchdog.innerText()).includes(term), 'watchdog missing ' + term);
       }
 
