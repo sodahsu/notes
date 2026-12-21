@@ -15,8 +15,14 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="term"><b>Agent</b><span>幫你執行工作的 AI，例如 Claude Code、Codex。</span></div>
         <div class="term"><b>Commander</b><span>協調者：派工、回答 Worker 問題、驗收與整合。</span></div>
         <div class="term"><b>Worker</b><span>接下 Task 的執行者，透過 ask 提問、worker_done 回報。</span></div>
-        <div class="term"><b>Run / Task / Dispatch</b><span>協調收件匣／工作內容／一次實際派工。</span></div>
-        <div class="term"><b>Diff</b><span>這次到底改了哪些程式。AI 說 Done 之後先看它。</span></div>
+        <div class="term"><b>Run / Task / Dispatch</b><span>協調空間與收件匣／工作項目／一次實際執行；每次回報都要關聯正確的 Task 與 Dispatch。</span></div>
+        <div class="term"><b>Coordinator</b><span>模型中立的 Orca 主 Agent，負責拆解、派工、監督、處理訊息與驗收；編排模式不親自實作。</span></div>
+        <div class="term"><b>worker_done</b><span>Worker 對本次 Dispatch 的結果回報，不代表 Git Diff、測試、PR 或整體需求已驗收。</span></div>
+        <div class="term"><b>Verified startup</b><span>Codex 新啟動前先檢查 Worktree registry 與 Hook Trust Preflight 的受控入口；未知來源即停止。</span></div>
+        <div class="term"><b>Hook Trust Preflight</b><span>確認待審 Hook 的來源、帳號與狀態；不可用自動信任未知 Hook 或繞過檢查。</span></div>
+        <div class="term"><b>consumer_fenced / outcome_unknown</b><span>收件匣消費者被隔離／執行結果未知；不是 Worker 已停止或 Dispatch 已撤銷的證據。</span></div>
+        <div class="term"><b>Quota pacer</b><span>依可信額度證據提供派工前唯讀建議；目前不是 Orca 原生 pre-dispatch hook。</span></div>
+        <div class="term"><b>Diff</b><span>這次到底改了哪些程式。AI 說 Done 之後先看它；Git／PR 才是程式交付狀態的事實來源。</span></div>
         <div class="term"><b>OpenSpec</b><span>專案需求與現行可觀察行為的可追溯規格，待變更與已驗證版本需分開。</span></div><div class="term"><b>Issue／Task</b><span>工作追蹤項目，不等於 Agent 的工作狀態。</span></div><div class="term"><b>Approval Gate</b><span>由具權責的人確認範圍、業務、資安或部署是否可以繼續。</span></div><div class="term"><b>SPEC_DRIFT</b><span>經批准的需求與實際程式行為不同，需回報並決定修正方向。</span></div>
         <div class="term"><b>Checkpoint</b><span>留給自己或下一個 AI 的進度記錄：完成、未完成、下一步、限制。</span></div>
         <div class="term"><b>Heartbeat</b><span>Worker 在長時間工作時回報的訊號；需帶 Task 與 Dispatch 身分。</span></div>
