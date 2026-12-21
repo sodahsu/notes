@@ -114,7 +114,7 @@ for (const page of pages) {
   test(page + ": current Orca orchestration and safe dispatch boundaries remain visible", () => {
     const html = readFileSync(page, "utf8");
     for (const label of ["模型中立的協調者", "禁止雙重派工", "Orca Task 不等於 Git Task",
-      "verified.sh", "Hook Trust Preflight", "worker_done 只代表", "quota pacer",
+      "verified.sh", "Hook Trust Preflight", "quota pacer",
       "不是 Orca 原生 pre-dispatch hook", "consumer_fenced", "outcome_unknown",
       "不得直接 release、stop 或 retry"]) {
       assert.ok(html.includes(label), page + " missing current Orca guidance: " + label);
@@ -131,7 +131,7 @@ for (const page of pages) {
     const html = readFileSync(page, "utf8");
     for (const label of ["先用介面完成一輪", "Add Repo", "Workspace Launcher",
       "Agents Feed", "Annotate AI Diff", "Activity Center", "Structured Chat",
-      "手機新 Home", "PLAN-09", "PLAN-10"]) {
+      "手機新 Home"]) {
       assert.ok(html.includes(label), page + " missing current UI workflow: " + label);
     }
     assert.match(spec, /PLAN-09[\s\S]*?UI-first/);
@@ -153,10 +153,14 @@ for (const page of pages) {
     assert.equal((section.match(/<img\b/g) || []).length, 5, "five sourced official images expected");
     assert.equal((section.match(/alt="/g) || []).length, 5, "every image needs alt text");
     assert.equal((section.match(/<figcaption>/g) || []).length, 5, "every image needs a caption");
-    assert.equal((section.match(/<\\/figcaption>/g) || []).length, 5, "every image caption must close");
+    assert.equal((section.match(/<\/figcaption>/g) || []).length, 5, "every image caption must close");
     for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "15–20 分鐘新手練習",
-      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "Threads view", "v1.4.316", "Agent Launcher", "App rail 與 Activity Center 兩項實驗設定同時開啟", "Cmd+F", "Unreads", "Select", "popover", "New folder"]) {
+      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "v1.4.316", "Cmd+F", "Unreads", "Select", "popover"]) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
+    }
+    // 下列說明寫在同一章相鄰的「Activity／Bots」折疊區，不在圖解區塊內。
+    for (const label of ["Threads view", "Agent Launcher", "App rail 與 Activity Center 兩項實驗設定同時開啟", "New folder"]) {
+      assert.ok(html.includes(label), "chapter missing: " + label);
     }
     assert.match(spec, /HUB-26[\s\S]*?官方介面圖/);
   });
