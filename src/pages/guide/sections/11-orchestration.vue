@@ -23,6 +23,37 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       </div>
       <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
 
+      <details open class="lab-accordion">
+        <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
+        <div class="detail-body">
+          <p>多數日常工作不需要先打 Orchestration CLI。先用 Orca 桌面介面建立工作區、啟動 Agent、追蹤進度與審查 Diff；只有需要明確 Coordinator／Worker 任務生命週期、跨 Agent 派工或自動化時，才進一步使用下方 CLI 與原生 Orchestration。</p>
+          <ol>
+            <li><b>加入專案：</b>在左側 Sidebar 選 <code>Add Repo</code>，指定本機 Git checkout。Orca 讀取 Git 狀態，並以預設 branch 作為新 Worktree 的 base。</li>
+            <li><b>建立工作區：</b>在 Repo 名稱旁按 <code>+</code>，輸入清楚的任務名稱；選擇起始 ref（通常是 <code>origin/dev</code> 或團隊指定基線），Orca 會建立真正的 Git Worktree 與 branch。</li>
+            <li><b>啟動 Agent：</b>在 Workspace Launcher 選 Claude Code、Codex 等 Agent，並選 Chat 或 CLI。Chat 適合閱讀對話、追蹤工具步驟與排隊追加指令；CLI 適合需要完整終端控制的情境。新舊工作階段不會因切換偏好而自動轉換介面。</li>
+            <li><b>查看進度：</b>從 Sidebar 的 Agent 狀態、Agents Feed 或通知鈴鐺回到對應 Worktree。Agents Feed 可跨 Worktree 查看完成、阻塞問題、回覆摘要與新 Worktree 事件；選取事件會直接跳到對應工作區與 Pane。</li>
+            <li><b>審查結果：</b>開啟 Worktree 的 Diff，逐檔檢查變更；可用 Annotate AI Diff 在行內留言，再送回 Agent 修正。不要只看 Agent 說完成。</li>
+            <li><b>交付：</b>確認測試與 Git 狀態後，再由 Orca Commit／Push 或回到既有 GitHub PR 流程。未採用的實驗分支／Worktree，確認無未提交成果後才清理。</li>
+          </ol>
+          <div class="callout"><b>三個介面位置先記住：</b>Sidebar 管專案與 Worktree；中央 Tabs／Panes 管 Chat、Terminal、Editor、Browser 與 Diff；Agents Feed／通知鈴鐺管跨工作區的待處理事件。先學會這三個區域，就能完成大部分日常操作。</div>
+        </div>
+      </details>
+      <details class="lab-accordion">
+        <summary>新介面改版：哪些功能值得先認識？</summary>
+        <div class="detail-body">
+          <ul>
+            <li><b>App rail：</b>新版導覽列可切換主要區域；v1.4.312 起提供導覽體驗，新使用者預設開啟，既有使用者可依導覽選擇保留或關閉。</li>
+            <li><b>Agents Feed：</b>左側 Agents 入口集中查看各 Worktree 的完成、阻塞、回覆預覽與新工作區事件；這是日常回顧的主要入口。</li>
+            <li><b>Activity Center：</b>另一個實驗性收件匣，需在 Settings → Experimental 啟用。它整理完成回合、Needs you、Bot 權限請求；不包含仍在執行中的工作與已派發子 Worker，不可當作完整執行看板。</li>
+            <li><b>Chat UI：</b>在 Settings → Chat UI 或 Settings → Agents，逐個 Agent 選 Chat／CLI。Structured Chat 支援 inline visuals、slash skills、queued follow-ups、subagent 視圖與 terminal handoff；部分 SSH／WSL 或不支援的 Agent 仍使用 terminal-backed Chat／Terminal。</li>
+            <li><b>Agent 與模型切換：</b>支援的 Chat 可在 Composer 內切換 Agent；Bot 可在 Bot Settings 設定專屬模型與 Effort。每個 Worker／Bot 的模型設定不應被誤認為整個 Orca 全域設定。</li>
+            <li><b>多視窗與資料夾：</b>可把 Bot、Project、Workspace 或 Tab 拖出成獨立視窗；v1.4.315 起可將 Bots 與群組聊天整理到 Sidebar 資料夾，並從搜尋快速找到。</li>
+            <li><b>手機新 Home：</b>新版手機 Home 可跨配對電腦瀏覽 Sessions 與 Workspaces，Activity 可篩選未讀；手機端功能需搭配相容的 App 與桌面 Host 版本。</li>
+          </ul>
+          <p class="note">介面會隨版本與平台逐步推出。若找不到某個入口，先確認 Orca 桌面版本、手機 App 版本與該功能是否為 Experimental；不要照舊截圖硬找相同位置。</p>
+        </div>
+      </details>
+
       <details open>
         <summary>A｜建立 Run、Task，再啟動 Worker（目前官方流程）</summary>
         <div class="detail-body">
