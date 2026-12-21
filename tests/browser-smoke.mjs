@@ -207,7 +207,7 @@ for (const device of viewports) {
       }
 
       const orchestration = page.locator('#orchestration');
-      for (const term of ['Coordinator 模型中立', '禁止雙重派工', 'Orca Task 不等於 Git Task',
+      for (const term of ['模型中立的協調者', '禁止雙重派工', 'Orca Task 不等於 Git Task',
         'verified.sh', 'Hook Trust Preflight', '不是 Orca 原生 pre-dispatch hook']) {
         assert.ok((await orchestration.innerText()).includes(term), 'orchestration missing ' + term);
       }
