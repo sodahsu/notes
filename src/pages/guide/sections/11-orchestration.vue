@@ -23,6 +23,58 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       </div>
       <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
 
+      <details class="lab-accordion" id="orca-ui-visual-guide">
+        <summary>新版介面圖解：跟著畫面操作（官方圖片與版本說明）</summary>
+        <div class="detail-body">
+          <p>以下圖片直接引用 Orca 官方文件的產品截圖，不是生成示意圖。官方圖片可能早於目前安裝版本；請把它們當作功能位置與操作概念參考，實際入口以目前版本、平台及 Experimental 設定為準。</p>
+
+          <figure style="margin:18px 0;">
+            <img src="https://media.orca.dev/docs/posters/orca-split-screen.jpg" alt="Orca 官方桌面介面：多個工作區與 Agent 分割檢視" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <figcaption><b>圖 1｜桌面工作區與多 Agent 檢視。</b>先從 Sidebar 選 Repo／Worktree，再在中央 Tabs／Panes 切換 Chat、Terminal、Editor、Browser 或 Diff。適合用來理解「一個 Repo 可以有多個獨立工作區」，不是所有 Agent 共用同一個工作目錄。來源：<a href="https://orca.dev/docs/first-session" target="_blank" rel="noopener noreferrer">Orca First Session</a>。</figcaption>
+          </figure>
+
+          <figure style="margin:18px 0;">
+            <img src="https://media.orca.dev/docs/posters/default-agent-opening.jpg" alt="Orca 官方介面：建立 Workspace 並選擇 Agent" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <figcaption><b>圖 2｜建立 Workspace 與啟動 Agent。</b>從 Repo 建立新的 Workspace／Worktree，指定工作名稱與起始版本，再從 Launcher 選 Agent。起始 ref 應選團隊指定的 dev／feature 基線；不要在未確認 Git 狀態時直接讓 Agent 修改目前共用工作目錄。來源：<a href="https://orca.dev/docs/first-session" target="_blank" rel="noopener noreferrer">Orca First Session</a>。</figcaption>
+          </figure>
+
+          <figure style="margin:18px 0;">
+            <img src="https://media.orca.dev/docs/posters/annotate-ai-diff.jpg" alt="Orca 官方介面：在 AI Diff 上加入行內註記並回饋給 Agent" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <figcaption><b>圖 3｜Annotate AI Diff。</b>在 Diff 上選取需要調整的程式碼行，加入具體註記，再送回 Agent。回饋要指出「哪裡不符、預期結果、驗收條件」，不要只寫「這裡怪怪的」。回覆後重新檢查 Diff 與測試。來源：<a href="https://orca.dev/docs/review/annotate-ai-diff" target="_blank" rel="noopener noreferrer">Annotate AI Diff</a>。</figcaption>
+          </figure>
+
+          <figure style="margin:18px 0;">
+            <img src="https://media.orca.dev/docs/posters/orca-mobile.jpg" alt="Orca 官方手機伴侶應用程式介面示意" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <figcaption><b>圖 4｜Orca Mobile 伴侶應用程式（較早期官方示意圖）。</b>此圖僅說明手機可連接桌面／Server Host 與工作階段；不可把它當成 v1.4.314 新版 Home 的逐像素畫面。新版 Home 可跨配對電腦瀏覽 Sessions／Workspaces，Activity 可篩選未讀；需更新手機 App 與桌面 Host。來源：<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Orca Mobile</a>。</figcaption>
+          </figure>
+
+          <h4>三個容易混淆的入口</h4>
+          <ol>
+            <li><b>Agents Feed：</b>Sidebar 的 Agents 入口，是跨 Worktree 的事件回顧面板；可看完成、阻塞問題、未讀狀態、回覆摘要及新 Worktree 事件。點選事件會跳到對應 Worktree／Pane。正在執行的 Agent 會固定在上方。</li>
+            <li><b>Activity Center：</b>需在 Settings → Experimental 啟用，是另一個待處理收件匣，彙整已完成回合、Needs you、Bot 項目與權限請求。它不顯示仍在執行中的工作與已派發子 Worker，不能拿來判斷整個 Agent Fleet 是否閒置。</li>
+            <li><b>通知鈴鐺：</b>系統通知與 header bell 仍存在；Agents Feed 是離開 Orca 一段時間後的跨工作區回顧入口，不會取代通知設定。</li>
+          </ol>
+
+          <h4>Structured Chat：Chat 或 CLI 怎麼選</h4>
+          <ul>
+            <li><b>優先選 Chat：</b>需要看對話、工具執行步驟、inline visuals、slash skills、排隊追加訊息、追蹤 subagent／background tasks，或在需要時 handoff 到 Terminal。</li>
+            <li><b>選 CLI：</b>需要完整終端互動、依賴 terminal TUI、操作 shell pipeline，或該 Agent／平台尚未支援 Structured Chat。</li>
+            <li><b>支援限制：</b>Structured Chat 僅適用於支援的 Agent 與相容環境；不支援的 Agent，以及 WSL／SSH 工作階段可能使用 terminal-backed Chat 或 Terminal。切換設定不會把既有 terminal-backed session 轉換成 Structured Chat。</li>
+            <li><b>權限提示：</b>Manual／Auto／Yolo 等模式會影響新工作階段的操作授權；既有 Chat 保留啟動時的模式。不要為了方便將不熟悉的專案直接設為 Yolo。</li>
+          </ul>
+
+          <h4>15–20 分鐘新手練習：安全完成一個小任務</h4>
+          <ol>
+            <li><b>第 1–3 分鐘｜準備測試 Repo：</b>選一個沒有機密、可丟棄的測試 Git Repo，確認 working tree clean，記下目前 branch。不要用正式專案或含客戶資料的資料夾。</li>
+            <li><b>第 4–6 分鐘｜建立 Worktree：</b>在 Sidebar 加入 Repo，建立名稱如 <code>orca-ui-practice</code> 的新 Workspace，起始 ref 選測試 Repo 的指定基線。</li>
+            <li><b>第 7–10 分鐘｜啟動 Agent：</b>選支援的 Agent 與 Chat，使用 Manual／Ask 類權限，交辦「只新增一個 README 小節，說明這個測試 Repo 的用途；不要安裝套件、不要執行部署、不要修改其他檔案」。</li>
+            <li><b>第 11–13 分鐘｜追蹤工作：</b>在 Chat 觀察工具步驟；切到 Agents Feed 找到完成或阻塞事件，點擊回到對應 Workspace。若使用 Activity Center，確認它是待處理收件匣，不是即時執行看板。</li>
+            <li><b>第 14–17 分鐘｜審查 Diff：</b>檢查只改 README；若內容不清楚，用 Annotate AI Diff 留下具體修正要求。確認沒有新增依賴、設定檔或不預期檔案。</li>
+            <li><b>第 18–20 分鐘｜完成交付：</b>執行 Repo 已有的 Markdown／基本測試（若有），確認 Git Diff 與狀態，再自行決定 Commit。第一次練習不需要 Push、開 PR 或部署。</li>
+          </ol>
+          <div class="callout"><b>完成標準：</b>建立了獨立 Worktree；Agent 只修改指定 README；你能從 Feed 找回工作；你親自檢查 Diff；Git working tree 的最終狀態符合預期。Agent 說 Done 不等於練習完成。</div>
+        </div>
+      </details>
       <details open class="lab-accordion">
         <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
         <div class="detail-body">
