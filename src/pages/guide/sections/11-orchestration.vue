@@ -26,11 +26,11 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <details class="lab-accordion" id="orca-ui-visual-guide">
         <summary>新版介面圖解：跟著畫面操作（官方圖片與版本說明）</summary>
         <div class="detail-body">
-          <p>以下圖片直接引用 Orca 官方文件的產品截圖，不是生成示意圖。官方圖片可能早於目前安裝版本；請把它們當作功能位置與操作概念參考，實際入口以目前版本、平台及 Experimental 設定為準。</p>
+          <p><b>教材版本基準：Orca Desktop v1.4.316（2026-12-20 發布）。</b>下列 4 張 Repo 圖片固定於該版本的官方 Git commit <code>2c4d6387ff75d332e5c5189f6b1e575cd877dfef</code>；Workspace Launcher 圖片則直接取自官方 First Session 文件。它們是官方產品展示／操作參考，不是本機逐像素擷取，也不代表每個平台的入口完全一致。若你安裝版本比 v1.4.316 新，請以該版本的介面及官方 Changelog 為準。</p>
 
           <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-hero.jpg" alt="Orca 官方目前桌面主介面：左側 App rail 與 Sidebar、中間 Bot Chat、右側 Diff 與檔案變更，並展示手機協作" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
-            <figcaption><b>圖 1｜新版桌面總覽（官方 README 主視覺，固定於 2026-12-21 原始碼版本）。</b>可辨識左側 App rail／Sidebar、中間 Structured Chat、右側 Diff／檔案清單，以及手機協作預覽。這張圖比舊版 split-screen 更接近目前主介面；但畫面內容是官方展示資料，不是本機使用者環境。來源：<a href="https://github.com/stablyai/orca/blob/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-hero.jpg" target="_blank" rel="noopener noreferrer">Orca 官方 Repo 固定版本圖片</a>。
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" alt="Orca 官方目前桌面主介面：左側 App rail 與 Sidebar、中間 Bot Chat、右側 Diff 與檔案變更，並展示手機協作" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <figcaption><b>圖 1｜新版桌面總覽（官方 README 主視覺，固定於 v1.4.316 官方發布版本（2026-12-20））。</b>可辨識左側 App rail／Sidebar、中間 Structured Chat、右側 Diff／檔案清單，以及手機協作預覽。這張圖比舊版 split-screen 更接近目前主介面；但畫面內容是官方展示資料，不是本機使用者環境。來源：<a href="https://github.com/stablyai/orca/blob/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" target="_blank" rel="noopener noreferrer">Orca v1.4.316 官方發布版本圖片</a>。
           </figure>
 
           <figure style="margin:18px 0;">
@@ -39,18 +39,18 @@ import SectionHeading from "../../../components/SectionHeading.vue";
           </figure>
 
           <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features/chat-or-terminal.poster.jpg" alt="Orca 官方介面比較：同一個 Agent 工作階段以 Structured Chat 與 Terminal 顯示" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
-            <figcaption><b>圖 3｜Structured Chat 與 Terminal 的介面比較。</b>新工作階段可在 Settings → Chat UI／Agents 為支援的 Agent 選 Chat 或 CLI；Chat 呈現對話、工具活動、視覺化與檔案連結，Terminal 呈現完整 CLI 輸出。WSL／SSH 與不支援的 Agent 仍可能使用 terminal-backed Chat／Terminal。來源：<a href="https://orca.dev/docs/agents/native-chat" target="_blank" rel="noopener noreferrer">Chat UI 官方說明</a>；圖片取自固定版本的 <a href="https://github.com/stablyai/orca/tree/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/chat-or-terminal.poster.jpg" alt="Orca 官方介面比較：同一個 Agent 工作階段以 Structured Chat 與 Terminal 顯示" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <figcaption><b>圖 3｜Structured Chat 與 Terminal 的介面比較。</b>新工作階段可在 Settings → Chat UI／Agents 為支援的 Agent 選 Chat 或 CLI；Chat 呈現對話、工具活動、視覺化與檔案連結，Terminal 呈現完整 CLI 輸出。WSL／SSH 與不支援的 Agent 仍可能使用 terminal-backed Chat／Terminal。來源：<a href="https://orca.dev/docs/agents/native-chat" target="_blank" rel="noopener noreferrer">Chat UI 官方說明</a>；圖片取自v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
           </figure>
 
           <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features/annotate-ai-diffs.poster.jpg" alt="Orca 官方介面：在 AI Diff 上加入行內註記並回饋給 Agent" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
-            <figcaption><b>圖 4｜Annotate AI Diff。</b>在 Diff 上選取需要調整的程式碼行，加入具體註記，再送回 Agent。回饋要指出「哪裡不符、預期結果、驗收條件」，不要只寫「這裡怪怪的」。回覆後重新檢查 Diff 與測試。來源：<a href="https://orca.dev/docs/review/annotate-ai-diff" target="_blank" rel="noopener noreferrer">Annotate AI Diff</a>；圖片取自固定版本的 <a href="https://github.com/stablyai/orca/tree/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/annotate-ai-diffs.poster.jpg" alt="Orca 官方介面：在 AI Diff 上加入行內註記並回饋給 Agent" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <figcaption><b>圖 4｜Annotate AI Diff。</b>在 Diff 上選取需要調整的程式碼行，加入具體註記，再送回 Agent。回饋要指出「哪裡不符、預期結果、驗收條件」，不要只寫「這裡怪怪的」。回覆後重新檢查 Diff 與測試。來源：<a href="https://orca.dev/docs/review/annotate-ai-diff" target="_blank" rel="noopener noreferrer">Annotate AI Diff</a>；圖片取自v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
           </figure>
 
           <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/feature-wall/mobile-companion-app-showcase.jpg" alt="Orca 官方新版手機伴侶展示：Home、已連線桌面、工作區、工作階段與用量資訊" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
-            <figcaption><b>圖 5｜新版手機 Home 與多主機工作區（官方 Repo 產品展示圖）。</b>畫面可見手機上的 Home、配對桌面、工作區、工作階段及帳號用量；v1.4.314 起新版 Home 可跨配對電腦瀏覽 Sessions／Workspaces，Activity 可篩選未讀。實際可用功能仍取決於手機 App 與桌面 Host 版本相容性。來源：<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile 官方說明</a>；圖片取自固定版本的 <a href="https://github.com/stablyai/orca/tree/cff45b5a81397f0362d093333b135d993f849138/docs/assets/feature-wall" target="_blank" rel="noopener noreferrer">官方 Feature Wall</a>。
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall/mobile-companion-app-showcase.jpg" alt="Orca 官方新版手機伴侶展示：Home、已連線桌面、工作區、工作階段與用量資訊" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <figcaption><b>圖 5｜新版手機 Home 與多主機工作區（官方 Repo 產品展示圖）。</b>畫面可見手機上的 Home、配對桌面、工作區、工作階段及帳號用量；v1.4.314 起新版 Home 可跨配對電腦瀏覽 Sessions／Workspaces，Activity 可篩選未讀。實際可用功能仍取決於手機 App 與桌面 Host 版本相容性。來源：<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile 官方說明</a>；圖片取自v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall" target="_blank" rel="noopener noreferrer">官方 Feature Wall</a>。
           </figure>
 
           <h4>三個容易混淆的入口</h4>
@@ -105,9 +105,11 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <li><b>Chat UI：</b>在 Settings → Chat UI 或 Settings → Agents，逐個 Agent 選 Chat／CLI。Structured Chat 支援 inline visuals、slash skills、queued follow-ups、subagent 視圖與 terminal handoff；部分 SSH／WSL 或不支援的 Agent 仍使用 terminal-backed Chat／Terminal。</li>
             <li><b>Agent 與模型切換：</b>支援的 Chat 可在 Composer 內切換 Agent；Bot 可在 Bot Settings 設定專屬模型與 Effort。每個 Worker／Bot 的模型設定不應被誤認為整個 Orca 全域設定。</li>
             <li><b>多視窗與資料夾：</b>可把 Bot、Project、Workspace 或 Tab 拖出成獨立視窗；v1.4.315 起可將 Bots 與群組聊天整理到 Sidebar 資料夾，並從搜尋快速找到。</li>
+            <li><b>Threads view（v1.4.316，Experimental）：</b>在 Settings → Experimental 啟用後，可從左側開始不依附 Project／Bot 的快速對話，並集中查看跨 Workspace 的 Agent conversations；完成的對話可移至 Done。它是獨立的對話入口，不等於 Agents Feed（跨 Worktree 事件回顧），也不等於 Activity Center（Needs you／權限請求等待處理收件匣）。功能仍在早期迭代，勿把它當成穩定的正式工作佇列。</li>
+            <li><b>新版 Agent Launcher（v1.4.316）：</b>可在 Agent 旁的箭頭展開提示詞輸入，再選模型與啟動；新桌面設定檔的 Plugins 也會出現在 App rail。</li>
             <li><b>手機新 Home：</b>新版手機 Home 可跨配對電腦瀏覽 Sessions 與 Workspaces，Activity 可篩選未讀；手機端功能需搭配相容的 App 與桌面 Host 版本。</li>
           </ul>
-          <p class="note">介面會隨版本與平台逐步推出。若找不到某個入口，先確認 Orca 桌面版本、手機 App 版本與該功能是否為 Experimental；不要照舊截圖硬找相同位置。</p>
+          <p class="note">v1.4.316 的 Threads view 與 Activity Center 都是 Experimental，但用途不同；Agents Feed 預設開啟且不會被兩者取代。若找不到入口，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找相同位置。官方目前未提供可確認版本的 Agents Feed／Activity Center 獨立完整截圖，因此本節不以第三方插件畫面或生成圖冒充內建介面。</p>
         </div>
       </details>
 
