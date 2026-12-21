@@ -127,6 +127,17 @@ for (const page of pages) {
     assert.match(spec, /SAFE-06[\s\S]*?fail closed/);
   });
 
+  test(page + ": UI-first Orca onboarding reflects current desktop workflow", () => {
+    const html = readFileSync(page, "utf8");
+    for (const label of ["先用介面完成一輪", "Add Repo", "Workspace Launcher",
+      "Agents Feed", "Annotate AI Diff", "Activity Center", "Structured Chat",
+      "手機新 Home", "PLAN-09", "PLAN-10"]) {
+      assert.ok(html.includes(label), page + " missing current UI workflow: " + label);
+    }
+    assert.match(spec, /PLAN-09[\s\S]*?UI-first/);
+    assert.match(spec, /PLAN-10[\s\S]*?Activity Center/);
+  });
+
   test(page + ": watchdog product boundaries remain visible", () => {
     const html = readFileSync(page, "utf8");
     for (const label of ["Worker Heartbeat", "Agent Dashboard", "Mobile Heartbeat",
