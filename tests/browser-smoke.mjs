@@ -220,7 +220,7 @@ for (const device of viewports) {
           .some(prefix => (img.getAttribute('src') || '').startsWith(prefix)),
           'Orca screenshots must use official, version-pinned media sources');
       }
-      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習', 'Threads view', 'v1.4.316', 'App rail 與 Activity Center 兩項實驗設定同時開啟']) {
+      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習', 'Threads view', 'v1.4.316', 'App rail 與 Activity Center 兩項實驗設定同時開啟', 'Cmd+F', 'Unreads', 'Select', 'New folder']) {
         assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
       }
       const orchestration = page.locator('#orchestration');
