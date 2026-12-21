@@ -9,7 +9,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
       </div>
       <div class="grid three">
-        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、接收提問與完成回報、檢查結果。必須持續處理收件匣，不是派工後就離開。</p></div>
+        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、處理提問與完成回報、檢查結果。採事件喚醒；收到 Orca 通知後再 check，不需永久輪詢。</p></div>
         <div class="card"><strong>Worker</strong><p>只負責明確 Task。進度用 task-update --note 留註記；只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId。阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
         <div class="card"><strong>Run / Task / Dispatch</strong><p>Run 是協調空間與收件匣；Task 是工作項目；Dispatch 是一次實際執行。Worker 回報必須帶 taskId 與 dispatchId。</p></div>
       </div>
@@ -84,9 +84,9 @@ orca orchestration check --run &lt;runId&gt; --json
 orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
 orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50 --json
 
-# 收到 worker_done 約 2 分鐘後，Orca 會自動釋放該 Worker 的終端；想提早釋放才手動執行
+# Worker 已確實 settled 後，依驗收需要選擇釋放或保留終端
 orca orchestration worker-release --dispatch &lt;dispatchId&gt;
-# 想留著終端除錯，就改成保持開啟（舊名 worker-retain）
+# 想留著終端除錯，就改成保持開啟
 orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;</pre>
           <p>檢查 Diff、測試與規格後，再決定是否完成。只有需要長時間等待收件匣時才使用 wait 模式；不要把 check 命令自己的等待訊號（<code>_keepalive</code>）誤認為 Worker heartbeat。</p>
         </div>
