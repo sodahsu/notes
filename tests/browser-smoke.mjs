@@ -216,11 +216,11 @@ for (const device of viewports) {
       assert.equal(await visualGuide.locator('img').count(), 5, 'five official UI reference images should render');
       for (const img of await visualGuide.locator('img').all()) {
         assert.ok(await img.getAttribute('alt'), 'Orca screenshot must have alt text');
-        assert.ok(['https://media.orca.dev/', 'https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/']
+        assert.ok(['https://media.orca.dev/', 'https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/']
           .some(prefix => (img.getAttribute('src') || '').startsWith(prefix)),
           'Orca screenshots must use official, version-pinned media sources');
       }
-      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習']) {
+      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習', 'Threads view', 'v1.4.316']) {
         assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
       }
       const orchestration = page.locator('#orchestration');
