@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, extname, join, resolve } from 'node:path';
+import { dirname, extname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -236,7 +236,7 @@ test('readability: report real HTTP font loading separately from fallback', { ti
   const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
   const server = createServer((request, response) => {
     const file = resolve(distRoot, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
-    if (!file.startsWith(distRoot + '/')) { response.writeHead(403).end(); return; }
+    if (!file.startsWith(distRoot + sep)) { response.writeHead(403).end(); return; }
     try {
       const body = readFileSync(file);
       response.writeHead(200, { 'Content-Type': contentTypes[extname(file)] || 'application/octet-stream' }).end(body);
