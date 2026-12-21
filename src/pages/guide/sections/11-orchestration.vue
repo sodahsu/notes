@@ -45,7 +45,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
           <figure style="margin:18px 0;">
             <img src="https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features/annotate-ai-diffs.poster.jpg" alt="Orca 官方介面：在 AI Diff 上加入行內註記並回饋給 Agent" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
-            <figcaption><b>圖 3｜Annotate AI Diff。</b>在 Diff 上選取需要調整的程式碼行，加入具體註記，再送回 Agent。回饋要指出「哪裡不符、預期結果、驗收條件」，不要只寫「這裡怪怪的」。回覆後重新檢查 Diff 與測試。來源：<a href="https://orca.dev/docs/review/annotate-ai-diff" target="_blank" rel="noopener noreferrer">Annotate AI Diff</a>；圖片取自固定版本的 <a href="https://github.com/stablyai/orca/tree/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
+            <figcaption><b>圖 4｜Annotate AI Diff。</b>在 Diff 上選取需要調整的程式碼行，加入具體註記，再送回 Agent。回饋要指出「哪裡不符、預期結果、驗收條件」，不要只寫「這裡怪怪的」。回覆後重新檢查 Diff 與測試。來源：<a href="https://orca.dev/docs/review/annotate-ai-diff" target="_blank" rel="noopener noreferrer">Annotate AI Diff</a>；圖片取自固定版本的 <a href="https://github.com/stablyai/orca/tree/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
           </figure>
 
           <figure style="margin:18px 0;">
