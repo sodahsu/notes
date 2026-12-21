@@ -55,8 +55,8 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
           <h4>三個容易混淆的入口</h4>
           <ol>
-            <li><b>Agents Feed：</b>Sidebar 的 Agents 入口，是跨 Worktree 的事件回顧面板；可看完成、阻塞問題、未讀狀態、回覆摘要及新 Worktree 事件。點選事件會跳到對應 Worktree／Pane。正在執行的 Agent 會固定在上方。</li>
-            <li><b>Activity Center：</b>需同時啟用 Settings → Experimental 的 App rail 與 Activity Center，是另一個待處理收件匣，彙整已完成回合、Needs you、Bot 項目與權限請求。它不顯示仍在執行中的工作與已派發子 Worker，不能拿來判斷整個 Agent Fleet 是否閒置。</li>
+            <li><b>Agents Feed：</b>Sidebar 的 Agents 入口，是跨 Worktree 的事件回顧面板；可看完成、阻塞問題、未讀狀態、回覆摘要及新 Worktree 事件。點選事件會跳到對應 Worktree／Pane；正在執行的 Agent 會固定在上方。用 Cmd+F（Windows／Linux：Ctrl+F）聚焦 Feed 篩選；右鍵 Agent 列可開啟操作選單，按住 Cmd／Ctrl 可多選並批次執行動作。當 Terminal 正在接收焦點時，Cmd/Ctrl+F 仍由 Terminal 處理。</li>
+            <li><b>Activity Center：</b>需同時啟用 Settings → Experimental 的 App rail 與 Activity Center，是另一個待處理收件匣，彙整已完成回合、等待你回覆的 Agent、Bot 的 Needs you 項目與存取請求。它不顯示仍在執行中的工作與已派發子 Worker，不能拿來判斷整個 Agent Fleet 是否閒置。已讀項目會留在收件匣，使用 Unreads 篩選，或按 Select 批次標記已讀／未讀、清除；仍需要你回覆的項目不能清除，讀取狀態會同步到配對裝置。Bot 項目可直接在 popover 閱讀與回覆。</li>
             <li><b>通知鈴鐺：</b>系統通知與 header bell 仍存在；Agents Feed 是離開 Orca 一段時間後的跨工作區回顧入口，不會取代通知設定。</li>
           </ol>
 
@@ -104,7 +104,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <li><b>Activity Center：</b>另一個實驗性收件匣，需同時啟用 Settings → Experimental 的 App rail 與 Activity Center。它整理完成回合、Needs you、Bot 權限請求；不包含仍在執行中的工作與已派發子 Worker，不可當作完整執行看板。</li>
             <li><b>Chat UI：</b>在 Settings → Chat UI 或 Settings → Agents，逐個 Agent 選 Chat／CLI。Structured Chat 支援 inline visuals、slash skills、queued follow-ups、subagent 視圖與 terminal handoff；部分 SSH／WSL 或不支援的 Agent 仍使用 terminal-backed Chat／Terminal。</li>
             <li><b>Agent 與模型切換：</b>支援的 Chat 可在 Composer 內切換 Agent；Bot 可在 Bot Settings 設定專屬模型與 Effort。每個 Worker／Bot 的模型設定不應被誤認為整個 Orca 全域設定。</li>
-            <li><b>多視窗與資料夾：</b>可把 Bot、Project、Workspace 或 Tab 拖出成獨立視窗；v1.4.315 起可將 Bots 與群組聊天整理到 Sidebar 資料夾，並從搜尋快速找到。</li>
+            <li><b>多視窗與資料夾：</b>可把 Bot、Project、Workspace 或 Tab 拖出成獨立視窗；v1.4.315 起可將 Bots 與群組聊天整理到 Sidebar 資料夾。建立方式：Sidebar 上方按 + → New folder；以 Move to folder 或手動排序拖曳加入，資料夾可改圖示、重新命名及排序，折疊後仍會顯示需要你處理的項目數。</li>
             <li><b>Threads view（v1.4.316，Experimental）：</b>在 Settings → Experimental 啟用後，可從左側開始不依附 Project／Bot 的快速對話，並集中查看跨 Workspace 的 Agent conversations；完成的對話可移至 Done。它是獨立的對話入口，不等於 Agents Feed（跨 Worktree 事件回顧），也不等於 Activity Center（Needs you／權限請求等待處理收件匣）。功能仍在早期迭代，勿把它當成穩定的正式工作佇列。</li>
             <li><b>新版 Agent Launcher（v1.4.316）：</b>可在 Agent 旁的箭頭展開提示詞輸入，再選模型與啟動；新桌面設定檔的 Plugins 也會出現在 App rail。</li>
             <li><b>手機新 Home：</b>新版手機 Home 可跨配對電腦瀏覽 Sessions 與 Workspaces，Activity 可篩選未讀；手機端功能需搭配相容的 App 與桌面 Host 版本。</li>
