@@ -1396,3 +1396,10 @@ button:disabled { opacity: 0.45; cursor: default; }
   .claude-page #image-dialog { display: none !important; }
   body { background: #ffffff; }
 }
+
+/* 內文層級：步驟標題加粗並與上一段拉開；段落、框、清單各留固定間距，避免文字黏在一起。 */
+.claude-page .guide-column > p { margin: 0 0 12px; }
+.claude-page .guide-column > h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 700; line-height: 1.5; color: #111111; }
+.claude-page .guide-column > .callout { margin-top: 16px; }
+.claude-page #office-safety .guide-column > ol { margin: 12px 0 16px; padding-left: 1.5em; list-style: decimal; }
+.claude-page #office-safety .guide-column > ol > li { margin-bottom: 4px; padding-left: 4px; }
