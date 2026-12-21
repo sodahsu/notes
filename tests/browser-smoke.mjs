@@ -1,7 +1,7 @@
 import { browserOptions } from './helpers.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, join, sep } from 'node:path';
 import { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -27,7 +27,7 @@ const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-
 const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
 const server = createServer(async (req,res) => {
   const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
-  if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
+  if (!path.startsWith(root + sep)) { res.writeHead(403).end(); return; }
   try { const data=await readFile(path); const type={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png'}[extname(path)] || 'application/octet-stream'; res.writeHead(200,{'Content-Type':type}).end(data); } catch { res.writeHead(404).end(); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -40,7 +40,7 @@ async function serveDist() {
   const server = createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const file = resolve(root, '.' + pathname);
-    if (!file.startsWith(root + '/') && file !== root) {
+    if (!file.startsWith(root + sep) && file !== root) {
       response.writeHead(403).end();
       return;
     }
