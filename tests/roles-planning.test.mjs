@@ -155,7 +155,7 @@ for (const page of pages) {
     assert.equal((section.match(/<figcaption>/g) || []).length, 5, "every image needs a caption");
     assert.equal((section.match(/<\\/figcaption>/g) || []).length, 5, "every image caption must close");
     for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "15–20 分鐘新手練習",
-      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "Threads view", "v1.4.316", "Agent Launcher", "App rail 與 Activity Center 兩項實驗設定同時開啟"]) {
+      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "Threads view", "v1.4.316", "Agent Launcher", "App rail 與 Activity Center 兩項實驗設定同時開啟", "Cmd+F", "Unreads", "Select", "popover", "New folder"]) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
     }
     assert.match(spec, /HUB-26[\s\S]*?官方介面圖/);
