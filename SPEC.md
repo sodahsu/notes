@@ -158,6 +158,8 @@
 - **PLAN-06**：驗收狀態使用 PASS、FAIL、NOT_RUN、BLOCKED。Git 破壞性操作、正式部署、資料異動與個資揭露保留人工 Gate。
 - **PLAN-07**：Orca 原生編排是 Run／Task／Dispatch／Worker／訊息的唯一狀態管理來源；同一 Task 不得同時交由 Orca 與外部 dispatcher 執行，不建立第二套 dispatcher。
 - **PLAN-08**：Coordinator 模型中立，負責拆解、選路由、派工、監督與最終驗收；編排模式不親自實作。Worker 在授權範圍內修改、測試與回報。Provider／Model／Effort 逐 Worker 依任務、風險與當前 host 能力確認，不繼承 Coordinator 設定。
+- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。
+- **PLAN-10**：教材需區分 Sidebar、App rail、Agents Feed、實驗性 Activity Center、Structured Chat、Terminal 與 Mobile Home 的責任；標註版本／平台／Experimental 限制，不以舊截圖或舊選單路徑當作通用介面。
 
 ## 5. 任務管理與端到端交付
 
