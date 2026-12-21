@@ -150,7 +150,7 @@ for (const page of pages) {
       "https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/readme-features/annotate-ai-diffs.poster.jpg",
       "https://raw.githubusercontent.com/stablyai/orca/cff45b5a81397f0362d093333b135d993f849138/docs/assets/feature-wall/mobile-companion-app-showcase.jpg"
     ]) assert.ok(section.includes(src), "missing official Orca screenshot: " + src);
-    assert.equal((section.match(/<img\\b/g) || []).length, 5, "five sourced official images expected");
+    assert.equal((section.match(/<img\b/g) || []).length, 5, "five sourced official images expected");
     assert.equal((section.match(/alt="/g) || []).length, 5, "every image needs alt text");
     for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "15–20 分鐘新手練習",
       "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo"]) {
