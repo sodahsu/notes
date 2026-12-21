@@ -155,7 +155,7 @@ for (const page of pages) {
       "不需要 Push、開 PR 或部署", "較早期官方示意圖", "Manual／Auto／Yolo"]) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
     }
-    assert.match(spec, /HUB-26[\s\\S]*?官方介面圖/);
+    assert.match(spec, /HUB-26[\s\S]*?官方介面圖/);
   });
 
   test(page + ": watchdog product boundaries remain visible", () => {
