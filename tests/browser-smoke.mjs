@@ -206,6 +206,11 @@ for (const device of viewports) {
         assert.ok((await page.locator('#' + roles[i] + ' pre.code').innerText()).length > 20);
       }
 
+      const uiGuide = page.locator('#orchestration');
+      for (const term of ['先用介面完成一輪', 'Add Repo', 'Workspace Launcher',
+        'Agents Feed', 'Annotate AI Diff', 'Activity Center', 'Structured Chat']) {
+        assert.ok((await uiGuide.innerText()).includes(term), 'current Orca UI guide missing ' + term);
+      }
       const orchestration = page.locator('#orchestration');
       for (const term of ['模型中立的協調者', '禁止雙重派工', 'Orca Task 不等於 Git Task',
         'verified.sh', 'Hook Trust Preflight', '不是 Orca 原生 pre-dispatch hook']) {
