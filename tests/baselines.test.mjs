@@ -9,9 +9,9 @@ const run = (script, args) => spawnSync('node', [script, ...args], { encoding: '
 
 test('size budget: 超過門檻的產出會失敗（負向對照）', () => {
   const dir = mkdtempSync(join(tmpdir(), 'size-'));
-  mkdirSync(join(dir, '_nuxt-pilot'));
+  mkdirSync(join(dir, 'assets'));
   writeFileSync(join(dir, 'index.html'), '<h1>x</h1>');
-  writeFileSync(join(dir, '_nuxt-pilot/big.js'), 'a'.repeat(5 * 1024 * 1024));
+  writeFileSync(join(dir, 'assets/big.js'), 'a'.repeat(5 * 1024 * 1024));
   const r = run('scripts/size-baseline.mjs', [dir]);
   assert.equal(r.status, 1);
   assert.match(r.stdout, /FAIL totalBytes/);

@@ -4,12 +4,10 @@
 const transition = 'html{background:#e4e4e2}'
   + '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.15s}}';
 
+// 只挑站內相對連結：正式站在 /notes/、本機與測試在根目錄，寫死路徑前綴會有一邊比不中；
+// 實測相對的 href_matches（./*）在 Chromium 一條都比不中，所以改用 selector。
 // moderate＝滑入或按下時才抓，不會一開頁就把整站抓下來。
-const speculation = {
-  prerender: [{
-    where: { and: [{ href_matches: './*' }, { not: { selector_matches: '[target=_blank],[download],[href^="#"]' } }] },
-    eagerness: 'moderate',
-  }],
-};
+export const siteLinks = 'a[href]:not([href*=":"],[href^="#"],[href^="/"],[target],[download])';
+const speculation = { prerender: [{ where: { selector_matches: siteLinks }, eagerness: 'moderate' }] };
 
 export const navigationHead = `<style>${transition}</style><script type="speculationrules">${JSON.stringify(speculation)}</script>`;

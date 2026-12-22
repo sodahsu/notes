@@ -1,4 +1,4 @@
-// Nuxt 靜態產出體積基線與預算：量測 pilot/nuxt/site/notes。
+// 正式站產出體積基線與預算：量測 dist/。
 // 用法：node scripts/size-baseline.mjs [--write] [dir]
 //   預設比對 docs/baselines/size-baseline.json 的 budget，超過即失敗；
 //   --write 以目前產出重寫 baseline（budget = 實測 × headroom），只在刻意接受體積變動的 PR 使用。
@@ -10,10 +10,10 @@ import { gzipSync } from 'node:zlib';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const write = args.includes('--write');
-const dir = resolve(args.find(a => !a.startsWith('--')) ?? resolve(repo, 'pilot/nuxt/site/notes'));
+const dir = resolve(args.find(a => !a.startsWith('--')) ?? resolve(repo, 'dist'));
 const baselineFile = resolve(repo, 'docs/baselines/size-baseline.json');
 const HEADROOM = 1.1;
-if (!existsSync(dir)) { console.error(`FAIL: 找不到 ${dir}，請先 pnpm build:static`); process.exit(1); }
+if (!existsSync(dir)) { console.error(`FAIL: 找不到 ${dir}，請先 npm run build`); process.exit(1); }
 
 const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(resolve(d, e.name)) : [resolve(d, e.name)]);
 const files = walk(dir).map(f => { const b = readFileSync(f); return { path: relative(dir, f), bytes: b.length, gzip: ['.html', '.js', '.css', '.json', '.xml', '.txt', '.svg'].includes(extname(f)) ? gzipSync(b).length : b.length, buf: b }; });
@@ -21,7 +21,7 @@ const sum = (xs, k) => xs.reduce((n, x) => n + x[k], 0);
 const byExt = ext => files.filter(f => f.path.endsWith(ext));
 
 // 各頁 JS/CSS = HTML 內 <script src>、modulepreload 與 stylesheet 實際參照者。
-const refs = html => [...new Set([...html.matchAll(/(?:src|href)="\/notes\/(_nuxt-pilot\/[^"]+\.(?:js|css))"/g)].map(m => m[1]))];
+const refs = html => [...new Set([...html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+\.(?:js|css))"/g)].map(m => m[1]))];
 const pages = {};
 for (const f of byExt('.html')) {
   const used = refs(f.buf.toString('utf8')).map(p => files.find(x => x.path === p)).filter(Boolean);

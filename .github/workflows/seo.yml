@@ -1,4 +1,4 @@
-name: SEO Nuxt output
+name: SEO build output
 on:
   workflow_call:
 permissions:
@@ -13,11 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Download verified Nuxt candidate
+      - name: Download verified candidate
         uses: actions/download-artifact@v4
         with:
-          name: notes-nuxt-static-candidate
-          path: pilot/nuxt/site/notes
+          name: notes-static-candidate
+          path: dist
       - run: node --test tests/seo.test.mjs
         env:
           SEO_REQUIRED: '1'

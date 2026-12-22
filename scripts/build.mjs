@@ -33,8 +33,8 @@ try {
       .map(file => `<link rel="stylesheet" href="./${file}">`).join('');
     // 頁面元件是動態 import；先宣告，少等一輪才開始下載。
     const preload = chunks.filter(chunk => chunk.file !== client.file)
-      .map(chunk => `<link rel="modulepreload" crossorigin href="./${chunk.file}">`).join('');
-    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}${navigationHead}${css}${preload}</head><body><div id="app">${markup}</div><script type="module" crossorigin src="./${client.file}"></script></body></html>`;
+      .map(chunk => `<link rel="modulepreload" href="./${chunk.file}">`).join('');
+    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}${navigationHead}${css}${preload}</head><body><div id="app">${markup}</div><script type="module" src="./${client.file}"></script></body></html>`;
     await writeFile(`dist/${name}`, html);
   }
 } finally { await server.close(); }

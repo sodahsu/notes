@@ -1,4 +1,4 @@
-// 依賴漏洞稽核與離線授權清點：根目錄 npm 與 pilot/nuxt pnpm 各跑一次。
+// 依賴漏洞稽核與離線授權清點：根目錄 npm。
 // 用法：node scripts/dependency-audit.mjs [--licenses-only] [--audit-only]
 // 漏洞：high 以上且不在 security/audit-allowlist.json 即失敗；allowlist 只收「已查證、僅 build-time」的項目並要附理由。
 // 授權：讀已安裝套件的 package.json（離線），不在 security/license-policy.json allow 清單者失敗。
@@ -12,10 +12,7 @@ const args = new Set(process.argv.slice(2));
 const policy = JSON.parse(readFileSync(resolve(repo, 'security/license-policy.json'), 'utf8'));
 const allowlist = JSON.parse(readFileSync(resolve(repo, 'security/audit-allowlist.json'), 'utf8'));
 const FAIL_RANK = { high: 3, critical: 4 };
-const targets = [
-  { name: 'root (npm)', dir: repo, pm: 'npm' },
-  { name: 'pilot/nuxt (pnpm)', dir: resolve(repo, 'pilot/nuxt'), pm: 'pnpm' },
-];
+const target = { name: 'root (npm)', dir: repo };
 let failed = false;
 const fail = msg => { failed = true; console.error('FAIL: ' + msg); };
 
@@ -26,15 +23,10 @@ function run(cmd, cmdArgs, cwd) {
 }
 
 function findings(t) {
-  if (t.pm === 'npm') {
-    const j = JSON.parse(run('npm', ['audit', '--json'], t.dir));
-    return Object.values(j.vulnerabilities ?? {}).flatMap(v =>
-      (v.via ?? []).filter(x => typeof x === 'object').map(x => ({
-        id: String(x.url ?? x.source).split('/').pop(), severity: x.severity, pkg: x.name, title: x.title })));
-  }
-  const j = JSON.parse(run('pnpm', ['audit', '--json'], t.dir));
-  return Object.values(j.advisories ?? {}).map(a => ({
-    id: a.github_advisory_id, severity: a.severity, pkg: a.module_name, title: a.title }));
+  const j = JSON.parse(run('npm', ['audit', '--json'], t.dir));
+  return Object.values(j.vulnerabilities ?? {}).flatMap(v =>
+    (v.via ?? []).filter(x => typeof x === 'object').map(x => ({
+      id: String(x.url ?? x.source).split('/').pop(), severity: x.severity, pkg: x.name, title: x.title })));
 }
 
 function auditTarget(t) {
@@ -61,14 +53,12 @@ function packageDirs(t) {
     for (const d of readdirSync(nm)) {
       if (d.startsWith('.')) continue;
       const p = resolve(nm, d);
-      if (d.startsWith('@')) { for (const s of readdirSync(p)) out.push(resolve(p, s)); } else out.push(p);
+      const found = d.startsWith('@') ? readdirSync(p).map(s => resolve(p, s)) : [p];
+      // npm 版本衝突時會裝在巢狀 node_modules，只掃第一層會漏掉授權。
+      for (const dir of found) { out.push(dir); scan(resolve(dir, 'node_modules')); }
     }
   };
-  if (t.pm === 'npm') scan(resolve(t.dir, 'node_modules'));
-  else {
-    const store = resolve(t.dir, 'node_modules/.pnpm');
-    if (existsSync(store)) for (const d of readdirSync(store)) scan(resolve(store, d, 'node_modules'));
-  }
+  scan(resolve(t.dir, 'node_modules'));
   return out;
 }
 
@@ -91,7 +81,7 @@ function licenseTarget(t) {
   for (const [id, lic] of seen) (byLicense[lic] ??= []).push(id);
   const summary = Object.entries(byLicense).map(([l, v]) => `${l}=${v.length}`).sort().join(', ');
   console.log(`[license] ${t.name}: ${seen.size} packages — ${summary}`);
-  if (!seen.size) return fail(`${t.name}: 找不到已安裝套件，請先安裝依賴（npm ci／pnpm install --frozen-lockfile）`);
+  if (!seen.size) return fail(`${t.name}: 找不到已安裝套件，請先安裝依賴（npm ci）`);
   for (const [lic, ids] of Object.entries(byLicense)) {
     // OR 表示可擇一，只要有一項在 allow 清單即通過；AND 則全部都要。
     const ok = /\sAND\s/i.test(lic) ? normalize(lic).every(l => policy.allow.includes(l)) : normalize(lic).some(l => policy.allow.includes(l));
@@ -104,8 +94,6 @@ function licenseTarget(t) {
   }
 }
 
-for (const t of targets) {
-  if (!args.has('--licenses-only')) auditTarget(t);
-  if (!args.has('--audit-only')) licenseTarget(t);
-}
+if (!args.has('--licenses-only')) auditTarget(target);
+if (!args.has('--audit-only')) licenseTarget(target);
 process.exit(failed ? 1 : 0);

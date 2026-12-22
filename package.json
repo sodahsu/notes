@@ -6,7 +6,7 @@
     "build": "node scripts/build.mjs",
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
-    "release-patch": "node scripts/release-patch.mjs",
+    "test:navigation": "node --test --test-concurrency=1 tests/browser-navigation.mjs tests/browser-mobile.mjs tests/browser-transitions.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
   "dependencies": {

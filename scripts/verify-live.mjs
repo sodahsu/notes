@@ -9,10 +9,7 @@ function arg(name, fallback) {
 }
 const baseUrl = new URL(arg('--base-url', 'https://sodahsu.github.io/notes/'));
 const distArg = arg('--dist');
-const format = arg('--format', 'vite');
-if (!['vite','nuxt'].includes(format)) throw Error('Unknown --format: '+format);
-if (format==='nuxt' && !distArg) throw Error('Nuxt verification requires --dist');
-const assetDirs = ['assets/', 'claude-guide-assets/', ...(format==='nuxt'?['_nuxt-pilot/']:[])];
+const assetDirs = ['assets/', 'claude-guide-assets/', 'guide-assets/'];
 const timeoutSeconds = Number(arg('--timeout-seconds', '600'));
 const initialBackoff = Number(arg('--initial-backoff-ms', '5000'));
 const deadline = Date.now() + timeoutSeconds * 1000;
@@ -45,15 +42,15 @@ async function checkRound() {
   const failures = [];
   const htmlByPage = new Map();
   const resources = new Set();
-  if(format==='nuxt'){
+  if (distArg) {
     // Check dynamic chunks too; they may not be directly referenced in HTML.
-    const files=await readdir(join(resolve(distArg),'_nuxt-pilot'),{recursive:true,withFileTypes:true});
-    for(const f of files.filter(f=>f.isFile())){
-      const relative=join(f.parentPath,f.name).slice(resolve(distArg).length+1).split(sep).map(encodeURIComponent).join('/');
-      resources.add(new URL(relative,baseUrl).href);
+    const files = await readdir(join(resolve(distArg), 'assets'), { recursive: true, withFileTypes: true });
+    for (const f of files.filter(f => f.isFile())) {
+      const relative = join(f.parentPath, f.name).slice(resolve(distArg).length + 1).split(sep).map(encodeURIComponent).join('/');
+      resources.add(new URL(relative, baseUrl).href);
     }
   }
-  for (const name of (format==='nuxt'?['',...pages]:pages)) {
+  for (const name of ['', ...pages]) {
     if (Date.now() >= deadline) { failures.push(`${pageUrl(name).href}: 驗證時間到`); break; }
     const url = pageUrl(name);
     const filename=name||'index.html';
@@ -63,13 +60,9 @@ async function checkRound() {
       const html = bytes.toString('utf8');
       if (response.status !== 200) failures.push(`${url.href}: HTTP ${response.status}`);
       const lab=/\bclass=["'][^"']*\blab-[\w-]+/i.test(html);
-      const script=format==='nuxt'
-        ? [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].some(([,src])=>{
-          const asset=new URL(src,url);return asset.origin===baseUrl.origin&&asset.pathname.startsWith(baseUrl.pathname+'_nuxt-pilot/')&&asset.pathname.endsWith('.js');
-        })
-        : /<script\b[^>]*\bsrc=["']\.\/assets\/[^"']+\.js["']/i.test(html);
-      if(!script||!lab)failures.push(`${url.href}: 缺少新版標記（${format}）`);
-      if(format==='nuxt'&&(!/<h1\b/i.test(html)||!/<main\b/i.test(html)||!/<link\b[^>]*rel=["']canonical["']/i.test(html)))failures.push(`${url.href}: 缺少 SSR 正文或 canonical`);
+      const script = /<script\b[^>]*\bsrc=["']\.\/assets\/[^"']+\.js["']/i.test(html);
+      if (!script || !lab) failures.push(`${url.href}: 缺少新版標記`);
+      if (!/<h1\b/i.test(html) || !/<main\b/i.test(html) || !/<link\b[^>]*rel=["']canonical["']/i.test(html)) failures.push(`${url.href}: 缺少 SSR 正文或 canonical`);
       if (distArg) {
         const expected = await readFile(join(resolve(distArg), filename));
         if (!bytes.equals(expected)) failures.push(`${url.href}: 與 dist/${filename} 逐位元組不符`);
