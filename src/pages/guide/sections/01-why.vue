@@ -5,13 +5,14 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="why" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="01" eyebrow="WHY / 為什麼值得用" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
-        <p>如果你只偶爾問 AI 一個問題，普通聊天視窗可能就夠了。當你要同時跑多個 coding agents、管理多個功能、檢查程式差異，Orca 才能減少切換與失控。</p>
+        <div><SectionHeading number="01" eyebrow="入門" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
+        <p>只偶爾問 AI 一個問題，用一般聊天就好。要幾個 AI 同時做事、又要看得住，才需要 Orca。</p>
       </div>
-      <div class="callout"><b>適合：</b>已經使用 Claude Code、Codex 等 coding agent，且需要多工、隔離、Review、驗收或遠端工作的人。<b>不適合：</b>只想做甘特圖、純 no-code 原型，或期待 Orca 自動替你核准需求、保證程式品質與恢復所有 Worker。</div>
+      <div class="callout"><b>適合：</b>已在用 Claude Code、Codex 這類 AI 助手（Agent）。想同時做幾件事，再逐一檢查。<br><b>Orca 不會替你做這些：</b>核准需求、保證程式品質、救回每個停掉的 AI。</div>
       <details class="lab-accordion">
         <summary>Orca 解決哪三件事與官方文件</summary>
         <div class="detail-body">
+        <div class="callout"><b>適合：</b>已經使用 Claude Code、Codex 等 coding agent，且需要多工、隔離、Review、驗收或遠端工作的人。<b>不適合：</b>只想做甘特圖、純 no-code 原型，或期待 Orca 自動替你核准需求、保證程式品質與恢復所有 Worker。</div>
         <div class="grid three">
         <div class="card accent"><strong>多個功能，不再互相踩檔案</strong><p>每個可獨立驗收的功能使用自己的 Git Worktree。Agent 有自己的工作目錄、終端機與瀏覽器上下文。</p></div>
         <div class="card"><strong>AI 做完，不必只相信它說 Done</strong><p>在同一個地方看 Diff、跑測試、操作 Browser，再決定哪些變更可以提交。</p></div>

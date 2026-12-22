@@ -84,3 +84,5 @@
 /* 職能 Prompt 複製列（ROLE-05） */
 .guide-page .prompt-copy{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
 .guide-page .prompt-copy button{min-height:44px}
+/* 名詞與白話之間留出間距 */
+.guide-page .term b{margin-right:8px}

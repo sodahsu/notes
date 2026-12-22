@@ -109,15 +109,16 @@ for (const device of viewports) {
       const journey = page.locator('#journey');
       const examples = journey.locator('article.card');
       assert.equal(await examples.count(), 3, 'three practical task examples');
+      await page.locator('#tutorial-practice > summary').click();
+      const caseSteps = journey.locator('#tutorial-practice .case-steps > .card');
       for (let i = 0; i < 3; i++) {
         const text = await examples.nth(i).innerText();
         assert.ok(text.includes('成果：'), 'example must show an output');
-        assert.ok(text.length > 150, 'example must explain the work, not just name a feature');
+        assert.ok((text + await caseSteps.nth(i).innerText()).length > 150, 'example must explain the work, not just name a feature');
       }
       const levels = journey.locator('.grid.four a.entry');
       assert.equal(await levels.count(), 4, 'four progressive learning levels');
 
-      await page.locator('#tutorial-practice > summary').click();
       const tutorial = page.locator('#tutorialLab');
       const tabs = tutorial.locator('[role="tab"]');
       const expectedTutorialIds = ["tutorial-pm-sa", "tutorial-design", "tutorial-engineering"];
@@ -184,9 +185,9 @@ for (const device of viewports) {
       assert.ok((await page.locator("#tutorialStepIndex").innerText()).includes("1 / 4"));
 
       const quickstart = page.locator('#quickstart');
-      assert.ok((await quickstart.innerText()).includes('PATH A · PM / PO / SA'));
-      assert.ok((await quickstart.innerText()).includes('PATH B · UX / FRONTEND / ENGINEERING'));
-      assert.ok((await quickstart.innerText()).includes('這條路徑不需要 Worktree'));
+      assert.ok((await quickstart.innerText()).includes('路線 A · PM／PO／SA'));
+      assert.ok((await quickstart.innerText()).includes('路線 B · 設計與開發'));
+      assert.ok((await quickstart.innerText()).includes('這條路徑不需要獨立工作資料夾（Worktree）'));
 
       const problemButtons = page.locator('#problemNav button');
       assert.equal(await problemButtons.count(), problemCases.length);
@@ -661,15 +662,20 @@ for (const device of viewports) {
 
   test('WATCH-05 ' + device.name + ': symptom table opens the watchdog chapter and only repeats inspect commands', () => onGuide(device, {}, async page => {
     await page.goto(pageUrl, {waitUntil: 'networkidle'});
-    const table = page.locator('#watchdog .watchdog-triage table');
-    assert.deepEqual((await table.locator('thead th').allTextContents()).map(text => text.trim()), ['症狀', '先查什麼', '指令']);
+    const table = page.locator('#watchdog .watchdog-triage table').first();
+    assert.deepEqual((await table.locator('thead th').allTextContents()).map(text => text.trim()), ['看到什麼', '先做什麼']);
+    const technical = page.locator('#watchdog-check-commands .watchdog-triage table');
+    assert.deepEqual((await technical.locator('thead th').allTextContents()).map(text => text.trim()), ['症狀', '先查什麼', '指令']);
     assert.equal(await page.evaluate(() => Boolean(document.querySelector('#watchdog .watchdog-triage')
       .compareDocumentPosition(document.querySelector('#watchdog .grid')) & Node.DOCUMENT_POSITION_FOLLOWING)), true, 'table sits at the chapter head');
     const chapter = (await page.locator('#watchdog pre').allTextContents()).join('\n');
-    const commands = (await table.locator('code').allTextContents()).filter(text => text.startsWith('orca '));
+    const commands = (await technical.locator('code').allTextContents()).filter(text => text.startsWith('orca '));
     assert.ok(commands.length >= 3);
     for (const command of commands) assert.ok(chapter.includes(command), 'command must already exist in this chapter: ' + command);
     assert.doesNotMatch(await table.innerText(), /worker-stop|worker-start|retry-of|hooks on/);
+    assert.doesNotMatch(await technical.textContent(), /worker-stop|worker-start|retry-of|hooks on/);
+    const visible = await page.locator('#watchdog').innerText();
+    for (const rule of ['沒有回應，不等於停了', '確認前一個真的停了，才能重試']) assert.ok(visible.includes(rule), 'visible without expanding: ' + rule);
     assert.match(await page.locator('#watchdog .watchdog-triage + .note').innerText(), /沒有保證[^。]*自動停止、重啟或重派/);
     const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
     assert.ok(size.scroll <= size.view + 2, 'table must not overflow ' + JSON.stringify(size));
@@ -678,10 +684,11 @@ for (const device of viewports) {
   test('PLAN-09 WATCH-05 ' + device.name + ': direct links work without JavaScript', () => onGuide(device, {javaScriptEnabled: false}, async page => {
     await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
     for (const [from, target] of [['#quickstart', '#orca-ui-first-loop'], ['#problems', '#watchdog-check-commands']]) {
-      assert.equal(await isOpen(page.locator(target)), true, target + ' is open in static HTML');
       await page.locator(from).locator('a[href="' + target + '"]').first().click();
       await page.waitForURL(url => url.hash === target);
       await inView(page, target + ' > summary');
+      await page.locator(target + ' > summary').click();
+      assert.equal(await isOpen(page.locator(target)), true, target + ' opens without JavaScript');
     }
   }));
 }
@@ -740,7 +747,7 @@ for (const device of viewports) {
 
 
 // Orca 手冊收合（HUB-22）：長度上限、錨點展開、無 JavaScript 可讀
-const maxScreens = {desktop: 24, mobile: 32};
+const maxScreens = {desktop: 21.2, mobile: 26};
 
 for (const device of viewports) {
   test('HUB-22 ' + device.name + ': guide stays within the length budget', () => onGuide(device, {}, async page => {
@@ -757,7 +764,7 @@ for (const device of viewports) {
       }, id), true, '#' + id + ' must be expanded');
       await inView(page, '#' + id);
     };
-    for (const id of ['role-sa', 'tutorialLab', 'orca-ui-visual-guide']) {
+    for (const id of ['role-sa', 'tutorialLab', 'orca-ui-visual-guide', 'orca-ui-first-loop', 'watchdog-check-commands']) {
       await page.goto(pageUrl + '#' + id, {waitUntil: 'networkidle'});
       await revealed(id);
       await page.reload({waitUntil: 'networkidle'});

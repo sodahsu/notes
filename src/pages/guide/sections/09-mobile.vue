@@ -5,13 +5,13 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="mobile" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="09" eyebrow="MOBILE / 手機與裝置測試" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
+        <div><SectionHeading number="09" eyebrow="每天怎麼用" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
       </div>
 
       <div class="grid three" style="margin-bottom:14px;">
-        <div class="card accent"><strong>只是看手機版 RWD？</strong><p>Browser Device Emulation。最快、最適合前端與設計師。</p></div>
-        <div class="card"><strong>要測 App / WebView？</strong><p>iOS / Android Emulator。測鍵盤、旋轉、手勢、權限、裝置行為。</p></div>
-        <div class="card"><strong>人在外面看 AI？</strong><p>Mobile Companion。它是遙控器，不是測試模擬器。</p></div>
+        <div class="card accent"><strong>只想看手機版排版？</strong><p>用瀏覽器的手機尺寸模擬。最快，適合前端與設計師。</p></div>
+        <div class="card"><strong>要測手機 App？</strong><p>用手機模擬器（iOS、Android）。可測鍵盤、旋轉、手勢、權限。</p></div>
+        <div class="card"><strong>人在外面看 AI？</strong><p>用 Orca 手機版。它是遙控器，不是測試工具。</p></div>
       </div>
 
 
@@ -19,8 +19,9 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
 
       <details class="lab-accordion">
-        <summary>操作步驟與手機 QA Prompt</summary>
+        <summary>操作步驟與手機檢查提示詞</summary>
         <div class="detail-body">
+        <p><b>工程用語：</b>Browser Device Emulation、iOS / Android Emulator、App / WebView、Mobile Companion。</p>
         <p>這章是進階驗證。只是看 RWD，先用 Browser Device Emulation；真的要測 App / WebView / 手勢，再進 Emulator。</p>
         <h3>A｜Browser Device Emulation：RWD 最常用</h3>
         同一個 localhost，只把 viewport 切成手機尺寸。適合檢查：horizontal overflow、CTA、中文字換行、表格 / Modal、sticky / fixed、touch target、spacing。

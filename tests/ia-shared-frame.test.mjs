@@ -97,9 +97,9 @@ test('Codex keeps Luna × UltraCode as its own sections with the HUB-03 distinct
   const codex = read('codex-models.html');
   assert.match(sectionFor(codex, 'ultra'), /Ultra 不等於 Ultrafast/);
   const luna = sectionFor(codex, 'luna');
-  assert.match(luna, /UltraCode 是一種工作方式的稱呼：[^。]+。它不是 Luna 的新模型版本/);
-  assert.match(luna, /不表示 Luna 原生支援 Ultra/);
-  assert.match(luna, /有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確/);
+  assert.match(luna, /UltraCode 是一種做法：[^。]+。[\s\S]*UltraCode 不是新模型，也不是官方的 Ultra 功能/);
+  assert.match(luna, /Luna 不支援 Ultra，能力也不等於 Astra/);
+  assert.match(luna, /可能比較快，但不保證更準確/);
   assert.match(sectionFor(codex, 'effort'), /Luna 支援到 Max，不支援 Ultra/);
   assert.match(sectionFor(codex, 'effort'), /UltraCode 亦不是 Luna 原生的推理程度/);
   for (const id of ['luna-tasks', 'luna-fleet', 'luna-rules']) sectionFor(codex, id);

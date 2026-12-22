@@ -161,7 +161,7 @@
 - **PLAN-06**：驗收狀態使用 PASS、FAIL、NOT_RUN、BLOCKED。Git 破壞性操作、正式部署、資料異動與個資揭露保留人工 Gate。
 - **PLAN-07**：Orca 原生編排是 Run／Task／Dispatch／Worker／訊息的唯一狀態管理來源；同一 Task 不得同時交由 Orca 與外部 dispatcher 執行，不建立第二套 dispatcher。
 - **PLAN-08**：Coordinator 模型中立，負責拆解、選路由、派工、監督與最終驗收；編排模式不親自實作。Worker 在授權範圍內修改、測試與回報。Provider／Model／Effort 逐 Worker 依任務、風險與當前 host 能力確認，不繼承 Coordinator 設定。
-- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。「第一次開始」的程式／介面路徑提供直達 `#orca-ui-first-loop`（多 Agent 協作章的「先用介面完成一輪」實作步驟）的連結；目標折疊區收合時點擊即展開，重複點擊同一連結也一樣；無 JavaScript 時折疊區預設展開、連結可到達。
+- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。「第一次開始」的程式／介面路徑提供直達 `#orca-ui-first-loop`（多 Agent 協作章的「先用介面完成一輪」實作步驟）的連結；目標折疊區預設收合，點擊即展開，重複點擊同一連結也一樣；無 JavaScript 時連結到達標題列、點開可讀。
 - **PLAN-10**：教材需區分 Sidebar、App rail、Agents Feed、實驗性 Activity Center、Structured Chat、Terminal 與 Mobile Home 的責任；標註版本／平台／Experimental 限制，不以舊截圖或舊選單路徑當作通用介面。
 
 ## 5. 任務管理與端到端交付
@@ -190,7 +190,7 @@
 - **WATCH-02**：Worker heartbeat、Agent Dashboard 狀態、Mobile heartbeat、Runtime Supervisor 必須分別說明，不可混稱同一種心跳。
 - **WATCH-03**：Orchestration `check --wait` 等待期間每 15 秒寫到 stderr 的 JSON keepalive（`_keepalive`；舊名 `_heartbeat` 暫留相容），是等待命令本身的訊號，不是 Worker heartbeat interval。
 - **WATCH-04**：Worker 只有在目前 preamble 明確要求時才送 heartbeat，且需帶 taskId／dispatchId；官方沒有承諾固定 Worker heartbeat 秒數。Watchdog timeout 由團隊依任務類型與長指令設定，不得把 15 秒當成 Worker 週期。
-- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。`#watchdog` 章首提供「症狀、先查什麼、指令」短表，指令欄只列本章既有的查看指令，不列停止或重試指令，並註明不保證自動停止、重啟或重派。痛點案例「Worker 沒回應」提供「看檢查指令」連結到本章檢查指令所在的 `#watchdog-check-commands`；該折疊區收合時點擊即展開，無 JavaScript 時預設展開、案例的靜態內容也保有同一連結。
+- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。`#watchdog` 章首提供「看到什麼、先做什麼」白話短表，不列指令；「沒有回應不等於停了」「不保證自動停止、重啟或重派」「確認前一個停了才能重試」不展開即可見。「症狀、先查什麼、指令」工程對照表收在 `#watchdog-check-commands`，指令欄只列本章既有的查看指令，不列停止或重試指令。痛點案例「AI 沒回話」提供「看檢查指令」連結到本章檢查指令所在的 `#watchdog-check-commands`；該折疊區預設收合、點擊即展開，無 JavaScript 時可點開閱讀、案例的靜態內容也保有同一連結。
 - **WATCH-06**：Runtime Supervisor 只監督 Orca Server，不可描述為個別 Worker 的看門狗。
 - **WATCH-07**：Agent Dashboard 的 Needs You／Working／Done／Idle 是看板欄位；紅點代表 blocked／interrupted／failed。它是 Agent 狀態，不是業務交付狀態。
 - **WATCH-08**：目前官方建議事件喚醒式 Coordinator 流程：Worker 回報、提問或停止時 Orca 喚醒 Coordinator，Coordinator 再執行 `check --run <runId>`；不可要求永遠輪詢作為唯一監督方式。
@@ -270,8 +270,8 @@
 | 頁面 | 目標 | 連結標題 | 說明句 |
 | --- | --- | --- | --- |
 | `claude-guide.html` | `codex-models.html` | Codex 模型與派工 | 工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。 |
-| `codex-models.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
-| `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。 |
+| `codex-models.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。 |
+| `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。 |
 | `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |
 | `index.html` | `claude-guide.html` | Claude App | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
 <!-- hub-next-topic-contract:end -->
@@ -324,7 +324,7 @@
 | ch16 | 參考 |
 <!-- claude-chapter-group-contract:end -->
 
-- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；既有錨點依原契約保留，章節順序與編號依 HUB-22。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引：組別與各章自己標示的難度（初階／進階／參考）一致，章節依編號 01–16 排列，不跳號；搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。長章節可返回索引：手冊 01–15 章每章末尾提供「回本頁目錄」連到 `#chapter-toc`，目錄收合時點擊即展開；Claude 教材 16 章每章末尾提供「回章節索引」連到 `#chapter-index`。兩者是一般錨點連結，無 JavaScript 可用（手冊目錄在靜態 HTML 預設展開），點擊高度至少 44px，不做浮動按鈕；返回連結的文字不列入 Claude 章節搜尋比對。
+- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，章名上方小字為所屬組別，副標用一般人讀得懂的一句話，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；既有錨點依原契約保留，章節順序與編號依 HUB-22。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引：組別與各章自己標示的難度（初階／進階／參考）一致，章節依編號 01–16 排列，不跳號；搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。長章節可返回索引：手冊 01–15 章每章末尾提供「回本頁目錄」連到 `#chapter-toc`，目錄收合時點擊即展開；Claude 教材 16 章每章末尾提供「回章節索引」連到 `#chapter-index`。兩者是一般錨點連結，無 JavaScript 可用（手冊目錄在靜態 HTML 預設展開），點擊高度至少 44px，不做浮動按鈕；返回連結的文字不列入 Claude 章節搜尋比對。
 
 ## 10. SEO P0 契約
 
@@ -347,7 +347,7 @@
 
 ### 資訊架構收斂：Orca 手冊章節順序（#91 B 階段）
 
-- **HUB-22**：完整手冊的章節依讀者進度排成四組，頁面順序、章節編號（01–15）與本頁目錄一致：入門（Orca 能幫什麼 → 第一次開始 → 看一個任務如何完成 → 依職能找用法）、每天怎麼用（計畫與規格、OpenSpec 同步、設計師工作法、前端工程流程、手機與裝置測試）、團隊協作（從需求到交付、多 Agent 協作、安全與權限）、遇到問題查這裡（常見痛點、心跳與故障處理、名詞與指令速查），對應 WEB-11 的四階學習路徑。查問題用的章節集中在最後，不夾在學習章節之間。手冊 hero 不重複入門頁與「Orca 能幫什麼」的價值說明卡，也不另列角色卡（4 張角色卡與「依職能找用法」的 12 種職能重複，且「團隊主管」原本誤導到心跳章節）；只保留一列行動：「從第一個任務開始」（主要行動）、「依職能找用法」、「看一個任務如何完成」、「我遇到問題，需要排查」。所有章節 id、角色與教學錨點、深層連結、教材內容與互動不變。每章直接可見章名下的結論、第一步或判斷表與安全提醒，其餘內容收在一層原生 `details`（收合標題約 20 字以內），同章盡量合併；從站內連結、深層連結或重新整理進入收合區內的錨點會展開並定位，無 JavaScript 時可點開閱讀。頁面高度除以視窗高度，1280×800 不超過 24、390×844 不超過 32，以合併重複內容與收合達成，不靠壓縮行高或間距；章節間距桌機 96px、手機 64px，章首上內距桌機 48px、手機 24px。
+- **HUB-22**：完整手冊的章節依讀者進度排成四組，頁面順序、章節編號（01–15）與本頁目錄一致：入門（Orca 能幫什麼 → 第一次開始 → 看一個任務如何完成 → 依職能找用法）、每天怎麼用（計畫與規格、OpenSpec 同步、設計師工作法、前端工程流程、手機與裝置測試）、團隊協作（從需求到交付、多 Agent 協作、安全與權限）、遇到問題查這裡（常見痛點、心跳與故障處理、名詞與指令速查），對應 WEB-11 的四階學習路徑。查問題用的章節集中在最後，不夾在學習章節之間。手冊 hero 不重複入門頁與「Orca 能幫什麼」的價值說明卡，也不另列角色卡（4 張角色卡與「依職能找用法」的 12 種職能重複，且「團隊主管」原本誤導到心跳章節）；只保留一列行動：「從第一個任務開始」（主要行動）、「依職能找用法」、「看一個任務如何完成」、「我遇到問題，需要排查」。所有章節 id、角色與教學錨點、深層連結、教材內容與互動不變。每章直接可見章名下的結論、第一步或判斷表與安全提醒，其餘內容收在一層原生 `details`（收合標題約 20 字以內），同章盡量合併；從站內連結、深層連結或重新整理進入收合區內的錨點會展開並定位，無 JavaScript 時可點開閱讀。頁面高度除以視窗高度，1280×800 不超過 21.2、390×844 不超過 26，以合併重複內容與收合達成，不靠壓縮行高或間距；章節間距桌機 96px、手機 64px，章首上內距桌機 48px、手機 24px。
 
 ### 資訊架構收斂：Codex 與 Luna 合併為「模型與派工」（#91 C 階段，2026-12-21 重整）
 

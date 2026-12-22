@@ -5,21 +5,23 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="safety" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="12" eyebrow="GOVERNANCE / 安全與權限" title="安全與權限" /><p class="chapter-subtitle">先確認 Agent 能做什麼，再決定放手到什麼程度</p></div>
-        <p>Orca 可提高 Agent 自主性；Worktree 只隔離 Git 工作目錄，不是完整作業系統安全沙箱。對政府與客戶專案，權限、資料與部署核准仍要獨立把關。</p>
+        <div><SectionHeading number="12" eyebrow="團隊協作" title="安全與權限" /><p class="chapter-subtitle">先確認 AI 能做什麼，再決定放手到什麼程度</p></div>
+        <p>Orca 可以讓 AI 助手自己做更多事。獨立工作資料夾（Worktree）不是安全沙箱，只分開版本管理的檔案。政府與客戶專案的權限、資料、上線，都要另外把關。</p>
       </div>
       <div class="grid three">
-        <div class="card accent"><strong>啟動權限</strong><p>Orca 對支援的 Agent 可能預設帶入高自主權啟動參數。先到 Settings → Agents → Agent Permissions 檢查權限預設與各 Agent 的 launch arguments，依專案敏感度調整為最小權限；不要假設每次工具操作都會再詢問。你自己填過的自訂值，Orca 不會覆蓋。</p></div>
-        <div class="card"><strong>資料與憑證</strong><p>正式 API Key、Token、個資、機敏客戶檔案、未授權連接器不得提供給 Agent。使用去識別化資料、最小權限、獨立測試環境。</p></div>
-        <div class="card"><strong>不可逆操作</strong><p>正式部署、刪除資料、權限調整、強制推送、資料庫 migration、對外寄送與付款相關動作都要指定人審核，不能因 Worker 回報完成而自動放行。</p></div>
+        <div class="card accent"><strong>先檢查權限設定</strong><p>Orca 可能讓 AI 助手一啟動就有很大權限。到 Settings → Agents → Agent Permissions 檢查權限預設和每個 AI 助手的啟動參數。依專案敏感度，調到夠用就好。不要假設每個動作都會再問你。你自己填過的值，Orca 不會蓋掉。</p></div>
+        <div class="card"><strong>密碼、金鑰和個資不給 AI</strong><p>正式系統的金鑰（API Key、Token）、個資、客戶機密檔案、沒授權的外接服務，都不能給 AI。改用去掉身分的資料、最小權限、另外的測試環境。</p></div>
+        <div class="card"><strong>收不回的事，要指定人核准</strong><p>正式部署、刪除資料、改權限、強制推送、資料庫改版（migration）、對外寄送、付款，都要指定的人審核。AI 回報完成，不能自動放行。</p></div>
       </div>
       <div class="grid two" style="margin-top:14px;">
-        <div class="card"><strong>Skills／MCP 與模型供應商</strong><p>先檢查套件來源、安裝指令、授權範圍、資料外傳路徑和供應商政策；產品遙測設定不等於模型服務資料保證。未經批准不要新增具有客戶資料寫入權的連接器。</p></div>
-        <div class="card"><strong>前端資安與個資遮罩</strong><p>姓名遮罩、身分證部分隱碼、404／405／403 畫面及表單檢核是體驗與防護的一部分；真正的存取控制與敏感資料保護必須在後端可信任邊界落實。</p></div>
+        <div class="card"><strong>外掛（Skills、MCP）和模型服務先查來源</strong><p>先查來源、安裝指令、授權範圍、資料會傳去哪、供應商政策。產品的使用回報設定，不能保證模型服務怎麼處理資料。沒批准，不要接上能寫入客戶資料的服務。</p></div>
+        <div class="card"><strong>遮住畫面，不等於資料受保護</strong><p>遮姓名、遮部分身分證字號、錯誤頁（404／405／403）、表單檢查，有幫助，但只是畫面上的防護。誰能看資料、資料怎麼保護，必須由後端伺服器把關。</p></div>
       </div>
       <details class="lab-accordion">
-        <summary>不能只改 AI Prompt，規格要同步</summary>
+        <summary>不能只改給 AI 的話，規格要同步</summary>
         <div class="detail-body">
+        <p class="note">官方權限參考：<a href="https://orca.dev/docs/agents/supported" target="_blank" rel="noopener noreferrer">Supported agents &amp; permission defaults</a>、<a href="https://orca.dev/docs/settings" target="_blank" rel="noopener noreferrer">Settings</a>。請依實際 Orca 版本確認設定名稱。</p>
+        <p class="note"><b>工程用語原文：</b>依專案敏感度檢查各 Agent 的 launch arguments。真正的存取控制與敏感資料保護必須在後端可信任邊界落實。</p>
         <h3>規格與文件要同步修改，不能只修改 AI Prompt</h3>
         <div class="steps">
         <div class="step"><b>1</b><span><strong>先確認來源：</strong>業務意圖看核准需求，現行行為看 API、程式與實測。不同時標成 SPEC_DRIFT，交 SA／業務負責人判斷。</span></div>
@@ -38,7 +40,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       </div>
         </div>
       </details>
-      <p class="note">官方權限參考：<a href="https://orca.dev/docs/agents/supported" target="_blank" rel="noopener noreferrer">Supported agents &amp; permission defaults</a>、<a href="https://orca.dev/docs/settings" target="_blank" rel="noopener noreferrer">Settings</a>。請依實際 Orca 版本確認設定名稱。</p>
+      <p class="note">設定名稱以你的 Orca 版本為準。</p>
       <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>

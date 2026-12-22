@@ -23,13 +23,13 @@ const originalSubtitles = new Map([
   ["teamwork", "每一棒都有負責人、交付物與驗收證據"],
   ["quickstart", "第一次使用：選擇需求整理或程式開發"],
   ["planning", "先把問題與驗收寫清楚，再決定要不要派 AI"],
-  ["openspec", "Orca 管工作上下文，OpenSpec 管規格與驗證同步"],
+  ["openspec", "Orca 帶 AI 做事，OpenSpec 記下該做成什麼"],
   ["designer", "不用先變工程師，先學會「指、看、改、驗」"],
-  ["frontend", "每天就跑這條 SOP"],
+  ["frontend", "每天照這個順序做"],
   ["problems", "我現在遇到這個問題，要用哪個 Orca 功能？"],
-  ["orchestration", "從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」"],
+  ["orchestration", "不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責"],
   ["watchdog", "不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復"],
-  ["safety", "先確認 Agent 能做什麼，再決定放手到什麼程度"],
+  ["safety", "先確認 AI 能做什麼，再決定放手到什麼程度"],
   ["mobile", "先判斷你要測哪一種手機情境"],
   ["reference", "看到術語不用怕，先翻成白話"],
 ]);
@@ -98,7 +98,7 @@ test("Orca chapter index covers the section contract in DOM order within each gr
   assert.deepEqual(groupedLinks(toc, "chapter-toc-group"), expected);
 });
 
-test("Orca headings and quick links use contract labels and preserve the original subtitles", () => {
+test("Orca headings and quick links use contract labels and use plain-language subtitles", () => {
   const headings = new Map([...orca.matchAll(
     /<section id="([^"]+)" class="section">\s*<div[^>]*>\s*<div[^>]*>\s*<div>[\s\S]*?<h2 class="lab-section-title">([^<]+)<\/h2>[\s\S]*?<p class="chapter-subtitle">([^<]+)<\/p>/g,
   )].map(([, id, heading, subtitle]) => [id, { heading, subtitle }]));
