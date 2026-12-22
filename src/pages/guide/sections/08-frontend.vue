@@ -11,19 +11,17 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
       </div>
 
       <div class="sop">
-        <span class="node">開獨立工作資料夾</span><span class="arrow">→</span>
+        <span class="node">開獨立資料夾</span><span class="arrow">→</span>
         <span class="node">讀規格</span><span class="arrow">→</span>
         <span class="node">AI 製作</span><span class="arrow">→</span>
         <span class="node">自動測試</span><span class="arrow">→</span>
-        <span class="node">人看修改對照</span><span class="arrow">→</span>
+        <span class="node human">人看修改對照</span><span class="arrow">→</span>
         <span class="node">存檔並上傳</span><span class="arrow">→</span>
         <span class="node">併回團隊版本</span>
       </div>
 
-      <div class="grid three" style="margin-top:14px;">
-        <div class="card"><strong>工作資料夾怎麼分？</strong><p>能單獨驗收的功能，各開一個。例如會員管理一個、報名流程一個。畫面、假資料、互動放在一起。</p></div>
-        <div class="card"><strong>AI 助手怎麼分工？</strong><p>同一功能可以換不同 AI。進度跟著工作資料夾和版本紀錄（Git），不跟著某段聊天。</p></div>
-        <div class="card"><strong>什麼叫完成？</strong><p>AI 說做好了還不算。規格對得上、自動檢查和測試通過、畫面試過、修改對照看過，才算。</p></div>
+      <div style="margin-top:14px;">
+        <div class="card"><strong>什麼叫完成？</strong><p>AI 說做好了還不算。規格、測試、畫面和修改對照都過了才算。</p></div>
       </div>
 
       <details class="lab-accordion">

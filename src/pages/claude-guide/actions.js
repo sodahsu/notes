@@ -25,5 +25,9 @@ export function downloadAsset(assetId, notify) {
 export async function copyPromptFromButton(button, notify) {
   const pre = button?.closest('.prompt')?.querySelector('pre');
   if (!pre) return;
-  notify(await copyPre(pre, button) ? '已複製提示詞' : '已選取文字，請手動複製');
+  const ok = await copyPre(pre, button);
+  // 全文收合時選取看不到，複製失敗要先展開才能手動複製。
+  const fold = pre.closest('.prompt-fold');
+  if (!ok && fold) fold.open = true;
+  notify(ok ? '已複製提示詞' : '已選取文字，請手動複製');
 }

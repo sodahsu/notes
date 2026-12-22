@@ -6,14 +6,13 @@ import SectionHeading from "../../../components/SectionHeading.vue";
     <div class="section-card">
       <div class="section-head">
         <div><SectionHeading number="10" eyebrow="團隊協作" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
-        <p>導入 AI，不是每個人各開各的聊天視窗。需求、規格、程式、測試與上線要能一路追查。Orca 幫忙串起任務；進度和業務核准仍以公司原本的系統為準。</p>
       </div>
       <div class="sop" aria-label="專案端到端交付流程">
         <span class="node">需求登記</span><span class="arrow">→</span>
-        <span class="node spec">SA／PO 核准</span><span class="arrow">→</span>
+        <span class="node human">SA／PO 核准</span><span class="arrow">→</span>
         <span class="node">設計／製作</span><span class="arrow">→</span>
         <span class="node">測試／資安</span><span class="arrow">→</span>
-        <span class="node">送審／上線</span><span class="arrow">→</span>
+        <span class="node human">送審／上線</span><span class="arrow">→</span>
         <span class="node">監控／維運</span>
       </div>
       <div class="callout"><b>AI 不能代簽核准。</b>價值、範圍、業務規則與接受條件，由 PO／業務確認。</div>
@@ -38,14 +37,16 @@ import SectionHeading from "../../../components/SectionHeading.vue";
           <strong>AI 顯示完成，不等於工作已驗收。</strong>
         </div>
       </div>
+      <details class="lab-accordion">
+        <summary>進階功能、PM 實務與官方參考</summary>
+        <div class="detail-body">
+        <p>進度和業務核准，仍以公司原本的系統為準。</p>
+        <div class="callout"><b>注意：</b>這是建議做法。不代表你的 Orca 已登入這些服務，或有寫入權限。</div>
       <h3 style="margin-block:20px 12px;">進階功能：何時使用？</h3>
       <div class="grid two">
         <div class="card"><strong>固定做法與外接工具（Skills、MCP）</strong><p>把公司重複的規格、品牌、資安檢查固定下來。先查來源和權限，避免讀到別專案不該看的資料。</p></div>
         <div class="card"><strong>定時執行與遠端連線（Automations、SSH）</strong><p>需要時才開。先確認何時執行、在哪台電腦、誰授權、會不會改到正在使用的系統。</p></div>
       </div>
-      <details class="lab-accordion">
-        <summary>PM 實務、狀態說明與官方參考</summary>
-        <div class="detail-body">
         <div class="card">
           <strong>狀態不能混為一談</strong>
           <p><b>Issue／Projects 狀態：</b>代表工作是否完成與誰負責。<br><b>Worktree／PR／CI：</b>代表程式版本、審查與測試證據。<br>
@@ -62,7 +63,6 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card"><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目；仍須以 Issue、Git 與驗收證據作為實際交付依據。</p></div>
         </div>
       </details>
-      <div class="callout"><b>注意：</b>這是建議做法。不代表你的 Orca 已登入這些服務，或有寫入權限。</div>
       <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>

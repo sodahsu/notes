@@ -1,4 +1,5 @@
 <script setup>
+import Icon from "../../../components/Icon.vue";
 import SectionHeading from "../../../components/SectionHeading.vue";
 import Tutorial from "../Tutorial.vue";
 import tutorials from "../tutorials.json";
@@ -12,24 +13,24 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
       </div>
 
       <div class="grid three">
-        <article class="card accent">
-          <p class="eyebrow">需求與規格（PM／SA）</p>
+        <article class="card accent icon-card">
+          <Icon name="doc" />
           <h3>把一堆需求討論，整理成可以開發的工作</h3>
-          <div class="callout"><b>成果：</b>可檢查的需求與規格草稿。AI 不能替你核准。</div>
+          <div class="callout"><b>成果：</b>需求與規格草稿，仍要人核准。</div>
           <a class="role-jump" href="#role-sa">看 SA 範例提示詞 →</a>
         </article>
 
-        <article class="card">
-          <p class="eyebrow">畫面與互動（設計）</p>
+        <article class="card icon-card">
+          <Icon name="screen" />
           <h3>把「這個畫面不順」變成改得動的問題</h3>
-          <div class="callout"><b>成果：</b>改好的畫面，加上看得懂的修改紀錄。</div>
+          <div class="callout"><b>成果：</b>改好的畫面，和看得懂的修改紀錄。</div>
           <a class="role-jump" href="#role-ux">看設計師範例提示詞 →</a>
         </article>
 
-        <article class="card">
-          <p class="eyebrow">開發與協作（工程）</p>
+        <article class="card icon-card">
+          <Icon name="people" />
           <h3>幾個功能一起做，仍知道誰在做、怎麼驗收</h3>
-          <div class="callout"><b>成果：</b>各功能分開修改，附測試結果，可追查。</div>
+          <div class="callout"><b>成果：</b>功能分開改好，附測試結果。</div>
           <a class="role-jump" href="#orchestration">看多 AI 協作方式 →</a>
         </article>
       </div>

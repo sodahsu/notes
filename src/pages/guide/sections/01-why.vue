@@ -1,4 +1,5 @@
 <script setup>
+import FlowMap from "../../../components/FlowMap.vue";
 import SectionHeading from "../../../components/SectionHeading.vue";
 </script>
 <template>
@@ -6,9 +7,10 @@ import SectionHeading from "../../../components/SectionHeading.vue";
     <div class="section-card">
       <div class="section-head">
         <div><SectionHeading number="01" eyebrow="入門" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
-        <p>只偶爾問 AI 一個問題，用一般聊天就好。要幾個 AI 同時做事、又要看得住，才需要 Orca。</p>
+        <p>只問一個問題，用一般聊天就好。要幾個 AI 同時做事，才需要 Orca。</p>
       </div>
-      <div class="callout"><b>適合：</b>已在用 Claude Code、Codex 這類 AI 助手（Agent）。想同時做幾件事，再逐一檢查。<br><b>Orca 不會替你做這些：</b>核准需求、保證程式品質、救回每個停掉的 AI。</div>
+      <FlowMap label="你交代工作，三個 AI 助手分頭做畫面、程式和文件，最後由你檢查成果" from="你|交代工作" :items="['AI 助手|畫面','AI 助手|程式','AI 助手|文件']" to="你|檢查成果" people />
+      <div class="callout"><b>Orca 不會替你</b>核准需求、保證品質，或救回每個停掉的 AI。</div>
       <details class="lab-accordion">
         <summary>Orca 解決哪三件事與官方文件</summary>
         <div class="detail-body">

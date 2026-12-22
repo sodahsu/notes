@@ -39,14 +39,16 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .topic-link:hover { text-decoration:underline; text-decoration-color:#a82c0c; text-underline-offset:4px; }
 .learning-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; row-gap:48px; }
 .learning-grid .lab-card { min-width:0; padding:12px 0 0; border:0; border-top:1px solid #111; background:transparent; }
+.learning-grid .lab-card { position:relative; }
+.learning-grid .lab-icon { position:absolute; top:16px; right:0; margin:0; }
+.learning-grid .category,.learning-grid h4 { padding-right:48px; }
+.how-section .lab-icon { margin-bottom:8px; }
 .learning-grid .category { display:block; color:#4a4a48; font-size:12px; letter-spacing:.12em; }
 .learning-grid h4 { margin:8px 0 12px; color:#111; font-size:20px; line-height:1.4; font-weight:700; text-wrap:balance; }
 .learning-grid p { max-width: var(--lab-measure); margin:8px 0 16px; color:#111; font-size:16px; text-wrap:pretty; line-break:strict; }
 .learning-grid .question { font-weight:600; }
 .learning-grid .audience,.learning-grid .outcome { color:#4a4a48; }
 .learning-grid .outcome strong { color:#111; }
-.learning-grid .tags { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
-.learning-grid .tags span { padding:2px 8px; border:1px solid #4a4a48; color:#4a4a48; font-size:12px; }
 .topic-link { display:inline-flex; min-height:44px; align-items:center; color:#111; text-underline-offset:4px; }
 .keyword-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; margin:0; padding:0; list-style:none; }
 .keyword-list li { min-width:0; border-top:1px solid #c4c4c1; }
@@ -58,7 +60,6 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 /* 首屏要看得到第一張專題卡的標題（HUB-30） */
 #topics { margin:16px 0 64px; padding-top:20px; }
 .how-section .lab-callout { max-width: var(--lab-measure); padding:0 0 0 16px; border:0; border-left:2px solid #a82c0c; background:transparent; }
-.anchor-proxy { position:absolute; }
 body:has(.learning-main) .lab-footer { margin-top:0; }
 body:has(.learning-main) .lab-footer > div { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
 body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px; }
@@ -85,5 +86,5 @@ body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px;
   .keyword-list { grid-template-columns:1fr; }
   .learning-grid { row-gap:32px; }
   .how-section .lab-accordion { margin-top:0; }
-  body:has(.learning-main) .lab-footer { padding:32px 20px; }
+  body:has(.learning-main) .lab-footer { flex-direction:column; gap:24px; padding:32px 20px; }
 }

@@ -1,5 +1,6 @@
 <script setup>
 import SectionHeading from "../../components/SectionHeading.vue";
+import FlowMap from "../../components/FlowMap.vue";
 
 const emit = defineEmits(["reveal"]);
 </script>
@@ -9,13 +10,20 @@ const emit = defineEmits(["reveal"]);
     <span id="compare-title" class="sr-only">對話（Chat）與 Cowork 怎麼選？</span>
     <SectionHeading number="01" eyebrow="WORK MODES" title="對話（Chat）與 Cowork 怎麼選？" />
     <div class="guide-column">
-      <p>同一個 Claude、兩種工作方式，不是兩種模型。兩者都可能使用工具及產出檔案。開始練習前先決定用哪一種。</p>
+      <FlowMap
+        label="先看工作：一問一答，先用 Chat；檔案多、步驟多，再考慮 Cowork；要寫程式，交給 IT 評估 Claude Code"
+        from="先看工作"
+        :items="['一問一答|先用 Chat', '檔案多、步驟多|再考慮 Cowork', '要寫程式|交給 IT 評估 Claude Code']"
+        people
+      />
       <p class="callout">
-        <strong>選用原則：</strong>先用對話；資料多、步驟多或需要實際操作檔案，再考慮 Cowork。若需建立可重複執行的程式工具，評估 Claude Code 並交 IT 審查。<a href="#ch8" @click="emit('reveal', 'ch8')">進入完整 Cowork 教學 →</a>
+        同一個 Claude，不是兩種模型。<a href="#ch8" @click="emit('reveal', 'ch8')">進入完整 Cowork 教學 →</a>
       </p>
       <details class="lab-accordion optional-notes" id="compare-table">
         <summary><span>展開比較表：目的、主導權、資料、交付與額度</span></summary>
         <div class="optional-notes-body">
+          <p>同一個 Claude、兩種工作方式，不是兩種模型。兩者都可能使用工具及產出檔案。開始練習前先決定用哪一種。</p>
+          <p><strong>選用原則：</strong>先用對話；資料多、步驟多或需要實際操作檔案，再考慮 Cowork。若需建立可重複執行的程式工具，評估 Claude Code 並交 IT 審查。</p>
           <div class="compare-grid">
             <article class="compare-card">
               <header><h3>對話 Chat</h3><span>逐輪引導</span></header>
