@@ -1049,10 +1049,10 @@ for (const device of viewports) {
       const overlap = await page.evaluate(() => {
         const box = s => document.querySelector(s).getBoundingClientRect();
         const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-        const words = [...document.querySelectorAll('.lab-hero-words span')].map(el => el.getBoundingClientRect());
-        return words.some(word => hit(word, box('.lab-hero-band > span')) || hit(word, box('.lab-hero-band .lab-arrow')));
+        const art = box('.lab-hero-art .hero-art');
+        return hit(art, box('.lab-hero-band > span')) || hit(art, box('.lab-hero-band .lab-arrow'));
       });
-      assert.equal(overlap, false, 'keywords overlap the call to action');
+      assert.equal(overlap, false, 'hero art overlaps the call to action');
     }
   }));
 }
@@ -1110,8 +1110,8 @@ for (const device of viewports) {
   }));
 }
 
-// HUB-30：768px 的橘帶上，裝飾關鍵字不可蓋住行動文字。
-test('HUB-30 768: learning keywords stay clear of the call to action', () => onGuide({viewport: {width: 768, height: 900}}, {}, async page => {
+// HUB-30：768px 的橘帶上，主視覺插畫不可蓋住行動文字。
+test('HUB-30 768: learning hero art stays clear of the call to action', () => onGuide({viewport: {width: 768, height: 900}}, {}, async page => {
   await page.goto(getPageUrl('learning.html'), {waitUntil: 'networkidle'});
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({content: '*,*::before,*::after{animation:none!important}'});
@@ -1119,11 +1119,40 @@ test('HUB-30 768: learning keywords stay clear of the call to action', () => onG
     const box = el => el.getBoundingClientRect();
     const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
     const targets = [...document.querySelectorAll('.lab-hero-band > span, .lab-hero-band .lab-arrow')].map(box);
-    return [...document.querySelectorAll('.lab-hero-words span')]
-      .filter(word => targets.some(target => hit(box(word), target))).map(word => word.textContent);
+    const art = box(document.querySelector('.lab-hero-art .hero-art'));
+    return targets.filter(target => hit(art, target)).length;
   });
-  assert.deepEqual(overlap, []);
+  assert.equal(overlap, 0);
 }));
+
+// HUB-32：插畫是裝飾，不可蓋住任何文字，也不可被裁掉或撐出水平捲動。
+for (const [width, height] of [[320, 700], [390, 844], [768, 900], [1024, 768], [1280, 800]]) {
+  test('HUB-32 ' + width + ': hero art covers no text on any page', () => onGuide({viewport: {width, height}}, {}, async page => {
+    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html']) {
+      await page.goto(getPageUrl(path), {waitUntil: 'load'});
+      await page.evaluate(() => document.fonts.ready);
+      await page.addStyleTag({content: '*,*::before,*::after{animation:none!important}'});
+      const result = await page.evaluate(() => {
+        const holder = document.querySelector('.lab-hero-art');
+        const art = holder.querySelector('.hero-art').getBoundingClientRect();
+        const covered = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (!node.textContent.trim() || holder.contains(node) || !node.parentElement.checkVisibility({visibilityProperty: true})) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          if ([...range.getClientRects()].some(r => r.width > 1 && r.left < art.right - 1 && r.right > art.left + 1 && r.top < art.bottom - 1 && r.bottom > art.top + 1)) covered.push(node.textContent.trim());
+        }
+        return {covered, hidden: holder.getAttribute('aria-hidden'), width: art.width, right: art.right, overflow: document.documentElement.scrollWidth - innerWidth};
+      });
+      assert.deepEqual(result.covered, [], path + ' hero art covers text');
+      assert.equal(result.hidden, 'true', path);
+      assert.ok(result.width >= 150 && result.right <= width + 1, path + ' hero art size ' + JSON.stringify(result));
+      assert.ok(result.overflow <= 1, path + ' overflows');
+    }
+  }));
+}
 
 // HUB-06：樣式在 <head> 載入。延遲本站 CSS，逐影格記錄外觀，換頁時不得先畫出無樣式內容。
 for (const device of viewports) {
@@ -1181,7 +1210,7 @@ for (const width of [1280, 768, 390]) {
     assert.deepEqual(current, consistencyPages.map(() => 'rgb(17, 17, 17) | none | 2px | solid'));
   }));
 
-  test('HUB-15 ' + width + ': guide band reaches the viewport edge with a legible arrow and inset words', () => onGuide(device, {}, async page => {
+  test('HUB-15 ' + width + ': guide band reaches the viewport edge with a legible arrow and hero art', () => onGuide(device, {}, async page => {
     await page.goto(pageUrl, {waitUntil: 'load'});
     const band = page.locator('.lab-hero-band');
     await band.scrollIntoViewIfNeeded();
@@ -1193,7 +1222,7 @@ for (const width of [1280, 768, 390]) {
       const label = el.querySelector(':scope > span');
       return {
         reachesEdge: el.contains(hit) && Math.abs(box(el).right - edge) <= 1,
-        inset: Math.min(...[...el.querySelectorAll('.lab-hero-words span')].map(word => edge - box(word).right)),
+        inset: edge - box(el.querySelector('.lab-hero-art')).right,
         gap: box(label).left - box(arrow).right,
         offCentre: Math.abs((box(label).top + box(label).bottom) / 2 - (box(arrow).top + box(arrow).bottom) / 2),
         arrowColor: getComputedStyle(arrow).color,
@@ -1201,7 +1230,8 @@ for (const width of [1280, 768, 390]) {
       };
     });
     assert.ok(hero.reachesEdge, 'band is clipped before the viewport edge');
-    assert.ok(hero.inset >= 20, 'hero words too close to the edge: ' + hero.inset);
+    // 手機插畫貼齊畫面右緣，桌機內縮對齊內容欄。
+    assert.ok(width < 768 ? Math.abs(hero.inset) <= 1 : hero.inset >= 20, 'hero art inset: ' + hero.inset);
     assert.ok(hero.gap >= 8, 'arrow and label need space: ' + hero.gap);
     assert.ok(hero.offCentre <= 2, 'label not centred on arrow: ' + hero.offCentre);
     assert.equal(hero.arrowColor, 'rgb(255, 255, 255)');

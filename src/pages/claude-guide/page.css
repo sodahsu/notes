@@ -141,12 +141,6 @@ button:disabled { opacity: 0.45; cursor: default; }
   font: 600 var(--lab-text-min)/1 var(--lab-cjk);
   letter-spacing: 0.08em;
 }
-.claude-page .lab-hero-words {
-  bottom: 92px;
-  font: 800 clamp(88px, 10vw, 148px)/0.82 var(--font-display);
-  letter-spacing: -0.04em;
-  color: #111111;
-}
 
 /* Editorial 12-col sections */
 .claude-page .lab-section {

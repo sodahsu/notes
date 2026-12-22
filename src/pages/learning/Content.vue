@@ -41,7 +41,7 @@ const keywords = [
   
   <PageHeader title="AI 實務學習中心" subtitle="AI Learning Hub" href="learning.html" :links="[{label:'學習專題',href:'#topics'},{label:'依關鍵字找',href:'#keywords'},{label:'使用說明',href:'#how'},{label:'GitHub',href:'https://github.com/sodahsu/notes'}]" />
   <main class="learning-main">
-    <Hero id="hub-title" eyebrow="AI LEARNING HUB" title="AI 實務學習中心" subtitle="從手上的工作，選一套教材開始。" description="照著範例練習就好。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" :hero-words="['Claude','Orca','Codex']">
+    <Hero id="hub-title" eyebrow="AI LEARNING HUB" title="AI 實務學習中心" subtitle="從手上的工作，選一套教材開始。" description="照著範例練習就好。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" art="learning">
       <template #description-end>不確定怎麼用，先看<SiteLink class="learning-hero-link" href="#how">學習方式</SiteLink>。</template>
     </Hero>
 

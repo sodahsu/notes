@@ -24,5 +24,5 @@ test('學習中心只用一種入口：兩組專題卡，不再有任務入口�
     // 卡片先寫讀者手上的工作（問題句），再寫學習成果與行動連結
     assert.match(card, /<h4>[^<]+<\/h4><p class="question">[^<]+<\/p>[\s\S]*學習成果：[\s\S]*class="topic-link"/);
   }
-  assert.match(hub, /<div class="lab-hero-words" aria-hidden="true"><span>Claude<\/span><span>Orca<\/span><span>Codex<\/span><\/div>/);
+  assert.match(hub, /<div class="lab-hero-art" aria-hidden="true"><svg class="hero-art"/);
 });
