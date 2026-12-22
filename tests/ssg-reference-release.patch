@@ -3125,7 +3125,7 @@ index 0000000..4eb332a
 +  return { text, sections };
 +}
 diff --git a/src/pages/codex-models/Content.vue b/src/pages/codex-models/Content.vue
-index ed92994..c0551e2 100644
+index ed92994..8de4090 100644
 --- a/src/pages/codex-models/Content.vue
 +++ b/src/pages/codex-models/Content.vue
 @@ -1,22 +1,19 @@
@@ -3143,7 +3143,7 @@ index ed92994..c0551e2 100644
 +import luna from './luna.vue';
  import sources from './sources.vue';
 -const next = [{ href:'luna-ultracode-guide.html', title:'Luna × UltraCode', description:'有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工；評級仍是暫定。' }];
-+const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。' }];
++const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。' }];
  const sections = [
    { id: 'models', number: '01', eyebrow: 'CODEX / GUIDE', title: '手上的工作該用哪個模型？', content: models },
 -  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理等級', content: effort },
@@ -3196,7 +3196,7 @@ index fcaa3a3..0000000
 -<p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型及該特定任務的 API 實測，不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th>有效發現</th><th>每項發現 API 成本</th></tr></thead><tbody><tr><td>GPT-6 Astra Ultra</td><td>142</td><td>US$0.77</td></tr><tr><td>GPT-6.1 Sol Ultra</td><td>131</td><td>US$0.12</td></tr><tr><td>GPT-6.1 Sol Medium</td><td>86</td><td>US$0.06</td></tr></tbody></table></div><p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
 -</template>
 diff --git a/src/pages/codex-models/dispatch.vue b/src/pages/codex-models/dispatch.vue
-index 098d6bd..47eb82c 100644
+index 098d6bd..7defd39 100644
 --- a/src/pages/codex-models/dispatch.vue
 +++ b/src/pages/codex-models/dispatch.vue
 @@ -2,5 +2,5 @@
@@ -3204,10 +3204,10 @@ index 098d6bd..47eb82c 100644
  </script>
  <template>
 -<div class="table-wrap" tabindex="0" role="region" aria-label="角色派工建議"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>角色／任務</th><th>建議模型</th></tr></thead><tbody><tr><td>Commander 規劃整合</td><td>GPT-6.2 Sol · Medium</td></tr><tr><td>完整功能、複雜 Review</td><td>GPT-6.2 Sol · Medium／High</td></tr><tr><td>Vue／PrimeVue 切版、局部修正</td><td>GPT-6.1 Terra · Low／Medium</td></tr><tr><td>文件、分類、例行驗證</td><td>GPT-6 Luna · Low 起步</td></tr><tr><td>架構、高風險專項分析</td><td>GPT-6.2 Astra · Medium／High</td></tr></tbody></table></div><p>先選一個可獨立驗收的小任務，依表格指定模型與推理程度，完成後檢查變更及測試結果。Ultra 適合能分開調查、需要更深入驗證且有額度預算的工作。避免層層派出子代理造成重複讀取；預設唯讀、限制可修改的檔案，不讓多個代理同時修改同一份檔案，高風險變更仍由人員審查。</p><p><SiteLink href="luna-ultracode-guide.html">延伸：Luna × UltraCode 派工指南 →</SiteLink> · <SiteLink href="guide.html#orchestration">Orca 完整協作教學 →</SiteLink></p>
-+<div class="table-wrap" tabindex="0" role="region" aria-label="角色派工建議"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>角色／任務</th><th>建議模型</th></tr></thead><tbody><tr><td data-label="角色／任務">Commander（拆解、指派任務的主代理）規劃整合</td><td data-label="建議模型">GPT-6.2 Sol · Medium</td></tr><tr><td data-label="角色／任務">完整功能、複雜 Review</td><td data-label="建議模型">GPT-6.2 Sol · Medium／High</td></tr><tr><td data-label="角色／任務">Vue／PrimeVue 切版、局部修正</td><td data-label="建議模型">GPT-6.1 Terra · Low／Medium</td></tr><tr><td data-label="角色／任務">文件、分類、例行驗證</td><td data-label="建議模型">GPT-6 Luna · Low 起步</td></tr><tr><td data-label="角色／任務">架構、高風險專項分析</td><td data-label="建議模型">GPT-6.3 Astra · Medium／High</td></tr></tbody></table></div><p>先選一個可獨立驗收的小任務，依表格指定模型與推理程度，完成後檢查變更及測試結果。Ultra 適合能分開調查、需要更深入驗證且有額度預算的工作。避免層層派出子代理造成重複讀取；預設唯讀、限制可修改的檔案，不讓多個代理同時修改同一份檔案，高風險變更仍由人員審查。</p><p><SiteLink href="#luna">延伸：Luna × UltraCode 分工 →</SiteLink> · <SiteLink href="guide.html#orchestration">Orca 完整協作教學 →</SiteLink></p>
++<div class="table-wrap" tabindex="0" role="region" aria-label="角色派工建議"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>角色／任務</th><th>建議模型</th></tr></thead><tbody><tr><td data-label="角色／任務">Commander（拆解、指派任務的主代理）</td><td data-label="建議模型">GPT-6.2 Sol · Medium</td></tr><tr><td data-label="角色／任務">做完整功能、檢查複雜的程式</td><td data-label="建議模型">GPT-6.2 Sol · Medium／High</td></tr><tr><td data-label="角色／任務">切版、小範圍修正</td><td data-label="建議模型">GPT-6.1 Terra · Low／Medium</td></tr><tr><td data-label="角色／任務">整理文件、分類、例行檢查</td><td data-label="建議模型">GPT-6 Luna · Low 起步</td></tr><tr><td data-label="角色／任務">系統架構、高風險分析</td><td data-label="建議模型">GPT-6.3 Astra · Medium／High</td></tr></tbody></table></div><p>先挑一件小事試，照表格選模型，做完檢查改了什麼。</p><p>同時用多個 AI 時：先只讓它們讀、不讓它們改；要改時，講清楚能改哪些檔案，同一份檔案不要給兩個 AI 改。高風險的變更仍要由人檢查。</p><p><SiteLink href="#luna">延伸：Luna × UltraCode 分工 →</SiteLink> · <SiteLink href="guide.html#orchestration">Orca 完整協作教學 →</SiteLink></p>
  </template>
 diff --git a/src/pages/codex-models/effort.vue b/src/pages/codex-models/effort.vue
-index 6e04884..20cc3c1 100644
+index 6e04884..c03463e 100644
 --- a/src/pages/codex-models/effort.vue
 +++ b/src/pages/codex-models/effort.vue
 @@ -1,3 +1,9 @@
@@ -3216,10 +3216,10 @@ index 6e04884..20cc3c1 100644
 +</script>
  <template>
 -<p>推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理等級比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td>None</td><td>部分模型的最輕量任務</td><td>依支援而定</td></tr><tr><td>Low</td><td>切版、明確局部修改、格式整理</td><td>低</td></tr><tr><td>Medium</td><td>一般功能開發、除錯</td><td>均衡</td></tr><tr><td>High</td><td>複雜功能、審查</td><td>較高</td></tr><tr><td>Extra High / xhigh</td><td>跨模組除錯、深入驗證</td><td>高</td></tr><tr><td>Max</td><td>棘手問題、架構權衡</td><td>最高單次推理投入</td></tr><tr><td>Ultra</td><td>適合拆解為平行子任務的複雜工作</td><td>可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 支援 Low 至 Max；Terra、Luna 另支援 None。Codex 介面實際顯示的選項可能不同，Ultra 不是每個模型都可用。</p>
-+<p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
++<p>先用 Medium 做一次，記下有沒有完成、重做幾次、花了多少時間和額度。調高後結果真的變好，才值得多花。</p>
 +<h3 id="ultra">什麼時候需要 Max 或 Ultra？</h3>
-+<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>適合能分開調查的工作，代理分工後再整合。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。GPT-6.3 Astra 另有 Persistent 模式，可分階段做完長任務，但可能明顯增加用量；CLI 用 /persistent 開關（<a href="https://learn.chatgpt.com/docs/long-running-work" target="_blank" rel="noopener noreferrer">官方說明</a>）。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
-+<Accordion title="各推理程度、GPT-6 Luna 用法與成本實測"><div class="table-wrap" tabindex="0" role="region" aria-label="推理程度比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td data-label="等級">None</td><td data-label="適用情境">部分模型的最輕量任務</td><td data-label="相對投入">依支援而定</td></tr><tr><td data-label="等級">Low</td><td data-label="適用情境">切版、明確局部修改、格式整理</td><td data-label="相對投入">低</td></tr><tr><td data-label="等級">Medium</td><td data-label="適用情境">一般功能開發、除錯</td><td data-label="相對投入">均衡</td></tr><tr><td data-label="等級">High</td><td data-label="適用情境">複雜功能、審查</td><td data-label="相對投入">較高</td></tr><tr><td data-label="等級">Extra High / xhigh</td><td data-label="適用情境">跨模組除錯、深入驗證</td><td data-label="相對投入">高</td></tr><tr><td data-label="等級">Max</td><td data-label="適用情境">棘手問題、架構權衡</td><td data-label="相對投入">最高單次推理投入</td></tr><tr><td data-label="等級">Ultra</td><td data-label="適用情境">適合拆解為平行子任務的複雜工作</td><td data-label="相對投入">可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.3 Astra、GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 都支援 Low 至 Max；Terra、Luna 另支援 None。桌面版與 ChatGPT 介面把 Low 顯示成 Light；若看不到 Max 或 Ultra，要先到設定打開。Codex 介面實際顯示的選項可能不同，在 CLI 用 /model 再選「More reasoning…」查看。</p><h3>GPT-6 Luna 的推理程度</h3><p>先用低成本設定，不足再逐級提高。推理越高不一定越划算；UltraCode 亦不是 Luna 原生的推理程度。以實際 Codex 模型選單與版本為準。</p><div class="table-wrap" tabindex="0" role="region" aria-label="GPT-6 Luna 推理程度用法"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>推理程度</th><th>Luna 適用情境</th><th>說明</th></tr></thead><tbody><tr><td data-label="推理程度">Low</td><td data-label="Luna 適用情境">明確小修改、資料抽取、格式整理</td><td data-label="說明">官方 Luna 範例</td></tr><tr><td data-label="推理程度">Medium</td><td data-label="Luna 適用情境">需要少量判斷的局部任務</td><td data-label="說明">如環境支援，可作為試行設定</td></tr><tr><td data-label="推理程度">High</td><td data-label="Luna 適用情境">需要分析、修正及驗證的 Worker（接手子任務的子代理）</td><td data-label="說明">官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</td></tr><tr><td data-label="推理程度">Extra High</td><td data-label="Luna 適用情境">有清楚限制條件的較困難問題</td><td data-label="說明">官方 Luna 範例；可在結果不足時升級</td></tr><tr><td data-label="推理程度">Max／Ultra</td><td data-label="Luna 適用情境">Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</td><td data-label="說明">官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</td></tr></tbody></table></div><h3 id="cost">成本與有效成果</h3><p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型（GPT-6 Astra、GPT-6.1 Sol）在該特定任務的 API 實測，不含 GPT-6.3 Astra，也不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th class="num">有效發現</th><th class="num">每項發現 API 成本</th></tr></thead><tbody><tr><td data-label="模型／推理">GPT-6 Astra Ultra</td><td class="num" data-label="有效發現">142</td><td class="num" data-label="每項發現 API 成本">US$0.77</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Ultra</td><td class="num" data-label="有效發現">131</td><td class="num" data-label="每項發現 API 成本">US$0.12</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Medium</td><td class="num" data-label="有效發現">86</td><td class="num" data-label="每項發現 API 成本">US$0.06</td></tr></tbody></table></div></Accordion>
++<div class="flow"><div><strong>Max｜一個 AI 想更久</strong><p>問題很難、要反覆找原因時用。它會多試幾種解法，再驗證和修正。</p></div><div><strong>Ultra｜多個 AI 分頭做</strong><p>工作能分開調查時用。幾個 AI 各查一部分，最後再整合。</p></div></div><div class="note">簡單的小修改不需要 Ultra。</div>
++<Accordion title="各推理程度、GPT-6 Luna 用法與成本實測"><p>Max 也可搭配子代理。Ultra 在 GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。GPT-6.3 Astra 另有 Persistent 模式，可分階段做完長任務，但可能明顯增加用量；CLI 用 /persistent 開關（<a href="https://learn.chatgpt.com/docs/long-running-work" target="_blank" rel="noopener noreferrer">官方說明</a>）。</p><p>Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理程度比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td data-label="等級">None</td><td data-label="適用情境">部分模型的最輕量任務</td><td data-label="相對投入">依支援而定</td></tr><tr><td data-label="等級">Low</td><td data-label="適用情境">切版、明確局部修改、格式整理</td><td data-label="相對投入">低</td></tr><tr><td data-label="等級">Medium</td><td data-label="適用情境">一般功能開發、除錯</td><td data-label="相對投入">均衡</td></tr><tr><td data-label="等級">High</td><td data-label="適用情境">複雜功能、審查</td><td data-label="相對投入">較高</td></tr><tr><td data-label="等級">Extra High / xhigh</td><td data-label="適用情境">跨模組除錯、深入驗證</td><td data-label="相對投入">高</td></tr><tr><td data-label="等級">Max</td><td data-label="適用情境">棘手問題、架構權衡</td><td data-label="相對投入">最高單次推理投入</td></tr><tr><td data-label="等級">Ultra</td><td data-label="適用情境">適合拆解為平行子任務的複雜工作</td><td data-label="相對投入">可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.3 Astra、GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 都支援 Low 至 Max；Terra、Luna 另支援 None。桌面版與 ChatGPT 介面把 Low 顯示成 Light；若看不到 Max 或 Ultra，要先到設定打開。Codex 介面實際顯示的選項可能不同，在 CLI 用 /model 再選「More reasoning…」查看。</p><h3>GPT-6 Luna 的推理程度</h3><p>先用低成本設定，不足再逐級提高。推理越高不一定越划算；UltraCode 亦不是 Luna 原生的推理程度。以實際 Codex 模型選單與版本為準。</p><div class="table-wrap" tabindex="0" role="region" aria-label="GPT-6 Luna 推理程度用法"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>推理程度</th><th>Luna 適用情境</th><th>說明</th></tr></thead><tbody><tr><td data-label="推理程度">Low</td><td data-label="Luna 適用情境">明確小修改、資料抽取、格式整理</td><td data-label="說明">官方 Luna 範例</td></tr><tr><td data-label="推理程度">Medium</td><td data-label="Luna 適用情境">需要少量判斷的局部任務</td><td data-label="說明">如環境支援，可作為試行設定</td></tr><tr><td data-label="推理程度">High</td><td data-label="Luna 適用情境">需要分析、修正及驗證的 Worker（接手子任務的子代理）</td><td data-label="說明">官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</td></tr><tr><td data-label="推理程度">Extra High</td><td data-label="Luna 適用情境">有清楚限制條件的較困難問題</td><td data-label="說明">官方 Luna 範例；可在結果不足時升級</td></tr><tr><td data-label="推理程度">Max／Ultra</td><td data-label="Luna 適用情境">Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</td><td data-label="說明">官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</td></tr></tbody></table></div><h3 id="cost">成本與有效成果</h3><p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型（GPT-6 Astra、GPT-6.1 Sol）在該特定任務的 API 實測，不含 GPT-6.3 Astra，也不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th class="num">有效發現</th><th class="num">每項發現 API 成本</th></tr></thead><tbody><tr><td data-label="模型／推理">GPT-6 Astra Ultra</td><td class="num" data-label="有效發現">142</td><td class="num" data-label="每項發現 API 成本">US$0.77</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Ultra</td><td class="num" data-label="有效發現">131</td><td class="num" data-label="每項發現 API 成本">US$0.12</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Medium</td><td class="num" data-label="有效發現">86</td><td class="num" data-label="每項發現 API 成本">US$0.06</td></tr></tbody></table></div></Accordion>
  </template>
 diff --git a/src/pages/codex-models/head.html b/src/pages/codex-models/head.html
 index f838045..b309a36 100644
@@ -3242,7 +3242,7 @@ index a55333e..d070a3e 100644
 +<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p><span class="checked-date">資料核對日 2026-12-22</span></p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="看該選哪個模型">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
 diff --git a/src/pages/codex-models/luna.vue b/src/pages/codex-models/luna.vue
 new file mode 100644
-index 0000000..e598200
+index 0000000..c403794
 --- /dev/null
 +++ b/src/pages/codex-models/luna.vue
 @@ -0,0 +1,10 @@
@@ -3250,11 +3250,11 @@ index 0000000..e598200
 +import Accordion from '../../components/Accordion.vue';
 +</script>
 +<template>
-+<p>GPT-6 Luna 是小型、快速的模型，適合範圍清楚、可獨立驗收的任務；複雜架構判斷交給 Sol 或 Astra。UltraCode 是一種工作方式的稱呼：拆分任務、指派多個 AI 同時處理，再整合結果。它不是 Luna 的新模型版本，也不是第五種模型。有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p>
-+<div class="note"><strong>別混淆：</strong>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式（實際行為依工具而異），並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</div>
-+<h3 id="luna-tasks">哪些任務適合先交給 Luna？</h3><p>先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p><div class="flow"><div><strong>✓ 優先使用｜明確、局部、可驗證</strong><p>CSS 批次修改、Vue 局部切版；Mock 資料、單元測試初稿；文件整理、規格差異盤點。</p></div><div><strong>△ 有條件使用｜先拆解，再驗收</strong><p>跨檔案功能實作；低風險 SonarQube 修復；局部 Bug 修復、元件改造。</p></div><div><strong>× 不宜獨立承擔｜高風險、需要理解整體系統</strong><p>系統架構與重大重構；複雜 Bug 根因分析；高風險資安審查與核准。</p></div></div>
-+<h3 id="luna-fleet">派工配置：Sol 拆解、Luna 執行、Sol 審查</h3><p>先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p><div class="flow" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查"><div><strong>01 拆解：Sol High</strong><p>拆解任務、訂定邊界與驗收條件。</p></div><div><strong>02 執行：Luna × UltraCode</strong><p>平行處理版面、Mock、測試、文件等獨立任務，避免同時修改相同檔案。</p></div><div><strong>03 審查：Sol High</strong><p>獨立審查、回歸測試、判斷是否通過。</p></div></div><div class="note"><strong>升級原則：</strong>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</div>
-+<h3 id="luna-rules">何時值得開 UltraCode，怎麼證明划算？</h3><div class="flow"><div><strong>能拆分</strong><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div><strong>能控制</strong><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div><strong>能驗收</strong><p>有明確成功條件與測試方式。</p></div></div><p>三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p><Accordion title="怎麼證明划算：四個指標與第一次試用方法"><div class="table-wrap" tabindex="0" role="region" aria-label="UltraCode 成本驗證指標"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>指標</th><th>看什麼</th></tr></thead><tbody><tr><td data-label="指標">首次通過率</td><td data-label="看什麼">首次驗收是否成功</td></tr><tr><td data-label="指標">重工次數</td><td data-label="看什麼">修改與修正的輪數</td></tr><tr><td data-label="指標">端到端耗時</td><td data-label="看什麼">含排隊、編排與審查</td></tr><tr><td data-label="指標">總額度消耗</td><td data-label="看什麼">含全部代理及重試</td></tr></tbody></table></div><p>第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p></Accordion>
++<p>GPT-6 Luna 是小型、快速的模型，適合範圍清楚的小任務。UltraCode 是一種做法：把工作拆開，讓多個 AI 同時做，再整合結果。這樣可能比較快，但不保證更準確。</p>
++<div class="note"><strong>別混淆：</strong>UltraCode 不是新模型，也不是官方的 Ultra 功能。Luna 不支援 Ultra，能力也不等於 Astra。</div>
++<h3 id="luna-tasks">哪些任務適合先交給 Luna？</h3><p>先問三件事：要做什麼清楚嗎？只改一小塊嗎？做完看得出對錯嗎？</p><div class="flow"><div><strong>✓ 適合｜清楚、範圍小、好檢查</strong><p>整理文件、比對規格差異、批次改樣式、準備測試資料。</p></div><div><strong>△ 先拆小再給｜做完要檢查</strong><p>要改好幾個檔案的功能、小範圍的錯誤修正。</p></div><div><strong>× 不要只交給它｜高風險、牽涉整套系統</strong><p>系統架構、大規模改寫、找複雜錯誤的原因、資安審查與核准。</p></div></div>
++<h3 id="luna-fleet">派工配置：Sol 拆解、Luna 執行、Sol 審查</h3><div class="flow" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查"><div><strong>01 拆解：Sol High</strong><p>把工作拆小，寫清楚能改什麼、怎樣算完成。</p></div><div><strong>02 執行：Luna × UltraCode</strong><p>幾個 Luna 同時做不同的小任務，不改同一份檔案。</p></div><div><strong>03 審查：Sol High</strong><p>檢查成果、重新測試，決定過不過。</p></div></div><div class="note"><strong>什麼時候該停：</strong>需求不清楚、影響到其他部分，或一直檢查不過，就先停手，交回 Sol 判斷；必要時再請 Astra 深入分析。</div>
++<h3 id="luna-rules">何時值得開 UltraCode，怎麼證明划算？</h3><div class="flow"><div><strong>能拆分</strong><p>每件事可以分開做，不用等別件做完。</p></div><div><strong>能控制</strong><p>先限制幾個 AI 同時做、能改哪些檔案、最多用多少額度。</p></div><div><strong>能驗收</strong><p>做完看得出來對不對。</p></div></div><p>三項都符合才值得。只有一件簡單的事，交給一個 AI 通常更快。</p><Accordion title="怎麼證明划算：四個指標與第一次試用方法"><div class="table-wrap" tabindex="0" role="region" aria-label="UltraCode 成本驗證指標"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>指標</th><th>看什麼</th></tr></thead><tbody><tr><td data-label="指標">首次通過率</td><td data-label="看什麼">首次驗收是否成功</td></tr><tr><td data-label="指標">重工次數</td><td data-label="看什麼">修改與修正的輪數</td></tr><tr><td data-label="指標">端到端耗時</td><td data-label="看什麼">含排隊、編排與審查</td></tr><tr><td data-label="指標">總額度消耗</td><td data-label="看什麼">含全部代理及重試</td></tr></tbody></table></div><p>第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p></Accordion>
 +</template>
 diff --git a/src/pages/codex-models/models-after-frame.vue b/src/pages/codex-models/models-after-frame.vue
 deleted file mode 100644
@@ -3268,7 +3268,7 @@ index f833a7b..0000000
 -</template>
 diff --git a/src/pages/codex-models/models.vue b/src/pages/codex-models/models.vue
 new file mode 100644
-index 0000000..76245d6
+index 0000000..719ec97
 --- /dev/null
 +++ b/src/pages/codex-models/models.vue
 @@ -0,0 +1,12 @@
@@ -3277,12 +3277,12 @@ index 0000000..76245d6
 +import Accordion from '../../components/Accordion.vue';
 +</script>
 +<template>
-+<p>第一次選模型：看手上的工作屬於哪一列。</p>
-+<div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><table><thead><tr><th>我要做什麼</th><th>模型 · 推理起步</th></tr></thead><tbody><tr><td data-label="我要做什麼">功能開發、除錯、整合、程式碼審查（Code Review）</td><td data-label="模型 · 推理起步"><strong>GPT-6.2 Sol</strong> · Medium</td></tr><tr><td data-label="我要做什麼">切版、畫面、介面操作、局部修正</td><td data-label="模型 · 推理起步"><strong>GPT-6.1 Terra</strong> · Low 起步，必要時 Medium</td></tr><tr><td data-label="我要做什麼">分類、資料擷取、文件整理、規則比對</td><td data-label="模型 · 推理起步"><strong>GPT-6 Luna</strong> · Low–High 依任務調整</td></tr><tr><td data-label="我要做什麼">架構、跨系統除錯、重大重構</td><td data-label="模型 · 推理起步"><strong>GPT-6.3 Astra（選單有才選得到）</strong> · Low–Medium，再依難度升級</td></tr></tbody></table></div>
-+<div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
-+<p>以上是團隊派工建議，不代表官方固定用量，推理程度也不是客戶端預設值。可選模型依方案而異，用 /model 查看。</p>
++<p>第一次選模型：先找出你的工作在哪一列，照右邊選就好。Low、Medium、High 是要 AI 想多久，越高越慢、越花額度。</p>
++<div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><table><thead><tr><th>我要做什麼</th><th>模型 · 推理起步</th></tr></thead><tbody><tr><td data-label="我要做什麼">寫功能、找錯誤、檢查程式（Code Review）</td><td data-label="模型 · 推理起步"><strong>GPT-6.2 Sol</strong> · Medium</td></tr><tr><td data-label="我要做什麼">切版、畫面、介面操作、局部修正</td><td data-label="模型 · 推理起步"><strong>GPT-6.1 Terra</strong> · Low 起步，必要時 Medium</td></tr><tr><td data-label="我要做什麼">分類、資料擷取、文件整理、規則比對</td><td data-label="模型 · 推理起步"><strong>GPT-6 Luna</strong> · Low 起步，不夠再調高</td></tr><tr><td data-label="我要做什麼">規劃整套系統、大規模改寫</td><td data-label="模型 · 推理起步"><strong>GPT-6.3 Astra（選單有才選得到）</strong> · Low 或 Medium 起步，太難再調高</td></tr></tbody></table></div>
++<div class="note warning">不管選哪個，成果都要自己檢查，AI 可能出錯，也不能自行取得權限。高風險的決定不要只交給 Luna；整套系統改寫不要沒檢查就交給 Terra。</div>
++<p>這是團隊建議，不是官方規定，也不是軟體的預設值。你能選的模型依方案而異，輸入 /model 就看得到。</p>
 +<Accordion title="新對話預設 Astra：CLI 版本與 12-23 起舊對話改版"><p>CLI 請更新到最新版（0.179.0）。0.178.0 起，未設定模型的符合資格帳號，新對話預設 Astra；要省用量可自選 Sol（教材建議）。GPT-5.6 Sol／Terra 的舊對話 12-23 起改用 6.2 Sol／6.1 Terra（<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener noreferrer">更新紀錄</a>）。</p></Accordion>
-+<ModelReasoningTable model="官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。" reasoning="推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。" collaboration="如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。" />
++<ModelReasoningTable model="選哪個 AI 來做。官方建議多數工作先用 Sol，複雜的用 Astra，小型重複的用 Luna，看圖判斷的用 Terra。" reasoning="要它想多久，也叫推理程度（Effort）。強的模型想一下，可能比弱的模型想很久更合適。" collaboration="要不要多個 AI 分頭做。工作能拆成互不干擾的幾份時才適合，最後再整合。" />
 +</template>
 diff --git a/src/pages/codex-models/page.css b/src/pages/codex-models/page.css
 index 6287dc3..afb31bc 100644
@@ -3356,13 +3356,13 @@ index 6287dc3..afb31bc 100644
 + html[data-page="codex-models.html"] .panel .lesson-html>*+* {margin-top:16px}
 +}
 diff --git a/src/pages/codex-models/sources.vue b/src/pages/codex-models/sources.vue
-index da5117d..f090fe5 100644
+index da5117d..2bc3e1c 100644
 --- a/src/pages/codex-models/sources.vue
 +++ b/src/pages/codex-models/sources.vue
 @@ -1,3 +1,3 @@
  <template>
 -<ul class="source-list"><li><a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI Model selection</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist" target="_blank" rel="noopener noreferrer">API reasoning effort 支援範圍</a></li><li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener noreferrer">Work and Codex 模型可用性</a></li><li><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">GPT-5.6 發布：Max 與 Ultra</a></li><li><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family" target="_blank" rel="noopener noreferrer">過時實驗稽核成本實測</a></li></ul><p class="muted">依 2026-12-01 原五頁教材轉為網頁，補充官方支援範圍。不是帳號即時用量或性能保證。</p>
-+<ul class="source-list"><li><a href="https://developers.openai.com/codex/models" target="_blank" rel="noopener noreferrer">Codex 模型與 CLI 版本</a></li><li><a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener noreferrer">Codex 更新紀錄</a></li><li><a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI Model selection</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist" target="_blank" rel="noopener noreferrer">API reasoning effort 支援範圍</a></li><li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener noreferrer">Work and Codex 模型可用性</a></li><li><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">GPT-5.6 發布：Max 與 Ultra</a></li><li><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family" target="_blank" rel="noopener noreferrer">過時實驗稽核成本實測</a></li><li><a href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener noreferrer">ChatGPT Learn — Models</a></li><li><a href="https://openai.com/index/practical-guide-building-gpt-6/" target="_blank" rel="noopener noreferrer">GPT-6 model guide</a></li></ul><p class="muted">2026-12-22 依官方文件與 CLI 更新紀錄核對。模型陣容變動快，請以你帳號的模型選單為準；這不是帳號即時用量或性能保證。</p><p class="muted">Luna × UltraCode 的派工建議以 Codex／AI 艦隊派工為情境，不是官方 benchmark，也沒有實測效能或節省額度數據。UltraCode 的具體實作及 Luna 支援設定需依實際工具版本確認。</p>
++<ul class="source-list"><li><a href="https://developers.openai.com/codex/models" target="_blank" rel="noopener noreferrer">Codex 模型與 CLI 版本</a></li><li><a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener noreferrer">Codex 更新紀錄</a></li><li><a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI Model selection</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist" target="_blank" rel="noopener noreferrer">API reasoning effort 支援範圍</a></li><li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener noreferrer">Work and Codex 模型可用性</a></li><li><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">GPT-5.6 發布：Max 與 Ultra</a></li><li><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family" target="_blank" rel="noopener noreferrer">過時實驗稽核成本實測</a></li><li><a href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener noreferrer">ChatGPT Learn — Models</a></li><li><a href="https://openai.com/index/practical-guide-building-gpt-6/" target="_blank" rel="noopener noreferrer">GPT-6 model guide</a></li></ul><p class="muted">2026-12-22 依官方文件與 CLI 更新紀錄核對。模型陣容變動快，請以你帳號的模型選單為準；這不是帳號即時用量或性能保證。</p><p class="muted">Luna × UltraCode 的派工建議不是官方 benchmark，也沒有實測效能或節省額度的數據；實際做法依你的工具版本確認。</p>
  </template>
 diff --git a/src/pages/codex-models/ultra.vue b/src/pages/codex-models/ultra.vue
 deleted file mode 100644
@@ -3686,7 +3686,7 @@ index 811c87e..0fc18da 100644
          </div>
          <div class="chapter-toc-group">
 diff --git a/src/pages/guide/sections/01-why.vue b/src/pages/guide/sections/01-why.vue
-index 15c384e..74947de 100644
+index 15c384e..79fe1da 100644
 --- a/src/pages/guide/sections/01-why.vue
 +++ b/src/pages/guide/sections/01-why.vue
 @@ -5,23 +5,30 @@ import SectionHeading from "../../../components/SectionHeading.vue";
@@ -3695,7 +3695,7 @@ index 15c384e..74947de 100644
        <div class="section-head">
 -        <div><SectionHeading number="01" eyebrow="WHY / 為什麼值得用" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
 -        <p>如果你只偶爾問 AI 一個問題，普通聊天視窗可能就夠了。當你要同時跑多個 coding agents、管理多個功能、檢查程式差異，Orca 才能減少切換與失控。</p>
-+        <div><SectionHeading number="01" eyebrow="為什麼值得用" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
++        <div><SectionHeading number="01" eyebrow="入門" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
 +        <p>只偶爾問 AI 一個問題，用一般聊天就好。要幾個 AI 同時做事、又要看得住，才需要 Orca。</p>
        </div>
 -      <div class="grid three">
@@ -3807,7 +3807,7 @@ index f1034d6..0000000
 -</template>
 diff --git a/src/pages/guide/sections/02-quickstart.vue b/src/pages/guide/sections/02-quickstart.vue
 new file mode 100644
-index 0000000..131a046
+index 0000000..8698d54
 --- /dev/null
 +++ b/src/pages/guide/sections/02-quickstart.vue
 @@ -0,0 +1,79 @@
@@ -3818,7 +3818,7 @@ index 0000000..131a046
 +<section id="quickstart" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="02" eyebrow="第一次開始" title="第一次開始" /><p class="chapter-subtitle">第一次使用：選擇需求整理或程式開發</p></div>
++        <div><SectionHeading number="02" eyebrow="入門" title="第一次開始" /><p class="chapter-subtitle">第一次使用：選擇需求整理或程式開發</p></div>
 +        <p>先做完一件小事就好。設定可能超過五分鐘。</p>
 +      </div>
 +
@@ -4121,7 +4121,7 @@ index 18e7bac..0000000
 -</template>
 diff --git a/src/pages/guide/sections/03-journey.vue b/src/pages/guide/sections/03-journey.vue
 new file mode 100644
-index 0000000..644f03e
+index 0000000..d52207b
 --- /dev/null
 +++ b/src/pages/guide/sections/03-journey.vue
 @@ -0,0 +1,88 @@
@@ -4135,7 +4135,7 @@ index 0000000..644f03e
 +<section id="journey" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="03" eyebrow="看實際案例" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
++        <div><SectionHeading number="03" eyebrow="入門" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
 +      </div>
 +
 +      <div class="grid three">
@@ -4215,7 +4215,7 @@ index 0000000..644f03e
 +</template>
 diff --git a/src/pages/guide/sections/04-crossroles.vue b/src/pages/guide/sections/04-crossroles.vue
 new file mode 100644
-index 0000000..2f9a627
+index 0000000..7824779
 --- /dev/null
 +++ b/src/pages/guide/sections/04-crossroles.vue
 @@ -0,0 +1,318 @@
@@ -4227,7 +4227,7 @@ index 0000000..2f9a627
 +<section id="crossroles" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="04" eyebrow="依職能找用法" title="依職能找用法" /><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
++        <div><SectionHeading number="04" eyebrow="入門" title="依職能找用法" /><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
 +        <p>只看和自己有關的部分就好。這是建議做法，不是 Orca 內建的管理功能。PM／SA 照用公司原本的任務清單（Issue）與核准流程。</p>
 +      </div>
 +      <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
@@ -4602,7 +4602,7 @@ index f04ad82..0000000
 -</template>
 diff --git a/src/pages/guide/sections/05-planning.vue b/src/pages/guide/sections/05-planning.vue
 new file mode 100644
-index 0000000..a722294
+index 0000000..ccf82ea
 --- /dev/null
 +++ b/src/pages/guide/sections/05-planning.vue
 @@ -0,0 +1,51 @@
@@ -4613,7 +4613,7 @@ index 0000000..a722294
 +<section id="planning" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="05" eyebrow="計畫與規格" title="計畫與規格" /><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
++        <div><SectionHeading number="05" eyebrow="每天怎麼用" title="計畫與規格" /><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
 +      </div>
 +      <div class="sop" aria-label="AI 計畫審查流程">
 +        <span class="node">需求與來源</span><span class="arrow">→</span>
@@ -4737,7 +4737,7 @@ index bebf500..0000000
 -</template>
 diff --git a/src/pages/guide/sections/06-openspec.vue b/src/pages/guide/sections/06-openspec.vue
 new file mode 100644
-index 0000000..ebce859
+index 0000000..b4ecc55
 --- /dev/null
 +++ b/src/pages/guide/sections/06-openspec.vue
 @@ -0,0 +1,37 @@
@@ -4748,7 +4748,7 @@ index 0000000..ebce859
 +<section id="openspec" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="06" eyebrow="規格" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 管工作上下文，OpenSpec 管規格與驗證同步</p></div>
++        <div><SectionHeading number="06" eyebrow="每天怎麼用" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 帶 AI 做事，OpenSpec 記下該做成什麼</p></div>
 +      </div>
 +
 +      <div class="grid three">
@@ -4830,7 +4830,7 @@ index d68a977..0000000
 -</template>
 diff --git a/src/pages/guide/sections/07-designer.vue b/src/pages/guide/sections/07-designer.vue
 new file mode 100644
-index 0000000..5cad8e4
+index 0000000..c571feb
 --- /dev/null
 +++ b/src/pages/guide/sections/07-designer.vue
 @@ -0,0 +1,49 @@
@@ -4841,7 +4841,7 @@ index 0000000..5cad8e4
 +<section id="designer" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="07" eyebrow="設計師實作" title="設計師工作法" /><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
++        <div><SectionHeading number="07" eyebrow="每天怎麼用" title="設計師工作法" /><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
 +      </div>
 +
 +      <div class="roles">
@@ -4967,7 +4967,7 @@ index de8c8b9..0000000
 -</template>
 diff --git a/src/pages/guide/sections/08-frontend.vue b/src/pages/guide/sections/08-frontend.vue
 new file mode 100644
-index 0000000..99c5a6f
+index 0000000..926f3b9
 --- /dev/null
 +++ b/src/pages/guide/sections/08-frontend.vue
 @@ -0,0 +1,56 @@
@@ -4980,7 +4980,7 @@ index 0000000..99c5a6f
 +<section id="frontend" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="08" eyebrow="前端工程" title="前端工程流程" /><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
++        <div><SectionHeading number="08" eyebrow="每天怎麼用" title="前端工程流程" /><p class="chapter-subtitle">每天照這個順序做</p></div>
 +      </div>
 +
 +      <div class="sop">
@@ -5075,7 +5075,7 @@ index 4351104..0000000
 -</template>
 diff --git a/src/pages/guide/sections/09-mobile.vue b/src/pages/guide/sections/09-mobile.vue
 new file mode 100644
-index 0000000..7e0894d
+index 0000000..ac1c13b
 --- /dev/null
 +++ b/src/pages/guide/sections/09-mobile.vue
 @@ -0,0 +1,80 @@
@@ -5086,7 +5086,7 @@ index 0000000..7e0894d
 +<section id="mobile" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="09" eyebrow="手機與裝置測試" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
++        <div><SectionHeading number="09" eyebrow="每天怎麼用" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
 +      </div>
 +
 +      <div class="grid three" style="margin-bottom:14px;">
@@ -5185,7 +5185,7 @@ index bbeee66..0000000
 -</template>
 diff --git a/src/pages/guide/sections/10-teamwork.vue b/src/pages/guide/sections/10-teamwork.vue
 new file mode 100644
-index 0000000..507b3db
+index 0000000..a32f070
 --- /dev/null
 +++ b/src/pages/guide/sections/10-teamwork.vue
 @@ -0,0 +1,71 @@
@@ -5196,7 +5196,7 @@ index 0000000..507b3db
 +<section id="teamwork" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="10" eyebrow="從需求到交付" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
++        <div><SectionHeading number="10" eyebrow="團隊協作" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
 +        <p>導入 AI，不是每個人各開各的聊天視窗。需求、規格、程式、測試與上線要能一路追查。Orca 幫忙串起任務；進度和業務核准仍以公司原本的系統為準。</p>
 +      </div>
 +      <div class="sop" aria-label="專案端到端交付流程">
@@ -5261,7 +5261,7 @@ index 0000000..507b3db
 +
 +</template>
 diff --git a/src/pages/guide/sections/11-orchestration.vue b/src/pages/guide/sections/11-orchestration.vue
-index b7935d1..9f8d6af 100644
+index b7935d1..08ec7d7 100644
 --- a/src/pages/guide/sections/11-orchestration.vue
 +++ b/src/pages/guide/sections/11-orchestration.vue
 @@ -5,15 +5,117 @@ import SectionHeading from "../../../components/SectionHeading.vue";
@@ -5270,7 +5270,7 @@ index b7935d1..9f8d6af 100644
        <div class="section-head">
 -        <div><SectionHeading number="11" eyebrow="FLEET / 多 Agent 協作" title="多 Agent 協作" /><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
 -        <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
-+        <div><SectionHeading number="11" eyebrow="多 Agent 協作" title="多 Agent 協作" /><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
++        <div><SectionHeading number="11" eyebrow="團隊協作" title="多 Agent 協作" /><p class="chapter-subtitle">不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責</p></div>
        </div>
 -      <div class="grid three">
 -        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、接收提問與完成回報、檢查結果。必須持續處理收件匣，不是派工後就離開。</p></div>
@@ -5510,7 +5510,7 @@ index b7935d1..9f8d6af 100644
  
 diff --git a/src/pages/guide/sections/12-safety.vue b/src/pages/guide/sections/12-safety.vue
 new file mode 100644
-index 0000000..4d7a431
+index 0000000..874ac9f
 --- /dev/null
 +++ b/src/pages/guide/sections/12-safety.vue
 @@ -0,0 +1,49 @@
@@ -5521,7 +5521,7 @@ index 0000000..4d7a431
 +<section id="safety" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="12" eyebrow="安全與權限" title="安全與權限" /><p class="chapter-subtitle">先確認 Agent 能做什麼，再決定放手到什麼程度</p></div>
++        <div><SectionHeading number="12" eyebrow="團隊協作" title="安全與權限" /><p class="chapter-subtitle">先確認 AI 能做什麼，再決定放手到什麼程度</p></div>
 +        <p>Orca 可以讓 AI 助手自己做更多事。獨立工作資料夾（Worktree）不是安全沙箱，只分開版本管理的檔案。政府與客戶專案的權限、資料、上線，都要另外把關。</p>
 +      </div>
 +      <div class="grid three">
@@ -5651,7 +5651,7 @@ index cd1ef0e..0000000
 -</template>
 diff --git a/src/pages/guide/sections/13-problems.vue b/src/pages/guide/sections/13-problems.vue
 new file mode 100644
-index 0000000..6c0a5bf
+index 0000000..f80ddf3
 --- /dev/null
 +++ b/src/pages/guide/sections/13-problems.vue
 @@ -0,0 +1,18 @@
@@ -5663,7 +5663,7 @@ index 0000000..6c0a5bf
 +<section id="problems" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="13" eyebrow="常見卡關" title="常見痛點" /><p class="chapter-subtitle">我現在遇到這個問題，要用哪個 Orca 功能？</p></div>
++        <div><SectionHeading number="13" eyebrow="遇到問題查這裡" title="常見痛點" /><p class="chapter-subtitle">我現在遇到這個問題，要用哪個 Orca 功能？</p></div>
 +      </div>
 +
 +      <Problems />
@@ -5817,7 +5817,7 @@ index a380dde..0000000
 -</template>
 diff --git a/src/pages/guide/sections/14-watchdog.vue b/src/pages/guide/sections/14-watchdog.vue
 new file mode 100644
-index 0000000..0a9874c
+index 0000000..4e06de2
 --- /dev/null
 +++ b/src/pages/guide/sections/14-watchdog.vue
 @@ -0,0 +1,103 @@
@@ -5828,14 +5828,14 @@ index 0000000..0a9874c
 +<section id="watchdog" class="section">
 +    <div class="section-card">
 +      <div class="section-head">
-+        <div><SectionHeading number="14" eyebrow="心跳與故障恢復" title="心跳與故障處理" /><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
++        <div><SectionHeading number="14" eyebrow="遇到問題查這裡" title="心跳與故障處理" /><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
 +      </div>
 +      <h3 id="watchdog-triage-title">看到什麼，先做什麼</h3>
 +      <div class="lab-table watchdog-triage" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
 +        <thead><tr><th scope="col">看到什麼</th><th scope="col">先做什麼</th></tr></thead>
 +        <tbody>
 +          <tr><td data-label="看到什麼">AI 很久沒回話</td><td data-label="先做什麼">先看它的狀態和最後的輸出，不要急著重開。</td></tr>
-+          <tr><td data-label="看到什麼">結果不明、連不上，或訊息被擋下</td><td data-label="先做什麼">先查清楚它還在不在跑。不要放掉、停掉或重派。</td></tr>
++          <tr><td data-label="看到什麼">結果不明、連不上，或訊息被擋下</td><td data-label="先做什麼">先查清楚它還在不在跑。查清楚前，不要停掉或重派。</td></tr>
 +          <tr><td data-label="看到什麼">看不到 AI 的狀態或看板</td><td data-label="先做什麼">看板是實驗功能，你的版本不一定有。改用查看指令。</td></tr>
 +          <tr><td data-label="看到什麼">電腦顯示閒置，手機還顯示工作中</td><td data-label="先做什麼">先看電腦上的狀態。再到手機上強制重新整理那一列。</td></tr>
 +        </tbody>
@@ -5925,7 +5925,7 @@ index 0000000..0a9874c
 +
 +</template>
 diff --git a/src/pages/guide/sections/15-reference.vue b/src/pages/guide/sections/15-reference.vue
-index c90a0b1..4d31e3e 100644
+index c90a0b1..d71bab5 100644
 --- a/src/pages/guide/sections/15-reference.vue
 +++ b/src/pages/guide/sections/15-reference.vue
 @@ -5,27 +5,43 @@ import SectionHeading from "../../../components/SectionHeading.vue";
@@ -5934,7 +5934,7 @@ index c90a0b1..4d31e3e 100644
        <div class="section-head">
 -        <div><SectionHeading number="15" eyebrow="REFERENCE / 名詞與指令速查" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
 -        <p>正式技術名稱保留，旁邊補白話。這樣設計師看得懂，工程師也不會失去精確度。</p>
-+        <div><SectionHeading number="15" eyebrow="名詞與指令速查" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
++        <div><SectionHeading number="15" eyebrow="遇到問題查這裡" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
        </div>
  
        <div class="glossary">
