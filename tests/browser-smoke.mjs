@@ -926,8 +926,11 @@ for (const device of viewports) {
   for (const javaScriptEnabled of [true, false]) {
     const mode = javaScriptEnabled ? 'with JavaScript' : 'without JavaScript';
     test('HUB-29 ' + device.name + ' ' + mode + ': every keyword lands on visible content', () => onGuide(device, {javaScriptEnabled}, async page => {
+      // 只驗連結與定位，不等外部字體。
+      await page.route('https://fontsapi.zeoseven.com/**', route => route.abort());
       for (const href of keywordTargets) {
-        await page.goto(getPageUrl('learning.html'), {waitUntil: 'domcontentloaded'});
+        // 停用 JavaScript 時 domcontentloaded 不等樣式檔，太早量高度會量到無樣式的連結。
+        await page.goto(getPageUrl('learning.html'), {waitUntil: 'load'});
         const link = page.locator('#keywords a[href="' + href + '"]');
         assert.ok(await height(link) >= 44, href);
         await link.click();
