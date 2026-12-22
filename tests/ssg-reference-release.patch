@@ -1743,6 +1743,25 @@ index 3290f17..1ddbac9 100644
  </script>
 -<template><details class="lab-accordion" :open="initialOpen"><summary>{{ title }}</summary><slot /></details></template>
 +<template><details class="lab-accordion" v-bind="initialOpen ? { open: true } : {}"><summary>{{ title }}</summary><slot /></details></template>
+diff --git a/src/components/FlowMap.vue b/src/components/FlowMap.vue
+new file mode 100644
+index 0000000..dfd6bd1
+--- /dev/null
++++ b/src/components/FlowMap.vue
+@@ -0,0 +1,13 @@
++<script setup>
++import {computed} from 'vue';
++// 文字格式「主標|小字」；沒有 to 時是判斷圖（一個起點、多種結果），有 to 時是分工圖（分頭做再收回來）
++const props=defineProps({label:{type:String,required:true},from:{type:String,required:true},items:{type:Array,required:true},to:{type:String,default:''},people:{type:Boolean,default:false}});
++const GAP=64,H=52;
++const height=computed(()=>props.items.length*GAP-12);
++const box=(text,x,y,w,kind='')=>{const [main,sub]=text.split('|');return {main,sub,x,y,w,kind}};
++const side=computed(()=>props.people?'person':'lead');
++const mid=computed(()=>(height.value-H)/2);
++const boxes=computed(()=>[box(props.from,1,mid.value,94,side.value),...props.items.map((t,i)=>box(t,125,i*GAP+1,props.to?100:224)),...(props.to?[box(props.to,255,mid.value,94,side.value)]:[])]);
++const lines=computed(()=>props.items.flatMap((_,i)=>{const y=i*GAP+1+H/2,c=mid.value+H/2;return [`M95 ${c}H110V${y}H122m-6 -4l6 4l-6 4`,...(props.to?[`M225 ${y}H240V${c}H252m-6 -4l6 4l-6 4`]:[])]}));
++</script>
++<template><svg class="flow-map" :viewBox="`0 0 350 ${height+2}`" role="img" :aria-label="label"><path v-for="d in lines" :key="d" :d="d"/><g v-for="(b,i) in boxes" :key="i" :class="b.kind"><rect :x="b.x" :y="b.y" :width="b.w" :height="H"/><text :x="b.x+b.w/2" :y="b.y+(b.sub?22:31)">{{ b.main }}</text><text v-if="b.sub" class="sub" :x="b.x+b.w/2" :y="b.y+41">{{ b.sub }}</text></g></svg></template>
 diff --git a/src/components/ModelReasoningTable.vue b/src/components/ModelReasoningTable.vue
 index 86edd32..71d7c2a 100644
 --- a/src/components/ModelReasoningTable.vue
@@ -3242,18 +3261,19 @@ index a55333e..d070a3e 100644
 +<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p><span class="checked-date">資料核對日 2026-12-22</span></p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="看該選哪個模型">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
 diff --git a/src/pages/codex-models/luna.vue b/src/pages/codex-models/luna.vue
 new file mode 100644
-index 0000000..c403794
+index 0000000..9739521
 --- /dev/null
 +++ b/src/pages/codex-models/luna.vue
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +<script setup>
++import FlowMap from '../../components/FlowMap.vue';
 +import Accordion from '../../components/Accordion.vue';
 +</script>
 +<template>
 +<p>GPT-6 Luna 是小型、快速的模型，適合範圍清楚的小任務。UltraCode 是一種做法：把工作拆開，讓多個 AI 同時做，再整合結果。這樣可能比較快，但不保證更準確。</p>
 +<div class="note"><strong>別混淆：</strong>UltraCode 不是新模型，也不是官方的 Ultra 功能。Luna 不支援 Ultra，能力也不等於 Astra。</div>
 +<h3 id="luna-tasks">哪些任務適合先交給 Luna？</h3><p>先問三件事：要做什麼清楚嗎？只改一小塊嗎？做完看得出對錯嗎？</p><div class="flow"><div><strong>✓ 適合｜清楚、範圍小、好檢查</strong><p>整理文件、比對規格差異、批次改樣式、準備測試資料。</p></div><div><strong>△ 先拆小再給｜做完要檢查</strong><p>要改好幾個檔案的功能、小範圍的錯誤修正。</p></div><div><strong>× 不要只交給它｜高風險、牽涉整套系統</strong><p>系統架構、大規模改寫、找複雜錯誤的原因、資安審查與核准。</p></div></div>
-+<h3 id="luna-fleet">派工配置：Sol 拆解、Luna 執行、Sol 審查</h3><div class="flow" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查"><div><strong>01 拆解：Sol High</strong><p>把工作拆小，寫清楚能改什麼、怎樣算完成。</p></div><div><strong>02 執行：Luna × UltraCode</strong><p>幾個 Luna 同時做不同的小任務，不改同一份檔案。</p></div><div><strong>03 審查：Sol High</strong><p>檢查成果、重新測試，決定過不過。</p></div></div><div class="note"><strong>什麼時候該停：</strong>需求不清楚、影響到其他部分，或一直檢查不過，就先停手，交回 Sol 判斷；必要時再請 Astra 深入分析。</div>
++<h3 id="luna-fleet">派工配置：Sol 拆解、Luna 執行、Sol 審查</h3><FlowMap label="拆解：Sol High。執行：Luna × UltraCode，幾個 Luna 同時做不同的小任務，不改同一份檔案。審查：Sol High，檢查成果並決定過不過" from="拆解|Sol High" :items="['執行|Luna','執行|Luna','執行|Luna']" to="審查|Sol High" /><div class="note"><strong>什麼時候該停：</strong>需求不清楚、影響到其他部分，或一直檢查不過，就先停手，交回 Sol 判斷；必要時再請 Astra 深入分析。</div>
 +<h3 id="luna-rules">何時值得開 UltraCode，怎麼證明划算？</h3><div class="flow"><div><strong>能拆分</strong><p>每件事可以分開做，不用等別件做完。</p></div><div><strong>能控制</strong><p>先限制幾個 AI 同時做、能改哪些檔案、最多用多少額度。</p></div><div><strong>能驗收</strong><p>做完看得出來對不對。</p></div></div><p>三項都符合才值得。只有一件簡單的事，交給一個 AI 通常更快。</p><Accordion title="怎麼證明划算：四個指標與第一次試用方法"><div class="table-wrap" tabindex="0" role="region" aria-label="UltraCode 成本驗證指標"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>指標</th><th>看什麼</th></tr></thead><tbody><tr><td data-label="指標">首次通過率</td><td data-label="看什麼">首次驗收是否成功</td></tr><tr><td data-label="指標">重工次數</td><td data-label="看什麼">修改與修正的輪數</td></tr><tr><td data-label="指標">端到端耗時</td><td data-label="看什麼">含排隊、編排與審查</td></tr><tr><td data-label="指標">總額度消耗</td><td data-label="看什麼">含全部代理及重試</td></tr></tbody></table></div><p>第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p></Accordion>
 +</template>
 diff --git a/src/pages/codex-models/models-after-frame.vue b/src/pages/codex-models/models-after-frame.vue
@@ -3511,7 +3531,7 @@ index 69a0eee..0000000
 -  </nav>
 -
 diff --git a/src/pages/guide/page.css b/src/pages/guide/page.css
-index d36d00b..cd7183b 100644
+index d36d00b..a221d4e 100644
 --- a/src/pages/guide/page.css
 +++ b/src/pages/guide/page.css
 @@ -1,8 +1,9 @@
@@ -3526,7 +3546,7 @@ index d36d00b..cd7183b 100644
  .guide-page .section-card,.guide-page .card,.guide-page .panel,.guide-page .box {border:0;background:transparent;border-radius:0;box-shadow:none}
  .guide-page .section-head {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
  .guide-page .section-head>div {display:contents}.guide-page .section-head .lab-section-meta{grid-column:1 / 4}.guide-page .section-head .lab-section-title,.guide-page .section-head .chapter-subtitle,.guide-page .section-head>p{grid-column:4 / 13}
-@@ -10,9 +11,78 @@
+@@ -10,9 +11,85 @@
  .guide-page .section-card> :not(.section-head),.guide-page .guide-intro,.guide-page .chapter-toc,.guide-page .chapter-quick-links {margin-top:24px}
  .guide-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page .grid.three,.guide-page .grid.four{grid-template-columns:repeat(3,minmax(0,1fr))}
  .guide-page .card,.guide-page details,.guide-page .problem-btn {border-top:1px solid #c4c4c1;padding:16px 0}
@@ -3608,6 +3628,13 @@ index d36d00b..cd7183b 100644
 +.guide-page .prompt-copy button{min-height:44px}
 +/* 名詞與白話之間留出間距 */
 +.guide-page .term b{margin-right:8px}
++/* 流程步驟畫成方塊；.human 是要由人來做的步驟 */
++.guide-page .sop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin:24px 0;padding-right:22px}
++/* 箭頭跟著前一格，換行時才不會落在行首 */
++.guide-page .sop .arrow{display:none}
++.guide-page .sop .node:not(:last-child)::after{content:"→";position:absolute;left:100%;width:26px;text-align:center;font-weight:400}
++.guide-page .sop .node{position:relative;padding:8px 12px;border:1px solid #111;background:#f4f4f2;font-weight:600}
++.guide-page .sop .human{background:#ff4a1c}
 diff --git a/src/pages/guide/problems.json b/src/pages/guide/problems.json
 index 213f2e1..f8149bd 100644
 --- a/src/pages/guide/problems.json
@@ -3686,20 +3713,26 @@ index 811c87e..0fc18da 100644
          </div>
          <div class="chapter-toc-group">
 diff --git a/src/pages/guide/sections/01-why.vue b/src/pages/guide/sections/01-why.vue
-index 15c384e..79fe1da 100644
+index 15c384e..b14255d 100644
 --- a/src/pages/guide/sections/01-why.vue
 +++ b/src/pages/guide/sections/01-why.vue
-@@ -5,23 +5,30 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+@@ -1,27 +1,36 @@
+ <script setup>
++import FlowMap from "../../../components/FlowMap.vue";
+ import SectionHeading from "../../../components/SectionHeading.vue";
+ </script>
+ <template>
  <section id="why" class="section">
      <div class="section-card">
        <div class="section-head">
 -        <div><SectionHeading number="01" eyebrow="WHY / 為什麼值得用" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
 -        <p>如果你只偶爾問 AI 一個問題，普通聊天視窗可能就夠了。當你要同時跑多個 coding agents、管理多個功能、檢查程式差異，Orca 才能減少切換與失控。</p>
 +        <div><SectionHeading number="01" eyebrow="入門" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
-+        <p>只偶爾問 AI 一個問題，用一般聊天就好。要幾個 AI 同時做事、又要看得住，才需要 Orca。</p>
++        <p>只問一個問題，用一般聊天就好。要幾個 AI 同時做事，才需要 Orca。</p>
        </div>
 -      <div class="grid three">
-+      <div class="callout"><b>適合：</b>已在用 Claude Code、Codex 這類 AI 助手（Agent）。想同時做幾件事，再逐一檢查。<br><b>Orca 不會替你做這些：</b>核准需求、保證程式品質、救回每個停掉的 AI。</div>
++      <FlowMap label="你交代工作，三個 AI 助手分頭做畫面、程式和文件，最後由你檢查成果" from="你|交代工作" :items="['AI 助手|畫面','AI 助手|程式','AI 助手|文件']" to="你|檢查成果" people />
++      <div class="callout"><b>Orca 不會替你</b>核准需求、保證品質，或救回每個停掉的 AI。</div>
 +      <details class="lab-accordion">
 +        <summary>Orca 解決哪三件事與官方文件</summary>
 +        <div class="detail-body">
@@ -3807,7 +3840,7 @@ index f1034d6..0000000
 -</template>
 diff --git a/src/pages/guide/sections/02-quickstart.vue b/src/pages/guide/sections/02-quickstart.vue
 new file mode 100644
-index 0000000..8698d54
+index 0000000..9708d04
 --- /dev/null
 +++ b/src/pages/guide/sections/02-quickstart.vue
 @@ -0,0 +1,79 @@
@@ -3842,7 +3875,7 @@ index 0000000..8698d54
 +        <div class="card accent">
 +          <p class="eyebrow">路線 A · PM／PO／SA</p>
 +          <h3>我只要整理文件</h3>
-+          <p>只整理會議紀錄，不一定需要 Orca。要 AI 讀專案資料時，才打開專案和 AI 助手。例如舊規格、模擬畫面（Mock）、介接資料（API）。</p>
++          <p>只整理會議紀錄，不一定需要 Orca。</p>
 +          <div class="steps" style="margin-top:12px;">
 +            <div class="step"><b>1</b><span>把資料交給 AI，要它只讀、不改。</span></div>
 +            <div class="step"><b>2</b><span>要它分成已確認、推論、待確認，並附出處。</span></div>
@@ -4215,7 +4248,7 @@ index 0000000..d52207b
 +</template>
 diff --git a/src/pages/guide/sections/04-crossroles.vue b/src/pages/guide/sections/04-crossroles.vue
 new file mode 100644
-index 0000000..7824779
+index 0000000..517633c
 --- /dev/null
 +++ b/src/pages/guide/sections/04-crossroles.vue
 @@ -0,0 +1,318 @@
@@ -4228,7 +4261,7 @@ index 0000000..7824779
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="04" eyebrow="入門" title="依職能找用法" /><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
-+        <p>只看和自己有關的部分就好。這是建議做法，不是 Orca 內建的管理功能。PM／SA 照用公司原本的任務清單（Issue）與核准流程。</p>
++        <p>只看和自己有關的就好。這是建議做法，不是 Orca 內建功能。</p>
 +      </div>
 +      <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
 +
@@ -4530,7 +4563,7 @@ index 0000000..7824779
 +      </div>
 +        </div>
 +      </details>
-+      <div class="callout"><b>各職能接力：</b>PM 排計畫 → PO 核准 → SA 寫規則 → 設計定畫面 → 工程製作 → QA／資安驗收 → 維運接手 → 主管決定交付。Orca 幫忙協作和留紀錄；決定與品質由人負責。</div>
++      <div class="callout">Orca 幫忙協作和留紀錄；決定與品質由人負責。</div>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -4602,7 +4635,7 @@ index f04ad82..0000000
 -</template>
 diff --git a/src/pages/guide/sections/05-planning.vue b/src/pages/guide/sections/05-planning.vue
 new file mode 100644
-index 0000000..ccf82ea
+index 0000000..e9d3777
 --- /dev/null
 +++ b/src/pages/guide/sections/05-planning.vue
 @@ -0,0 +1,51 @@
@@ -4619,11 +4652,11 @@ index 0000000..ccf82ea
 +        <span class="node">需求與來源</span><span class="arrow">→</span>
 +        <span class="node">只讀不改的調查</span><span class="arrow">→</span>
 +        <span class="node spec">草擬計畫</span><span class="arrow">→</span>
-+        <span class="node">人工確認</span><span class="arrow">→</span>
++        <span class="node human">人工確認</span><span class="arrow">→</span>
 +        <span class="node">分工執行</span><span class="arrow">→</span>
-+        <span class="node">驗收與交接</span>
++        <span class="node human">驗收與交接</span>
 +      </div>
-+      <div class="callout"><b>重要界線：</b>只整理文件，不必開工作資料夾。要改專案檔案、開發或測試，才照權限進行。AI 不能代替 PM、SA 或業務負責人核准。</div>
++      <div class="callout"><b>橘色步驟由人來做。</b>AI 不能代替 PM、SA 或業務負責人核准。</div>
 +      <details class="lab-accordion">
 +        <summary>三種分工與計畫提示詞</summary>
 +        <div class="detail-body">
@@ -4737,7 +4770,7 @@ index bebf500..0000000
 -</template>
 diff --git a/src/pages/guide/sections/06-openspec.vue b/src/pages/guide/sections/06-openspec.vue
 new file mode 100644
-index 0000000..b4ecc55
+index 0000000..189c256
 --- /dev/null
 +++ b/src/pages/guide/sections/06-openspec.vue
 @@ -0,0 +1,37 @@
@@ -4752,12 +4785,12 @@ index 0000000..b4ecc55
 +      </div>
 +
 +      <div class="grid three">
-+        <div class="card accent"><strong>開工前：定範圍</strong><p>寫下要做什麼、不做什麼、哪些待確認。一個工作資料夾只做這件事。</p></div>
-+        <div class="card accent"><strong>實作中：當共同語言</strong><p>換一個 AI 時，先讀同一份規格（OpenSpec）。需求變了就改規格，不要只在聊天裡改。</p></div>
-+        <div class="card accent"><strong>收工前：拿來對答案</strong><p>規格寫「該做什麼」，畫面是「做成什麼」，修改對照是「改了什麼」。三個一起比。</p></div>
++        <div class="card accent"><strong>開工前：定範圍</strong><p>寫下要做什麼、不做什麼。</p></div>
++        <div class="card accent"><strong>實作中：當共同語言</strong><p>需求變了就改規格，不要只在聊天裡改。</p></div>
++        <div class="card accent"><strong>收工前：拿來對答案</strong><p>比對規格、畫面和修改對照。</p></div>
 +      </div>
 +
-+      <div class="callout"><b>分清楚兩種規格：</b>「打算改的」和「已確認做到的」要分開放。批准的需求和實際做法不同時，先標記並指定負責人，不可自動改任何一邊。<b>改程式時，同一次修改就要檢查並更新相關規格與測試。</b></div>
++      <div class="callout"><b>規格和實際做法不同時：</b>先標記並指定負責人，不可自動改任何一邊。</div>
 +
 +      <div class="grid two" style="margin-top:14px;">
 +        
@@ -4967,10 +5000,10 @@ index de8c8b9..0000000
 -</template>
 diff --git a/src/pages/guide/sections/08-frontend.vue b/src/pages/guide/sections/08-frontend.vue
 new file mode 100644
-index 0000000..926f3b9
+index 0000000..5c3a2de
 --- /dev/null
 +++ b/src/pages/guide/sections/08-frontend.vue
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,54 @@
 +<script setup>
 +import CodeBlock from "../../../components/CodeBlock.vue";
 +import SectionHeading from "../../../components/SectionHeading.vue";
@@ -4988,14 +5021,12 @@ index 0000000..926f3b9
 +        <span class="node">讀規格</span><span class="arrow">→</span>
 +        <span class="node">AI 製作</span><span class="arrow">→</span>
 +        <span class="node">自動測試</span><span class="arrow">→</span>
-+        <span class="node">人看修改對照</span><span class="arrow">→</span>
++        <span class="node human">人看修改對照</span><span class="arrow">→</span>
 +        <span class="node">存檔並上傳</span><span class="arrow">→</span>
 +        <span class="node">併回團隊版本</span>
 +      </div>
 +
-+      <div class="grid three" style="margin-top:14px;">
-+        <div class="card"><strong>工作資料夾怎麼分？</strong><p>能單獨驗收的功能，各開一個。例如會員管理一個、報名流程一個。畫面、假資料、互動放在一起。</p></div>
-+        <div class="card"><strong>AI 助手怎麼分工？</strong><p>同一功能可以換不同 AI。進度跟著工作資料夾和版本紀錄（Git），不跟著某段聊天。</p></div>
++      <div style="margin-top:14px;">
 +        <div class="card"><strong>什麼叫完成？</strong><p>AI 說做好了還不算。規格對得上、自動檢查和測試通過、畫面試過、修改對照看過，才算。</p></div>
 +      </div>
 +
@@ -5185,7 +5216,7 @@ index bbeee66..0000000
 -</template>
 diff --git a/src/pages/guide/sections/10-teamwork.vue b/src/pages/guide/sections/10-teamwork.vue
 new file mode 100644
-index 0000000..a32f070
+index 0000000..1635eab
 --- /dev/null
 +++ b/src/pages/guide/sections/10-teamwork.vue
 @@ -0,0 +1,71 @@
@@ -5197,14 +5228,14 @@ index 0000000..a32f070
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="10" eyebrow="團隊協作" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
-+        <p>導入 AI，不是每個人各開各的聊天視窗。需求、規格、程式、測試與上線要能一路追查。Orca 幫忙串起任務；進度和業務核准仍以公司原本的系統為準。</p>
++        <p>進度和業務核准，仍以公司原本的系統為準。</p>
 +      </div>
 +      <div class="sop" aria-label="專案端到端交付流程">
 +        <span class="node">需求登記</span><span class="arrow">→</span>
-+        <span class="node spec">SA／PO 核准</span><span class="arrow">→</span>
++        <span class="node human">SA／PO 核准</span><span class="arrow">→</span>
 +        <span class="node">設計／製作</span><span class="arrow">→</span>
 +        <span class="node">測試／資安</span><span class="arrow">→</span>
-+        <span class="node">送審／上線</span><span class="arrow">→</span>
++        <span class="node human">送審／上線</span><span class="arrow">→</span>
 +        <span class="node">監控／維運</span>
 +      </div>
 +      <div class="callout"><b>AI 不能代簽核准。</b>價值、範圍、業務規則與接受條件，由 PO／業務確認。</div>
@@ -5229,14 +5260,14 @@ index 0000000..a32f070
 +          <strong>AI 顯示完成，不等於工作已驗收。</strong>
 +        </div>
 +      </div>
++      <details class="lab-accordion">
++        <summary>進階功能、PM 實務與官方參考</summary>
++        <div class="detail-body">
 +      <h3 style="margin-block:20px 12px;">進階功能：何時使用？</h3>
 +      <div class="grid two">
 +        <div class="card"><strong>固定做法與外接工具（Skills、MCP）</strong><p>把公司重複的規格、品牌、資安檢查固定下來。先查來源和權限，避免讀到別專案不該看的資料。</p></div>
 +        <div class="card"><strong>定時執行與遠端連線（Automations、SSH）</strong><p>需要時才開。先確認何時執行、在哪台電腦、誰授權、會不會改到正在使用的系統。</p></div>
 +      </div>
-+      <details class="lab-accordion">
-+        <summary>PM 實務、狀態說明與官方參考</summary>
-+        <div class="detail-body">
 +        <div class="card">
 +          <strong>狀態不能混為一談</strong>
 +          <p><b>Issue／Projects 狀態：</b>代表工作是否完成與誰負責。<br><b>Worktree／PR／CI：</b>代表程式版本、審查與測試證據。<br>
@@ -5261,10 +5292,15 @@ index 0000000..a32f070
 +
 +</template>
 diff --git a/src/pages/guide/sections/11-orchestration.vue b/src/pages/guide/sections/11-orchestration.vue
-index b7935d1..08ec7d7 100644
+index b7935d1..ef838c3 100644
 --- a/src/pages/guide/sections/11-orchestration.vue
 +++ b/src/pages/guide/sections/11-orchestration.vue
-@@ -5,15 +5,117 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+@@ -1,19 +1,122 @@
+ <script setup>
++import FlowMap from "../../../components/FlowMap.vue";
+ import SectionHeading from "../../../components/SectionHeading.vue";
+ </script>
+ <template>
  <section id="orchestration" class="section">
      <div class="section-card">
        <div class="section-head">
@@ -5275,8 +5311,8 @@ index b7935d1..08ec7d7 100644
 -      <div class="grid three">
 -        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、接收提問與完成回報、檢查結果。必須持續處理收件匣，不是派工後就離開。</p></div>
 -        <div class="card"><strong>Worker</strong><p>只負責明確 Task。只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId；阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
-+                        <div class="callout"><b>這是實驗功能（Orchestration）。</b>負責分派的 AI（Coordinator）把工作派給負責執行的 AI（Worker）。</div>
-+      <div class="callout"><b>誰做什麼：</b>分派的 AI 拆工作、盯進度、回答問題、最後驗收，自己不動手。執行的 AI 只在授權範圍內修改、測試、回報。</div>
++                        <div class="callout"><b>這是實驗功能（Orchestration）。</b>由一個 AI 分派工作，其他 AI 執行。</div>
++      <FlowMap label="分派的 AI 拆工作，三個執行的 AI 在授權範圍內分頭做，最後由分派的 AI 驗收" from="分派的 AI|拆工作" :items="['執行的 AI|工作 1','執行的 AI|工作 2','執行的 AI|工作 3']" to="分派的 AI|驗收" />
 +      <div class="callout"><b>禁止雙重派工：</b>同一件事不要派兩次。</div>
 +      <details class="lab-accordion" id="orca-ui-first-loop">
 +        <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
@@ -5388,7 +5424,7 @@ index b7935d1..08ec7d7 100644
          <span class="node">Run</span><span class="arrow">→</span>
          <span class="node">Task</span><span class="arrow">→</span>
          <span class="node spec">Dispatch / Worker</span><span class="arrow">→</span>
-@@ -21,30 +123,25 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+@@ -21,30 +124,25 @@ import SectionHeading from "../../../components/SectionHeading.vue";
          <span class="node">Worker Done</span><span class="arrow">→</span>
          <span class="node">Review / Gate</span>
        </div>
@@ -5430,7 +5466,7 @@ index b7935d1..08ec7d7 100644
            <pre class="code"># Worker 阻塞時，依 preamble 將問題送給所屬 Run
  orca orchestration ask \
    --question "API 尚未完成，這個頁面可以先用 Mock 嗎？" \
-@@ -53,23 +150,19 @@ orca orchestration ask \
+@@ -53,23 +151,19 @@ orca orchestration ask \
  # 需要等待答案時，才加 --wait；也可用 --resume &lt;message_id&gt;
  orca orchestration ask --resume &lt;message_id&gt; --wait --json
  
@@ -5461,7 +5497,7 @@ index b7935d1..08ec7d7 100644
            <pre class="code"># Coordinator 被 Orca 喚醒後
  orca orchestration check --run &lt;runId&gt; --json
  
-@@ -77,14 +170,24 @@ orca orchestration check --run &lt;runId&gt; --json
+@@ -77,14 +171,24 @@ orca orchestration check --run &lt;runId&gt; --json
  orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
  orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50 --json
  
@@ -5493,7 +5529,7 @@ index b7935d1..08ec7d7 100644
          <div class="label">Coordinator 監督規則（可複製）</div>
          <pre>請使用 Orca 官方 Orchestration，不要用文字模擬 Worker。
  先確認 Runtime、Run、Task、Dispatch 與 Worktree 狀態。
-@@ -94,9 +197,12 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
+@@ -94,9 +198,12 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
  派工後不要無意義地永久輪詢；只有明確需要 wait 模式時才使用等待命令。
  遇到需求不明、重大範圍變更、個資或不可逆操作，回來向我確認。
  不要因為沒有新訊息就認定 Worker 已死亡；先檢查 Dispatch、Worker 輸出與實際程序。
@@ -5510,10 +5546,10 @@ index b7935d1..08ec7d7 100644
  
 diff --git a/src/pages/guide/sections/12-safety.vue b/src/pages/guide/sections/12-safety.vue
 new file mode 100644
-index 0000000..874ac9f
+index 0000000..eed9794
 --- /dev/null
 +++ b/src/pages/guide/sections/12-safety.vue
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,50 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -5522,20 +5558,21 @@ index 0000000..874ac9f
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="12" eyebrow="團隊協作" title="安全與權限" /><p class="chapter-subtitle">先確認 AI 能做什麼，再決定放手到什麼程度</p></div>
-+        <p>Orca 可以讓 AI 助手自己做更多事。獨立工作資料夾（Worktree）不是安全沙箱，只分開版本管理的檔案。政府與客戶專案的權限、資料、上線，都要另外把關。</p>
++        <p>獨立工作資料夾（Worktree）不是安全沙箱，擋不住 AI 碰到其他資料。</p>
 +      </div>
 +      <div class="grid three">
-+        <div class="card accent"><strong>先檢查權限設定</strong><p>Orca 可能讓 AI 助手一啟動就有很大權限。到 Settings → Agents → Agent Permissions 檢查權限預設和每個 AI 助手的啟動參數。依專案敏感度，調到夠用就好。不要假設每個動作都會再問你。你自己填過的值，Orca 不會蓋掉。</p></div>
-+        <div class="card"><strong>密碼、金鑰和個資不給 AI</strong><p>正式系統的金鑰（API Key、Token）、個資、客戶機密檔案、沒授權的外接服務，都不能給 AI。改用去掉身分的資料、最小權限、另外的測試環境。</p></div>
-+        <div class="card"><strong>收不回的事，要指定人核准</strong><p>正式部署、刪除資料、改權限、強制推送、資料庫改版（migration）、對外寄送、付款，都要指定的人審核。AI 回報完成，不能自動放行。</p></div>
++        <div class="card accent"><strong>先檢查權限設定</strong><p>到 Settings → Agents → Agent Permissions 調到夠用就好。不要假設每個動作都會再問你。</p></div>
++        <div class="card"><strong>密碼、金鑰和個資不給 AI</strong><p>客戶機密檔案也不行。改用去掉身分的測試資料。</p></div>
++        <div class="card"><strong>收不回的事，要指定人核准</strong><p>部署、刪除、改權限、對外寄送、付款，都要有人核准。AI 說完成，不能自動放行。</p></div>
 +      </div>
 +      <div class="grid two" style="margin-top:14px;">
-+        <div class="card"><strong>外掛（Skills、MCP）和模型服務先查來源</strong><p>先查來源、安裝指令、授權範圍、資料會傳去哪、供應商政策。產品的使用回報設定，不能保證模型服務怎麼處理資料。沒批准，不要接上能寫入客戶資料的服務。</p></div>
-+        <div class="card"><strong>遮住畫面，不等於資料受保護</strong><p>遮姓名、遮部分身分證字號、錯誤頁（404／405／403）、表單檢查，有幫助，但只是畫面上的防護。誰能看資料、資料怎麼保護，必須由後端伺服器把關。</p></div>
++        <div class="card"><strong>外掛（Skills、MCP）和模型服務先查來源</strong><p>確認來源、權限和資料會傳去哪。沒批准，不要接上客戶資料。</p></div>
++        <div class="card"><strong>遮住畫面，不等於資料受保護</strong><p>誰能看資料，必須由後端伺服器把關。</p></div>
 +      </div>
 +      <details class="lab-accordion">
-+        <summary>不能只改給 AI 的話，規格要同步</summary>
++        <summary>完整安全說明與規格同步</summary>
 +        <div class="detail-body">
++        <ul><li>獨立工作資料夾只分開版本管理的檔案。政府與客戶專案的權限、資料、上線，都要另外把關。</li><li>Orca 可能讓 AI 助手一啟動就有很大權限。到 Settings → Agents → Agent Permissions 檢查權限預設和每個 AI 助手的啟動參數。依專案敏感度，調到夠用就好。不要假設每個動作都會再問你。你自己填過的值，Orca 不會蓋掉。</li><li>正式系統的金鑰（API Key、Token）、個資、客戶機密檔案、沒授權的外接服務，都不能給 AI。改用去掉身分的資料、最小權限、另外的測試環境。</li><li>正式部署、刪除資料、改權限、強制推送、資料庫改版（migration）、對外寄送、付款，都要指定的人審核。AI 回報完成，不能自動放行。</li><li>先查來源、安裝指令、授權範圍、資料會傳去哪、供應商政策。產品的使用回報設定，不能保證模型服務怎麼處理資料。沒批准，不要接上能寫入客戶資料的服務。</li><li>遮姓名、遮部分身分證字號、錯誤頁（404／405／403）、表單檢查，有幫助，但只是畫面上的防護。誰能看資料、資料怎麼保護，必須由後端伺服器把關。</li></ul>
 +        <p class="note">官方權限參考：<a href="https://orca.dev/docs/agents/supported" target="_blank" rel="noopener noreferrer">Supported agents &amp; permission defaults</a>、<a href="https://orca.dev/docs/settings" target="_blank" rel="noopener noreferrer">Settings</a>。請依實際 Orca 版本確認設定名稱。</p>
 +        <p class="note"><b>工程用語原文：</b>依專案敏感度檢查各 Agent 的 launch arguments。真正的存取控制與敏感資料保護必須在後端可信任邊界落實。</p>
 +        <h3>規格與文件要同步修改，不能只修改 AI Prompt</h3>
@@ -5817,11 +5854,12 @@ index a380dde..0000000
 -</template>
 diff --git a/src/pages/guide/sections/14-watchdog.vue b/src/pages/guide/sections/14-watchdog.vue
 new file mode 100644
-index 0000000..4e06de2
+index 0000000..8c63b50
 --- /dev/null
 +++ b/src/pages/guide/sections/14-watchdog.vue
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,104 @@
 +<script setup>
++import FlowMap from "../../../components/FlowMap.vue";
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
 +<template>
@@ -5831,11 +5869,11 @@ index 0000000..4e06de2
 +        <div><SectionHeading number="14" eyebrow="遇到問題查這裡" title="心跳與故障處理" /><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
 +      </div>
 +      <h3 id="watchdog-triage-title">看到什麼，先做什麼</h3>
++      <FlowMap label="AI 沒回話時先看狀態：還在跑就等它做完；確定停了才能重試；不確定就繼續查，不要停掉或重派" from="AI 沒回話|先看狀態" :items="['還在跑|等它做完','確定停了|才能重試','不確定|繼續查，不要停掉或重派']" />
 +      <div class="lab-table watchdog-triage" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
 +        <thead><tr><th scope="col">看到什麼</th><th scope="col">先做什麼</th></tr></thead>
 +        <tbody>
-+          <tr><td data-label="看到什麼">AI 很久沒回話</td><td data-label="先做什麼">先看它的狀態和最後的輸出，不要急著重開。</td></tr>
-+          <tr><td data-label="看到什麼">結果不明、連不上，或訊息被擋下</td><td data-label="先做什麼">先查清楚它還在不在跑。查清楚前，不要停掉或重派。</td></tr>
++          <tr><td data-label="看到什麼">結果不明、連不上，或訊息被擋下</td><td data-label="先做什麼">當作「不確定」，照上圖繼續查。</td></tr>
 +          <tr><td data-label="看到什麼">看不到 AI 的狀態或看板</td><td data-label="先做什麼">看板是實驗功能，你的版本不一定有。改用查看指令。</td></tr>
 +          <tr><td data-label="看到什麼">電腦顯示閒置，手機還顯示工作中</td><td data-label="先做什麼">先看電腦上的狀態。再到手機上強制重新整理那一列。</td></tr>
 +        </tbody>
@@ -6778,7 +6816,7 @@ index 4e601cc..45d92e1 100644
  /* 章節編號與眉標同列：桌機在左側欄，手機在標題上方（與 codex-models 一致）。 */
  .lab-section-head>.lab-section-no,.lab-section-head>.lab-section-eyebrow{grid-column:1/4;grid-row:1;margin:0;align-self:start}
 diff --git a/src/styles/main.css b/src/styles/main.css
-index a717dbf..b6d7870 100644
+index a717dbf..b188056 100644
 --- a/src/styles/main.css
 +++ b/src/styles/main.css
 @@ -13,10 +13,15 @@
@@ -6841,7 +6879,7 @@ index a717dbf..b6d7870 100644
  .table-scroll-hint {display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
  .lab-quote {background:transparent;border:0;padding:0;margin:40px 0;font:700 20px/1.8 var(--lab-cjk);color:#111}
  .lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px}
-@@ -65,10 +77,29 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -65,10 +77,34 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  @media(max-width:767px) {
   .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
   .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
@@ -6873,6 +6911,11 @@ index a717dbf..b6d7870 100644
  @media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
  .num {text-align:right;font-variant-numeric:tabular-nums}
  .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
++/* 流程圖：橘色一律代表「由人來做」，黑底是負責分派的 AI */
++.flow-map {display:block;width:100%;max-width:480px;height:auto;margin:24px 0}
++.flow-map path {fill:none;stroke:#111;stroke-width:1.5}.flow-map rect {fill:#f4f4f2;stroke:#111}
++.flow-map text {fill:#111;font:700 15px var(--lab-cjk);text-anchor:middle}.flow-map .sub {font-weight:400;font-size:13px}
++.flow-map .person rect {fill:#ff4a1c}.flow-map .lead rect {fill:#111}.flow-map .lead text {fill:#fff}
 diff --git a/vite.config.js b/vite.config.js
 index 77dba6f..9d38ab0 100644
 --- a/vite.config.js
