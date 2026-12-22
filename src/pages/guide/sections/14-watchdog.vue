@@ -56,9 +56,12 @@ orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50 --json
 orca orchestration worker-stop --dispatch &lt;dispatchId&gt; --json
 
 # 只有確認前一個 Dispatch 已安全結束，才明確重試
+# Codex 不可裸啟動：改走 11 章「Codex Worker 的啟動前安全檢查」的 verified 啟動入口
+# 其他 Agent：使用已查證的完整 Worktree ID 與 Agent ID
 orca orchestration worker-start \
   --task &lt;taskId&gt; --retry-of &lt;dispatchId&gt; \
-  --worktree current --agent codex --json</pre>
+  --worktree "id:&lt;repo-id&gt;::&lt;worktree-path&gt;" \
+  --agent &lt;verified-agent-id&gt; --json</pre>
           <p>重試時要重新指定 Worktree／host placement；官方 recovery 指引說明 placement 不會自動沿用。<code>--retry-of</code> 指向最新一次已證實失敗的嘗試。<code>outcome_unknown</code>、遠端失聯或 <code>consumer_fenced</code> 都不是失敗證據；先查 Worker liveness、收件匣競爭、Dispatch 與終端輸出。若原 Worker 仍可能寫入相同檔案或資料，不得啟動第二個 Writer。</p>
         </div>
       </details>

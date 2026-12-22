@@ -127,6 +127,17 @@ for (const page of pages) {
     assert.match(spec, /SAFE-06[\s\S]*?fail closed/);
   });
 
+  test(page + ": watchdog retry example never bare-launches Codex or defaults to the current worktree", () => {
+    const html = readFileSync(page, "utf8");
+    const retry = [...html.matchAll(/<pre class="code">([\s\S]*?)<\/pre>/g)]
+      .map(m => m[1].replaceAll("&quot;", '"')).filter(code => code.includes("--retry-of"));
+    assert.equal(retry.length, 1, "expected exactly one retry example");
+    assert.doesNotMatch(retry[0], /--worktree\s+current\b/);
+    assert.doesNotMatch(retry[0], /--agent[\s=]+codex\b/);
+    assert.match(retry[0], /--task &lt;taskId&gt; --retry-of &lt;dispatchId&gt;/);
+    assert.match(retry[0], /--worktree "id:&lt;repo-id&gt;::&lt;worktree-path&gt;"/);
+  });
+
   test(page + ": UI-first Orca onboarding reflects current desktop workflow", () => {
     const html = readFileSync(page, "utf8");
     for (const label of ["先用介面完成一輪", "Add Repo", "Workspace Launcher",
