@@ -99,11 +99,12 @@ function mountPage(html, { mobile = false } = {}) {
   const crossrolesStart = html.indexOf('<section id="crossroles"');
   const crossrolesEnd = html.indexOf("</section>", crossrolesStart);
   const roleSection = html.slice(crossrolesStart, crossrolesEnd);
-  const roleJumps = [...roleSection.matchAll(/<a class="role-jump" href="#(role-[^"]+)"/g)].map((match) => {
+  const roleJumps = [...roleSection.matchAll(/<a class="role-jump(?: [^"]*)?" href="#(role-[^"]+)"/g)].map((match) => {
     const link = new MockElement("a");
     link.setAttribute("href", "#" + match[1]);
     return link;
   });
+  assert.ok(roleJumps.length >= 12, "missing role jump links");
   const roleDetails = Object.fromEntries(roleJumps.map((link) => [
     link.getAttribute("href").slice(1), new MockElement("details")
   ]));

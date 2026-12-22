@@ -1,19 +1,21 @@
 <script setup>
+import Callout from "../Callout.vue";
+import Card from "../Card.vue";
+import Chapter from "../Chapter.vue";
+import Fold from "../Fold.vue";
+import Flow from "../Flow.vue";
 import FlowMap from "../../../components/FlowMap.vue";
-import SectionHeading from "../../../components/SectionHeading.vue";
 </script>
 <template>
-<section id="orchestration" class="section">
-    <div class="section-card">
-      <div class="section-head">
-        <div><SectionHeading number="11" eyebrow="團隊協作" title="多 Agent 協作" /><p class="chapter-subtitle">不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責</p></div>
+<Chapter id="orchestration" group="團隊協作" title="多 Agent 協作" subtitle="不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責">
+      <div class="duo max-md:[&>.flow-map]:my-2! md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
+        <FlowMap label="分派的 AI 拆工作，三個執行的 AI 在授權範圍內分頭做，最後由分派的 AI 驗收" from="分派的 AI|拆工作" :items="['執行的 AI|工作 1','執行的 AI|工作 2','執行的 AI|工作 3']" to="分派的 AI|驗收" />
+        <div>
+          <Callout><b>這是實驗功能（Orchestration）。</b>由一個 AI 分派工作，其他 AI 執行。</Callout>
+          <Callout><b>禁止雙重派工：</b>同一件事不要派兩次。</Callout>
+        </div>
       </div>
-                        <div class="callout"><b>這是實驗功能（Orchestration）。</b>由一個 AI 分派工作，其他 AI 執行。</div>
-      <FlowMap label="分派的 AI 拆工作，三個執行的 AI 在授權範圍內分頭做，最後由分派的 AI 驗收" from="分派的 AI|拆工作" :items="['執行的 AI|工作 1','執行的 AI|工作 2','執行的 AI|工作 3']" to="分派的 AI|驗收" />
-      <div class="callout"><b>禁止雙重派工：</b>同一件事不要派兩次。</div>
-      <details class="lab-accordion" id="orca-ui-first-loop">
-        <summary>先用介面完成一輪（推薦新手）</summary>
-        <div class="detail-body">
+      <Fold id="orca-ui-first-loop" title="先用介面完成一輪（推薦新手）">
           <p>多數日常工作不需要先打 Orchestration CLI。先用 Orca 桌面介面建立工作區、啟動 Agent、追蹤進度與審查 Diff；只有需要明確 Coordinator／Worker 任務生命週期、跨 Agent 派工或自動化時，才進一步使用下方 CLI 與原生 Orchestration。</p>
           <ol>
             <li><b>加入專案：</b>在左側 Sidebar 選 <code>Add Repo</code>，指定本機 Git checkout。Orca 讀取 Git 狀態，並以預設 branch 作為新 Worktree 的 base。</li>
@@ -23,42 +25,41 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <li><b>審查結果：</b>開啟 Worktree 的 Diff，逐檔檢查變更；可用 Annotate AI Diff 在行內留言，再送回 Agent 修正。不要只看 Agent 說完成。</li>
             <li><b>交付：</b>確認測試與 Git 狀態後，再由 Orca Commit／Push 或回到既有 GitHub PR 流程。未採用的實驗分支／Worktree，確認無未提交成果後才清理。</li>
           </ol>
-          <div class="callout"><b>三個介面位置先記住：</b>Sidebar 管專案與 Worktree；中央 Tabs／Panes 管 Chat、Terminal、Editor、Browser 與 Diff；Agents Feed／通知鈴鐺管跨工作區的待處理事件。先學會這三個區域，就能完成大部分日常操作。</div>
-        </div>
-      </details>
+          <Callout><b>三個介面位置先記住：</b>Sidebar 管專案與 Worktree；中央 Tabs／Panes 管 Chat、Terminal、Editor、Browser 與 Diff；Agents Feed／通知鈴鐺管跨工作區的待處理事件。先學會這三個區域，就能完成大部分日常操作。</Callout>
+        </Fold>
 
 
 
 
-      <details class="lab-accordion" id="orca-ui-visual-guide">
-        <summary>新版介面圖解與改版功能</summary>
-        <div class="detail-body">
+      <Fold id="orca-ui-visual-guide" title="新版介面圖解與改版功能">
           <p><b>最新穩定版：v1.4.319（2026-12-22）；圖片版本：v1.4.316。</b>下列 4 張 Repo 圖片固定於 v1.4.316 的官方 Git commit <code>2c4d6387ff75d332e5c5189f6b1e575cd877dfef</code>；Workspace Launcher 圖片則直接取自官方 First Session 文件。它們是官方產品展示／操作參考，不是本機逐像素擷取，也不代表每個平台的入口完全一致。新版介面以官方 Changelog 為準。</p>
 
-          <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" alt="Orca 官方桌面主介面：左側 App rail 與 Sidebar、中間 Bot Chat、右側 Diff 與檔案變更，並展示手機協作" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+          <div class="figures md:grid md:grid-cols-2 md:gap-6 md:[&>figure:first-child]:col-span-full">
+          <figure>
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" alt="Orca 官方桌面主介面：左側 App rail 與 Sidebar、中間 Bot Chat、右側 Diff 與檔案變更，並展示手機協作" loading="lazy" />
             <figcaption><b>圖 1｜新版桌面總覽（官方 README 主視覺，固定於 v1.4.316 官方發布版本（2026-12-20））。</b>可辨識左側 App rail／Sidebar、中間 Structured Chat、右側 Diff／檔案清單，以及手機協作預覽。這張圖比舊版 split-screen 更接近目前主介面；但畫面內容是官方展示資料，不是本機使用者環境。來源：<a href="https://github.com/stablyai/orca/blob/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" target="_blank" rel="noopener noreferrer">Orca v1.4.316 官方發布版本圖片</a>。</figcaption>
           </figure>
 
-          <figure style="margin:18px 0;">
-            <img src="https://media.orca.dev/docs/posters/default-agent-opening.jpg" alt="Orca 官方介面：建立 Workspace 並選擇 Agent" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+          <figure>
+            <img src="https://media.orca.dev/docs/posters/default-agent-opening.jpg" alt="Orca 官方介面：建立 Workspace 並選擇 Agent" loading="lazy" />
             <figcaption><b>圖 2｜建立 Workspace 與啟動 Agent。</b>從 Repo 建立新的 Workspace／Worktree，指定工作名稱與起始版本，再從 Launcher 選 Agent。起始 ref 應選團隊指定的 dev／feature 基線；不要在未確認 Git 狀態時直接讓 Agent 修改目前共用工作目錄。來源：<a href="https://orca.dev/docs/first-session" target="_blank" rel="noopener noreferrer">Orca First Session</a>。</figcaption>
           </figure>
 
-          <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/chat-or-terminal.poster.jpg" alt="Orca 官方介面比較：同一個 Agent 工作階段以 Structured Chat 與 Terminal 顯示" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+          <figure>
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/chat-or-terminal.poster.jpg" alt="Orca 官方介面比較：同一個 Agent 工作階段以 Structured Chat 與 Terminal 顯示" loading="lazy" />
             <figcaption><b>圖 3｜Structured Chat 與 Terminal 的介面比較。</b>新工作階段可在 Settings → Chat UI／Agents 為支援的 Agent 選 Chat 或 CLI；Chat 呈現對話、工具活動、視覺化與檔案連結，Terminal 呈現完整 CLI 輸出。WSL／SSH 與不支援的 Agent 仍可能使用 terminal-backed Chat／Terminal。來源：<a href="https://orca.dev/docs/agents/native-chat" target="_blank" rel="noopener noreferrer">Chat UI 官方說明</a>；圖片取自 v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
           </figure>
 
-          <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/annotate-ai-diffs.poster.jpg" alt="Orca 官方介面：在 AI Diff 上加入行內註記並回饋給 Agent" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+          <figure>
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/annotate-ai-diffs.poster.jpg" alt="Orca 官方介面：在 AI Diff 上加入行內註記並回饋給 Agent" loading="lazy" />
             <figcaption><b>圖 4｜Annotate AI Diff。</b>在 Diff 上選取需要調整的程式碼行，加入具體註記，再送回 Agent。回饋要指出「哪裡不符、預期結果、驗收條件」，不要只寫「這裡怪怪的」。回覆後重新檢查 Diff 與測試。來源：<a href="https://orca.dev/docs/review/annotate-ai-diff" target="_blank" rel="noopener noreferrer">Annotate AI Diff</a>；圖片取自v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features" target="_blank" rel="noopener noreferrer">官方 README 圖片資產</a>。</figcaption>
           </figure>
 
-          <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall/mobile-companion-app-showcase.jpg" alt="Orca 官方新版手機伴侶展示：Home、已連線桌面、工作區、工作階段與用量資訊" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+          <figure>
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall/mobile-companion-app-showcase.jpg" alt="Orca 官方新版手機伴侶展示：Home、已連線桌面、工作區、工作階段與用量資訊" loading="lazy" />
             <figcaption><b>圖 5｜新版手機 Home 與多主機工作區（官方 Repo 產品展示圖）。</b>畫面可見手機上的 Home、配對桌面、工作區、工作階段及帳號用量；v1.4.314 起新版 Home 可跨配對電腦瀏覽 Sessions／Workspaces，Activity 可篩選未讀。實際可用功能仍取決於手機 App 與桌面 Host 版本相容性。來源：<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile 官方說明</a>；圖片取自v1.4.316 固定版本的 <a href="https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall" target="_blank" rel="noopener noreferrer">官方 Feature Wall</a>。</figcaption>
           </figure>
+          </div>
 
           <h4>三個容易混淆的入口</h4>
           <ol>
@@ -84,7 +85,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <li><b>第 14–17 分鐘｜審查 Diff：</b>檢查只改 README；若內容不清楚，用 Annotate AI Diff 留下具體修正要求。確認沒有新增依賴、設定檔或不預期檔案。</li>
             <li><b>第 18–20 分鐘｜完成交付：</b>執行 Repo 已有的 Markdown／基本測試（若有），確認 Git Diff 與狀態，再自行決定 Commit。第一次練習不需要 Push、開 PR 或部署。</li>
           </ol>
-          <div class="callout"><b>完成標準：</b>建立了獨立 Worktree；Agent 只修改指定 README；你能從 Feed 找回工作；你親自檢查 Diff；Git working tree 的最終狀態符合預期。Agent 說 Done 不等於練習完成。</div>
+          <Callout><b>完成標準：</b>建立了獨立 Worktree；Agent 只修改指定 README；你能從 Feed 找回工作；你親自檢查 Diff；Git working tree 的最終狀態符合預期。Agent 說 Done 不等於練習完成。</Callout>
           <h3>新介面改版：哪些功能值得先認識？</h3>
         <ul>
             <li><b>App rail：</b>新版導覽列可切換主要區域；v1.4.312 起提供導覽體驗，新使用者預設開啟，既有使用者可依導覽選擇保留或關閉。</li>
@@ -99,31 +100,21 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <li><b>Agent 自動更新（v1.4.319）：</b>預設開啟；macOS／Linux 原生安裝的 Claude Code 於閒置時更新，可改回提醒。</li>
           </ul>
           <p class="note">Activity Center 收件匣需要 App rail 與 Activity Center 兩項實驗設定同時開啟；Agents Feed 預設開啟且不會被取代。找不到入口時，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找。官方未提供可確認版本的 Agents Feed／Activity Center 完整截圖，本節不以插件畫面或生成圖代替。</p>
-        </div>
-      </details>
-      <details class="lab-accordion">
-        <summary>指令派工、監督與安全檢查（CLI）</summary>
-        <div class="detail-body">
-        <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
-        <div class="callout"><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</div>
-        <div class="callout"><b>禁止雙重派工：</b>同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher。</div>
+        </Fold>
+      <Fold title="指令派工、監督與安全檢查（CLI）">
+        <Callout><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</Callout>
+        <Callout><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</Callout>
+        <Callout><b>禁止雙重派工：</b>同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher。</Callout>
         <p class="note">官方操作文件：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
         <p>依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。</p>
         <p>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</p>
         <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
-        <div class="grid three">
-        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、處理提問與完成回報、檢查結果。採事件喚醒；收到 Orca 通知後再 check，不需永久輪詢。</p></div>
-        <div class="card"><strong>Worker</strong><p>只負責明確 Task。進度用 task-update --note 留註記；只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId。阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
-        <div class="card"><strong>Run / Task / Dispatch</strong><p>Run 是協調空間與收件匣；Task 是工作項目；Dispatch 是一次實際執行。Worker 回報必須帶 taskId 與 dispatchId。</p></div>
+        <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
+        <Card class="accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、處理提問與完成回報、檢查結果。採事件喚醒；收到 Orca 通知後再 check，不需永久輪詢。</p></Card>
+        <Card><strong>Worker</strong><p>只負責明確 Task。進度用 task-update --note 留註記；只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId。阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></Card>
+        <Card><strong>Run / Task / Dispatch</strong><p>Run 是協調空間與收件匣；Task 是工作項目；Dispatch 是一次實際執行。Worker 回報必須帶 taskId 與 dispatchId。</p></Card>
       </div>
-        <div class="sop" style="margin:16px 0 12px;" aria-label="Orchestration 執行流程">
-        <span class="node">Run</span><span class="arrow">→</span>
-        <span class="node">Task</span><span class="arrow">→</span>
-        <span class="node spec">Dispatch / Worker</span><span class="arrow">→</span>
-        <span class="node">Heartbeat / Ask</span><span class="arrow">→</span>
-        <span class="node">Worker Done</span><span class="arrow">→</span>
-        <span class="node">Review / Gate</span>
-      </div>
+        <Flow label="Orchestration 執行流程" :steps="['Run', 'Task', 'Dispatch / Worker', 'Heartbeat / Ask', 'Worker Done', 'Review / Gate']" />
         <h3>A｜建立 Run、Task，再啟動 Worker（目前官方流程）</h3>
         <pre class="code"># 先確認目前安裝版本、實際能力與可用 Worktree
 orca status --json
@@ -189,7 +180,7 @@ orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;</pre>
   --pending &lt;pending-task-count&gt; --from-orca --run &lt;run_id&gt;</pre>
           <p>目前共享額度池、API Credits 與訂閱升級治理仍由 Ai-agent #1516／PR #1539 追蹤，需等待人工核准及實機證據；不得把提案寫成已整合功能。公司與個人帳號、不同計費來源及不同重置窗口不可混算；付費重置、API 超額與方案升級均須人工核准。</p>
         <div class="prompt">
-        <div class="label">Coordinator 監督規則（可複製）</div>
+        <div class="label mb-1 text-note font-bold text-ink-2">Coordinator 監督規則（可複製）</div>
         <pre>請使用 Orca 官方 Orchestration，不要用文字模擬 Worker。
 先確認 Runtime、Run、Task、Dispatch 與 Worktree 狀態。
 每個 Worker 都要有明確範圍、主要寫入者、完成定義與驗收證據。
@@ -200,12 +191,9 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
 不要因為沒有新訊息就認定 Worker 已死亡；先檢查 Dispatch、Worker 輸出與實際程序。
 Worker 完成後檢查 Diff、測試與規格，再決定 release、keep-open 或明確 retry。</pre>
       </div>
-        </div>
-      </details>
+        </Fold>
       
-      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
-    </div>
-  </section>
+      </Chapter>
 
 
 </template>

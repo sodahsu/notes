@@ -100,7 +100,8 @@ for (const device of viewports) {
       // HUB-22：hero 不再列角色卡，依角色進入由「依職能找用法」帶到 #crossroles
       assert.equal(await page.locator('.hero a.entry').count(), 0);
       for (const target of ['#crossroles', '#journey', '#problems', '#quickstart']) {
-        const cta = page.locator('.hero .cta-row a[href="' + target + '"]');
+        // 主要行動是 Hero 橘帶按鈕，其餘三個入口排在下方
+        const cta = page.locator((target === '#quickstart' ? '[data-hero-band]' : '.hero .cta-row') + ' a[href="' + target + '"]');
         assert.equal(await cta.count(), 1, 'hero CTA to ' + target);
         await cta.click();
         await page.waitForFunction(hash => location.hash === hash, target);
@@ -1225,17 +1226,17 @@ for (const width of [1280, 768, 390]) {
 
   test('HUB-15 ' + width + ': guide band reaches the viewport edge with a legible arrow and hero art', () => onGuide(device, {}, async page => {
     await page.goto(pageUrl, {waitUntil: 'load'});
-    const band = page.locator('.lab-hero-band');
+    const band = page.locator('[data-hero-band]');
     await band.scrollIntoViewIfNeeded();
     const hero = await band.evaluate(el => {
       const box = node => node.getBoundingClientRect();
       const edge = document.documentElement.clientWidth;
       const arrow = el.querySelector('.lab-arrow');
       const hit = document.elementFromPoint(edge - 1, box(el).top + box(el).height / 2);
-      const label = el.querySelector(':scope > span');
+      const label = el.querySelector('a > span:last-child');
       return {
         reachesEdge: el.contains(hit) && Math.abs(box(el).right - edge) <= 1,
-        inset: edge - box(el.querySelector('.lab-hero-art')).right,
+        inset: edge - box(document.querySelector('.lab-hero-art')).right,
         gap: box(label).left - box(arrow).right,
         offCentre: Math.abs((box(label).top + box(label).bottom) / 2 - (box(arrow).top + box(arrow).bottom) / 2),
         arrowColor: getComputedStyle(arrow).color,
