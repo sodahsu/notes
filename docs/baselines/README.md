@@ -17,6 +17,7 @@
 | `pilot/nuxt` pnpm（正式站） | 505 | 33：high 21、moderate 10、low 2 | MIT 433、ISC 26、Apache-2.0 16、BlueOak 12、BSD 11、MPL-2.0 2、其餘 CC0／CC-BY／雙授權 |
 
 - **high 21 筆全部來自同一個套件 `tar@7.5.24`**，路徑為 `nuxt › @nuxt/nitro-server › nitropack › @vercel/nft › @mapbox/node-pre-gyp › tar`（修正版本 ≥ 8.0.0）。它只在建置機解壓原生二進位，不處理外部 tarball、不進入發布產物，因此列入 allowlist，到期日 2027-03-13，待 nuxt 上游升級。
+- **2026-12-23 更新**：`pilot/nuxt/package.json` 以 `pnpm.overrides` 指定 `tar@8.1.12`，high 由 21 降為 0，allowlist 的 tar 項目全數移除；剩 2 筆 moderate（`minimatch`）。`@mapbox/node-pre-gyp` 上游改用 tar 8 以上後，刪除這項 override。
 - moderate／low 未擋 CI，但**值得處理**：`nuxt` 與 `@nuxt/*` 4.6.3 有 6 筆公告，修正版本都是 **4.6.4**（patch 升級，風險低）；另有 `minimatch` 2 筆。本 PR 不升級，建議另開 PR 升 nuxt 4.6.4，並確認 SSG 閘門全綠。
 - 授權：兩邊皆無強 copyleft。`(BSD-3-Clause OR GPL-2.0)` 為雙授權，可擇 BSD。唯一弱 copyleft 是 `lightningcss`（MPL-2.0，Tailwind v4 的建置期工具，未修改、不隨站發布），列為例外。
 

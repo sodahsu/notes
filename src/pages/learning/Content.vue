@@ -25,7 +25,7 @@ const keywords = [
   { term: 'Skill', hint: '把做法存起來重用。', href: 'claude-guide.html#ch10' },
   { term: 'MCP', hint: '連接公司核准的工具。', href: 'claude-guide.html#ch13' },
   { term: 'Projects', hint: '同類工作的資料放一起。', href: 'claude-guide.html#ch6' },
-  { term: 'Cowork', hint: '多步驟工作交給 Claude。', href: 'claude-guide.html#ch8' },
+  { term: 'Cowork', hint: '交辦多步驟工作，新版已併入對話。', href: 'claude-guide.html#ch8' },
   { term: '排程', hint: '例行工作自動開始。', href: 'claude-guide.html#ch12' },
   { term: '文件比對', hint: '比對文件與試算表。', href: 'claude-guide.html#ch7' },
   { term: '個資與資安', hint: '哪些資料不能給 AI。', href: 'claude-guide.html#office-safety' },
@@ -78,7 +78,7 @@ const keywords = [
         <Callout warning><Icon name="lock" /><p>正式資料、權限與執行結果，須由你或權責人員確認。</p></Callout>
         <details class="lab-accordion">
           <summary>三套教材教什麼、怎麼練習</summary>
-          <p><strong>Claude App：</strong>從第一次對話開始，選擇行政、財務或人資的練習，照著操作畫面完成。熟悉後再選學 Cowork、Skills 與 MCP。</p>
+          <p><strong>Claude App：</strong>從第一次對話開始，選擇行政、財務或人資的練習，照著操作畫面完成。熟悉後再選學交辦工作、Skills 與 MCP。</p>
           <p><strong>Orca × OpenSpec：</strong>先選一個常見問題，看整理前後的差異；再到完整手冊學習規格、Worktree、多 Agent 協作與驗收。</p>
           <p><strong>Codex 模型與派工：</strong>比較 Astra、Sol、Terra、Luna，再看推理程度（Effort）、Max、Ultra 與成本；也看 Luna × UltraCode 怎麼分工與驗收。</p>
           <p>可把教材和 AI 工具並排開啟，跟著做再對照預期成果。頁內互動與虛構素材僅供練習，不會直接操作 Claude、Orca 或公司系統。</p>

@@ -444,7 +444,7 @@ for (const device of viewports) {
           await page.waitForURL(/#office-safety$/);
           assert.equal(await page.locator('#office-safety .lab-section-title').isVisible(),true);
           assert.match(await page.locator('#office-safety').innerText(),/不是強制阻擋/);
-          for(const rule of ['只用公司核准帳號','不連接未核准服務','Cowork 只選專用資料夾','電腦控制有此選項就先關閉','須由權責人員覆核','送出後收不回'])
+          for(const rule of ['只用公司核准帳號','不連接未核准服務','交辦工作只選專用資料夾','電腦控制有此選項就先關閉','須由權責人員覆核','送出後收不回'])
             assert.ok((await page.locator('#office-safety').innerText()).includes(rule),'visible without expanding: '+rule);
           const promptFold=page.locator('#office-safety .prompt-fold');
           assert.equal(await promptFold.evaluate(el=>el.open),false,'safety instructions collapsed by default');
