@@ -27,7 +27,7 @@ function onDownload() {
 <span class="block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">1</span>
 <h3 class="mt-3 mb-2 text-lead font-bold"><span class="sr-only">1. </span>選對帳號與操作方式</h3>
 <p>只用公司核准帳號，不連接未核准服務；電腦控制有此選項就先關閉。交辦工作只選專用資料夾放核准副本，權限選手動（Manual）；不選桌面、整顆磁碟或公司共享資料夾。</p>
-<Disclosure id="office-safety-setup" dark title="設定路徑與完整說明">
+<Disclosure id="office-safety-setup" class="mt-4" dark title="設定路徑與完整說明">
 <p>行政、人資、財務共用；在 Claude 桌面版操作，不需要終端機。</p>
 <p><strong>先確認再送出：</strong>不要貼入或上傳未經核准的個資、薪資清冊、銀行帳號、密碼、正式帳冊與機密合約。Skill 和安全指示只是提醒，不是強制阻擋，也不能撤回已傳出的資料。</p>
 <p>使用公司核准的帳號。第一次先用提問練習；要整理多份檔案才交辦整件工作；程式開發（Code）交由有權限的技術人員處理。</p>

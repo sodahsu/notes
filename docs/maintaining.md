@@ -36,6 +36,10 @@ npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋We
 
 正文與操作控制項用 Noto Sans TC、PingFang TC、Microsoft JhengHei 或系統無襯線字體；程式碼、指令與 Prompt 用 [Maple Mono](https://font.subf.dev/en/) 繁中版 Maple Mono NF CN（SIL OFL-1.1），由 [ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)這個第三方靜態資源服務載入，失敗時退回系統字體。除同源打包的 JavaScript 外，沒有第三方 JavaScript。
 
+## 安全內容的宣稱界線
+
+安全指示與 Skill 只能提醒，不能保證觸發或阻擋資料傳輸。ZIP 結構檢查和在 Claude Desktop 實際匯入、觸發是不同的驗收項目；沒有實機測過，不得寫成防護已生效。
+
 ## 檔案結構
 
 - `src/`：頁面原始碼（Vue 元件、Tailwind token、頁面登記）。`dist/` 是建置產物，也是正式站的全部內容。
