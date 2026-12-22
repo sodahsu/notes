@@ -514,3 +514,105 @@ for (const device of viewports) {
     } finally {await browser.close();}
   });
 }
+
+
+// 回查與接續動線：以下各項改壞時必須失敗（TUTORIAL-08、WEB-02）
+async function onGuide(device, contextOptions, run) {
+  const browser = await chromium.launch(browserOptions({headless: true}));
+  try {
+    const context = await browser.newContext({viewport: device.viewport, isMobile: Boolean(device.isMobile), hasTouch: Boolean(device.isMobile), ...contextOptions});
+    await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+    const page = await context.newPage();
+    const exceptions = [];
+    page.on('pageerror', error => exceptions.push(error.message));
+    await run(page);
+    assert.deepEqual(exceptions, [], 'no page JavaScript exceptions');
+  } finally { await browser.close(); }
+}
+const typeOf = locator => locator.evaluate(el => {
+  const style = getComputedStyle(el);
+  return {size: parseFloat(style.fontSize), weight: Number(style.fontWeight), color: style.color, pad: parseFloat(style.paddingLeft)};
+});
+const titleUncovered = page => page.evaluate(() => {
+  const title = document.getElementById('tutorialStepTitle');
+  const box = title.getBoundingClientRect();
+  return box.top >= 0 && box.bottom <= innerHeight && document.elementFromPoint(box.left + 4, box.top + box.height / 2) === title;
+});
+
+for (const device of viewports) {
+  test('TUTORIAL-08 WEB-02 ' + device.name + ': tutorial and problem hierarchy', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const body = await typeOf(page.locator('#tutorialInput'));
+    const title = await typeOf(page.locator('#tutorialStepTitle'));
+    assert.ok(title.size >= body.size + 4 && title.weight >= 700, 'step title must outrank body text');
+    const label = await typeOf(page.locator('.tutorial-field .label').first());
+    assert.ok(label.weight >= 700 && label.color !== body.color, 'field name must differ from body text');
+    assert.ok((await typeOf(page.locator('.tutorial-heading h3'))).size > body.size, 'tutorial heading');
+    for (const button of await page.locator('#problemNav button').all()) {
+      assert.ok((await typeOf(button)).pad >= 12, 'problem button text must not touch the edge');
+    }
+    assert.ok((await typeOf(page.locator('#problemTitle'))).size > (await typeOf(page.locator('#problemPlain'))).size, 'problem title');
+    assert.ok((await typeOf(page.locator('#problemPanel .label').first())).weight >= 700, 'problem field name');
+  }));
+
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    test('TUTORIAL-08 ' + device.name + ' ' + reducedMotion + ': step switch brings the title into view and keeps focus', () => onGuide(device, {reducedMotion}, async page => {
+      await page.addInitScript(() => {
+        const original = Element.prototype.scrollIntoView;
+        window.__scrolls = [];
+        Element.prototype.scrollIntoView = function (options) {
+          if (this.id === 'tutorialStepTitle') window.__scrolls.push(options?.behavior);
+          return original.call(this, options);
+        };
+      });
+      await page.goto(pageUrl, {waitUntil: 'networkidle'});
+      assert.equal(await page.evaluate(() => scrollY), 0, 'first load does not scroll');
+      const next = page.locator('#tutorialNext');
+      // 連續 10 個畫格 scrollY 不變才算靜止，上一輪平滑捲動的尾段不會干擾下一次
+      const settled = () => page.evaluate(() => new Promise(done => {
+        let last = -1, still = 0;
+        const tick = () => { still = scrollY === last ? still + 1 : 0; last = scrollY; still >= 10 ? done() : requestAnimationFrame(tick); };
+        tick();
+      }));
+      const pressOffscreen = async button => {
+        await button.evaluate(el => { el.scrollIntoView({block: 'start', behavior: 'instant'}); el.focus({preventScroll: true}); });
+        await settled();
+        assert.equal(await titleUncovered(page), false, 'precondition: step title out of view');
+        await page.keyboard.press('Enter');
+        // 停在 scroll-margin 的位置才算捲完；平滑捲動途中就按下一次會互相干擾
+        await page.waitForFunction(() => Math.abs(document.getElementById('tutorialStepTitle').getBoundingClientRect().top - 64) < 2);
+        assert.equal(await titleUncovered(page), true, 'step title must not be covered');
+      };
+      const focused = () => page.evaluate(() => document.activeElement.id);
+      await pressOffscreen(next);
+      assert.equal(await focused(), 'tutorialNext', 'focus stays on the pressed button');
+      assert.deepEqual(await page.evaluate(() => window.__scrolls), [reducedMotion === 'reduce' ? 'auto' : 'smooth']);
+
+      // 標題已在畫面內時不捲動
+      await page.locator('#tutorialStepTitle').evaluate(el => el.scrollIntoView({block: 'start', behavior: 'instant'}));
+      await page.evaluate(() => { window.__scrolls = []; });
+      await next.evaluate(el => el.click());
+      await page.waitForFunction(() => document.getElementById('tutorialStepIndex').textContent.includes('3 / 4'));
+      assert.deepEqual(await page.evaluate(() => window.__scrolls), []);
+
+      // 到首末步時按鈕停用，焦點改到步驟標題
+      await pressOffscreen(next);
+      assert.equal(await next.isDisabled(), true);
+      assert.equal(await focused(), 'tutorialStepTitle');
+      const prev = page.locator('#tutorialPrev');
+      await pressOffscreen(prev);
+      assert.equal(await focused(), 'tutorialPrev');
+      await pressOffscreen(prev);
+      await pressOffscreen(prev);
+      assert.equal(await prev.isDisabled(), true);
+      assert.equal(await focused(), 'tutorialStepTitle');
+    }));
+  }
+
+  test('TUTORIAL-08 ' + device.name + ': ?case= deep link keeps its original position', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    await page.goto(pageUrl + '?case=tutorial-design#tutorialLab', {waitUntil: 'networkidle'});
+    await page.waitForFunction(() => document.querySelector('#tutorial-design')?.getAttribute('aria-selected') === 'true');
+    assert.ok(Math.abs((await page.locator('#tutorialLab').boundingBox()).y) < 4, 'deep link still lands on the tutorial');
+    assert.notEqual(await page.evaluate(() => document.activeElement.id), 'tutorialStepTitle');
+  }));
+}

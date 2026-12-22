@@ -83,7 +83,7 @@
 ### WEB requirements
 
 - **WEB-01**：所有站內 `href="#..."` 必須指向真實且唯一的 HTML ID。
-- **WEB-02**：常見痛點保留六個互動案例；切換內容不得重建按鈕或遺失焦點。
+- **WEB-02**：常見痛點保留六個互動案例；切換內容不得重建按鈕或遺失焦點。案例按鈕文字與按鈕左右邊緣至少相距 12px；案例標題、欄位名與內文在字級或字重上可分辨。
 - **WEB-03**：桌面與窄螢幕可閱讀；`details/summary` 支援滑鼠與鍵盤；職能捷徑會自動展開對應 Prompt。
 - **WEB-04**：`index.html` 與鏡像 HTML 必須逐字一致；`guide.html` 保存完整手冊，不得破壞原有 JavaScript。
 - **WEB-05**：完整手冊的本頁目錄、頁面章節、職能數量以本檔契約為準；首頁三個情境以 landing-mission-contract 為準，測試不可寫死互相矛盾的數字。
@@ -117,7 +117,7 @@
 - **TUTORIAL-05**：明確標示 Orca／Agent 執行動作與人工核准責任。PM／SA 的唯讀分析不要求 Worktree；工程案例才使用 Worktree／Orchestration。
 - **TUTORIAL-06**：工程案例必須包含 Task／Dispatch 身分、Worker heartbeat、Coordinator review、QA 測試及人工整合 Gate；不宣稱自動 Watchdog 可保證恢復。
 - **TUTORIAL-07**：教學只使用虛構示範內容；不得要求貼入政府客戶個資、正式 Token、機敏檔案或生產資料。
-- **TUTORIAL-08**：桌面及手機均可操作；鍵盤可切換案例與步驟；切換後焦點與 aria-selected／aria-current 等可及性狀態正確。
+- **TUTORIAL-08**：桌面及手機均可操作；鍵盤可切換案例與步驟；切換後焦點與 aria-selected／aria-current 等可及性狀態正確。案例標題、步驟標題、欄位名與內文在字級或字重上可分辨。使用者以「上一步／下一步」換步後，步驟標題不在畫面內時捲動到標題且不被遮住，系統開啟「減少動態」時不做平滑捲動；標題已在畫面內時不捲動。首次載入與 `?case=` 深層連結不因此改變捲動位置。鍵盤換步後焦點留在原按鈕，按鈕因到達首末步而停用時移到步驟標題。
 - **TUTORIAL-09**：Node 測試須將 tutorial-contract 與實際面板、步驟、Prompt 數量及必要欄位對照；Chromium E2E 驗證切換、前後步、複製回退、無完成勾選、手機版及無 JS 例外。
 - **TUTORIAL-10**：修改教學步驟、案例或 Prompt 時，同一 PR 同步更新 SPEC、兩份 HTML、README（若影響入口）、Node 與 Chromium 測試。
 - **TUTORIAL-11**：切換教學案例重置該案例目前步驟至第一步；不得記錄完成勾選，不得儲存或傳送學習進度。

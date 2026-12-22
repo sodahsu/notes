@@ -34,3 +34,37 @@
 .guide-page #designer .role+.role{margin-top:32px}
 .guide-page .hero .cta-row{margin-top:24px}
 .guide-page .hero .callout{margin-top:24px}
+
+/* 互動教學與痛點區：區塊標題、步驟／痛點標題、欄位名、內文分層（TUTORIAL-08、WEB-02） */
+.guide-page .tutorial-lab>*+*{margin-top:24px}
+.guide-page .tutorial-heading .eyebrow,.guide-page .problem-main .eyebrow{margin:0 0 8px;color:#4a4a48;font-size:12px;font-weight:600;letter-spacing:.12em}
+.guide-page .tutorial-heading h3,.guide-page .problem-main h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+.guide-page .tutorial-tabs{gap:8px}
+.guide-page .tutorial-tab{min-height:44px}
+.guide-page .tutorial-panel>*+*{margin-top:16px}
+.guide-page .tutorial-case-label{font-weight:700}
+.guide-page .tutorial-panel>.tutorial-summary{margin-top:4px}
+.guide-page .tutorial-panel>.tutorial-step-position{margin-top:32px;border-top:1px solid #111;padding-top:16px}
+/* scroll-margin 讓換步定位後，上方的「步驟 N / M」一併可見 */
+.guide-page .tutorial-step-title{margin-top:8px;font-size:22px;font-weight:700;line-height:1.5;scroll-margin-top:64px}
+.guide-page :is(.tutorial-panel,.problem-main) .label,.guide-page .problem-media .shot-head{margin-bottom:4px;color:#4a4a48;font-size:var(--lab-text-min);font-weight:700;letter-spacing:.04em}
+.guide-page :is(.tutorial-panel,.problem-main) .badge{display:inline-block;border:1px solid #111;padding:2px 8px;font-size:var(--lab-text-min);font-weight:600}
+.guide-page .tutorial-field{border-top:1px solid #c4c4c1;padding-top:12px}
+.guide-page .tutorial-review{border-top:2px solid #111}
+.guide-page .tutorial-panel>.tutorial-prompt,.guide-page .tutorial-panel>.tutorial-controls{margin-top:24px}
+.guide-page .tutorial-prompt textarea{display:block}
+.guide-page .tutorial-copy-line,.guide-page .tutorial-controls{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:12px}
+.guide-page .tutorial-panel .btn{min-height:44px}
+.guide-page .problem-nav{gap:8px}
+.guide-page .problem-nav .problem-btn{padding:12px 16px}
+.guide-page .problem-btn small{margin-top:4px}
+.guide-page .problem-main{min-width:0}
+.guide-page .problem-main>*+*{margin-top:24px}
+.guide-page .problem-main .plain-tech>.box{margin:0;border-top:1px solid #c4c4c1;padding-top:12px}
+.guide-page .problem-media .mini{margin-top:16px}
+.guide-page .problem-main .step{gap:12px}
+.guide-page .problem-main .step+.step{margin-top:8px}
+.guide-page .problem-main .step>b{flex:none;min-width:1.25em}
+.guide-page .problem-main .prompt{margin-top:16px}
+.guide-page .problem-main .verify{border-left:2px solid #111;padding-left:16px}
+@media(max-width:767px){.guide-page .tutorial-field+.tutorial-field,.guide-page .problem-main .plain-tech>.box+.box,.guide-page .problem-main .grid.two>div+div{margin-top:24px}.guide-page .problem-main{margin-top:32px}}
