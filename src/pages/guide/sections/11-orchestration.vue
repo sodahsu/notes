@@ -26,7 +26,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <details class="lab-accordion" id="orca-ui-visual-guide">
         <summary>新版介面圖解：跟著畫面操作（官方圖片與版本說明）</summary>
         <div class="detail-body">
-          <p><b>最新穩定版：v1.4.319（2026-12-22）；圖片版本：v1.4.316。</b>下列 4 張 Repo 圖片固定於 v1.4.316的官方 Git commit <code>2c4d6387ff75d332e5c5189f6b1e575cd877dfef</code>；Workspace Launcher 圖片則直接取自官方 First Session 文件。它們是官方產品展示／操作參考，不是本機逐像素擷取，也不代表每個平台的入口完全一致。新版介面以官方 Changelog 為準。</p>
+          <p><b>最新穩定版：v1.4.319（2026-12-22）；圖片版本：v1.4.316。</b>下列 4 張 Repo 圖片固定於 v1.4.316 的官方 Git commit <code>2c4d6387ff75d332e5c5189f6b1e575cd877dfef</code>；Workspace Launcher 圖片則直接取自官方 First Session 文件。它們是官方產品展示／操作參考，不是本機逐像素擷取，也不代表每個平台的入口完全一致。新版介面以官方 Changelog 為準。</p>
 
           <figure style="margin:18px 0;">
             <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" alt="Orca 官方桌面主介面：左側 App rail 與 Sidebar、中間 Bot Chat、右側 Diff 與檔案變更，並展示手機協作" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
@@ -110,7 +110,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <li><b>手機新 Home：</b>可跨配對電腦瀏覽 Sessions 與 Workspaces。v1.4.317 起新增 Activity 分頁（Usage 移到 More），須更新手機 App。</li>
             <li><b>Agent 自動更新（v1.4.319）：</b>預設開啟；macOS／Linux 原生安裝的 Claude Code 於閒置時更新，可改回提醒。</li>
           </ul>
-          <p class="note">找不到入口時，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找。官方未提供可確認版本的 Agents Feed／Activity Center 完整截圖，本節不以插件畫面或生成圖代替。</p>
+          <p class="note">Activity Center 收件匣需要 App rail 與 Activity Center 兩項實驗設定同時開啟；Agents Feed 預設開啟且不會被取代。找不到入口時，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找。官方未提供可確認版本的 Agents Feed／Activity Center 完整截圖，本節不以插件畫面或生成圖代替。</p>
         </div>
       </details>
 
