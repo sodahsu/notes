@@ -13,12 +13,11 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <div class="lab-table watchdog-triage" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
         <thead><tr><th scope="col">看到什麼</th><th scope="col">先做什麼</th></tr></thead>
         <tbody>
-          <tr><td data-label="看到什麼">結果不明、連不上，或訊息被擋下</td><td data-label="先做什麼">當作「不確定」，照上圖繼續查。</td></tr>
-          <tr><td data-label="看到什麼">看不到 AI 的狀態或看板</td><td data-label="先做什麼">看板是實驗功能，你的版本不一定有。改用查看指令。</td></tr>
-          <tr><td data-label="看到什麼">電腦顯示閒置，手機還顯示工作中</td><td data-label="先做什麼">先看電腦上的狀態。再到手機上強制重新整理那一列。</td></tr>
+          <tr><td data-label="看到什麼">看不到 AI 的狀態或看板</td><td data-label="先做什麼">看板是實驗功能，改用查看指令。</td></tr>
+          <tr><td data-label="看到什麼">電腦顯示閒置，手機還顯示工作中</td><td data-label="先做什麼">以電腦為準，手機那一列重新整理。</td></tr>
         </tbody>
       </table></div>
-      <p class="note">這一步只查看。Orca 沒有保證會自動停止、重啟或重派。查看指令在 <a class="role-jump" href="#watchdog-check-commands">A｜先檢查再恢復</a>。</p>
+      <p class="note">Orca 沒有保證會自動停止、重啟或重派。指令在 <a class="role-jump" href="#watchdog-check-commands">A｜先檢查再恢復</a>。</p>
       <details class="lab-accordion" id="watchdog-check-commands">
         <summary>A｜AI 卡住：先查再恢復（含指令）</summary>
         <div class="lab-table watchdog-triage" role="region" tabindex="0" aria-label="工程師對照表，含查看指令"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>

@@ -93,3 +93,10 @@
 .guide-page .sop .node:not(:last-child)::after{content:"→";position:absolute;left:100%;width:26px;text-align:center;font-weight:400}
 .guide-page .sop .node{position:relative;padding:8px 12px;border:1px solid #111;background:#f4f4f2;font-weight:600}
 .guide-page .sop .human{background:#ff4a1c}
+
+/* 手機上圖示放在文字左側，不讓每張卡多佔一列高度 */
+@media(max-width:767px){.guide-page .icon-card{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-content:start}.guide-page .icon-card>*{grid-column:2;justify-self:start}.guide-page .icon-card>.lab-icon{grid-column:1;grid-row:1 / span 4;margin:0}}
+/* 第一個痛點的本機截圖（HUB-06：保留原色、1px 細框） */
+.guide-page .problem-shot{margin-inline:0}.guide-page .problem-shot img{display:block;width:100%;max-width:280px;aspect-ratio:399/220;object-fit:cover;object-position:top;border:1px solid #111}
+/* 手機上痛點按鈕只留問題，功能名在點開後的面板顯示 */
+@media(max-width:767px){.guide-page .problem-btn small{display:none}}

@@ -6,7 +6,6 @@ import SectionHeading from "../../../components/SectionHeading.vue";
     <div class="section-card">
       <div class="section-head">
         <div><SectionHeading number="10" eyebrow="團隊協作" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
-        <p>進度和業務核准，仍以公司原本的系統為準。</p>
       </div>
       <div class="sop" aria-label="專案端到端交付流程">
         <span class="node">需求登記</span><span class="arrow">→</span>
@@ -41,6 +40,8 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <details class="lab-accordion">
         <summary>進階功能、PM 實務與官方參考</summary>
         <div class="detail-body">
+        <p>進度和業務核准，仍以公司原本的系統為準。</p>
+        <div class="callout"><b>注意：</b>這是建議做法。不代表你的 Orca 已登入這些服務，或有寫入權限。</div>
       <h3 style="margin-block:20px 12px;">進階功能：何時使用？</h3>
       <div class="grid two">
         <div class="card"><strong>固定做法與外接工具（Skills、MCP）</strong><p>把公司重複的規格、品牌、資安檢查固定下來。先查來源和權限，避免讀到別專案不該看的資料。</p></div>
@@ -62,7 +63,6 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card"><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目；仍須以 Issue、Git 與驗收證據作為實際交付依據。</p></div>
         </div>
       </details>
-      <div class="callout"><b>注意：</b>這是建議做法。不代表你的 Orca 已登入這些服務，或有寫入權限。</div>
       <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
