@@ -16,7 +16,10 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <span class="node">PR／部署</span><span class="arrow">→</span>
         <span class="node">監控／維運</span>
       </div>
-      <h3 style="margin-block:18px 12px;">責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
+      <div class="callout">PO／業務權責確認價值、範圍、業務規則與接受條件；AI 不能代簽核准。</div>
+      <details class="lab-accordion">
+        <summary>各階段誰負責、誰批准</summary>
+        <h3 style="margin-block:18px 12px;">責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
       <div class="table-scroll">
         <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
           <thead><tr><th scope="col">階段</th><th scope="col">主要執行</th><th scope="col">人工決策／核准</th><th scope="col">必要證據與規格同步</th></tr></thead>
@@ -29,6 +32,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
           </tbody>
         </table></div>
       </div>
+      </details>
       <div>
         
         <div class="card">

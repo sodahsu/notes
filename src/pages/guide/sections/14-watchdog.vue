@@ -18,7 +18,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </tbody>
       </table></div>
       <p class="note">表中指令只查看狀態。Orca 沒有保證心跳逾時後會自動停止、重啟或重派；要停止或重試，先照 <a class="role-jump" href="#watchdog-check-commands">A｜先檢查再恢復</a> 查證。</p>
-      <details open id="watchdog-check-commands">
+      <details class="lab-accordion" id="watchdog-check-commands">
         <summary>A｜Worker 疑似卡住時，先檢查再恢復</summary>
         <div class="detail-body">
           <pre class="code">orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
@@ -39,7 +39,7 @@ orca orchestration worker-start \
       </details>
       <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談。只有積極證明前一個 Dispatch 已 failed／stopped，才可考慮明確 retry；<code>consumer_fenced</code>、<code>outcome_unknown</code>、遠端失聯或單純沒有新訊息，都不能單獨授權重派、release 或停止 Worker。</div>
       <details class="lab-accordion">
-        <summary>四種心跳與監督表的差別</summary>
+        <summary>四種心跳、監督表與長時間等待</summary>
         <div class="detail-body">
         <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
         <div class="grid two">
@@ -70,11 +70,6 @@ orca agent hooks on --json</pre></div>
       </div>
         <p class="note">Orca 沒有在上述官方文件承諾通用的 Worker heartbeat 固定秒數。Watchdog 門檻應由團隊依任務型態、模型延遲與長指令時間設定，不要把 15 秒誤當 Worker 心跳週期。</p>
         <p class="note">官方參考：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration / Worker heartbeat / explicit retry</a>、<a href="https://orca.dev/docs/model/agents-sessions" target="_blank" rel="noopener noreferrer">Agent Dashboard / Restart chip</a>、<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile heartbeat troubleshooting</a>、<a href="https://orca.dev/docs/remote-servers" target="_blank" rel="noopener noreferrer">Remote Server Supervisor</a>。</p>
-        </div>
-      </details>
-      <details class="lab-accordion">
-        <summary>長時間等待與 Server 穩定運作</summary>
-        <div class="detail-body">
         <h3>B｜長時間等待、手機轉圈或 Agent 已結束，怎麼判斷？</h3>
         <ul>
             <li><b>Orchestration check 等待：</b>CLI 在等待期間會每 15 秒把小型 JSON keepalive 行（<code>_keepalive</code>）寫到 stderr；這是 check 命令仍在等待的訊號，不是 Worker 自己的 heartbeat。舊名 <code>_heartbeat</code> 暫時保留相容。</li>

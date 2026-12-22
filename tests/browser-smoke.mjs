@@ -109,15 +109,16 @@ for (const device of viewports) {
       const journey = page.locator('#journey');
       const examples = journey.locator('article.card');
       assert.equal(await examples.count(), 3, 'three practical task examples');
+      await page.locator('#tutorial-practice > summary').click();
+      const caseSteps = journey.locator('#tutorial-practice .case-steps > .card');
       for (let i = 0; i < 3; i++) {
         const text = await examples.nth(i).innerText();
         assert.ok(text.includes('成果：'), 'example must show an output');
-        assert.ok(text.length > 150, 'example must explain the work, not just name a feature');
+        assert.ok((text + await caseSteps.nth(i).innerText()).length > 150, 'example must explain the work, not just name a feature');
       }
       const levels = journey.locator('.grid.four a.entry');
       assert.equal(await levels.count(), 4, 'four progressive learning levels');
 
-      await page.locator('#tutorial-practice > summary').click();
       const tutorial = page.locator('#tutorialLab');
       const tabs = tutorial.locator('[role="tab"]');
       const expectedTutorialIds = ["tutorial-pm-sa", "tutorial-design", "tutorial-engineering"];
@@ -678,10 +679,11 @@ for (const device of viewports) {
   test('PLAN-09 WATCH-05 ' + device.name + ': direct links work without JavaScript', () => onGuide(device, {javaScriptEnabled: false}, async page => {
     await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
     for (const [from, target] of [['#quickstart', '#orca-ui-first-loop'], ['#problems', '#watchdog-check-commands']]) {
-      assert.equal(await isOpen(page.locator(target)), true, target + ' is open in static HTML');
       await page.locator(from).locator('a[href="' + target + '"]').first().click();
       await page.waitForURL(url => url.hash === target);
       await inView(page, target + ' > summary');
+      await page.locator(target + ' > summary').click();
+      assert.equal(await isOpen(page.locator(target)), true, target + ' opens without JavaScript');
     }
   }));
 }
@@ -740,7 +742,7 @@ for (const device of viewports) {
 
 
 // Orca 手冊收合（HUB-22）：長度上限、錨點展開、無 JavaScript 可讀
-const maxScreens = {desktop: 24, mobile: 32};
+const maxScreens = {desktop: 21.2, mobile: 26};
 
 for (const device of viewports) {
   test('HUB-22 ' + device.name + ': guide stays within the length budget', () => onGuide(device, {}, async page => {
@@ -757,7 +759,7 @@ for (const device of viewports) {
       }, id), true, '#' + id + ' must be expanded');
       await inView(page, '#' + id);
     };
-    for (const id of ['role-sa', 'tutorialLab', 'orca-ui-visual-guide']) {
+    for (const id of ['role-sa', 'tutorialLab', 'orca-ui-visual-guide', 'orca-ui-first-loop', 'watchdog-check-commands']) {
       await page.goto(pageUrl + '#' + id, {waitUntil: 'networkidle'});
       await revealed(id);
       await page.reload({waitUntil: 'networkidle'});

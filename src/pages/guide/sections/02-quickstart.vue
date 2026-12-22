@@ -6,7 +6,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
     <div class="section-card">
       <div class="section-head">
         <div><SectionHeading number="02" eyebrow="START / 第一次開始" title="第一次開始" /><p class="chapter-subtitle">第一次使用：選擇需求整理或程式開發</p></div>
-        <p>共通前提是 Orca 與你要使用的 Agent CLI／帳號已安裝並完成登入。第一次設定可能超過五分鐘，先完成一個小任務即可。</p>
+        <p>第一次設定可能超過五分鐘，先完成一個小任務即可。</p>
       </div>
 
       <div class="grid three">
@@ -17,7 +17,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </div>
         <div class="card">
           <strong>② 準備你已使用的 Agent</strong>
-          <p>例如 Claude Code、Codex。Orca 是工作環境，不是另一個模型；先完成 CLI 與帳號登入。</p>
+          <p>例如 Claude Code、Codex。先完成 CLI 與帳號登入。</p>
         </div>
         <div class="card">
           <strong>③ 加入既有專案</strong>
@@ -45,7 +45,6 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card">
           <p class="eyebrow">PATH B · UX / FRONTEND / ENGINEERING</p>
           <h3>我要修改畫面或開發功能</h3>
-          <p>這條路徑會碰到 Git，因此先隔離工作目錄，再讓 Agent 修改。</p>
           <div class="steps" style="margin-top:12px;">
             <div class="step"><b>1</b><span>從正確的整合分支建立一個功能 Worktree。</span></div>
             <div class="step"><b>2</b><span>先讀相關 SPEC／OpenSpec，確認允許修改的範圍。</span></div>
