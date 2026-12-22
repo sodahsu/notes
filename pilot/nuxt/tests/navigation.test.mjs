@@ -63,6 +63,14 @@ async function withPage(browser,base,viewport,label,run,{javaScriptEnabled=true,
 async function ready(page){
   await page.locator('[data-pilot-ready=true]').waitFor();
 }
+// 平滑捲動途中連結仍在移動，點擊會落在空白處；等捲動位置連續 10 個畫格不變再操作。
+async function scrollSettled(page){
+  await page.evaluate(()=>new Promise(done=>{
+    let last=scrollY,still=0;
+    const check=()=>{still=scrollY===last?still+1:0;last=scrollY;if(still>=10)done();else requestAnimationFrame(check)};
+    requestAnimationFrame(check);
+  }));
+}
 async function checkUrl(page,expected){
   await ready(page);
   assert.equal(page.url(),expected,'full URL must survive hydration exactly');
@@ -318,6 +326,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         // 學習中心不再有直達章節的任務卡（HUB-13）；改從專題卡進 Claude，再用章節索引直達 #ch7。
         await page.locator('.topic-link[href$="claude-guide.html"]').click();await page.waitForURL(base+'claude-guide.html');
         await page.locator('.lab-page-header nav a[href$="#library"]').click();await page.waitForURL(base+'claude-guide.html#library');
+        await scrollSettled(page);
         await page.locator('.chapter-nav a[href$="#ch7"]').click();await page.waitForURL(base+'claude-guide.html#ch7');
         await page.locator('#ch7').waitFor({state:'attached'});
         assert.equal(await page.locator('#ch7').evaluate(el=>el.tagName==='DETAILS'?el.open:!el.closest('details')||el.closest('details').open),true);
