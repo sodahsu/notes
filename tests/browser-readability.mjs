@@ -13,7 +13,7 @@ import { chromium } from 'playwright';
 const output = resolve(process.env.READABILITY_ARTIFACT_DIR || join(tmpdir(), 'notes-readability'));
 mkdirSync(output, { recursive: true });
 const pages = [
-  ['learning.html', '.lab-hero-band .lab-arrow'],
+  ['learning.html', '[data-hero-band] a'],
   ['claude-guide.html', '.lab-hero-band .lab-arrow'],
   ['index.html', '.lab-hero-band .lab-arrow'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
@@ -21,7 +21,7 @@ const pages = [
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
-  'learning.html': ['main.learning-main'],
+  'learning.html': ['main.learning-main #topics > div'],
   'claude-guide.html': ['main.lab-container', '#office-safety'],
   'index.html': ['main.lab-container'],
   'guide.html': ['main.wrap'],
@@ -95,7 +95,7 @@ test('readability: five pages at seven widths with font CDN unavailable', { time
           await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important}' });
           result.hero = await page.evaluate(() => {
             const art = document.querySelector('.lab-hero-art');
-            const band = document.querySelector('.lab-hero-band,.pilot-band');
+            const band = document.querySelector('.lab-hero-band,.pilot-band,[data-hero-band]');
             if (!art || !band) throw new Error('Missing hero art or band');
             const vw = document.documentElement.clientWidth;
             const gutter = Math.min(64, Math.max(20, vw * 0.05));

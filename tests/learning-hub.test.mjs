@@ -3,6 +3,7 @@ import {readFileSync, pagePath} from "./helpers.mjs";
 import {dirname, join} from "node:path";
 import {test} from "node:test";
 import {inflateRawSync} from "node:zlib";
+import {stripSlotBoundaries} from "./ssr-link-markup.mjs";
 const read=p=>readFileSync(p,"utf8");
 const spec=read("SPEC.md"), hub=read("learning.html"), home=read("index.html"), claude=read("claude-guide.html"), guide=read("guide.html"), codex=read("codex-models.html");
 const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x?.endsWith(".html"));
@@ -29,18 +30,18 @@ test("shared Claude palette, optional font and unified introduction",()=>{
     assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
-  assert.match(hub,/<h1>AI 實務學習中心<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,3);assert.match(hub,/教材使用說明/);
+  assert.match(stripSlotBoundaries(hub),/<h1[^>]*>AI 實務<wbr>學習中心<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,3);assert.match(hub,/教材使用說明/);
   const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/Noto Sans TC/);assert.match(readme,/Maple Mono NF CN/);assert.match(readme,/dev/);assert.match(readme,/第三方靜態資源/);
 });
 
 // The four existing cards explain a concrete task, its result, and the next action.
 test("learning entry supports task-first reading and next actions",()=>{
-  const cards=[...hub.matchAll(/<article class="lab-card topic-card">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  const cards=[...hub.matchAll(/<article class="topic-card[^"]*">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
   assert.equal(cards.length,rows.length);
   for(const [i,card] of cards.entries()){
-    assert.match(card,/<p class="question">[^<]+<\/p>/);
-    assert.match(card,/<p class="audience">適合：[^<]+<\/p>/);
-    assert.match(card,/<p class="outcome"><strong>學習成果：<\/strong>[^<]+<\/p>/);
+    assert.match(card,/<p class="question[^"]*">[^<]+<\/p>/);
+    assert.match(card,/<p class="audience[^"]*">適合：[^<]+<\/p>/);
+    assert.match(card,/<p class="outcome[^"]*"><strong>學習成果：<\/strong>[^<]+<\/p>/);
     assert.ok(card.includes('href="'+rows[i]+'"'),rows[i]);
   }
   assert.match(spec,/HUB-08/);
@@ -125,7 +126,7 @@ test("Office Safety download is a single safe ZIP skill and preserves original p
 });
 
 test("HUB-03 HUB-30: intro steps follow the topic cards and Codex states its check date and terms",()=>{
-  assert.ok(hub.indexOf('class="learning-intro"')>hub.lastIndexOf('class="lab-card topic-card"'),'intro steps come after the topic cards');
+  assert.ok(hub.indexOf('class="learning-intro"')>hub.lastIndexOf('<article class="topic-card')&&hub.includes('<article class="topic-card'),'intro steps come after the topic cards');
   assert.match(codex,/資料核對日 2026-12-22/);
   assert.match(spec,/資料核對日 2026-12-22/);
   assert.match(codex,/<td data-label="我要做什麼">切版、畫面、介面操作、局部修正<\/td><td data-label="模型 · 推理起步"><strong>GPT-6\.1 Terra<\/strong>/);

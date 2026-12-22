@@ -1,7 +1,23 @@
-@import "tailwindcss";
+/* 只掃用 Tailwind 寫版面的目錄：全專案自動掃描會把教材內文的英文字當成類別產出。新頁面改用工具類別時在此加 @source。 */
+@import "tailwindcss" source(none);
+@source "../components/ui";
+@source "../pages/learning";
+/* 其他頁沿用同名類別，原本靠自動掃描產出，拿掉會改變它們的版面 */
+@source inline("grid sr-only filter");
 @theme {
+  /* 顏色（HUB-06） */
   --color-bg:#e4e4e2; --color-surface:#f4f4f2; --color-ink:#111111;
   --color-ink-2:#4a4a48; --color-line-soft:#c4c4c1; --color-accent:#ff4a1c; --color-accent-ink:#a82c0c;
+  /* 字級：note／body 沿用 HUB-24 的兩層 token，其餘是標題層級 */
+  --text-note:var(--lab-text-min); --text-note--line-height:1.6;
+  --text-body:var(--lab-text-body); --text-body--line-height:1.8;
+  --text-lead:clamp(1.25rem,2.2vw,1.5rem); --text-lead--line-height:1.5;
+  --text-card:clamp(1.5rem,2.2vw,1.75rem); --text-card--line-height:1.3;
+  --text-title:clamp(1.5rem,2.6vw,2rem); --text-title--line-height:1.25;
+  --text-display:clamp(2.75rem,7vw,5.5rem); --text-display--line-height:1.08;
+  /* 版心與邊距，與全站導覽、頁首列對齊 */
+  --spacing-gutter:var(--lab-gutter); --container-page:var(--lab-width);
+  /* 字體 */
   --font-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --font-display:"Avenir Next","Futura","Century Gothic","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --font-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,"Noto Sans TC",monospace;
