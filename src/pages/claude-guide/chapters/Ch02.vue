@@ -17,7 +17,7 @@ const steps03 = [
     stage="初階"
     title="選擇模型與推理程度"
     check="能按工作難度選擇模型與推理程度，說明各模型的限制，並核對輸出。"
-  ><div class="frame-table lab-table" role="region" tabindex="0" aria-labelledby="frame-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><h3 id="frame-title">模型、推理、協作：三件不同的事</h3><table aria-labelledby="frame-title"><thead>
+  ><div class="frame-table lab-table" role="region" tabindex="0" aria-labelledby="frame-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><h3 id="frame-title">模型、推理、協作：三件不同的事</h3><table aria-label="模型、推理、協作：三件不同的事"><thead>
       <tr>
         <th scope="col">模型</th>
         <th scope="col">推理</th>
