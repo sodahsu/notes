@@ -190,7 +190,7 @@
 - **WATCH-02**：Worker heartbeat、Agent Dashboard 狀態、Mobile heartbeat、Runtime Supervisor 必須分別說明，不可混稱同一種心跳。
 - **WATCH-03**：Orchestration `check --wait` 等待期間每 15 秒寫到 stderr 的 JSON keepalive（`_keepalive`；舊名 `_heartbeat` 暫留相容），是等待命令本身的訊號，不是 Worker heartbeat interval。
 - **WATCH-04**：Worker 只有在目前 preamble 明確要求時才送 heartbeat，且需帶 taskId／dispatchId；官方沒有承諾固定 Worker heartbeat 秒數。Watchdog timeout 由團隊依任務類型與長指令設定，不得把 15 秒當成 Worker 週期。
-- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。`#watchdog` 章首提供「症狀、先查什麼、指令」短表，指令欄只列本章既有的查看指令，不列停止或重試指令，並註明不保證自動停止、重啟或重派。痛點案例「Worker 沒回應」提供「看檢查指令」連結到本章檢查指令所在的 `#watchdog-check-commands`；該折疊區預設收合、點擊即展開，無 JavaScript 時可點開閱讀、案例的靜態內容也保有同一連結。
+- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。`#watchdog` 章首提供「看到什麼、先做什麼」白話短表，不列指令；「沒有回應不等於停了」「不保證自動停止、重啟或重派」「確認前一個停了才能重試」不展開即可見。「症狀、先查什麼、指令」工程對照表收在 `#watchdog-check-commands`，指令欄只列本章既有的查看指令，不列停止或重試指令。痛點案例「AI 沒回話」提供「看檢查指令」連結到本章檢查指令所在的 `#watchdog-check-commands`；該折疊區預設收合、點擊即展開，無 JavaScript 時可點開閱讀、案例的靜態內容也保有同一連結。
 - **WATCH-06**：Runtime Supervisor 只監督 Orca Server，不可描述為個別 Worker 的看門狗。
 - **WATCH-07**：Agent Dashboard 的 Needs You／Working／Done／Idle 是看板欄位；紅點代表 blocked／interrupted／failed。它是 Agent 狀態，不是業務交付狀態。
 - **WATCH-08**：目前官方建議事件喚醒式 Coordinator 流程：Worker 回報、提問或停止時 Orca 喚醒 Coordinator，Coordinator 再執行 `check --run <runId>`；不可要求永遠輪詢作為唯一監督方式。
@@ -271,7 +271,7 @@
 | --- | --- | --- | --- |
 | `claude-guide.html` | `codex-models.html` | Codex 模型與派工 | 工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。 |
 | `codex-models.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
-| `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。 |
+| `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。 |
 | `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |
 | `index.html` | `claude-guide.html` | Claude App | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
 <!-- hub-next-topic-contract:end -->

@@ -15,8 +15,8 @@ import NextTopic from "../../../components/NextTopic.vue";
       </div>
         </div>
       </details>
-      <p class="note"><b>一句話：</b>Orca 管工作上下文與 Agent 協作；OpenSpec 管規格；Heartbeat 與 Watchdog 幫你及早發現停滯。</p>
-      <p class="note"><a href="#reference">需要查 CLI 或術語？前往名詞與指令速查 →</a></p>
+      <p class="note"><b>一句話：</b>Orca 帶 AI 做事，OpenSpec 記規格，定期回報讓你早點發現卡住。</p>
+      <p class="note"><a href="#reference">需要查指令或術語？前往名詞與指令速查 →</a></p>
     </div>
   </section>
 
@@ -30,7 +30,7 @@ import NextTopic from "../../../components/NextTopic.vue";
   </nav>
 
 
-<NextTopic class="next-topic" :links="[{href:'codex-models.html#dispatch',title:'Orca 派工建議',description:'分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。'}]" />
+<NextTopic class="next-topic" :links="[{href:'codex-models.html#dispatch',title:'Orca 派工建議',description:'分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。'}]" />
 <div class="sources">介面圖來源：Orca 官網與 Orca Docs；AI 換班案例使用你提供的 Orca 中文介面截圖。產品功能隨版本與授權而異。本網站的內容維護契約見 <a href="https://github.com/sodahsu/notes/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>。</div>
 
 

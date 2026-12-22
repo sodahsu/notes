@@ -185,9 +185,9 @@ for (const device of viewports) {
       assert.ok((await page.locator("#tutorialStepIndex").innerText()).includes("1 / 4"));
 
       const quickstart = page.locator('#quickstart');
-      assert.ok((await quickstart.innerText()).includes('PATH A · PM / PO / SA'));
-      assert.ok((await quickstart.innerText()).includes('PATH B · UX / FRONTEND / ENGINEERING'));
-      assert.ok((await quickstart.innerText()).includes('這條路徑不需要 Worktree'));
+      assert.ok((await quickstart.innerText()).includes('路線 A · PM／PO／SA'));
+      assert.ok((await quickstart.innerText()).includes('路線 B · 設計與開發'));
+      assert.ok((await quickstart.innerText()).includes('這條路徑不需要獨立工作資料夾（Worktree）'));
 
       const problemButtons = page.locator('#problemNav button');
       assert.equal(await problemButtons.count(), problemCases.length);
@@ -662,15 +662,20 @@ for (const device of viewports) {
 
   test('WATCH-05 ' + device.name + ': symptom table opens the watchdog chapter and only repeats inspect commands', () => onGuide(device, {}, async page => {
     await page.goto(pageUrl, {waitUntil: 'networkidle'});
-    const table = page.locator('#watchdog .watchdog-triage table');
-    assert.deepEqual((await table.locator('thead th').allTextContents()).map(text => text.trim()), ['症狀', '先查什麼', '指令']);
+    const table = page.locator('#watchdog .watchdog-triage table').first();
+    assert.deepEqual((await table.locator('thead th').allTextContents()).map(text => text.trim()), ['看到什麼', '先做什麼']);
+    const technical = page.locator('#watchdog-check-commands .watchdog-triage table');
+    assert.deepEqual((await technical.locator('thead th').allTextContents()).map(text => text.trim()), ['症狀', '先查什麼', '指令']);
     assert.equal(await page.evaluate(() => Boolean(document.querySelector('#watchdog .watchdog-triage')
       .compareDocumentPosition(document.querySelector('#watchdog .grid')) & Node.DOCUMENT_POSITION_FOLLOWING)), true, 'table sits at the chapter head');
     const chapter = (await page.locator('#watchdog pre').allTextContents()).join('\n');
-    const commands = (await table.locator('code').allTextContents()).filter(text => text.startsWith('orca '));
+    const commands = (await technical.locator('code').allTextContents()).filter(text => text.startsWith('orca '));
     assert.ok(commands.length >= 3);
     for (const command of commands) assert.ok(chapter.includes(command), 'command must already exist in this chapter: ' + command);
     assert.doesNotMatch(await table.innerText(), /worker-stop|worker-start|retry-of|hooks on/);
+    assert.doesNotMatch(await technical.textContent(), /worker-stop|worker-start|retry-of|hooks on/);
+    const visible = await page.locator('#watchdog').innerText();
+    for (const rule of ['沒有回應，不等於停了', '確認前一個真的停了，才能重試']) assert.ok(visible.includes(rule), 'visible without expanding: ' + rule);
     assert.match(await page.locator('#watchdog .watchdog-triage + .note').innerText(), /沒有保證[^。]*自動停止、重啟或重派/);
     const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
     assert.ok(size.scroll <= size.view + 2, 'table must not overflow ' + JSON.stringify(size));

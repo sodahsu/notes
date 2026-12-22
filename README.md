@@ -103,7 +103,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 進階操作請參閱 [完整操作手冊 (`guide.html`)](https://sodahsu.github.io/notes/guide.html)：
 - **[12 種跨職能 Prompt 範本 (`#crossroles`)](https://sodahsu.github.io/notes/guide.html#crossroles)**：涵蓋 PM、PO、SA、UX/UI 設計師、前端設計師、前端工程師、後端工程師、QA、資安／個資、DevOps／維運、系統管理／客服、主管／協調者；每個 Prompt 開頭有 1～3 個【】欄位，換成自己的內容（機敏資料先去識別化）後按複製。
 - **[三套共 13 步互動實戰教學 (`#tutorialLab`)](https://sodahsu.github.io/notes/guide.html#tutorialLab)**：從 PM／SA 需求收斂（4 步）、UX／Design 畫面修正（4 步）到 Engineering 多 Agent 交付（5 步），每步都有前置條件、Prompt、預期輸出與人工檢查點。
-- **[心跳監控與 Watchdog 監督流程 (`#watchdog`)](https://sodahsu.github.io/notes/guide.html#watchdog)**：章首短表依症狀列出先查什麼與查看指令；分清楚 Worker Heartbeat、Agent Dashboard、Mobile Heartbeat 與 Runtime Supervisor 的真實能力與界線，避免誤以為 AI 卡住就會自動重啟。
+- **[心跳監控與 Watchdog 監督流程 (`#watchdog`)](https://sodahsu.github.io/notes/guide.html#watchdog)**：章首短表用白話列出看到什麼、先做什麼，查看指令收在「先檢查再恢復」；分清楚 Worker Heartbeat、Agent Dashboard、Mobile Heartbeat 與 Runtime Supervisor 的真實能力與界線，避免誤以為 AI 卡住就會自動重啟。
 - **[Git Worktree 分支隔離開發 (`#orchestration`)](https://sodahsu.github.io/notes/guide.html#orchestration)**：讓不同功能在各自獨立的 Worktree 中開發，避免平行寫入衝突。
 - **職能分流原則**：PM／SA 需求整理採唯讀分析，**不要求建立 Worktree**；需要修改程式或介面時，才開功能 Worktree。
 

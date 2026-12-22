@@ -6,7 +6,7 @@ import Problems from "../Problems.vue";
 <section id="problems" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="13" eyebrow="TROUBLESHOOT / 常見卡關" title="常見痛點" /><p class="chapter-subtitle">我現在遇到這個問題，要用哪個 Orca 功能？</p></div>
+        <div><SectionHeading number="13" eyebrow="常見卡關" title="常見痛點" /><p class="chapter-subtitle">我現在遇到這個問題，要用哪個 Orca 功能？</p></div>
       </div>
 
       <Problems />

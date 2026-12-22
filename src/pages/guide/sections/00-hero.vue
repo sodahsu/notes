@@ -12,7 +12,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <a class="btn" href="#journey">看一個任務如何完成 →</a>
       <a class="btn" href="#problems">我遇到問題，需要排查 →</a>
     </div>
-    <Callout class="callout"><b>先說清楚：</b>Orca 是 AI coding-agent 開發環境，不是模型、Jira 或 no-code 工具。若只是一般文字整理，普通 AI 聊天可能更簡單；當工作需要讀取 Repo、規格、原型、程式、Browser 或多 Agent 協作時，Orca 才更有價值。</Callout>
+    <Callout class="callout"><b>先說清楚：</b>Orca 讓多個 AI 助手分頭做事，再由你檢查。它不是 AI 模型，也不是專案管理工具。</Callout>
   </div>
 
 <nav class="chapter-toc section-card" id="chapter-toc" aria-label="本頁目錄">
