@@ -8,29 +8,29 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
 <section id="journey" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="03" eyebrow="SEE THE RESULT / 看實際案例" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
+        <div><SectionHeading number="03" eyebrow="看實際案例" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
       </div>
 
       <div class="grid three">
         <article class="card accent">
-          <p class="eyebrow">PM / SA · 需求與規格</p>
+          <p class="eyebrow">需求與規格（PM／SA）</p>
           <h3>把一堆需求討論，整理成可以開發的工作</h3>
-          <div class="callout"><b>成果：</b>可審查的需求與規格草稿，不是 AI 自動核准的業務規則。</div>
-          <a class="role-jump" href="#role-sa">看 SA 實際 Prompt →</a>
+          <div class="callout"><b>成果：</b>可檢查的需求與規格草稿。AI 不能替你核准。</div>
+          <a class="role-jump" href="#role-sa">看 SA 範例提示詞 →</a>
         </article>
 
         <article class="card">
-          <p class="eyebrow">UX / DESIGN · 畫面與互動</p>
-          <h3>把「這個畫面不順」變成可定位、可修改的問題</h3>
-          <div class="callout"><b>成果：</b>可操作的介面修改與可檢查的變更紀錄。</div>
-          <a class="role-jump" href="#role-ux">看設計師實際 Prompt →</a>
+          <p class="eyebrow">畫面與互動（設計）</p>
+          <h3>把「這個畫面不順」變成改得動的問題</h3>
+          <div class="callout"><b>成果：</b>改好的畫面，加上看得懂的修改紀錄。</div>
+          <a class="role-jump" href="#role-ux">看設計師範例提示詞 →</a>
         </article>
 
         <article class="card">
-          <p class="eyebrow">ENGINEERING · 開發與協作</p>
-          <h3>讓多個功能並行開發，仍然知道誰在做、如何驗收</h3>
-          <div class="callout"><b>成果：</b>隔離的功能變更、測試證據與可追蹤交付。</div>
-          <a class="role-jump" href="#orchestration">看多 Agent 協作方式 →</a>
+          <p class="eyebrow">開發與協作（工程）</p>
+          <h3>幾個功能一起做，仍知道誰在做、怎麼驗收</h3>
+          <div class="callout"><b>成果：</b>各功能分開修改，附測試結果，可追查。</div>
+          <a class="role-jump" href="#orchestration">看多 AI 協作方式 →</a>
         </article>
       </div>
 

@@ -5,12 +5,11 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="orchestration" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="11" eyebrow="FLEET / 多 Agent 協作" title="多 Agent 協作" /><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
+        <div><SectionHeading number="11" eyebrow="多 Agent 協作" title="多 Agent 協作" /><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
       </div>
-      <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
-
-      <div class="callout"><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</div>
-      <div class="callout"><b>禁止雙重派工：</b>同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher。</div>
+                        <div class="callout"><b>這是實驗功能（Orchestration）。</b>負責分派的 AI（Coordinator）把工作派給負責執行的 AI（Worker）。</div>
+      <div class="callout"><b>誰做什麼：</b>分派的 AI 拆工作、盯進度、回答問題、最後驗收，自己不動手。執行的 AI 只在授權範圍內修改、測試、回報。</div>
+      <div class="callout"><b>禁止雙重派工：</b>同一件事不要派兩次。</div>
       <details class="lab-accordion" id="orca-ui-first-loop">
         <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
         <div class="detail-body">
@@ -102,8 +101,12 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </div>
       </details>
       <details class="lab-accordion">
-        <summary>CLI 派工、監督與安全檢查</summary>
+        <summary>指令派工、監督與安全檢查（CLI）</summary>
         <div class="detail-body">
+        <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
+        <div class="callout"><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</div>
+        <div class="callout"><b>禁止雙重派工：</b>同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher。</div>
+        <p class="note">官方操作文件：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
         <p>依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。</p>
         <p>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</p>
         <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
@@ -198,7 +201,7 @@ Worker 完成後檢查 Diff、測試與規格，再決定 release、keep-open �
       </div>
         </div>
       </details>
-      <p class="note">官方操作文件：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
+      
       <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>

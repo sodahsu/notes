@@ -5,22 +5,23 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="reference" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="15" eyebrow="REFERENCE / 名詞與指令速查" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
+        <div><SectionHeading number="15" eyebrow="名詞與指令速查" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
       </div>
 
       <div class="glossary">
-        <div class="term"><b>Worktree</b><span>功能專用工作目錄。一個完整功能一張工作桌。</span></div>
-        <div class="term"><b>Branch</b><span>這份工作的版本線。Worktree 通常會對應自己的功能 branch。</span></div>
-        <div class="term"><b>Agent</b><span>幫你執行工作的 AI，例如 Claude Code、Codex。</span></div>
-        <div class="term"><b>Commander</b><span>協調者：派工、回答 Worker 問題、驗收與整合。</span></div>
-        <div class="term"><b>Worker</b><span>接下 Task 的執行者，透過 ask 提問、worker_done 回報。</span></div>
-        <div class="term"><b>Run / Task / Dispatch</b><span>協調空間與收件匣／工作項目／一次實際執行；每次回報都要關聯正確的 Task 與 Dispatch。</span></div>
+        <div class="term"><b>Worktree</b><span>功能專用的工作資料夾。一個功能一個。</span></div>
+        <div class="term"><b>Branch</b><span>這份工作自己的版本線。</span></div>
+        <div class="term"><b>Agent</b><span>幫你做事的 AI，例如 Claude Code、Codex。</span></div>
+        <div class="term"><b>Commander</b><span>分派工作、回答問題、最後驗收的 AI。</span></div>
+        <div class="term"><b>Worker</b><span>接下工作、做完回報的 AI。</span></div>
+        <div class="term"><b>Run / Task / Dispatch</b><span>一批工作／一件工作／派出去的一次。回報要對得上。</span></div>
       </div>
 
 
       <details class="lab-accordion">
         <summary>其餘 16 個名詞與常用指令</summary>
         <div class="detail-body">
+        <p class="note">前六個名詞的工程定義：<b>Worktree</b>：功能專用工作目錄。一個完整功能一張工作桌。<b>Branch</b>：這份工作的版本線。Worktree 通常會對應自己的功能 branch。<b>Agent</b>：幫你執行工作的 AI，例如 Claude Code、Codex。<b>Commander</b>：協調者：派工、回答 Worker 問題、驗收與整合。<b>Worker</b>：接下 Task 的執行者，透過 ask 提問、worker_done 回報。<b>Run / Task / Dispatch</b>：協調空間與收件匣／工作項目／一次實際執行；每次回報都要關聯正確的 Task 與 Dispatch。</p>
         <p>正式技術名稱保留，旁邊補白話。這樣設計師看得懂，工程師也不會失去精確度。</p>
         <div class="glossary">
         <div class="term"><b>Coordinator</b><span>模型中立的 Orca 主 Agent，負責拆解、派工、監督、處理訊息與驗收；編排模式不親自實作。</span></div>
