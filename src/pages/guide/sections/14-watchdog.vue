@@ -28,6 +28,7 @@ orca agent hooks on --json</pre></div>
             <tr><td data-label="判斷狀態"><b>Healthy｜正常</b></td><td data-label="要看什麼證據">收到 preamble 要求的 heartbeat／checkpoint；Task、Dispatch、Process 狀態一致。</td><td data-label="建議處理">繼續執行；在完成重要工作切片時更新 Worktree checkpoint。</td></tr>
             <tr><td data-label="判斷狀態"><b>Slow｜進度偏慢</b></td><td data-label="要看什麼證據">有心跳但長時間沒有可驗證進展；Terminal 仍有輸出或正在跑長指令。</td><td data-label="建議處理">先要求 Worker 回報目前步驟、阻塞與下一個 checkpoint；不要直接殺程序。</td></tr>
             <tr><td data-label="判斷狀態"><b>Stale｜疑似失聯</b></td><td data-label="要看什麼證據">超過團隊自行設定的觀察門檻沒有 heartbeat；Dashboard、Dispatch 與 Terminal 狀態可能不一致。<code>worker-show</code> 的存活判斷可能是 <code>unverifiable</code>（無法確認）。</td><td data-label="建議處理">先查 Worker／Dispatch 與 terminal output，再決定通知、等待或停止。不要把沒有心跳直接等同死亡；無法確認存活時，不要再啟動第二個 Agent。</td></tr>
+            <tr><td data-label="判斷狀態"><b>Unknown／Fenced｜狀態未知或收件匣被隔離</b></td><td data-label="要看什麼證據"><code>outcome_unknown</code>、遠端失聯、<code>consumer_fenced</code> 或 Worker liveness 無法驗證。</td><td data-label="建議處理">先查明收件匣競爭、Worker liveness、Dispatch 與程序；這些狀態不代表 Dispatch 已撤銷或 Worker 已停止。不得直接 release、stop 或 retry。</td></tr>
             <tr><td data-label="判斷狀態"><b>Failed｜執行失敗</b></td><td data-label="要看什麼證據">Worker 明確回報 failed、Agent process 已退出（Orca 會寄 escalation 給 Coordinator）或出現可重現錯誤。</td><td data-label="建議處理">保存輸出與 Diff，定位原因；原因排除後，才明確建立 retry Dispatch。同一個 retry 鏈連續失敗三次，Orca 會停止重試並把 Task 標為失敗。</td></tr>
             <tr><td data-label="判斷狀態"><b>Blocked｜等待決策</b></td><td data-label="要看什麼證據">Worker ask、question、escalation 或 Task blocked。</td><td data-label="建議處理">交給 Coordinator／有權責的人回答；未解決前不要重複派工。</td></tr>
           </tbody>
@@ -47,7 +48,7 @@ orca orchestration worker-stop --dispatch &lt;dispatchId&gt; --json
 orca orchestration worker-start \
   --task &lt;taskId&gt; --retry-of &lt;dispatchId&gt; \
   --worktree current --agent codex --json</pre>
-          <p>重試時要重新指定 Worktree／host placement；官方 recovery 指引說明 placement 不會自動沿用。<code>--retry-of</code> 指向最新一次失敗的嘗試。若原 Worker 仍可能寫入相同檔案或資料，先處理重複執行風險。</p>
+          <p>重試時要重新指定 Worktree／host placement；官方 recovery 指引說明 placement 不會自動沿用。<code>--retry-of</code> 指向最新一次已證實失敗的嘗試。<code>outcome_unknown</code>、遠端失聯或 <code>consumer_fenced</code> 都不是失敗證據；先查 Worker liveness、收件匣競爭、Dispatch 與終端輸出。若原 Worker 仍可能寫入相同檔案或資料，不得啟動第二個 Writer。</p>
         </div>
       </details>
       <details class="lab-accordion">
@@ -71,7 +72,7 @@ orca serve service uninstall --json</pre>
           <p>官方 per-user service 使用 macOS LaunchAgent 或 Linux systemd user unit；Windows 的 service 指令官方標示「尚未提供」。service 啟動時不會印出配對連結，要配對請另外執行 <code>orca pair</code>。若已有外部 service manager 或 container 管理程序，才直接使用 <code>orca serve --supervise</code>。</p>
         </div>
       </details>
-      <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談；尤其不要只因為 Worker 沒回訊息，就自動重派一個可能同時寫入的 Worker。</div>
+      <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談。只有積極證明前一個 Dispatch 已 failed／stopped，才可考慮明確 retry；<code>consumer_fenced</code>、<code>outcome_unknown</code>、遠端失聯或單純沒有新訊息，都不能單獨授權重派、release 或停止 Worker。</div>
       <p class="note">官方參考：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration / Worker heartbeat / explicit retry</a>、<a href="https://orca.dev/docs/model/agents-sessions" target="_blank" rel="noopener noreferrer">Agent Dashboard / Restart chip</a>、<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile heartbeat troubleshooting</a>、<a href="https://orca.dev/docs/remote-servers" target="_blank" rel="noopener noreferrer">Remote Server Supervisor</a>。</p>
     </div>
   </section>

@@ -156,6 +156,10 @@
 - **PLAN-04**：單一完整功能原則上一個 Worktree／一位主要 Writer；可有多個唯讀調查與驗收代理，但禁止未授權的共檔案平行寫入。
 - **PLAN-05**：需求變更時，在同一 PR／變更中評估並同步更新 Change／Spec、文件、Mock／API 契約及驗收測試。
 - **PLAN-06**：驗收狀態使用 PASS、FAIL、NOT_RUN、BLOCKED。Git 破壞性操作、正式部署、資料異動與個資揭露保留人工 Gate。
+- **PLAN-07**：Orca 原生編排是 Run／Task／Dispatch／Worker／訊息的唯一狀態管理來源；同一 Task 不得同時交由 Orca 與外部 dispatcher 執行，不建立第二套 dispatcher。
+- **PLAN-08**：Coordinator 模型中立，負責拆解、選路由、派工、監督與最終驗收；編排模式不親自實作。Worker 在授權範圍內修改、測試與回報。Provider／Model／Effort 逐 Worker 依任務、風險與當前 host 能力確認，不繼承 Coordinator 設定。
+- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。
+- **PLAN-10**：教材需區分 Sidebar、App rail、Agents Feed、實驗性 Activity Center、Structured Chat、Terminal 與 Mobile Home 的責任；標註版本／平台／Experimental 限制，不以舊截圖或舊選單路徑當作通用介面。
 
 ## 5. 任務管理與端到端交付
 
@@ -163,6 +167,8 @@
 - **FLOW-02**：GitHub、GitLab、Jira、Linear 等任務來源須實際連線與授權；Issue 狀態、Worktree 狀態、Agent Dashboard 狀態與業務驗收不得混為一談。
 - **FLOW-03**：Issue、Worktree、PR、CI、測試與交付證據需可追溯。Agent 顯示 Done 不代表 PM／PO 已驗收。
 - **FLOW-04**：部署交付包含環境、上線核准、回復策略、監控與操作交接。
+- **FLOW-05**：Orca Task 是編排工作項目，不等於 Git Task；一個可獨立驗收的功能才對應一個功能 Worktree。Orca 的 Run／Task／Dispatch 狀態不得取代 Git branch、commit、Diff、PR、CI 與 merge 證據。
+- **FLOW-06**：Codex 新啟動需使用專案目前登記的 verified startup 入口完成 Worktree registry 與 Hook Trust Preflight；未知來源、混合來源或回執不符時 fail closed。此 wrapper 是專案工作流，不得描述成所有 Orca 安裝內建能力。
 
 ## 6. Heartbeat、Watchdog 與 Recovery 契約
 
@@ -186,6 +192,8 @@
 - **WATCH-07**：Agent Dashboard 的 Needs You／Working／Done／Idle 是看板欄位；紅點代表 blocked／interrupted／failed。它是 Agent 狀態，不是業務交付狀態。
 - **WATCH-08**：目前官方建議事件喚醒式 Coordinator 流程：Worker 回報、提問或停止時 Orca 喚醒 Coordinator，Coordinator 再執行 `check --run <runId>`；不可要求永遠輪詢作為唯一監督方式。
 - **WATCH-09**：Agent Dashboard 為實驗功能且官方已不再提供給新使用者，既有啟用者位於 Settings → Experimental；Agent status hooks 可用 `orca agent hooks status|on|off --json` 檢查與切換。沒有狀態指示時，先確認 Agent CLI 是從 Orca Agent picker 啟動且 hooks 已啟用。
+- **WATCH-10**：`consumer_fenced` 表示收件匣消費者競爭／隔離，不能推論 Dispatch 已撤銷；須查明 worker liveness 與收件匣狀態。不得僅憑此狀態 release 或 retry。
+- **WATCH-11**：`outcome_unknown`、遠端失聯、無 heartbeat 或無新訊息均不足以證明 Worker 已停止。只有積極證據確認 failed／stopped，且確認沒有仍在寫入的 Worker，才可明確 retry；重試需指定 Worktree／host placement。
 
 ## 7. 安全與權限治理
 
@@ -194,6 +202,7 @@
 - **SAFE-03**：正式憑證、客戶資料、個資、未授權檔案與具寫入權的連接器遵守最小權限與資料最小化。
 - **SAFE-04**：刪除、重設、強制推送、正式部署、改權限、正式資料異動等不可逆操作需獨立人工核准。
 - **SAFE-05**：Skills／MCP／外部 Agent 安裝前檢查來源、權限、資料流與供應商政策；前端遮罩不能取代後端授權。
+- **SAFE-06**：Codex Hook Trust Preflight 僅在可證明 Hook 來源屬於允許範圍時才可進入受控恢復；repo-local、混合或未知來源、狀態不符與讀取失敗一律 fail closed。不得寫入 trusted hash、略過 hooks 或改走未驗證的裸啟動入口。
 
 ## 8. 規格同步維護規則（所有後續 PR 必遵守）
 
@@ -349,3 +358,8 @@
 
 - **HUB-25**：每個專題全站只用一個名稱，學習中心卡片、頁首名稱、`<title>`／og:title 與全站導覽一致：學習中心為「AI 實務學習中心」（英文副名 AI Learning Hub，只作副標或網站名後綴）、Claude 為「Claude App」、Orca 為「Orca × OpenSpec」（入門頁與「Orca × OpenSpec 完整手冊」）、Codex 為「Codex 模型與派工」；專題頁不得自稱 Learning Hub。模型投入思考的設定全站稱「推理程度（Effort）」，不得改寫為推理等級、推理強度或努力程度；唯一例外是指認 Claude 介面上的實際標籤（操作圖、操作路徑、圖說與「介面上標示為『努力程度』」的說明），且同處須說明即推理程度。
 
+
+
+### Orca 新版介面圖解與新手練習（#102）
+
+- **HUB-26**：Orca 完整手冊的多 Agent 章節以 UI-first 教學為主，包含可追溯的官方介面圖、繁體中文操作目的／下一步／常見誤區，以及 15–20 分鐘的安全新手練習。官方圖片需提供 alt、caption、原始文件來源與版本限制；優先採用 Orca 官方 Repo README／Feature Wall 中固定 commit 的主介面、Chat／Terminal、Diff 與新版 Mobile 圖片，不能以舊版手機圖冒充新版 Home 畫面。教材須追蹤最新穩定桌面版；v1.4.316 新增的 Experimental Threads view 與 Agent Launcher 差異須明確區分 Agents Feed／Activity Center，不把不同入口混為一談。當前教材素材固定於 Orca v1.4.316 release commit 2c4d6387ff75d332e5c5189f6b1e575cd877dfef（2026-12-20），來源 URL 不使用浮動 main。Agents Feed 是跨 Worktree 事件回顧，需說明 Cmd/Ctrl+F 篩選與右鍵／多選操作；Activity Center 是 Experimental 待處理收件匣，需同時啟用 Experimental App rail 與 Activity Center 兩項設定，需說明 Unreads／Select／清除限制與 Bot popover 回覆，不包含執行中的工作與已派發子 Worker；通知鈴鐺不被兩者取代。Structured Chat 的支援 Agent、平台與權限模式依官方文件標示，不把不支援的 WSL／SSH／Agent 描述為原生 Structured Chat。新手練習使用無機密、可丟棄的測試 Repo，要求建立獨立 Worktree、只修改單一 README、觀察 Feed、檢查 Diff；預設不 Push、不開 PR、不部署。官方圖片如非當前版本截圖，必須明確標註為概念參考，不可宣稱逐像素一致。

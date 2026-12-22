@@ -1,5 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { resolve, join } from 'node:path';
+import { resolve, join, sep } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const pages = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html'];
@@ -49,7 +49,7 @@ async function checkRound() {
     // Check dynamic chunks too; they may not be directly referenced in HTML.
     const files=await readdir(join(resolve(distArg),'_nuxt-pilot'),{recursive:true,withFileTypes:true});
     for(const f of files.filter(f=>f.isFile())){
-      const relative=join(f.parentPath,f.name).slice(resolve(distArg).length+1).split('/').map(encodeURIComponent).join('/');
+      const relative=join(f.parentPath,f.name).slice(resolve(distArg).length+1).split(sep).map(encodeURIComponent).join('/');
       resources.add(new URL(relative,baseUrl).href);
     }
   }

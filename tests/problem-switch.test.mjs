@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, pagePath } from "./helpers.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { dirname, resolve, extname } from "node:path";
+import { dirname, resolve, extname, sep } from "node:path";
 import { chromium } from "playwright";
 import { after } from "node:test";
 import { test } from "node:test";
@@ -20,7 +20,7 @@ import { Script } from "node:vm";
 
 const pages = ["guide.html"];
 const root = dirname(pagePath('guide.html'));
-const server = createServer(async (req,res)=>{const p=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+'/'))return res.writeHead(403).end();try{const data=await readFile(p);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'}[extname(p)]||'application/octet-stream')}).end(data)}catch{res.writeHead(404).end()}});
+const server = createServer(async (req,res)=>{const p=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+sep))return res.writeHead(403).end();try{const data=await readFile(p);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'}[extname(p)]||'application/octet-stream')}).end(data)}catch{res.writeHead(404).end()}});
 await new Promise(done=>server.listen(0,'127.0.0.1',done));after(()=>server.close());
 async function withPage(mobile,fn){let browser;try{browser=await chromium.launch(process.env.PW_CHANNEL?{headless:true,channel:process.env.PW_CHANNEL}:{headless:true})}catch(error){if(process.env.PW_CHANNEL)throw error;browser=await chromium.launch({headless:true,channel:'chrome'})}try{const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800}});await page.route('https://fontsapi.zeoseven.com/**',route=>route.abort());await page.goto(`http://127.0.0.1:${server.address().port}/guide.html`,{waitUntil:'networkidle'});await fn(page)}finally{await browser.close()}}
 

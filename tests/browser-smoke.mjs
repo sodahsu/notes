@@ -1,7 +1,7 @@
 import { browserOptions } from './helpers.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, join, sep } from 'node:path';
 import { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -27,7 +27,7 @@ const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-
 const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
 const server = createServer(async (req,res) => {
   const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
-  if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
+  if (!path.startsWith(root + sep)) { res.writeHead(403).end(); return; }
   try { const data=await readFile(path); const type={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png'}[extname(path)] || 'application/octet-stream'; res.writeHead(200,{'Content-Type':type}).end(data); } catch { res.writeHead(404).end(); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -40,7 +40,7 @@ async function serveDist() {
   const server = createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const file = resolve(root, '.' + pathname);
-    if (!file.startsWith(root + '/') && file !== root) {
+    if (!file.startsWith(root + sep) && file !== root) {
       response.writeHead(403).end();
       return;
     }
@@ -206,9 +206,43 @@ for (const device of viewports) {
         assert.ok((await page.locator('#' + roles[i] + ' pre.code').innerText()).length > 20);
       }
 
+      const uiGuide = page.locator('#orchestration');
+      const uiGuideText = await uiGuide.textContent();
+      for (const term of ['先用介面完成一輪', 'Add Repo', 'Workspace Launcher',
+        'Agents Feed', 'Annotate AI Diff', 'Activity Center', 'Structured Chat']) {
+        assert.ok(uiGuideText.includes(term), 'current Orca UI guide missing ' + term);
+      }
+      const visualGuide = page.locator('#orca-ui-visual-guide');
+      await visualGuide.locator('summary').click();
+      assert.equal(await visualGuide.locator('img').count(), 5, 'five official UI reference images should render');
+      for (const img of await visualGuide.locator('img').all()) {
+        assert.ok(await img.getAttribute('alt'), 'Orca screenshot must have alt text');
+        const imgSrc = (await img.getAttribute('src')) || '';
+        assert.ok(['https://media.orca.dev/', 'https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/']
+          .some(prefix => imgSrc.startsWith(prefix)),
+          'Orca screenshots must use official, version-pinned media sources');
+      }
+      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select']) {
+        assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
+      }
+      for (const term of ['Threads view', 'Agent Launcher', 'App rail 與 Activity Center 兩項實驗設定同時開啟', 'New folder']) {
+        assert.ok(uiGuideText.includes(term), 'orchestration chapter missing ' + term);
+      }
+      const orchestration = page.locator('#orchestration');
+      for (const term of ['模型中立的協調者', '禁止雙重派工', 'Orca Task 不等於 Git Task',
+        'verified.sh', 'Hook Trust Preflight', '不是 Orca 原生 pre-dispatch hook']) {
+        assert.ok(uiGuideText.includes(term), 'orchestration missing ' + term);
+      }
+      const orchestrationSize = await orchestration.evaluate(el => ({
+        scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
+      }));
+      assert.ok(orchestrationSize.scrollWidth <= orchestrationSize.clientWidth + 2,
+        device.name + ' orchestration horizontal overflow ' + JSON.stringify(orchestrationSize));
+
       const watchdog = page.locator('#watchdog');
       for (const term of ['Worker Heartbeat', 'Agent Dashboard', 'Mobile Heartbeat',
-        'Runtime Supervisor', 'Healthy', 'Stale', 'worker-stop', '--retry-of']) {
+        'Runtime Supervisor', 'Healthy', 'Stale', 'Unknown／Fenced', 'consumer_fenced',
+        'outcome_unknown', 'worker-stop', '--retry-of']) {
         assert.ok((await watchdog.innerText()).includes(term), 'watchdog missing ' + term);
       }
 

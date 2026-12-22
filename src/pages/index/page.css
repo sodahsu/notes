@@ -138,3 +138,55 @@ body:has(.index-page){background:#e4e4e2;color:#111}
 .index-page .index-journey .panel-head,.index-page .index-journey .prompt-actions{flex-wrap:wrap}
 .index-page .index-journey .before-after{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:767px){.index-page .index-journey .before-after{grid-template-columns:minmax(0,1fr)}}
+
+/* 情境區塊的閱讀層級：標題 > 說明 > 選項 > 示範面板，層與層之間用 8 的倍數留白。
+   選中狀態靠顏色與字重區分，兩種狀態的字級與總上方高度相同，切換時不會位移。 */
+.index-page .index-journey>.lab-section-title{margin:0 0 16px}
+.index-page .index-journey .section-desc{margin:0 0 40px}
+.index-page .index-journey .missions{margin:0 0 48px;column-gap:32px;row-gap:0}
+.index-page .index-journey .mission-tab{padding:19px 0 20px;color:#4a4a48}
+.index-page .index-journey .mission-tab:hover{color:#111}
+.index-page .index-journey .mission-tab[aria-selected=true]{padding-top:17px;border-top:3px solid #111;color:#111}
+.index-page .index-journey .mission-n{margin-bottom:12px;letter-spacing:.08em}
+.index-page .index-journey .mission-tab strong{font-weight:600}
+.index-page .index-journey .mission-tab[aria-selected=true] strong{font-weight:700}
+.index-page .index-journey .mission-tab small{margin-top:12px}
+.index-page .index-journey .try-panel{background:#fff;padding:24px 32px 8px}
+.index-page .index-journey .panel-head{padding-bottom:16px}
+/* 面板標題與選中的情境同字，畫面上不再重複；保留給螢幕閱讀器播報切換。 */
+.index-page .index-journey .panel-head h3{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.index-page .index-journey .demo-tag{display:inline-block;padding:2px 8px;border:1px solid #c4c4c1}
+.index-page .index-journey .before-after{gap:32px;margin:0 0 32px}
+.index-page .index-journey .example{padding-top:20px}
+.index-page .index-journey .example:not(.outcome) .before-text{color:#4a4a48}
+.index-page .index-journey .outcome{border-top:0;background:#f4f4f2;padding:20px 24px}
+.index-page .index-journey .outcome-title{font-size:18px;line-height:1.5}
+.index-page .index-journey .example h4{margin-bottom:12px}
+.index-page .index-journey .outcome-title{margin-bottom:12px}
+.index-page .index-journey .outcome li{padding:6px 0}
+.index-page .index-journey .panel-actions{margin-bottom:32px}
+@media(max-width:767px){
+  .index-page .index-journey .section-desc{margin-bottom:24px}
+  .index-page .index-journey .missions{margin-bottom:32px}
+  .index-page .index-journey .mission-tab{padding:16px 0}
+  .index-page .index-journey .mission-tab[aria-selected=true]{padding-top:14px}
+  .index-page .index-journey .before-after{gap:24px;margin-bottom:24px}
+  .index-page .index-journey .try-panel{padding:20px 16px 4px}
+  .index-page .index-journey .outcome{padding:16px}
+}
+
+/* 桌面版與其他區塊共用 12 欄網格：編號在左欄，標題、說明、選項、示範面板對齊同一條右欄線，
+   取代原本 1040px 置中造成的第二條左邊界。手機版維持單欄。 */
+@media(min-width:768px){
+  .index-page .index-journey{max-inline-size:none;margin-inline:0;margin-top:128px;grid-template-columns:repeat(12,minmax(0,1fr))}
+  .index-page .index-journey>.lab-section-meta{grid-column:1/4;grid-row:1;margin-bottom:0}
+  .index-page .index-journey>.lab-section-title{grid-column:4/13;grid-row:1}
+  .index-page .index-journey>.section-desc{grid-column:4/11;grid-row:2}
+  .index-page .index-journey>.missions{grid-column:4/13;grid-row:3}
+  .index-page .index-journey>.try-panel{grid-column:4/13;grid-row:4}
+}
+
+/* 頂部說明放在 1/12 的內層網格時欄寬比外層小，第 4 欄左緣差約 24px；桌面版改成同寬，與下方內容共用一條線。 */
+@media(min-width:768px){
+  .index-page .lab-hero-copy{grid-column:1/13}
+}

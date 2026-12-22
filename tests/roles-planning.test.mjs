@@ -111,6 +111,60 @@ for (const page of pages) {
     }
   });
 
+  test(page + ": current Orca orchestration and safe dispatch boundaries remain visible", () => {
+    const html = readFileSync(page, "utf8");
+    for (const label of ["模型中立的協調者", "禁止雙重派工", "Orca Task 不等於 Git Task",
+      "verified.sh", "Hook Trust Preflight", "quota pacer",
+      "不是 Orca 原生 pre-dispatch hook", "consumer_fenced", "outcome_unknown",
+      "不得直接 release、stop 或 retry"]) {
+      assert.ok(html.includes(label), page + " missing current Orca guidance: " + label);
+    }
+    assert.match(spec, /PLAN-07[\s\S]*?外部 dispatcher/);
+    assert.match(spec, /FLOW-05[\s\S]*?Git branch/);
+    assert.match(spec, /FLOW-06[\s\S]*?Hook Trust Preflight/);
+    assert.match(spec, /WATCH-10[\s\S]*?consumer_fenced/);
+    assert.match(spec, /WATCH-11[\s\S]*?outcome_unknown/);
+    assert.match(spec, /SAFE-06[\s\S]*?fail closed/);
+  });
+
+  test(page + ": UI-first Orca onboarding reflects current desktop workflow", () => {
+    const html = readFileSync(page, "utf8");
+    for (const label of ["先用介面完成一輪", "Add Repo", "Workspace Launcher",
+      "Agents Feed", "Annotate AI Diff", "Activity Center", "Structured Chat",
+      "手機新 Home"]) {
+      assert.ok(html.includes(label), page + " missing current UI workflow: " + label);
+    }
+    assert.match(spec, /PLAN-09[\s\S]*?UI-first/);
+    assert.match(spec, /PLAN-10[\s\S]*?Activity Center/);
+  });
+
+  test(page + ": Orca visual guide includes sourced screenshots and a safe beginner exercise", () => {
+    const html = readFileSync(page, "utf8");
+    const start = html.indexOf('id="orca-ui-visual-guide"');
+    const end = html.indexOf("</details>", start);
+    const section = html.slice(start, end);
+    for (const src of [
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg",
+      "https://media.orca.dev/docs/posters/default-agent-opening.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/chat-or-terminal.poster.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/annotate-ai-diffs.poster.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall/mobile-companion-app-showcase.jpg"
+    ]) assert.ok(section.includes(src), "missing official Orca screenshot: " + src);
+    assert.equal((section.match(/<img\b/g) || []).length, 5, "five sourced official images expected");
+    assert.equal((section.match(/alt="/g) || []).length, 5, "every image needs alt text");
+    assert.equal((section.match(/<figcaption>/g) || []).length, 5, "every image needs a caption");
+    assert.equal((section.match(/<\/figcaption>/g) || []).length, 5, "every image caption must close");
+    for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "15–20 分鐘新手練習",
+      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "v1.4.316", "Cmd+F", "Unreads", "Select", "popover"]) {
+      assert.ok(section.includes(label), "visual guide missing: " + label);
+    }
+    // 下列說明寫在同一章相鄰的「Activity／Bots」折疊區，不在圖解區塊內。
+    for (const label of ["Threads view", "Agent Launcher", "App rail 與 Activity Center 兩項實驗設定同時開啟", "New folder"]) {
+      assert.ok(html.includes(label), "chapter missing: " + label);
+    }
+    assert.match(spec, /HUB-26[\s\S]*?官方介面圖/);
+  });
+
   test(page + ": watchdog product boundaries remain visible", () => {
     const html = readFileSync(page, "utf8");
     for (const label of ["Worker Heartbeat", "Agent Dashboard", "Mobile Heartbeat",
