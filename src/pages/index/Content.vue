@@ -63,7 +63,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   <main class="index-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
     <Hero id="hero" href="#journey" cta="選擇工作情境" art="orca" title-class="max-w-[6em]">
       <template #title>AI 開發協作<wbr>與工作流程</template>
-      <template #subtitle>給 PM、SA、設計師與工程師：<wbr><span class="whitespace-nowrap">用三個工作情境</span>認識 Orca × OpenSpec。</template>
+      <template #subtitle><span class="break-keep">給 PM、SA、<wbr>設計師與工程師：<wbr>用三個工作情境<wbr>認識 Orca × OpenSpec。</span></template>
       <span class="whitespace-nowrap">這是可互動的情境示範，</span><span class="whitespace-nowrap">不會真的操作你的專案。</span><SiteLink class="whitespace-nowrap underline" href="guide.html#quickstart">快速入門 →</SiteLink>
     </Hero>
 

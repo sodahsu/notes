@@ -15,7 +15,7 @@ const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', descr
   <main class="codex-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
     <Hero id="codex-title" href="#models" cta="選模型" art="codex" keep-backdrop title-class="max-w-[6em]">
       <template #title>Codex 模型<wbr>與派工</template>
-      <template #subtitle>給用 Codex 開發的人與團隊主管：<wbr>依手上的工作選模型與推理程度。</template>
+      <template #subtitle><span class="break-keep">給用 Codex 開發的<wbr>人與團隊主管：<wbr>依手上的工作<wbr>選模型與推理程度。</span></template>
       資料核對日 2026-12-22
     </Hero>
 
