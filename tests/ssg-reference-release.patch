@@ -1708,6 +1708,19 @@ index 4f15a51..09a761d 100644
      await writeFile(`dist/${name}`, html);
    }
  } finally { await server.close(); }
+diff --git a/src/README.md b/src/README.md
+index 17e9b79..4777f13 100644
+--- a/src/README.md
++++ b/src/README.md
+@@ -2,7 +2,7 @@
+ 
+ 每頁使用獨立的 `src/pages/<page-key>/`，頁面互不交叉 import；共用 Vue 元件放 `src/components/`，Tailwind 入口及設計 token 放 `src/styles/`。在 `src/pages.js` 每頁新增一行 `[輸出檔名, Vue 元件路徑, head 模板路徑]`，保留現有網址及 metadata。`Page.vue` 可包覆原有 HTML，但舊腳本不會因 `v-html` 自動執行：互動應以 Vue 元件實作，並確認無 JS 的內容完整。使用 Vue server renderer 預渲染，再由同源 Vite bundle hydrate；`npm run dev` 支援已登記頁面，其他頁面暫由根目錄提供。`npm run build` 在 `dist/` 產生靜態站並複製未遷移頁；首頁鏡像以 build 結果複製確保 byte-identical。從 dist 讀入的資源請使用相對路徑以支援 GitHub Pages 子目錄。
+ 
+-共用 `Hero` 的 `heroWords` 為純裝飾關鍵字陣列，未提供時只呈現橘帶與箭頭。建議：learning 為 `Claude / Orca / Codex / Luna`（空間不足時縮字級或分兩行）、index 為 `Orca`、guide 為 `Spec / Agent`、claude-guide 為 `Claude`、codex-models 為 `Sol / Terra / Luna`、luna 為 `Luna / Ultra`。
++共用 `Hero` 的 `art` 指定主視覺插畫（`learning`／`orca`／`guide`／`claude`／`codex`，見 `components/HeroArt.vue` 與 SPEC HUB-32）；插畫純裝飾，未提供時只呈現橘帶與箭頭。
+ 
+ 表格使用原生 HTML 與共用樣式，不另設 Table 元件：
+ 
 diff --git a/src/client.js b/src/client.js
 index 2421bf0..b2a1783 100644
 --- a/src/client.js
@@ -1762,6 +1775,34 @@ index 0000000..dfd6bd1
 +const lines=computed(()=>props.items.flatMap((_,i)=>{const y=i*GAP+1+H/2,c=mid.value+H/2;return [`M95 ${c}H110V${y}H122m-6 -4l6 4l-6 4`,...(props.to?[`M225 ${y}H240V${c}H252m-6 -4l6 4l-6 4`]:[])]}));
 +</script>
 +<template><svg class="flow-map" :viewBox="`0 0 350 ${height+2}`" role="img" :aria-label="label"><path v-for="d in lines" :key="d" :d="d"/><g v-for="(b,i) in boxes" :key="i" :class="b.kind"><rect :x="b.x" :y="b.y" :width="b.w" :height="H"/><text :x="b.x+b.w/2" :y="b.y+(b.sub?22:31)">{{ b.main }}</text><text v-if="b.sub" class="sub" :x="b.x+b.w/2" :y="b.y+41">{{ b.sub }}</text></g></svg></template>
+diff --git a/src/components/Hero.vue b/src/components/Hero.vue
+index d80a353..ad35829 100644
+--- a/src/components/Hero.vue
++++ b/src/components/Hero.vue
+@@ -1,5 +1,6 @@
+ <script setup>
+ import SiteLink from "./SiteLink.vue";
+-defineProps({eyebrow:String,title:String,subtitle:String,description:String,descriptionSecondary:String,heroWords:{type:Array,default:()=>[]},marker:String,href:String,cta:String});
++import HeroArt from "./HeroArt.vue";
++defineProps({eyebrow:String,title:String,subtitle:String,description:String,descriptionSecondary:String,art:String,marker:String,href:String,cta:String});
+ </script>
+-<template><section class="lab-hero"><div class="lab-hero-copy"><p class="lab-eyebrow">{{ eyebrow }}</p><header class="lab-hero-title"><h1>{{ title }}</h1><p v-if="subtitle" class="lab-hero-subtitle">{{ subtitle }}</p></header><div class="lab-hero-descriptions"><p>{{ description }}<slot name="description-end" /></p><p v-if="descriptionSecondary">{{ descriptionSecondary }}</p></div><slot /></div><div class="lab-hero-number" aria-hidden="true">001</div><div class="lab-hero-marker">{{ marker }}</div><div class="lab-hero-band"><SiteLink v-if="href" :href="href" class="lab-arrow" :aria-label="cta"><span aria-hidden="true">→</span></SiteLink><span>{{ cta }}</span><div v-if="heroWords.length" class="lab-hero-words" aria-hidden="true"><span v-for="word in heroWords" :key="word">{{ word }}</span></div></div></section></template>
++<template><section class="lab-hero"><div class="lab-hero-copy"><p class="lab-eyebrow">{{ eyebrow }}</p><header class="lab-hero-title"><h1>{{ title }}</h1><p v-if="subtitle" class="lab-hero-subtitle">{{ subtitle }}</p></header><div class="lab-hero-descriptions"><p>{{ description }}<slot name="description-end" /></p><p v-if="descriptionSecondary">{{ descriptionSecondary }}</p></div><slot /></div><div class="lab-hero-number" aria-hidden="true">001</div><div class="lab-hero-marker">{{ marker }}</div><div class="lab-hero-band"><SiteLink v-if="href" :href="href" class="lab-arrow" :aria-label="cta"><span aria-hidden="true">→</span></SiteLink><span>{{ cta }}</span><div v-if="art" class="lab-hero-art" aria-hidden="true"><HeroArt :name="art" /></div></div></section></template>
+diff --git a/src/components/HeroArt.vue b/src/components/HeroArt.vue
+new file mode 100644
+index 0000000..13d6ba7
+--- /dev/null
++++ b/src/components/HeroArt.vue
+@@ -0,0 +1,9 @@
++<script setup>
++// 各頁主視覺插畫（HUB-32）：純裝飾，外層已標 aria-hidden，意思一律由旁邊的標題與內文說明。
++defineProps({name:String});
++</script>
++<template><svg class="hero-art" viewBox="0 0 480 300" focusable="false"><g v-if="name==='learning'"><path d="M0 0H480V300H0Z" fill="#e4e4e2"/><circle cx="392" cy="96" r="84" fill="#ff4a1c"/><path d="M0 70H480" stroke="#e4e4e2" stroke-width="3"/><path d="M0 88H480" stroke="#e4e4e2" stroke-width="5"/><path d="M0 106H480" stroke="#e4e4e2" stroke-width="7"/><path d="M0 126H480" stroke="#e4e4e2" stroke-width="9"/><rect x="60" y="262" width="420" height="38" fill="#111"/><rect x="122" y="228" width="358" height="72" fill="#2a2a28"/><rect x="184" y="194" width="296" height="106" fill="#111"/><rect x="246" y="160" width="234" height="140" fill="#2a2a28"/><rect x="308" y="126" width="172" height="174" fill="#111"/><rect x="370" y="92" width="110" height="208" fill="#2a2a28"/><g transform="translate(206 160)"><circle cy="-46" r="13" fill="#ff4a1c"/><path d="M-13-28H13L17 8H-17Z" fill="#ff4a1c"/><path d="M-9 6V34M8 6L22 12V34" stroke="#ff4a1c" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M12-22L34-44" stroke="#ff4a1c" stroke-width="8"/><path d="M34-44V-78" stroke="#111" stroke-width="4"/><path d="M34-78L64-68L34-58Z" fill="#111"/></g></g>
++<g v-else-if="name==='orca'"><path d="M0 0H480V300H0Z" fill="#e4e4e2"/><circle cx="250" cy="142" r="118" fill="#ff4a1c"/><g transform="translate(236 150) rotate(-24)"><path d="M-150 34C-110-34-30-70 50-58C104-50 140-22 150 6C120 34 60 48 0 46C-50 44-100 46-150 34Z" fill="#111"/><path d="M150 6C120 34 60 48 0 46C-30 45-56 45-84 45C-40 26 40 34 84 14C108 4 132 2 150 6Z" fill="#f4f4f2"/><ellipse cx="92" cy="-22" rx="21" ry="9" transform="rotate(14 92 -22)" fill="#f4f4f2"/><path d="M-22-58C-20-100-34-122-52-136C-60-104-66-80-70-48Z" fill="#111"/><path d="M30 34C26 66 6 88-20 96C-22 72-14 48-2 36Z" fill="#111"/><path d="M-140 34C-166 20-186-8-190-36C-168-30-154-18-146 0C-150 26-164 52-190 66C-168 66-148 54-134 40Z" fill="#111"/><path d="M-60-34C-40-46-20-48 0-44C-16-34-40-28-60-34Z" fill="#c4c4c1"/></g><path d="M0 238q30-22 60 0t60 0q30-22 60 0t60 0q30-22 60 0t60 0q30-22 60 0t60 0V300H0Z" fill="#2a2a28"/><path d="M0 262q30-22 60 0t60 0q30-22 60 0t60 0q30-22 60 0t60 0q30-22 60 0t60 0V300H0Z" fill="#111"/><circle cx="70" cy="206" r="7" fill="#f4f4f2"/><circle cx="92" cy="184" r="4" fill="#f4f4f2"/><circle cx="54" cy="178" r="5" fill="#f4f4f2"/><circle cx="112" cy="212" r="4" fill="#f4f4f2"/></g>
++<g v-else-if="name==='guide'"><path d="M0 0H480V300H0Z" fill="#e4e4e2"/><path d="M0 262H480V300H0Z" fill="#ff4a1c"/><path d="M240 92L30 262H450Z" fill="#f4f4f2" opacity=".75"/><path d="M240 104C240 150 96 130 96 176" fill="none" stroke="#ff4a1c" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><path d="M240 104C240 150 240 130 240 176" fill="none" stroke="#ff4a1c" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><path d="M240 104C240 150 384 130 384 176" fill="none" stroke="#ff4a1c" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><circle cx="240" cy="36" r="20" fill="#ff4a1c"/><path d="M212 62H268L278 104H202Z" fill="#ff4a1c"/><path d="M216 70L176 46M264 70L304 46" stroke="#ff4a1c" stroke-width="11" stroke-linecap="round"/><path d="M304 46L326 18" stroke="#111" stroke-width="4"/><g transform="translate(96 206) scale(1)"><path d="M0-44V-58" stroke="#111" stroke-width="4"/><circle cy="-62" r="6" fill="#ff4a1c"/><rect x="-34" y="-44" width="68" height="52" rx="10" fill="#111"/><rect x="-24" y="-32" width="48" height="26" rx="13" fill="#f4f4f2"/><circle cx="-10" cy="-19" r="5" fill="#111"/><circle cx="10" cy="-19" r="5" fill="#111"/><path d="M-26 14H26L32 56H-32Z" fill="#111"/><rect x="-8" y="26" width="16" height="16" fill="#ff4a1c"/></g><g transform="translate(240 206) scale(1)"><path d="M0-44V-58" stroke="#111" stroke-width="4"/><circle cy="-62" r="6" fill="#ff4a1c"/><rect x="-34" y="-44" width="68" height="52" rx="10" fill="#111"/><rect x="-24" y="-32" width="48" height="26" rx="13" fill="#f4f4f2"/><circle cx="-10" cy="-19" r="5" fill="#111"/><circle cx="10" cy="-19" r="5" fill="#111"/><path d="M-26 14H26L32 56H-32Z" fill="#111"/><rect x="-8" y="26" width="16" height="16" fill="#ff4a1c"/></g><g transform="translate(384 206) scale(1)"><path d="M0-44V-58" stroke="#111" stroke-width="4"/><circle cy="-62" r="6" fill="#ff4a1c"/><rect x="-34" y="-44" width="68" height="52" rx="10" fill="#111"/><rect x="-24" y="-32" width="48" height="26" rx="13" fill="#f4f4f2"/><circle cx="-10" cy="-19" r="5" fill="#111"/><circle cx="10" cy="-19" r="5" fill="#111"/><path d="M-26 14H26L32 56H-32Z" fill="#111"/><rect x="-8" y="26" width="16" height="16" fill="#ff4a1c"/></g></g>
++<g v-else-if="name==='claude'"><path d="M0 0H480V300H0Z" fill="#e4e4e2"/><path d="M0 236H480V300H0Z" fill="#111"/><g transform="translate(56 70) rotate(-24)"><rect x="-26" y="-34" width="52" height="68" fill="#f4f4f2" stroke="#111" stroke-width="3"/><path d="M-15-16H15M-15-2H15M-15 12H6" stroke="#111" stroke-width="4"/></g><g transform="translate(122 120) rotate(16)"><rect x="-26" y="-34" width="52" height="68" fill="#ff4a1c" stroke="#111" stroke-width="3"/><path d="M-15-16H15M-15-2H15M-15 12H6" stroke="#111" stroke-width="4"/></g><g transform="translate(48 170) rotate(34)"><rect x="-26" y="-34" width="52" height="68" fill="#f4f4f2" stroke="#111" stroke-width="3"/><path d="M-15-16H15M-15-2H15M-15 12H6" stroke="#111" stroke-width="4"/></g><g transform="translate(128 42) rotate(-8)"><rect x="-26" y="-34" width="52" height="68" fill="#f4f4f2" stroke="#111" stroke-width="3"/><path d="M-15-16H15M-15-2H15M-15 12H6" stroke="#111" stroke-width="4"/></g><path d="M150 74L200 104V196L150 226Z" fill="#ff4a1c"/><rect x="196" y="72" width="116" height="164" rx="14" fill="#111"/><rect x="214" y="96" width="80" height="44" rx="22" fill="#f4f4f2"/><circle cx="238" cy="118" r="8" fill="#111"/><circle cx="270" cy="118" r="8" fill="#111"/><path d="M226 170H282M226 188H282M226 206H262" stroke="#ff4a1c" stroke-width="7"/><rect x="352" y="212" width="92" height="13" fill="#f4f4f2" stroke="#111" stroke-width="3"/><rect x="352" y="195" width="92" height="13" fill="#f4f4f2" stroke="#111" stroke-width="3"/><rect x="352" y="178" width="92" height="13" fill="#f4f4f2" stroke="#111" stroke-width="3"/><rect x="352" y="161" width="92" height="13" fill="#f4f4f2" stroke="#111" stroke-width="3"/><rect x="352" y="144" width="92" height="13" fill="#f4f4f2" stroke="#111" stroke-width="3"/><rect x="352" y="127" width="92" height="13" fill="#f4f4f2" stroke="#111" stroke-width="3"/><rect x="352" y="110" width="92" height="13" fill="#ff4a1c" stroke="#111" stroke-width="3"/><path d="M318 160H338M330 151L340 160L330 169" stroke="#111" stroke-width="5" fill="none"/><path d="M384 84L396 97L420 68" stroke="#ff4a1c" stroke-width="10" fill="none"/></g>
++<g v-else-if="name==='codex'"><path d="M0 0H480V300H0Z" fill="#111"/><circle cx="31" cy="17" r="1.0" fill="#c4c4c1"/><circle cx="181" cy="141" r="1.7" fill="#c4c4c1"/><circle cx="405" cy="71" r="2.4" fill="#c4c4c1"/><circle cx="223" cy="107" r="1.0" fill="#c4c4c1"/><circle cx="115" cy="249" r="1.7" fill="#c4c4c1"/><circle cx="81" cy="197" r="2.4" fill="#c4c4c1"/><circle cx="121" cy="251" r="1.0" fill="#c4c4c1"/><circle cx="235" cy="111" r="1.7" fill="#c4c4c1"/><circle cx="423" cy="77" r="2.4" fill="#c4c4c1"/><circle cx="205" cy="149" r="1.0" fill="#c4c4c1"/><circle cx="61" cy="27" r="1.7" fill="#c4c4c1"/><circle cx="471" cy="11" r="2.4" fill="#c4c4c1"/><circle cx="475" cy="101" r="1.0" fill="#c4c4c1"/><circle cx="73" cy="297" r="1.7" fill="#c4c4c1"/><circle cx="225" cy="299" r="2.4" fill="#c4c4c1"/><circle cx="451" cy="107" r="1.0" fill="#c4c4c1"/><circle cx="271" cy="21" r="1.7" fill="#c4c4c1"/><circle cx="165" cy="41" r="2.4" fill="#c4c4c1"/><circle cx="133" cy="167" r="1.0" fill="#c4c4c1"/><circle cx="175" cy="99" r="1.7" fill="#c4c4c1"/><circle cx="291" cy="137" r="2.4" fill="#c4c4c1"/><circle cx="1" cy="281" r="1.0" fill="#c4c4c1"/><circle cx="265" cy="231" r="1.7" fill="#c4c4c1"/><circle cx="123" cy="287" r="2.4" fill="#c4c4c1"/><circle cx="55" cy="149" r="1.0" fill="#c4c4c1"/><circle cx="61" cy="117" r="1.7" fill="#c4c4c1"/><circle cx="141" cy="191" r="2.4" fill="#c4c4c1"/><circle cx="295" cy="71" r="1.0" fill="#c4c4c1"/><circle cx="43" cy="57" r="1.7" fill="#c4c4c1"/><circle cx="345" cy="149" r="2.4" fill="#c4c4c1"/><circle cx="241" cy="47" r="1.0" fill="#c4c4c1"/><circle cx="211" cy="51" r="1.7" fill="#c4c4c1"/><circle cx="255" cy="161" r="2.4" fill="#c4c4c1"/><circle cx="373" cy="77" r="1.0" fill="#c4c4c1"/><circle cx="85" cy="99" r="1.7" fill="#c4c4c1"/><circle cx="351" cy="227" r="2.4" fill="#c4c4c1"/><circle cx="211" cy="161" r="1.0" fill="#c4c4c1"/><circle cx="145" cy="201" r="1.7" fill="#c4c4c1"/><g fill="none" stroke="#4a4a48" stroke-width="2"><circle cx="96" cy="150" r="190"/><circle cx="96" cy="150" r="296"/></g><path d="M184 150L202 150" stroke="#ff4a1c" stroke-width="7"/><path d="M177 184L194 191" stroke="#ff4a1c" stroke-width="7"/><path d="M158 212L171 225" stroke="#ff4a1c" stroke-width="7"/><path d="M130 231L137 248" stroke="#ff4a1c" stroke-width="7"/><path d="M96 238L96 256" stroke="#ff4a1c" stroke-width="7"/><path d="M62 231L55 248" stroke="#ff4a1c" stroke-width="7"/><path d="M34 212L21 225" stroke="#ff4a1c" stroke-width="7"/><path d="M15 184L-2 191" stroke="#ff4a1c" stroke-width="7"/><path d="M8 150L-10 150" stroke="#ff4a1c" stroke-width="7"/><path d="M15 116L-2 109" stroke="#ff4a1c" stroke-width="7"/><path d="M34 88L21 75" stroke="#ff4a1c" stroke-width="7"/><path d="M62 69L55 52" stroke="#ff4a1c" stroke-width="7"/><path d="M96 62L96 44" stroke="#ff4a1c" stroke-width="7"/><path d="M130 69L137 52" stroke="#ff4a1c" stroke-width="7"/><path d="M158 88L171 75" stroke="#ff4a1c" stroke-width="7"/><path d="M177 116L194 109" stroke="#ff4a1c" stroke-width="7"/><circle cx="96" cy="150" r="74" fill="#ff4a1c"/><circle cx="278" cy="110" r="40" fill="#f4f4f2"/><path d="M246 92C262 74 284 80 282 96C300 100 296 122 278 122C268 136 250 128 246 112Z" fill="#111"/><path d="M296 122C308 118 314 112 317 118C312 134 304 142 296 142Z" fill="#111"/><circle cx="374" cy="232" r="25" fill="#c4c4c1"/><circle cx="385" cy="224" r="22" fill="#111"/><path d="M418 44L426 68L450 76L426 84L418 108L410 84L386 76L410 68Z" fill="#ff4a1c"/><text x="96" y="158" fill="#111" class="hero-art-name" font-size="34" text-anchor="middle">Sol</text><text x="278" y="174" fill="#f4f4f2" class="hero-art-name" font-size="24" text-anchor="middle">Terra</text><text x="374" y="280" fill="#f4f4f2" class="hero-art-name" font-size="24" text-anchor="middle">Luna</text><text x="418" y="130" fill="#f4f4f2" class="hero-art-name" font-size="24" text-anchor="middle">Astra</text></g></svg></template>
 diff --git a/src/components/Icon.vue b/src/components/Icon.vue
 new file mode 100644
 index 0000000..4abf677
@@ -1867,7 +1908,7 @@ index f67b4d1..5bd21d0 100644
      </div>
      <details class="lab-accordion library-panel advanced-panel" id="advanced">
 diff --git a/src/pages/claude-guide/Content.vue b/src/pages/claude-guide/Content.vue
-index c6d2bfb..7166cfb 100644
+index c6d2bfb..67d0a8c 100644
 --- a/src/pages/claude-guide/Content.vue
 +++ b/src/pages/claude-guide/Content.vue
 @@ -3,15 +3,25 @@ import { nextTick, onMounted, onUnmounted, reactive, ref } from 'vue';
@@ -1919,15 +1960,17 @@ index c6d2bfb..7166cfb 100644
    const target = document.getElementById(id);
    if (target) {
      let parent = target.parentElement;
-@@ -144,7 +160,7 @@ onUnmounted(() => {
+@@ -144,8 +160,8 @@ onUnmounted(() => {
            title="Claude App"
            subtitle="辦公應用入門"
            description="給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。"
 -          description-secondary="依需求自由閱讀與練習，不必依序完成。五個學習階段，初階約 50 分鐘，進階依需求選學。"
+-          :hero-words="['Claude']"
 +          description-secondary="不必依序完成；初階約 50 分鐘，進階依需求選學。"
-           :hero-words="['Claude']"
++          art="claude"
            marker="CLAUDE / LEARNING HUB"
            href="#guide"
+           cta="開始學習 →"
 @@ -157,6 +173,20 @@ onUnmounted(() => {
          </Hero>
        </div>
@@ -2665,7 +2708,7 @@ index 0000000..df33a4f
 +// Office Safety Skill 的獨立 ZIP 資料；不併入 ASSETS，以維持原 49 份練習素材不變。
 +export const OFFICE_SAFETY_ASSET = {"name":"office-safety.zip","mime":"application/zip","b64":"UEsDBBQAAAAIAAAAgl3OTL1AIQQAANYGAAAWAAAAb2ZmaWNlLXNhZmV0eS9TS0lMTC5tZGVUSW/iWBC+8yss5Uyk2S59nuNIM1L/glZPIuUw3aPpvswNCGCzxSQNJgbSBJrFOCyBkOA2jvkx7XrLKX9hqvyyMDOSD8/Wc9W3VSWTycS7N38cvNLeHx4evT1IfnhzePDx78TvBx/e/nX058ej9+9eaSIcQm4ibnRm2TArQM5hZlXmz4ShR74P64EY5tml9y2V4fW76H7La45I5ZhvQcYWdp1X86JbZrUts/Roc/ctlca/sJoqiK9i2YWSDZcL0XXwVdpZde2xYz/EM/QteexgL8itmWGx6RcIzOi+zQZTZmdUUwSQSCKhxJ72a8xGe63YJFh7woopcXzPzucKO5hFLEYFbtPcKbGyDkH9IShHXgXvaD//8hs2ZZOitKvsZMRnXWwKwRqMO1arMcPFXmDOsSL90D4Wuguluhh53A4eghZ+pGZnfWh9hvVSIn7d580sKgDTBpZ64pihm8M0PmyB5yJkbljdZNmO4h5tBsztsc5AyU4EE3t7mhJVIU8kvtvXpFWCUQkKFUXu2QMwXfwShS30D0wPTQI9jzjkxWc27mAn1UYh5j0fZk1UE9JtNu1F3lCMe4BoJkWxnJDTn7qE4Pt9TZQGSJSbIbdOoyCAVAkLkWOWSxW9HOSL5CRq3i2DdyPsDnk4z/NeQLrmT8W0QIe2i8gQvYqAQkP2jjt4GaoGX2XRFAWItzzZaCvuyimpV8T2Gk46qCsie3S27ZDd4w4fbaTdV3KySTa6r1DHWE7ZXIgGkRdOEZMg/Csw8ugVO3Fkz5FNl5rmK7y2UAFXwmELIh5TFm4fvSIY4YUSV6aaGGF0BHxTgSSxftjX4DinDMEkPDugwsfnWWhXXmKguzQpn1bQHzG3xroGIuZ3S7Gek5qpL+xkALZDAukFLEjNAlOllPjH8xV5U0paGc99MbR4xn8yOZYsfQuhq/IG23teH+Bg8qlF0qzGsr188UDBiIsT4NwIZl+J0o/7WrSdsdpXzJtwXXZ+wlszvIHrQPEh8UwLwgZUyyxrYpCi7QWv22gUphSJqbzhBSQceRuYZ6NtlwJiuORYPNt8lZLlLH3srFGUaHPOJiHBWlBK0ZbIL+EjL3OE6SfMZIDS+qJS4M4WW4LRwFfZTiHXFxOvKwg0CvPMrxLjuofjSD3SmIQpJuF5DJ5Lq050+aYOIR24k6OsGroKLQJC/TAqu3Milpd4fppXvl7x7dlDYOAMkx92i+G0Vi4xkk/eFBKJpKbW5EPQxJgpi1h9hUGC6tXuRNAAx/uDhN74YnqNZtDAq7rxHXZ6jhXijaipdfuvsvOaCI5xlUK1sjuz/yn4nFYe9uVVjd8uhGPgnceddG2q77uDozoqZXY7qt2GRHZ3AsXKu/l/X0VEzSyaIvVT2aVUPW632E05bvBZQ4V6NyIE4B9QSwECFAMUAAAACAAAAIJdzky9QCEEAADWBgAAFgAAAAAAAAAAAAAAgAEAAAAAb2ZmaWNlLXNhZmV0eS9TS0lMTC5tZFBLBQYAAAAAAQABAEQAAABVBAAAAAA="};
 diff --git a/src/pages/claude-guide/page.css b/src/pages/claude-guide/page.css
-index fdc02a5..6c8f694 100644
+index fdc02a5..3c70bb7 100644
 --- a/src/pages/claude-guide/page.css
 +++ b/src/pages/claude-guide/page.css
 @@ -72,20 +72,23 @@ button:disabled { opacity: 0.45; cursor: default; }
@@ -2695,7 +2738,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .lab-hero-marker {
    grid-column: 12;
-@@ -135,7 +138,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -135,15 +138,9 @@ button:disabled { opacity: 0.45; cursor: default; }
    align-items: center;
    min-height: 56px;
    color: #111111;
@@ -2703,8 +2746,16 @@ index fdc02a5..6c8f694 100644
 +  font: 600 var(--lab-text-min)/1 var(--lab-cjk);
    letter-spacing: 0.08em;
  }
- .claude-page .lab-hero-words {
-@@ -176,8 +179,8 @@ button:disabled { opacity: 0.45; cursor: default; }
+-.claude-page .lab-hero-words {
+-  bottom: 92px;
+-  font: 800 clamp(88px, 10vw, 148px)/0.82 var(--font-display);
+-  letter-spacing: -0.04em;
+-  color: #111111;
+-}
+ 
+ /* Editorial 12-col sections */
+ .claude-page .lab-section {
+@@ -176,8 +173,8 @@ button:disabled { opacity: 0.45; cursor: default; }
    color: #4a4a48;
  }
  .claude-page .small {
@@ -2715,7 +2766,7 @@ index fdc02a5..6c8f694 100644
    color: #4a4a48;
  }
  .claude-page .pill {
-@@ -192,7 +195,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -192,7 +189,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .simple-link {
    display: inline-block;
    font-weight: 600;
@@ -2724,7 +2775,7 @@ index fdc02a5..6c8f694 100644
    color: #111111;
  }
  
-@@ -211,7 +214,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -211,7 +208,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    border-radius: 0;
    background: transparent;
    color: #111111;
@@ -2733,7 +2784,7 @@ index fdc02a5..6c8f694 100644
    font-weight: 600;
    line-height: 1.3;
    text-decoration: none;
-@@ -243,7 +246,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -243,7 +240,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    color: #111111;
    font-size: 15px;
    line-height: 1.75;
@@ -2742,7 +2793,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .callout.warning,
  .claude-page .guide-safety {
-@@ -314,7 +317,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -314,7 +311,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    border: 1px solid #111111;
    background: transparent;
    color: #111111;
@@ -2751,7 +2802,7 @@ index fdc02a5..6c8f694 100644
    white-space: normal;
    overflow-wrap: anywhere;
  }
-@@ -323,7 +326,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -323,7 +320,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    color: #4a4a48;
  }
  .claude-page .guide-stages > button strong {
@@ -2760,7 +2811,7 @@ index fdc02a5..6c8f694 100644
    font-weight: 600;
  }
  .claude-page .guide-stages > button.current {
-@@ -359,7 +362,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -359,7 +356,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  }
  .claude-page .guide-heading > p {
    margin: 0;
@@ -2769,7 +2820,7 @@ index fdc02a5..6c8f694 100644
    color: #4a4a48;
    font-size: 16px;
  }
-@@ -370,7 +373,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -370,7 +367,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .guide-actions-list {
    margin: 0 0 16px;
    padding-left: 24px;
@@ -2778,7 +2829,7 @@ index fdc02a5..6c8f694 100644
    line-height: 1.8;
  }
  .claude-page .guide-actions-list li {
-@@ -431,7 +434,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -431,7 +428,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .role-card span span {
    display: block;
    margin-top: 2px;
@@ -2787,7 +2838,7 @@ index fdc02a5..6c8f694 100644
    color: #4a4a48;
  }
  .claude-page .role-card[aria-pressed="true"] span span {
-@@ -448,7 +451,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -448,7 +445,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    place-items: center;
    background: #ffffff;
    color: #111111;
@@ -2796,7 +2847,7 @@ index fdc02a5..6c8f694 100644
    font-weight: 700;
  }
  .claude-page .role-card[aria-pressed="true"] .role-selected {
-@@ -464,7 +467,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -464,7 +461,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    margin: 0;
    color: #4a4a48;
    font-size: 15px;
@@ -2805,7 +2856,7 @@ index fdc02a5..6c8f694 100644
  }
  
  /* Models & Quota Cards inside Guide Steps */
-@@ -500,7 +503,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -500,7 +497,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .guide-models span,
  .claude-page .guide-quota p {
    margin: 0;
@@ -2814,7 +2865,7 @@ index fdc02a5..6c8f694 100644
    color: #4a4a48;
  }
  
-@@ -528,7 +531,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -528,7 +525,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  }
  .claude-page .guide-instruction {
    margin: 0 0 16px;
@@ -2823,7 +2874,7 @@ index fdc02a5..6c8f694 100644
    color: #4a4a48;
    font-size: 15px;
  }
-@@ -556,7 +559,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -556,7 +553,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .practice-select label {
    display: block;
    margin-bottom: 8px;
@@ -2832,7 +2883,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .search {
    width: 100%;
-@@ -566,7 +569,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -566,7 +563,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    border-radius: 0;
    background: #f4f4f2;
    color: #111111;
@@ -2841,7 +2892,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .segmented {
    display: inline-grid;
-@@ -580,7 +583,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -580,7 +577,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    border: 0;
    background: transparent;
    color: #111111;
@@ -2850,7 +2901,7 @@ index fdc02a5..6c8f694 100644
    font-weight: 600;
  }
  .claude-page .segmented button[aria-pressed="true"] {
-@@ -595,7 +598,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -595,7 +592,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    margin-top: 12px;
  }
  .claude-page .flow span {
@@ -2859,7 +2910,7 @@ index fdc02a5..6c8f694 100644
    padding: 6px 12px;
    border: 1px solid #c4c4c1;
    background: #f4f4f2;
-@@ -622,7 +625,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -622,7 +619,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .answer-box-body p,
  .claude-page .optional-notes-body p {
    margin: 8px 0 12px;
@@ -2868,7 +2919,7 @@ index fdc02a5..6c8f694 100644
    color: #111111;
  }
  
-@@ -640,7 +643,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -640,7 +637,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    align-items: center;
    justify-content: space-between;
    gap: 12px;
@@ -2877,7 +2928,7 @@ index fdc02a5..6c8f694 100644
    font-weight: 600;
    letter-spacing: 0.08em;
    color: #e4e4e2;
-@@ -662,7 +665,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -662,7 +659,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    white-space: pre-wrap;
    overflow-wrap: anywhere;
    font-family: var(--notes-mono);
@@ -2886,7 +2937,7 @@ index fdc02a5..6c8f694 100644
    line-height: 1.75;
    color: #ffffff;
    background: transparent;
-@@ -696,7 +699,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -696,7 +693,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    padding: 4px 10px;
    background: #111111;
    color: #ffffff;
@@ -2895,7 +2946,7 @@ index fdc02a5..6c8f694 100644
    font-weight: 600;
  }
  .claude-page .guide-visual > p {
-@@ -719,12 +722,12 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -719,12 +716,12 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .guide-help p {
    margin: 0 0 8px;
    color: #4a4a48;
@@ -2911,7 +2962,7 @@ index fdc02a5..6c8f694 100644
    color: #4a4a48;
  }
  
-@@ -757,7 +760,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -757,7 +754,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  }
  .claude-page .advanced-content > p {
    margin: 0 0 20px;
@@ -2920,7 +2971,7 @@ index fdc02a5..6c8f694 100644
    color: #4a4a48;
  }
  .claude-page .advanced-grid {
-@@ -783,7 +786,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -783,7 +780,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    text-underline-offset: 4px;
  }
  .claude-page .advanced-task {
@@ -2929,7 +2980,7 @@ index fdc02a5..6c8f694 100644
    font-weight: 600;
    color: #4a4a48;
  }
-@@ -813,7 +816,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -813,7 +810,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  }
  .claude-page .section-head p:not(.eyebrow) {
    margin: 0;
@@ -2938,7 +2989,7 @@ index fdc02a5..6c8f694 100644
    color: #4a4a48;
    font-size: 15px;
  }
-@@ -856,7 +859,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -856,7 +853,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    gap: 12px;
    padding: 12px 0;
    border-bottom: 1px solid #c4c4c1;
@@ -2947,7 +2998,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .compare-card dt { font-weight: 600; color: #111111; }
  .claude-page .compare-card dd { margin: 0; color: #4a4a48; }
-@@ -879,7 +882,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -879,7 +876,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  }
  .claude-page .reader-nav h3 {
    margin: 0 0 8px;
@@ -2956,7 +3007,7 @@ index fdc02a5..6c8f694 100644
    font-weight: 700;
    color: #111111;
  }
-@@ -906,8 +909,8 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -906,8 +903,8 @@ button:disabled { opacity: 0.45; cursor: default; }
    align-items: baseline;
    gap: 8px;
    padding: 6px 0;
@@ -2967,7 +3018,7 @@ index fdc02a5..6c8f694 100644
    text-decoration: none;
    color: #111111;
  }
-@@ -934,7 +937,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -934,7 +931,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    border: 1px solid #c4c4c1;
    background: #f4f4f2;
    color: #111111;
@@ -2976,7 +3027,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .case-result:hover { border-color: #111111; }
  
-@@ -967,7 +970,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -967,7 +964,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .expand-actions .btn {
    min-height: 38px;
    padding: 6px 12px;
@@ -2985,7 +3036,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .empty {
    padding: 20px 0;
-@@ -1015,7 +1018,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1015,7 +1012,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  }
  .claude-page .lesson-body p {
    margin: 12px 0;
@@ -2994,7 +3045,7 @@ index fdc02a5..6c8f694 100644
    overflow-wrap: anywhere;
  }
  .claude-page .lesson-body h3 {
-@@ -1033,7 +1036,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1033,7 +1030,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    border-left: 2px solid #111111;
    background: #f4f4f2;
    color: #111111;
@@ -3003,7 +3054,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .subtitle {
    color: #4a4a48;
-@@ -1057,7 +1060,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1057,7 +1054,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    width: 100%;
    min-width: 36rem;
    border-collapse: collapse;
@@ -3012,7 +3063,7 @@ index fdc02a5..6c8f694 100644
    color: #111111;
  }
  .frame-table th {
-@@ -1095,16 +1098,16 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1095,16 +1092,16 @@ button:disabled { opacity: 0.45; cursor: default; }
    vertical-align: top;
    background: transparent;
    color: #111111;
@@ -3033,7 +3084,7 @@ index fdc02a5..6c8f694 100644
    text-transform: uppercase;
  }
  .claude-page .lab-table td:first-child { font-weight: 600; }
-@@ -1140,7 +1143,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1140,7 +1137,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    gap: 8px 14px;
    margin: 0 0 8px;
    padding: 0;
@@ -3042,7 +3093,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page .screen-guide ol b {
    display: inline-grid;
-@@ -1150,7 +1153,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1150,7 +1147,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    margin-right: 6px;
    background: #111111;
    color: #ffffff;
@@ -3051,7 +3102,7 @@ index fdc02a5..6c8f694 100644
  }
  
  /* Secondary Callout Blocks in Chapters */
-@@ -1172,7 +1175,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1172,7 +1169,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    margin-top: 24px;
    padding-top: 14px;
    border-top: 1px solid #c4c4c1;
@@ -3060,7 +3111,7 @@ index fdc02a5..6c8f694 100644
    color: #111111;
  }
  
-@@ -1193,7 +1196,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1193,7 +1190,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    padding: 0;
    font-size: 15px;
    font-weight: 700;
@@ -3069,7 +3120,7 @@ index fdc02a5..6c8f694 100644
    color: #111111;
  }
  .claude-page .quiz-item legend b {
-@@ -1206,7 +1209,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1206,7 +1203,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    align-items: flex-start;
    gap: 8px;
    margin: 8px 0;
@@ -3078,7 +3129,7 @@ index fdc02a5..6c8f694 100644
    cursor: pointer;
  }
  .claude-page .quiz-item input {
-@@ -1220,7 +1223,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1220,7 +1217,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    margin: 10px 0 0;
    padding-left: 12px;
    border-left: 2px solid #111111;
@@ -3087,7 +3138,7 @@ index fdc02a5..6c8f694 100644
    color: #111111;
  }
  .claude-page .quiz-feedback strong { display: block; margin-bottom: 4px; }
-@@ -1231,7 +1234,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1231,7 +1228,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    gap: 12px;
    margin-top: 24px;
  }
@@ -3096,7 +3147,7 @@ index fdc02a5..6c8f694 100644
  
  /* NextTopic & Footer */
  .claude-page .lab-next {
-@@ -1249,13 +1252,13 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1249,13 +1246,13 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .lab-footer > div {
    min-width: 0;
    overflow-wrap: anywhere;
@@ -3112,7 +3163,7 @@ index fdc02a5..6c8f694 100644
    letter-spacing: normal;
    color: #ffffff;
  }
-@@ -1272,7 +1275,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1272,7 +1269,7 @@ button:disabled { opacity: 0.45; cursor: default; }
    border: 1px solid #ffffff;
    background: #111111;
    color: #ffffff;
@@ -3121,7 +3172,7 @@ index fdc02a5..6c8f694 100644
  }
  .claude-page #image-dialog {
    width: min(96vw, 1140px);
-@@ -1300,7 +1303,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1300,7 +1297,7 @@ button:disabled { opacity: 0.45; cursor: default; }
  .claude-page .nojs-role { margin-top: 24px; padding-top: 20px; border-top: 1px solid #c4c4c1; }
  .claude-page .nojs-case { padding: 8px 0 16px; }
  .claude-page .nojs-quiz-answers { padding-left: 20px; }
@@ -3130,7 +3181,7 @@ index fdc02a5..6c8f694 100644
  
  /* Tablet breakpoint */
  @media (max-width: 960px) {
-@@ -1319,8 +1322,8 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1319,8 +1316,8 @@ button:disabled { opacity: 0.45; cursor: default; }
    .claude-page .lab-hero {
      display: flex;
      flex-direction: column;
@@ -3141,7 +3192,7 @@ index fdc02a5..6c8f694 100644
    }
    .claude-page .lab-hero-copy {
      order: 1;
-@@ -1329,38 +1332,10 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1329,38 +1326,10 @@ button:disabled { opacity: 0.45; cursor: default; }
      gap: 14px;
    }
    .claude-page .lab-hero-descriptions {
@@ -3182,7 +3233,7 @@ index fdc02a5..6c8f694 100644
  
    .claude-page .lab-section { margin-top: 72px; padding-top: 24px; }
    .claude-page .library-label strong { font-size: 22px; }
-@@ -1393,3 +1368,48 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1393,3 +1362,48 @@ button:disabled { opacity: 0.45; cursor: default; }
    .claude-page #image-dialog { display: none !important; }
    body { background: #ffffff; }
  }
@@ -3402,12 +3453,15 @@ index f838045..b309a36 100644
  .frame-table { max-width: 100%; contain: inline-size; overflow-x: auto; margin: 16px 0; }
  .frame-table #frame-title { margin: 0 0 8px; color: #2a0e0a; }
 diff --git a/src/pages/codex-models/hero.vue b/src/pages/codex-models/hero.vue
-index a55333e..d070a3e 100644
+index a55333e..c580604 100644
 --- a/src/pages/codex-models/hero.vue
 +++ b/src/pages/codex-models/hero.vue
-@@ -1 +1 @@
+@@ -1 +1,4 @@
 -<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12.01</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>推理程度</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。</p><p>需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊派工建議，不代表官方固定用量。</p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="查看模型比較">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
-+<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p><span class="checked-date">資料核對日 2026-12-22</span></p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="看該選哪個模型">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
++<script setup>
++import HeroArt from '../../components/HeroArt.vue';
++</script>
++<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p><span class="checked-date">資料核對日 2026-12-22</span></p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="看該選哪個模型">→</a><div class="lab-hero-art" aria-hidden="true"><HeroArt name="codex" /></div></div></section></div></template>
 diff --git a/src/pages/codex-models/luna.vue b/src/pages/codex-models/luna.vue
 new file mode 100644
 index 0000000..bab2210
@@ -3455,10 +3509,14 @@ index 0000000..416a11e
 +<ModelReasoningTable model="選哪個 AI 來做。官方建議多數工作先用 Sol，複雜的用 Astra，小型重複的用 Luna，看圖判斷的用 Terra。" reasoning="要它想多久，也叫推理程度（Effort）。強的模型想一下，可能比弱的模型想很久更合適。" collaboration="要不要多個 AI 分頭做。工作能拆成互不干擾的幾份時才適合，最後再整合。" />
 +</template>
 diff --git a/src/pages/codex-models/page.css b/src/pages/codex-models/page.css
-index 6287dc3..afb31bc 100644
+index 6287dc3..6cc240e 100644
 --- a/src/pages/codex-models/page.css
 +++ b/src/pages/codex-models/page.css
-@@ -5,35 +5,37 @@ html[data-page="codex-models.html"] .shell {width:min(var(--lab-width),calc(100%
+@@ -1,39 +1,38 @@
+ 
+-.pilot-words {position:absolute;right:var(--lab-gutter);bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;pointer-events:none;animation:lab-rise .6s ease-out both}
+ html[data-page="codex-models.html"] body {background:#e4e4e2;color:#111;font:400 16px/1.8 var(--lab-cjk)}
+ html[data-page="codex-models.html"] .shell {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)))}
  html[data-page="codex-models.html"] :is(.site-nav,.page-bar) {background:#e4e4e2;border-bottom:1px solid #111;min-height:44px;height:44px;padding-block:0;padding-inline:max(var(--lab-gutter),calc((100% - 1200px)/2))}
  html[data-page="codex-models.html"] .site-nav {gap:0}html[data-page="codex-models.html"] .site-nav a {color:#111;background:transparent;border-radius:0;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .site-nav a[aria-current=page] {border-bottom:2px solid #111}
  html[data-page="codex-models.html"] .page-bar .page-mark {display:none}html[data-page="codex-models.html"] .page-bar .page-brand {color:#111;font:600 14px/1.2 var(--lab-cjk)}html[data-page="codex-models.html"] .page-bar .page-brand small {color:#111;font:400 12px/1.2 var(--lab-cjk)}
@@ -3475,7 +3533,7 @@ index 6287dc3..afb31bc 100644
 +html[data-page="codex-models.html"] .hero::before {content:'001';display:block;grid-column:1 / 4;grid-row:5;align-self:end;background:transparent;width:max-content;min-height:0;color:#111;font:800 64px/.9 var(--font-display);writing-mode:vertical-rl}
 +html[data-page="codex-models.html"] .pilot-band {position:relative;display:flex;align-items:end;grid-column:4 / 13;grid-row:5;min-height:160px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));margin:32px 0 0;background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
  html[data-page="codex-models.html"] .pilot-arrow {position:relative;z-index:1;display:grid;place-items:center;flex:none;width:56px;height:56px;background:#111;color:white;font-size:28px;text-decoration:none;transition:transform .2s}html[data-page="codex-models.html"] .pilot-arrow:hover {transform:translateX(4px)}
- html[data-page="codex-models.html"] .pilot-words {right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0}
+-html[data-page="codex-models.html"] .pilot-words {right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0}
 -html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:96px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
 +html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:80px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
 +html[data-page="codex-models.html"] .shell>div+.panel {margin-top:48px}
@@ -3502,7 +3560,6 @@ index 6287dc3..afb31bc 100644
 - html[data-page="codex-models.html"] .page-bar {flex-direction:row;align-items:center;gap:8px}html[data-page="codex-models.html"] .page-bar .page-brand small {display:none}html[data-page="codex-models.html"] .page-bar .page-menu {width:auto}
 - html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:48px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:1 / 3;grid-row:3}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:3 / 5;grid-row:3}html[data-page="codex-models.html"] .hero::after {grid-column:1 / 5;grid-row:4;height:auto;writing-mode:horizontal-tb;border:0}html[data-page="codex-models.html"] .hero::before {grid-column:1;grid-row:5;font-size:48px;writing-mode:horizontal-tb}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:6;width:calc(100% + 2 * var(--lab-gutter));margin:64px calc(-1 * var(--lab-gutter)) 0;min-height:128px}html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:64px}
 - html[data-page="codex-models.html"] .panel {display:block;margin-top:72px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
-+ html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:18px;flex-direction:row;column-gap:12px;font-size:28px;line-height:.85}
 + html[data-page="codex-models.html"] .page-bar {flex-direction:column;align-items:stretch;gap:0;height:auto}html[data-page="codex-models.html"] .page-bar .page-brand small {display:none}html[data-page="codex-models.html"] .page-bar .page-menu {width:100%}
 + html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:20px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero .pilot-title .pilot-subtitle {margin-top:8px}html[data-page="codex-models.html"] .hero>p {grid-column:1 / 5;grid-row:3}html[data-page="codex-models.html"] .hero .checked-date {margin-top:0}html[data-page="codex-models.html"] .hero::before,html[data-page="codex-models.html"] .hero::after {content:none}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:4;width:calc(100% + 2 * var(--lab-gutter));margin:0 calc(-1 * var(--lab-gutter));min-height:64px;align-items:center}
 + html[data-page="codex-models.html"] .shell>div+.panel {margin-top:32px}
@@ -3511,7 +3568,7 @@ index 6287dc3..afb31bc 100644
  html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.html"] .lesson-html {display:contents}
  @media(max-width:767px){html[data-page="codex-models.html"] .lesson-body>* {margin-top:16px}}
  
-@@ -50,3 +52,13 @@ html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.ht
+@@ -50,3 +49,13 @@ html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.ht
  .next-topic strong{display:block}
  @media print{.page-bar{display:none}}
  .panel,.next-topic{position:relative}
@@ -3547,7 +3604,7 @@ index 99c9cb5..0000000
 -<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
 -</template>
 diff --git a/src/pages/guide/Content.vue b/src/pages/guide/Content.vue
-index 931adc6..6c844e5 100644
+index 931adc6..45c216c 100644
 --- a/src/pages/guide/Content.vue
 +++ b/src/pages/guide/Content.vue
 @@ -1,11 +1,12 @@
@@ -3567,7 +3624,7 @@ index 931adc6..6c844e5 100644
  onUnmounted(()=>{media?.removeEventListener('change',sync);window.removeEventListener('hashchange',updateNav);document.removeEventListener('click',jump)});
  </script>
 -<template><PageHeader class="page-bar" title="Orca 完整手冊" subtitle="依工作情境查步驟、技術細節與 Prompt" href="guide.html" :links="[{href:'./',label:'← 返回 Orca 入門頁'},{href:'learning.html',label:'AI 學習中心'}]"/><main class="wrap"><div v-html="nav"></div><Hero eyebrow="ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL" title="從一件你想完成的工作開始" description="先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。" description-secondary="每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。" marker="ORCA GUIDE / 2026" :hero-words="['Spec','Agent']" href="#journey" cta="先看 Orca 能完成什麼"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
-+<template><PageHeader class="page-bar" title="Orca × OpenSpec 完整手冊" subtitle="依工作情境查步驟、技術細節與提示詞" href="guide.html" :links="[{href:'./',label:'Orca 入門頁'},{href:'#quickstart',label:'第一次開始'},{href:'#problems',label:'遇到問題'},{href:'#reference',label:'速查'}]"/><main class="wrap"><Hero eyebrow="ORCA 手冊" title="從一件你想完成的工作開始" description="選一件事，照案例做，每步確認結果。" marker="ORCA GUIDE / 2026.12" :hero-words="['Spec','Agent']" href="#quickstart" cta="從第一個任務開始"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
++<template><PageHeader class="page-bar" title="Orca × OpenSpec 完整手冊" subtitle="依工作情境查步驟、技術細節與提示詞" href="guide.html" :links="[{href:'./',label:'Orca 入門頁'},{href:'#quickstart',label:'第一次開始'},{href:'#problems',label:'遇到問題'},{href:'#reference',label:'速查'}]"/><main class="wrap"><Hero eyebrow="ORCA 手冊" title="從一件你想完成的工作開始" description="選一件事，照案例做，每步確認結果。" marker="ORCA GUIDE / 2026.12" art="guide" href="#quickstart" cta="從第一個任務開始"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
 diff --git a/src/pages/guide/CopyPrompt.vue b/src/pages/guide/CopyPrompt.vue
 new file mode 100644
 index 0000000..ef0c3c7
@@ -3686,7 +3743,7 @@ index 69a0eee..0000000
 -  </nav>
 -
 diff --git a/src/pages/guide/page.css b/src/pages/guide/page.css
-index d36d00b..58fc88c 100644
+index d36d00b..300f967 100644
 --- a/src/pages/guide/page.css
 +++ b/src/pages/guide/page.css
 @@ -1,8 +1,9 @@
@@ -3720,8 +3777,8 @@ index d36d00b..58fc88c 100644
 +.guide-page .lab-hero-band>span {display:inline-flex;align-items:center;min-height:52px}
 +.guide-page .lab-hero .lab-eyebrow {margin:0 0 16px}.guide-page .lab-hero-descriptions {margin-top:16px}
 +.guide-page .section-card>h3 {font-weight:700}
-+/* hero 大字（Spec／Agent）往上凸出色帶，高度約 1.7 倍字級；把色帶下推這段超出量，001 與直排標記才不會被 Spec 蓋到。只在桌面生效，手機版 hero 是直向堆疊 */
-+@media(min-width:768px){.guide-page .lab-hero-band{margin-top:max(0px,calc(clamp(72px,8vw,116px)*1.7 - 128px))}}
++/* 插畫往上凸出橘帶；縮小並下推，001 與直排標記才不會被蓋到 */
++@media(min-width:768px){.guide-page .lab-hero-art{width:clamp(230px,28vw,350px)}.guide-page .lab-hero-band{margin-top:88px}}
 +.guide-page .chapter-toc a[aria-current=location] {font-weight:700;text-decoration-thickness:2px;text-decoration-color:#a82c0c}
 +
 +/* 內文層級：h3 原本是 16px／字重 400／邊距 0，清單無編號，步驟標題與內文分不出來。
@@ -6249,7 +6306,7 @@ index 60d0913..28e2a35 100644
 +[{"id":"tutorial-pm-sa","label":"PM／SA｜需求整理","summary":"示範：以虛構的線上報名服務，把零散的問題整理成可審查的流程與 Scenario。只做唯讀分析，不假設業務規則已獲核准。","swap":"虛構示範：線上報名服務、報名者與審核者、草稿／送出／補件狀態，以及未定的付款與通知規則。用在自己的工作時，換成你的服務名稱、角色、狀態與未定規則；需求來源只用已去識別化、可交給 Agent 的內容。","steps":[{"title":"準備需求來源","input":"虛構情境：線上報名可填資料、儲存草稿與送出；付款與通知規則仍未確認。","action":"在有權限的 Orca 專案開啟 Agent；先提供已可公開的需求草稿或範例，不必建立 Worktree。","prompt":"請以唯讀方式理解以下虛構線上報名情境：使用者可儲存草稿、送出報名；付款、通知及補件規則尚未確認。不要修改檔案。請列出可確認的事實、仍需證據的假設、缺少的來源和要問 PO／SA 的問題。","output":"需求來源表，分成「已知」、「推論」與「待確認」。","review":"人工確認來源可用且無個資、Token 或客戶機敏資訊；不把推論當作已批准需求。"},{"title":"盤點角色、狀態與例外","input":"前一步的需求來源表；既有系統流程或經授權可讀的 Repo／Mock。","action":"請 Agent 依來源整理角色、狀態轉換、API／資料交接與例外；先提出缺口，不自行發明業務規則。","prompt":"請依據已確認的需求來源，唯讀整理報名者、審核者的角色與權限、草稿／送出／補件狀態、每個狀態的入口與出口，以及 401／403／404／405 等例外。所有無證據項目標記「待確認」，附證據來源，不修改程式。","output":"文字版服務流程、狀態表和缺漏清單。","review":"由 SA 逐條查來源；權限、狀態及支付規則未經核准前不得視為定稿。"},{"title":"產生可驗收 Scenario","input":"已確認流程、狀態表與待確認清單。","action":"讓 Agent 產生 happy path、錯誤狀態與補件情境的 Scenario 草稿，並列驗收方式。","prompt":"根據已確認的虛構報名流程，整理 Given／When／Then 驗收 Scenario：草稿儲存、送出報名、資料缺漏、逾期與無權限存取。逐條附依據，無依據的規則另列為問題，不要寫入 openspec/specs/。","output":"可供 PM／SA／QA 討論的 Scenario 草稿與測試矩陣。","review":"檢查 Scenario 是否可測、角色是否明確、邊界與例外是否都可追溯。"},{"title":"提交人工核准與規格交接","input":"Scenario 草稿、決策問題、資料與 API 契約差異。","action":"請 Agent 彙整待核准事項、建議的 OpenSpec Change 草稿及交付責任；不要自動批准、提交或部署。","prompt":"請將已確認流程、Scenario、API／Mock 差異及待決策事項整理成審查摘要。分列 PO／SA／QA 的核准項目與建議下一步。未批准的內容只放 Change 草稿，已實作且驗證的現行規格才可建議同步至 openspec/specs/。本步不要寫入或提交任何正式檔案。","output":"決策清單、Change 草稿提綱、下一位工程師可接手的範圍與驗收條件。","review":"PO／SA 人工核准需求與規則後，才授權下一階段修改規格或開發。"}]},{"id":"tutorial-design","label":"UX／Design｜畫面改善","summary":"示範：檢查虛構報名表單的行動版與錯誤回饋。要明確定位畫面、限制修改範圍，再做設計和工程驗收。","swap":"虛構示範：報名表單、390px 手機畫面、主要按鈕（CTA）被固定頁尾或虛擬鍵盤遮住。換成你的頁面與元件名稱、目標寬度、看到的問題與驗收項目。","steps":[{"title":"對照原型與現況","input":"測試 Repo、可啟動的開發頁面、既有設計規範與已確認的流程。","action":"在功能 Worktree 啟動 dev server，用 Orca Browser 開啟 localhost，先確認桌面和手機現況。","prompt":"請先唯讀比較目前報名表單的既有設計規範、頁面實作與 390px 手機顯示。列出資訊層級、錯誤訊息、欄位間距、主要 CTA 和鍵盤操作的差異。請不要修改程式，先回報可重現問題與畫面證據。","output":"可重現的 UX 問題清單、受影響頁面與現況證據。","review":"設計師確認優先順序、實際螢幕尺寸與修改範圍，避免依 AI 猜測擴大重構。"},{"title":"使用 Design Mode 定位問題","input":"已確認的問題清單，例如手機版送出按鈕被固定底欄遮住。","action":"使用 Browser／Design Mode 指定元素；以文字說明預期互動與驗收條件。","prompt":"我在 Orca Browser／Design Mode 已選取報名表單主要 CTA。請依目前選取元素、程式碼與已確認設計規範，提出最小修改方案，使 390px viewport 的 CTA 不被 fixed footer 或虛擬鍵盤遮住。先列出會影響的元件、CSS、互動與回歸風險，不要碰其他功能。","output":"有明確元素定位的修改計畫與預期畫面。","review":"人工確認選取的確實是正確元素、修改不會破壞桌面版或共用元件。"},{"title":"讓 Agent 限定範圍修改","input":"已核准的最小修改計畫、功能 Worktree 與檔案清單。","action":"授權 Agent 在當前 Worktree 修改必要元件與樣式；請它同步說明 Diff。","prompt":"依已核准範圍，只調整報名表單主要 CTA 的響應式版面和必要互動。優先沿用現有 CSS token／元件；不要加入新依賴或修改其他路由。完成後列出實際修改檔案、Diff 摘要、已跑和未跑的檢查。","output":"受控範圍內的 UI 修改與 Diff 摘要。","review":"逐檔檢查 Diff；未經核准的修改退回，避免不必要的樣式與功能擴散。"},{"title":"驗收 RWD、操作與交付","input":"修改後的頁面、相關 Scenario、測試命令與既有 Git 變更。","action":"在 Browser 檢查 390px 與桌面、鍵盤、錯誤提示；執行專案適用的 lint／test／build，再 Review。","prompt":"請依既有規格驗收報名表單：390px 不得有非預期橫向捲動、主要 CTA 可點擊且不被遮住、錯誤訊息可讀、Tab／Enter 可操作。列 PASS／FAIL／NOT_RUN／BLOCKED，附畫面及測試證據；未驗證不得寫 PASS。檢查 Diff 後提出 PR 摘要，先不要合併。","output":"桌機／手機驗收表、相關測試證據與 PR 草稿。","review":"設計師驗收 UX，工程師確認可維護性；由授權者決定是否合併。"}]},{"id":"tutorial-engineering","label":"Engineering｜多 Agent 交付","summary":"示範：虛構報名功能的前端與 QA 並行。重點是隔離、Dispatch 身分、Heartbeat 訊號與人工整合 Gate，不宣稱 Worker 會自動恢復。","swap":"虛構示範：報名功能、前端與 QA 並行。換成你的功能名稱、測試專案、Worktree 範圍與驗收指令；Task／Dispatch ID 一律用實際回傳值，不要照抄或自行編號。","steps":[{"title":"建立功能 Worktree 與驗收邊界","input":"已核准的 Issue／Change、專案整合分支、明確的功能範圍。","action":"在 Orca 建立一個可獨立驗收的功能 Worktree；盤點檔案 ownership、Mock、API 與測試。","prompt":"請先讀取這個測試專案的 Issue、OpenSpec 與現有實作，唯讀提出一個「報名表單功能」Worktree 的範圍、主要 Writer、相關 Mock／API、不可修改區域、驗收標準和測試命令。確認後才建立或修改檔案。","output":"獨立 Worktree 計畫、受影響檔案清單與 Definition of Done。","review":"人工確認基底分支、寫入範圍、共用元件影響和權限；Worktree 不是 OS sandbox。"},{"title":"分派正式 Task／Dispatch","input":"功能 Worktree、DoD 與可獨立執行的工作項目。","action":"使用 Orca 官方 Orchestration 建立 Run／Task，由 Coordinator 分派 Worker；每個寫入目標明確。","prompt":"請使用 Orca 官方 Orchestration，不要文字模擬多代理。先確認已啟用的 Orchestration 版本及 orca skills get orchestration --full，再整理 Run、Task、Dispatch 及 Worker ownership。實作任務只能有一個主要 Writer；QA 可先唯讀檢查。建立後回報真實 taskId、dispatchId 和 Worktree，不得捏造 ID。","output":"可追溯 Run／Task／Dispatch 關係、Worker 分工與執行狀態。","review":"確認是否真的建立 Dispatch、是否有寫入衝突；若環境不支援則標 BLOCKED，不可假裝已啟動。"},{"title":"觀察 Heartbeat 與 Worker 阻塞","input":"執行中的 Run／Task／Dispatch、Terminal 最近輸出與工作檢查點。","action":"Coordinator 處理 Worker 提問與完成訊息；依現行 preamble 要求確認 heartbeat，不只看 Dashboard。","prompt":"請以 Coordinator 身分查驗這次真實 Run 的 Task、Dispatch、Terminal 輸出與 Worker 訊息。只有目前 preamble 要求時才期待 Worker heartbeat；區分 Working、Waiting／Blocked、Stale 和 Failed。若疑似失聯先查證，不可只因無心跳就自動停止或 retry，回報可追溯證據。","output":"Worker 狀態摘要、阻塞原因、待決策事項及下一個 checkpoint。","review":"人工／Coordinator 確認沒有重複 Writer，若要重派，先確認原 Dispatch 安全結束並重新指定 placement。"},{"title":"執行 QA 與規格核對","input":"Worker 的修改 Diff、測試證據、已批准的 OpenSpec／Scenario。","action":"讓 QA／資安唯讀驗證，必要時指定獨立 Reviewer；不要把 Worker Done 視為 QA PASS。","prompt":"請對照已核准的 Scenario 與目前 Diff 做唯讀驗證：表單狀態、未授權回應、空白資料、RWD、敏感資訊顯示。執行專案允許的 lint／typecheck／test／build；每項列 PASS／FAIL／NOT_RUN／BLOCKED 與證據。檢查有無 SPEC_DRIFT，未經核准的業務規則不得回寫現行規格。","output":"QA／資安檢查表、測試結果、規格漂移與修正清單。","review":"QA 與規格 owner 逐項確認 PASS；任何未跑測試不得視為完成。"},{"title":"Review、PR 與人工整合 Gate","input":"可 Review 的功能 Commit、QA 證據與同步的 Change／Spec。","action":"Coordinator 核對完成後產生 PR 摘要，交人工 Review；合併與部署需由授權者決定。","prompt":"請整理本次功能 PR：Issue、Worktree、Run／Task／Dispatch、變更檔案、測試證據、SPEC 影響、風險與回滾方法。確認沒有其他 Worker 正在寫入同一檔案。請準備 PR 與驗收摘要，不要自動合併、部署、強制推送或刪除工作區。","output":"有檔案、測試、規格與責任紀錄的 PR 和交付摘要。","review":"主管／工程負責人審核 PR、CI、資料與部署權限；只有人工批准後才整合。"}]}]
 \ No newline at end of file
 diff --git a/src/pages/index/Content.vue b/src/pages/index/Content.vue
-index 45b5c55..1bc7dc6 100644
+index 45b5c55..9ffea84 100644
 --- a/src/pages/index/Content.vue
 +++ b/src/pages/index/Content.vue
 @@ -5,18 +5,20 @@ import PageHeader from '../../components/PageHeader.vue';
@@ -6298,7 +6355,7 @@ index 45b5c55..1bc7dc6 100644
    <div class="index-hero-wrap" aria-labelledby="heroTitle"><span class="sr-only" id="heroTitle">AI 開發協作與工作流程</span>
 -  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026" href="#journey" cta="瀏覽應用案例" :hero-words="['Orca']">
 -    <p class="hero-lede">需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker 與 OpenSpec。</p>
-+  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="選擇工作情境" :hero-words="['Orca']">
++  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="選擇工作情境" art="orca">
 +    <p class="hero-lede">看 Orca 怎麼處理三種常見工作。</p>
      <div class="hero-actions"><SiteLink href="guide.html#quickstart">快速入門 →</SiteLink><Callout>這是可互動的情境示範，不會真的操作你的專案。</Callout></div>
    </Hero></div>
@@ -6393,10 +6450,10 @@ index 3f866ec..1fd57b6 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><link rel="canonical" href="https://sodahsu.github.io/notes/"><meta property="og:title" content="Orca｜AI 開發協作入門"><meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><meta property="og:url" content="https://sodahsu.github.io/notes/"><meta property="og:type" content="website"><title>Orca｜AI 開發協作入門</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/"><meta property="og:title" content="Orca × OpenSpec｜AI 開發協作入門"><meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><meta property="og:url" content="https://sodahsu.github.io/notes/"><meta property="og:type" content="website"><title>Orca × OpenSpec｜AI 開發協作入門</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/index/page.css b/src/pages/index/page.css
-index 108f637..f96b9cb 100644
+index 108f637..62336aa 100644
 --- a/src/pages/index/page.css
 +++ b/src/pages/index/page.css
-@@ -13,65 +13,62 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -13,65 +13,61 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  .index-page .lab-page-header nav a{min-height:44px;padding:0 .5rem;border:0;background:transparent;color:#111;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
  .index-page .lab-page-header nav a:hover{text-decoration:underline;text-decoration-color:#a82c0c}
  .index-hero-wrap{width:min(1200px,calc(100% - 2 * clamp(20px,5vw,64px)));margin:0 auto;padding:0}
@@ -6409,9 +6466,10 @@ index 108f637..f96b9cb 100644
  .index-page .lab-hero-title h1{font:700 clamp(34px,4.2vw,56px)/1.15 var(--lab-cjk);letter-spacing:-.01em}
  .index-page .lab-hero-copy>.lab-hero-descriptions{display:none}
 -.index-page .lab-hero-copy>.hero-lede{grid-column:4/10;grid-row:3;max-width:44ch;margin:16px 0 0;color:#4a4a48;font:400 16px/1.8 var(--lab-cjk)}
-+.index-page .lab-hero-copy>.hero-lede{grid-column:4/10;grid-row:3;max-width:44ch;margin:0;color:#4a4a48;font:400 16px/1.8 var(--lab-cjk)}
- .index-page .hero-actions{grid-column:4/11;grid-row:4;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+-.index-page .hero-actions{grid-column:4/11;grid-row:4;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 -.index-page .hero-actions>span{color:#4a4a48;font-size:14px}
++.index-page .lab-hero-copy>.hero-lede{grid-column:4/8;grid-row:3;max-width:44ch;margin:0;color:#4a4a48;font:400 16px/1.8 var(--lab-cjk)}
++.index-page .hero-actions{grid-column:4/8;grid-row:4;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 +.index-page .hero-actions>span{color:#4a4a48;font-size:var(--lab-text-min)}
  .index-page .lab-hero-marker{grid-column:12;grid-row:1;align-self:start;padding-left:8px;color:#4a4a48;border-color:#c4c4c1}
  .index-page .lab-hero-number{grid-column:1/4;grid-row:2;align-self:end;color:#111}
@@ -6420,7 +6478,6 @@ index 108f637..f96b9cb 100644
  .index-page .lab-hero-band>span{display:none}
  .index-page .lab-hero-band .lab-arrow{position:relative;z-index:1;flex:none;width:56px;height:56px;background:#111;color:#fff}
 -.index-page .lab-hero-words{bottom:88px;font-size:clamp(84px,9.5vw,132px)}
-+.index-page .lab-hero-words{bottom:32px;font-size:clamp(72px,7vw,96px)}
  .index-page .lab-container{width:min(1200px,calc(100% - 2 * clamp(20px,5vw,64px)));margin-inline:auto}
  .index-page .lab-section{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;border-top:1px solid #111;padding-top:32px;margin-top:128px;scroll-margin-top:20px}
  .index-page .lab-section>*{grid-column:4/13;min-width:0}
@@ -6482,7 +6539,7 @@ index 108f637..f96b9cb 100644
  .index-page .nojs-missions{grid-column:4/13;margin-top:24px}
  .index-page .nojs-missions article{border-top:1px solid #c4c4c1;padding:20px 0}
  .index-page .index-next-step{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;border-top:1px solid #111;padding-top:32px;margin-top:128px}
-@@ -84,27 +81,24 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -84,27 +80,23 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  .index-page .lab-next h2{font-size:0}.index-page .lab-next h2::after{content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}
  .index-page .lab-next a{position:relative;padding:0 64px 24px 0;border:0;text-decoration:none}
  .index-page .lab-next a strong{font:700 clamp(24px,3vw,32px)/1.2 var(--lab-cjk)}
@@ -6511,14 +6568,13 @@ index 108f637..f96b9cb 100644
 + .index-page .lab-hero-copy>.hero-lede{grid-column:1/5;grid-row:3}
 + .index-page .hero-actions{grid-column:1/5;grid-row:4;gap:8px}
 + .index-page .lab-hero-band{grid-column:1/5;grid-row:2;min-height:64px;width:calc(100% + 2 * clamp(20px,5vw,64px));margin:4px calc(-1 * clamp(20px,5vw,64px)) 0}
-+ .index-page .lab-hero-words{right:clamp(20px,5vw,64px);bottom:20px;flex-direction:row;font-size:48px}
   .index-page .lab-container{width:calc(100% - 2 * clamp(20px,5vw,64px))}
 - .index-page .lab-section{display:block;margin-top:72px;padding-top:24px}
 + .index-page .lab-section{display:block;margin-top:0;padding-top:12px}
   .index-page .lab-section-meta{margin-bottom:16px}
   .index-page .lab-section-title{font-size:24px;margin:0 0 16px}
   .index-page .missions{grid-template-columns:1fr;gap:8px;margin-top:16px}
-@@ -120,7 +114,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -120,7 +112,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
   .index-page .lab-footer{flex-direction:column;margin-top:48px}
   .index-page .lab-footer>div{align-items:flex-start;flex-direction:column}
  }
@@ -6527,7 +6583,7 @@ index 108f637..f96b9cb 100644
  
  /* Keep all three text rows aligned, including wrapped titles, on wide screens. */
  @supports (grid-template-rows:subgrid){
-@@ -130,6 +124,11 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -130,6 +122,11 @@ body:has(.index-page){background:#e4e4e2;color:#111}
   }
  }
  
@@ -6539,7 +6595,7 @@ index 108f637..f96b9cb 100644
  /* #72: compact, centered reading area for this interactive section only. */
  .index-page .index-journey{inline-size:100%;max-inline-size:1040px;min-inline-size:0;margin-inline:auto;grid-template-columns:minmax(0,1fr)}
  .index-page .index-journey>*{grid-column:1/-1;min-inline-size:0;max-inline-size:100%}
-@@ -141,3 +140,58 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -141,3 +138,58 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  .index-page .index-journey .panel-head,.index-page .index-journey .prompt-actions{flex-wrap:wrap}
  .index-page .index-journey .before-after{grid-template-columns:repeat(2,minmax(0,1fr))}
  @media(max-width:767px){.index-page .index-journey .before-after{grid-template-columns:minmax(0,1fr)}}
@@ -6599,7 +6655,7 @@ index 108f637..f96b9cb 100644
 +  .index-page .lab-hero-copy{grid-column:1/13}
 +}
 diff --git a/src/pages/learning/Content.vue b/src/pages/learning/Content.vue
-index 936dd3a..ea8f829 100644
+index 936dd3a..253a283 100644
 --- a/src/pages/learning/Content.vue
 +++ b/src/pages/learning/Content.vue
 @@ -5,56 +5,84 @@ import Hero from '../../components/Hero.vue';
@@ -6655,7 +6711,7 @@ index 936dd3a..ea8f829 100644
    <main class="learning-main">
 -    <Hero id="hub-title" eyebrow="AI 實務學習中心" title="AI 實務學習與應用指南" subtitle="從手上的工作，選一套教材開始。" description="想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" :hero-words="['Claude','Orca','Codex','Luna']">
 -      <template #description-end> 不確定怎麼用這些教材？先看<SiteLink class="learning-hero-link" href="#how">學習方式</SiteLink>。</template>
-+    <Hero id="hub-title" eyebrow="AI LEARNING HUB" title="AI 實務學習中心" subtitle="從手上的工作，選一套教材開始。" description="照著範例練習就好。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" :hero-words="['Claude','Orca','Codex']">
++    <Hero id="hub-title" eyebrow="AI LEARNING HUB" title="AI 實務學習中心" subtitle="從手上的工作，選一套教材開始。" description="照著範例練習就好。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" art="learning">
 +      <template #description-end>不確定怎麼用，先看<SiteLink class="learning-hero-link" href="#how">學習方式</SiteLink>。</template>
      </Hero>
 -    <div class="learning-intro" aria-label="建議學習方式"><p><strong>第一次來，這樣開始</strong></p><ol><li>選一件你想完成的工作。</li><li>跟著畫面或範例練習一次。</li><li>檢查結果，有需要再學進階功能。</li></ol></div>
@@ -6736,10 +6792,10 @@ index 084cb09..9703a14 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI Learning Hub｜AI 實務學習中心"><meta property="og:description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI Learning Hub｜AI 實務學習中心</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude App、Orca × OpenSpec 或 Codex 模型與派工的繁體中文實務教學。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI 實務學習中心｜AI Learning Hub"><meta property="og:description" content="依工作情境選擇 Claude App、Orca × OpenSpec 或 Codex 模型與派工的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI 實務學習中心｜AI Learning Hub</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/learning/page.css b/src/pages/learning/page.css
-index c84c172..bf2a421 100644
+index c84c172..3fa20a8 100644
 --- a/src/pages/learning/page.css
 +++ b/src/pages/learning/page.css
-@@ -4,27 +4,26 @@ body:has(.learning-main) .lab-nav,
+@@ -4,27 +4,25 @@ body:has(.learning-main) .lab-nav,
  body:has(.learning-main) .lab-page-header { background:#e4e4e2; border-color:#111; }
  body:has(.learning-main) .lab-nav > div a,
  body:has(.learning-main) .lab-page-header nav a { color:#111; }
@@ -6766,16 +6822,16 @@ index c84c172..bf2a421 100644
  .learning-main .lab-hero-number { display:none; }
 -.learning-main .lab-hero-band { grid-column:4/13; min-height:112px; margin-top:32px; width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2)); }
 -.learning-main .lab-hero-band > span { position:absolute; z-index:1; left:68px; bottom:12px; font-size:12px; }
+-.learning-main .lab-hero-words { bottom:0; display:grid; grid-template-columns:repeat(2,max-content); justify-content:end; column-gap:12px; color:#111; font:800 clamp(54px,5vw,64px)/.85 var(--font-display); }
 +.learning-main .lab-hero-band { grid-column:4/13; min-height:96px; margin-top:16px; width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2)); }
 +.learning-main .lab-hero-band > span { position:absolute; z-index:1; left:68px; bottom:12px; font-size:var(--lab-text-min); }
- .learning-main .lab-hero-words { bottom:0; display:grid; grid-template-columns:repeat(2,max-content); justify-content:end; column-gap:12px; color:#111; font:800 clamp(54px,5vw,64px)/.85 var(--font-display); }
  .learning-main .learning-hero-link { color:#111; text-underline-offset:4px; }
 -.learning-intro { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px; margin:64px 0 128px; padding-top:24px; border-top:1px solid #111; }
 +.learning-intro { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px; margin:0 0 128px; padding-top:24px; border-top:1px solid #111; }
  .learning-intro > * { grid-column:4/11; margin:0; }
  .learning-intro p { font-size:20px; font-weight:700; }
  .learning-intro ol { padding-left:1.5em; }
-@@ -34,48 +33,58 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
+@@ -34,48 +32,56 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
  .learning-section .lab-section-meta small { color:#4a4a48; font-size:12px; letter-spacing:.12em; }
  .learning-section > .lab-section-title { grid-column:4/13; grid-row:1; margin:0; color:#111; font:700 32px/1.2 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
  .learning-content { grid-column:4/13; min-width:0; }
@@ -6825,7 +6881,6 @@ index c84c172..bf2a421 100644
  body:has(.learning-main) .lab-footer > div { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
  body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px; }
 +/* 平板寬度的橘帶較窄，原字級的 Codex 會蓋到「瀏覽學習專題」 */
-+@media(min-width:768px) and (max-width:899px) { .learning-main .lab-hero-words { font-size:40px; } }
  @media(max-width:767px) {
    .learning-main { width:calc(100% - 40px); }
 -  .learning-main .lab-hero { padding-top:48px; }
@@ -6840,8 +6895,7 @@ index c84c172..bf2a421 100644
 -  .learning-main .lab-hero-words { bottom:0; display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; max-width:calc(100% - 76px); column-gap:8px; font-size:48px; }
 -  .learning-main .lab-hero-band > span { display:none; }
 -  .learning-intro { display:block; margin:64px 0 72px; padding-top:16px; }
-+  .learning-main .lab-hero .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; margin-top:0; min-height:72px; align-items:flex-end; }
-+  .learning-main .lab-hero .lab-hero-words { bottom:40px; display:flex; flex-direction:row; justify-content:flex-end; column-gap:10px; font-size:28px; }
++  .learning-main .lab-hero .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; margin-top:0; min-height:min(31.25vw,125px); align-items:flex-end; }
 +  .learning-main .lab-hero-band > span { font-weight:600; }
 +  .learning-intro { display:block; margin:0 0 72px; padding-top:16px; }
    .learning-intro > * { margin:0; }
@@ -7004,10 +7058,10 @@ index b03d3b9..9bc2c39 100644
 +<link rel="canonical" href="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:title" content="Luna × UltraCode 已併入 Codex 模型與派工"><meta property="og:description" content="Luna × UltraCode 已併入 Codex 模型與派工，本頁會自動前往新位置。"><meta property="og:url" content="https://sodahsu.github.io/notes/codex-models.html"><meta property="og:type" content="website"><title>Luna × UltraCode 已併入 Codex 模型與派工</title>
  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><style>:root{--notes-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;--notes-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,SFMono-Regular,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}body,button,input,textarea,select{font-family:var(--notes-font)}code,pre,kbd,samp{font-family:var(--notes-mono)}</style>
 diff --git a/src/pages/luna-ultracode/page.css b/src/pages/luna-ultracode/page.css
-index 4e601cc..9108362 100644
+index 4e601cc..9475872 100644
 --- a/src/pages/luna-ultracode/page.css
 +++ b/src/pages/luna-ultracode/page.css
-@@ -4,29 +4,20 @@ body:has(.luna-main){margin:0;background:#e4e4e2;color:#111;font:400 16px/1.8 va
+@@ -4,33 +4,22 @@ body:has(.luna-main){margin:0;background:#e4e4e2;color:#111;font:400 16px/1.8 va
  .lab-nav{height:44px;min-height:44px}.lab-nav>div{gap:clamp(12px,2vw,24px)}
  .lab-nav a,.lab-page-header nav a{color:#111}.lab-page-header{height:44px;min-height:44px;padding-block:0}.lab-page-header>a{color:#111;font:600 14px/1.2 var(--font-sans)}.lab-page-header small{display:none}.lab-page-header nav a{min-height:44px;font-size:12px}
  .lab-hero{position:relative;overflow:visible;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:0;width:min(1200px,calc(100% - 2 * clamp(20px,5vw,64px)));margin-inline:auto;padding-top:64px;padding-bottom:0}
@@ -7019,17 +7073,17 @@ index 4e601cc..9108362 100644
  .lab-hero-number{display:none}.lab-hero-band{position:relative;grid-column:3/13;grid-row:4;min-height:150px;width:calc(100% + max(clamp(20px,5vw,64px),(100vw - 1200px)/2));margin:52px 0 0;background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
 -.lab-arrow{position:relative;z-index:2;width:52px;height:52px;color:white;text-decoration:none}.lab-hero-band>span{position:absolute;left:64px;bottom:16px;color:#111;font-size:12px;letter-spacing:.08em}.lab-hero-words{bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;animation:lab-rise .6s ease-out both}
 -.luna-grade{grid-column:8/12;grid-row:2/4;align-self:start;display:grid;gap:8px;max-width:36ch;margin-top:0;padding-left:24px;border-left:1px solid #c4c4c1}.luna-grade strong{font:800 40px/.95 var(--font-display);letter-spacing:-.04em}.luna-grade>b{font-size:16px}.luna-grade p{margin:0;color:#4a4a48;font-size:14px;line-height:1.7}.luna-advantages{grid-column:1/13;grid-row:5;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;padding:20px 0 0;border-top:1px solid #111}.luna-advantages>div{display:grid;gap:4px}.luna-advantages b{font-size:16px}.luna-advantages span{font-size:14px;color:#4a4a48}
-+.lab-arrow{position:relative;z-index:2;width:52px;height:52px;color:white;text-decoration:none}.lab-hero-band>span{position:absolute;left:64px;bottom:16px;color:#111;font-size:var(--lab-text-min);line-height:1;letter-spacing:.08em}.lab-hero-words{bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;animation:lab-rise .6s ease-out both}
++.lab-arrow{position:relative;z-index:2;width:52px;height:52px;color:white;text-decoration:none}.lab-hero-band>span{position:absolute;left:64px;bottom:16px;color:#111;font-size:var(--lab-text-min);line-height:1;letter-spacing:.08em}
  .lab-container{width:var(--luna-width);margin-inline:auto}.luna-main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:0 0 48px}.luna-main>.lab-section{grid-column:1/13}.lab-section{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:128px;padding-top:32px;border-top:1px solid #111}.lab-section-head{display:contents}.lab-section-head>div{grid-column:4/13;grid-row:1/3;min-width:0}.lab-section-head h2{margin:0;font:700 28px/1.2 var(--font-sans);letter-spacing:-.01em;text-wrap:balance}.lab-section-head .sub{margin:12px 0 0;color:#4a4a48;font-size:16px;line-height:1.8}
 -.lab-section> :not(.lab-section-head){grid-column:4/13;min-width:0}.lab-section p{max-width:68ch}.lab-section a{color:#111;text-underline-offset:4px;text-decoration-thickness:1px}.lab-section a:hover{text-decoration-color:#a82c0c}.two,.bottom-grid{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}.two>.lab-section,.bottom-grid>.lab-section{grid-column:span 6;margin-top:128px}.two>.lab-section .lab-section-head>div,.bottom-grid>.lab-section .lab-section-head>div{grid-column:4/13}.two>.lab-section>:not(.lab-section-head),.bottom-grid>.lab-section>:not(.lab-section-head){grid-column:4/13}
 -.lab-table-title{margin:0 0 12px;font-size:20px;font-weight:600}
 -.definition-grid{grid-column:4/13;display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:12px;align-items:start}.definition{min-width:0;padding-top:16px;border-top:1px solid #111}.definition .tag,.step{font-size:12px;letter-spacing:.12em;color:#4a4a48}.definition h3,.fleet-stage h3{margin:8px 0;font-size:20px;line-height:1.3}.definition p,.fleet-stage p{margin:0;color:#4a4a48;font-size:16px;line-height:1.8}.symbol,.arrow{align-self:center;color:#111;font-size:20px;text-align:center}.notice{grid-column:4/11;display:flex;gap:12px;margin-top:24px;padding-left:16px;border-left:2px solid #111}.notice b{flex:none}.notice span{max-width:68ch}.compare{display:grid;gap:0}.model{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #c4c4c1}.model:first-child{border-top:1px solid #111}.model strong{font-size:16px}.model p{margin:4px 0 0;color:#4a4a48;font-size:14px}.pill{border:1px solid #c4c4c1;padding:4px 8px;font-size:12px;white-space:nowrap}.footnote{max-width:68ch;margin:20px 0 0;color:#4a4a48;font-size:14px;line-height:1.7}.effort{display:grid}.effort-row{display:grid;grid-template-columns:minmax(72px,1fr) 3fr;gap:16px;padding:16px 0;border-bottom:1px solid #c4c4c1}.effort-row b{font-size:14px}.effort-row p{margin:0}.effort-row small{color:#4a4a48;font-size:14px}.task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.task-card{padding-top:16px;border-top:1px solid #111}.task-card .status{font-size:14px;font-weight:600}.task-card h3{margin:8px 0;font-size:20px;line-height:1.3}.task-card ul{margin:8px 0;padding-left:20px;font-size:16px;line-height:1.8}.fleet{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.4fr) 24px minmax(0,1fr);gap:12px;align-items:start}.fleet-stage{padding-top:16px;border-top:1px solid #111}.worker-items{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.worker-items span{padding:4px 8px;border:1px solid #c4c4c1;font-size:12px}.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.rule{padding-top:16px;border-top:1px solid #111}.rule b{font-size:16px}.rule p{margin:8px 0;color:#4a4a48}.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.metric{padding:12px 0;border-top:1px solid #c4c4c1}.metric b{font-size:16px}.metric p{margin:4px 0;color:#4a4a48}.endnote{grid-column:1/13;display:flex;justify-content:space-between;gap:24px;margin-top:32px;padding-top:24px;border-top:1px solid #c4c4c1;color:#4a4a48;font-size:14px;line-height:1.8}.endnote .sources{max-width:80ch}.endnote a{color:#111}.stamp{flex:none;align-self:end;font-size:12px;letter-spacing:.12em}
 -.lab-next{width:var(--luna-width);margin:72px auto 0;padding:32px 0;border-top:1px solid #111;background:transparent}.lab-next h2{font-size:0}.lab-next h2::after{content:'NEXT';font-size:12px;letter-spacing:.12em;color:#4a4a48}.lab-next a{position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong{font:800 clamp(28px,3vw,40px)/1.1 var(--font-display)}.lab-next a span{display:block;margin-top:12px;color:#4a4a48}.lab-next a::after{content:'→';position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:44px;background:#111;color:#fff}.lab-next a:hover::after{transform:translateX(4px)}.lab-footer{display:flex;align-items:start;justify-content:space-between;gap:24px;width:100%;padding:48px max(clamp(20px,5vw,64px),calc((100% - 1200px)/2));background:#111;color:white}.lab-footer>strong{font:800 64px/.9 var(--font-display);letter-spacing:-.04em}.lab-footer>div{max-width:80ch}.lab-footer .endnote{display:block;margin:0;padding:0;border:0;color:white}.lab-footer a{color:white}
 -@media(max-width:767px){.lab-page-header{flex-direction:row;align-items:center;padding-inline:20px}.lab-page-header nav{width:auto}.lab-page-header nav a{white-space:nowrap}.lab-hero{grid-template-columns:repeat(4,minmax(0,1fr));width:calc(100% - 40px);padding-top:48px}.lab-hero-copy>.lab-eyebrow{grid-column:1/5;grid-row:1}.lab-hero-title{grid-column:1/5;grid-row:2}.lab-hero-title h1{font-size:34px}.lab-hero-descriptions{grid-column:1/5;grid-row:3;margin-top:16px}.lab-hero-marker{grid-column:1/5;grid-row:4;writing-mode:horizontal-tb;border:0;padding:0}.lab-hero-band{grid-column:1/5;grid-row:5;width:calc(100% + 40px);min-height:128px;margin:48px -20px 0}.lab-hero-words{bottom:32px;flex-direction:row;gap:12px;font-size:56px}.luna-grade{grid-column:1/5;grid-row:6;margin-top:32px;padding-left:0;border-left:0}.luna-advantages{grid-column:1/5;grid-row:7;grid-template-columns:1fr;gap:16px;margin-top:24px}.lab-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:72px;padding-top:24px}.lab-section-head{display:contents}.lab-section-head>div{grid-column:1/5;grid-row:auto}.lab-section-head h2{font-size:24px}.lab-section>:not(.lab-section-head){grid-column:1/5}.two,.bottom-grid{grid-column:1/5;grid-template-columns:1fr;gap:0}.two>.lab-section,.bottom-grid>.lab-section{grid-column:1;margin-top:72px}.definition-grid{grid-column:1/5;grid-template-columns:1fr;gap:16px}.symbol{display:none}.notice{grid-column:1/5}.task-grid{grid-template-columns:1fr;gap:24px}.fleet{grid-template-columns:1fr;gap:16px}.fleet .arrow{transform:rotate(90deg);justify-self:start}.rule-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.endnote{grid-column:1/5;display:block}.stamp{display:block;margin-top:16px}.lab-next{width:calc(100% - 40px)}.lab-footer{display:block;padding:40px 20px}.lab-footer>strong{display:block;margin-bottom:24px;font-size:48px}.lab-footer .endnote{font-size:14px}}
+-@media(prefers-reduced-motion:reduce){.lab-hero-words{animation:none}}
 +.lab-section> :not(.lab-section-head){grid-column:4/13;min-width:0}.lab-section p{max-width: var(--lab-measure)}.lab-section a{color:#111;text-underline-offset:4px;text-decoration-thickness:1px}.lab-section a:hover{text-decoration-color:#a82c0c}.model{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #c4c4c1}.model:first-child{border-top:1px solid #111}.model strong{font-size:16px}.model p{margin:4px 0 0;color:#4a4a48;font-size:var(--lab-text-body)}.effort{display:grid}
 +.lab-next{width:var(--luna-width);margin:72px auto 0;padding:32px 0;border-top:1px solid #111;background:transparent}.lab-next h2{font-size:0}.lab-next h2::after{content:'NEXT';font-size:12px;letter-spacing:.12em;color:#4a4a48}.lab-next a{position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong{font:800 clamp(28px,3vw,40px)/1.1 var(--font-display)}.lab-next a span{display:block;margin-top:12px;color:#4a4a48}.lab-next a::after{content:'→';position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:44px;background:#111;color:#fff}.lab-next a:hover::after{transform:translateX(4px)}.lab-footer{display:flex;align-items:start;justify-content:space-between;gap:24px;width:100%;padding:48px max(clamp(20px,5vw,64px),calc((100% - 1200px)/2));background:#111;color:white}.lab-footer>strong{font:800 64px/.9 var(--font-display);letter-spacing:-.04em}.lab-footer>div{max-width:80ch}.lab-footer a{color:white}
-+@media(max-width:767px){.lab-page-header{height:auto}.lab-page-header nav a{white-space:nowrap}.lab-hero{grid-template-columns:repeat(4,minmax(0,1fr));width:calc(100% - 40px);padding-top:48px}.lab-hero-copy>.lab-eyebrow{grid-column:1/5;grid-row:1}.lab-hero-title{grid-column:1/5;grid-row:2}.lab-hero-title h1{font-size:34px}.lab-hero-descriptions{grid-column:1/5;grid-row:3;margin-top:16px}.lab-hero-marker{grid-column:1/5;grid-row:4;writing-mode:horizontal-tb;border:0;padding:0;margin-top:16px}.lab-hero-band{grid-column:1/5;grid-row:5;width:calc(100% + 40px);min-height:128px;margin:48px -20px 0}.lab-hero-words{bottom:32px;flex-direction:row;gap:12px;font-size:56px}.lab-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:72px;padding-top:24px}.lab-section-head{display:contents}.lab-section-head>div{grid-column:1/5;grid-row:auto}.lab-section-head h2{font-size:24px}.lab-section>:not(.lab-section-head){grid-column:1/5}.lab-next{width:calc(100% - 40px)}.lab-footer{display:block;padding:40px 20px}.lab-footer>strong{display:block;margin-bottom:24px;font-size:48px}}
- @media(prefers-reduced-motion:reduce){.lab-hero-words{animation:none}}
++@media(max-width:767px){.lab-page-header{height:auto}.lab-page-header nav a{white-space:nowrap}.lab-hero{grid-template-columns:repeat(4,minmax(0,1fr));width:calc(100% - 40px);padding-top:48px}.lab-hero-copy>.lab-eyebrow{grid-column:1/5;grid-row:1}.lab-hero-title{grid-column:1/5;grid-row:2}.lab-hero-title h1{font-size:34px}.lab-hero-descriptions{grid-column:1/5;grid-row:3;margin-top:16px}.lab-hero-marker{grid-column:1/5;grid-row:4;writing-mode:horizontal-tb;border:0;padding:0;margin-top:16px}.lab-hero-band{grid-column:1/5;grid-row:5;width:calc(100% + 40px);min-height:128px;margin:48px -20px 0}.lab-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:72px;padding-top:24px}.lab-section-head{display:contents}.lab-section-head>div{grid-column:1/5;grid-row:auto}.lab-section-head h2{font-size:24px}.lab-section>:not(.lab-section-head){grid-column:1/5}.lab-next{width:calc(100% - 40px)}.lab-footer{display:block;padding:40px 20px}.lab-footer>strong{display:block;margin-bottom:24px;font-size:48px}}
  @media(max-width:767px){.luna-main{grid-template-columns:repeat(4,minmax(0,1fr))}.luna-main>.lab-section{grid-column:1/5}}
 -@media(max-width:767px){}
 -@media(max-width:767px){
@@ -7043,8 +7097,12 @@ index 4e601cc..9108362 100644
  @media(max-width:767px){.lab-footer>strong{font-size:48px!important}}
  /* 章節編號與眉標同列：桌機在左側欄，手機在標題上方（與 codex-models 一致）。 */
  .lab-section-head>.lab-section-no,.lab-section-head>.lab-section-eyebrow{grid-column:1/4;grid-row:1;margin:0;align-self:start}
+ .lab-section-head>.lab-section-no{font:600 14px/1.2 var(--font-sans);color:#111}
+ .lab-section-head>.lab-section-eyebrow{padding-left:32px;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.12em}
+ @media(max-width:767px){.lab-section-head>.lab-section-no,.lab-section-head>.lab-section-eyebrow{grid-column:1/5}.lab-section-head>div{grid-area:2/1/3/5}}
+-
 diff --git a/src/styles/main.css b/src/styles/main.css
-index a717dbf..5ab2abc 100644
+index a717dbf..3441d81 100644
 --- a/src/styles/main.css
 +++ b/src/styles/main.css
 @@ -13,10 +13,15 @@
@@ -7063,7 +7121,7 @@ index a717dbf..5ab2abc 100644
  a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decoration-color:#a82c0c}
  :focus-visible {outline:2px solid #111;outline-offset:3px}
  .lab-container {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin-inline:auto}
-@@ -32,19 +37,26 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -32,19 +37,25 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  .lab-nav>div,.lab-page-header nav {display:flex;overflow-x:auto;white-space:nowrap;gap:16px}
  .lab-nav a,.lab-page-header nav a {display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.12em;font-weight:600;text-decoration:none}
  .lab-nav a[aria-current=page] {color:#111;border-bottom:2px solid #111}
@@ -7090,15 +7148,15 @@ index a717dbf..5ab2abc 100644
  .lab-hero-marker {grid-column:12;writing-mode:vertical-rl;border-left:1px solid #111;font-size:12px;letter-spacing:.12em}
 -.lab-hero-band {position:relative;grid-column:3 / 13;display:flex;align-items:end;min-height:120px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
 -.lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
+-.lab-hero-words {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;pointer-events:none;animation:lab-rise .6s ease-out both}
+-.lab-eyebrow,.lab-badge {font-size:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 +.lab-hero-band {position:relative;grid-column:3 / 13;display:flex;align-items:end;gap:16px;min-height:120px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
 +.lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white;text-decoration:none}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
- .lab-hero-words {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;pointer-events:none;animation:lab-rise .6s ease-out both}
--.lab-eyebrow,.lab-badge {font-size:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 +.lab-eyebrow,.lab-badge {font-size:12px;line-height:1.5;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
  .lab-button {display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:12px 16px;border:1px solid #111;text-decoration:none;cursor:pointer}.lab-button-primary {background:#111;color:white}.lab-button-secondary {background:transparent;color:#111}
  .lab-card {background:transparent;border:0;border-top:1px solid #111;padding:20px 0}.lab-card:hover h2,.lab-card:hover h3 {text-decoration:underline;text-underline-offset:4px}
  .lab-badge {display:inline-block;border:1px solid #111;padding:4px 8px}
-@@ -56,7 +68,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -56,7 +67,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  .lab-accordion[open]>summary::after {content:'−'}
  .lab-accordion>:not(summary) {margin-top:16px}.lab-accordion>:last-child {margin-bottom:16px}
  .lab-code,.lab-prompt {background:#111;color:white;padding:16px;font-family:var(--font-mono)}.lab-prompt textarea {width:100%;min-height:128px;background:#111;color:white}.lab-prompt button {border:1px solid white;padding:8px}
@@ -7107,19 +7165,18 @@ index a717dbf..5ab2abc 100644
  .table-scroll-hint {display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
  .lab-quote {background:transparent;border:0;padding:0;margin:40px 0;font:700 20px/1.8 var(--lab-cjk);color:#111}
  .lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px}
-@@ -65,10 +77,35 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -65,10 +76,43 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  @media(max-width:767px) {
   .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
   .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
 - .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr 1fr}
-+ .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr}
-  .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
+- .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
 - .table-scroll-hint {display:block;position:sticky;left:0;width:max-content;margin:8px 0}
++ .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr}
 + /* HUB-15 手機 Hero：不放裝飾用的 001 與直排標記，橘帶縮成一列，首屏留給正文與主要行動。
 +    html body 與 .lab-hero 用來壓過各頁以 .xxx-page 前綴寫死的桌機尺寸 */
 + html body .lab-hero :is(.lab-hero-number,.lab-hero-marker) {display:none}
 + html body .lab-hero .lab-hero-band {min-height:64px;margin-top:0;align-items:center}
-+ html body .lab-hero .lab-hero-words {bottom:18px;column-gap:10px;font-size:28px}
 + :root {--lab-text-min:15px}
 + /* 手機表格一律不橫向捲動：2 欄改為 100% 寬自然換行（第一欄保留 6em 避免被擠成 2 字寬）；3 欄以上手機寬度下每欄不到 6 字，堆疊成卡片，欄名取自 td 的 data-label。[role=region] 重複是為了壓過各頁（含 Nuxt 的 html[data-page] 前綴）寫死的 36rem 最小寬度 */
 + html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) {overflow-x:visible}
@@ -7145,6 +7202,16 @@ index a717dbf..5ab2abc 100644
 +.flow-map text {fill:#111;font:700 15px var(--lab-cjk);text-anchor:middle}.flow-map .sub {font-weight:400;font-size:13px}
 +.flow-map .person rect {fill:#ff4a1c}.flow-map .lead rect {fill:#111}.flow-map .lead text {fill:#fff}
 +.lab-icon {display:block;width:40px;height:40px;margin:0 0 12px;fill:none;stroke:#111;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
++/* HUB-32 主視覺插畫：站在橘帶上，右緣對齊內容欄；桌機往上凸出橘帶，手機縮在橘帶右側，首屏留給第一個選項 */
++.lab-hero-art {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0;width:clamp(230px,32vw,400px);pointer-events:none}
++.hero-art {display:block;width:100%;height:auto}
++.hero-art-name {font-family:var(--font-display);font-weight:800}
++@media(max-width:767px) {
++ .lab-hero-art {right:0;width:min(50vw,200px)}
++ html body .lab-hero .lab-hero-band,html body .hero .pilot-band {min-height:min(31.25vw,125px);align-items:flex-end}
++ html body .lab-hero .lab-hero-band>span {max-width:calc(100vw - min(50vw,200px) - 76px);line-height:1.4}
++ .hero-art-name {display:none}
++}
 diff --git a/vite.config.js b/vite.config.js
 index 77dba6f..9d38ab0 100644
 --- a/vite.config.js
