@@ -72,7 +72,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
         <p>先看你熟悉的工作，再理解背後用了哪些 Orca 功能。每個案例都標出 Agent 能做的事，以及仍需由人決定的部分。</p>
         <Tutorial />
         <h3>依你的熟悉程度，逐步學習</h3>
-        <div class="grid gap-4 md:gap-6 md:grid-cols-4 my-4">
+        <div class="grid four gap-4 md:gap-6 md:grid-cols-4 my-4">
         <Card as="a" class="entry block no-underline" href="#quickstart"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 1</span> 先完成一件事</strong><p>一個 Agent、一個任務。先學會開始、看成果與驗收。</p></Card>
         <Card as="a" class="entry block no-underline" href="#designer"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 2</span> 日常工作流</strong><p>Browser、Design Mode、Worktree、Diff 與測試。</p></Card>
         <Card as="a" class="entry block no-underline" href="#orchestration"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 3</span> 多 Agent 協作</strong><p>Coordinator、Worker、Task、Heartbeat 與訊息處理。</p></Card>
