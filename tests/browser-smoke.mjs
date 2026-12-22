@@ -431,7 +431,8 @@ for (const device of viewports) {
         if(path==='claude-guide.html'){
           const compareTable=page.locator('#compare-table');
           assert.equal(await compareTable.evaluate(el=>el.open),false,'compare table collapsed by default');
-          assert.equal(await page.locator('#compare .callout').isVisible(),true,'selection rule visible while collapsed');
+          assert.equal(await page.locator('#compare .flow-map').isVisible(),true,'selection diagram visible while collapsed');
+          assert.equal(await page.locator('#compare .callout').isVisible(),true,'Cowork lesson link visible while collapsed');
           await page.locator('.lab-page-header nav a[href="#compare"]').click();
           await page.waitForURL(/#compare$/);
           assert.equal(await compareTable.evaluate(el=>el.open),true,'page menu opens compare table');
@@ -439,7 +440,14 @@ for (const device of viewports) {
           await page.waitForURL(/#office-safety$/);
           assert.equal(await page.locator('#office-safety .lab-section-title').isVisible(),true);
           assert.match(await page.locator('#office-safety').innerText(),/不是強制阻擋/);
+          for(const rule of ['只用公司核准帳號','不連接未核准服務','Cowork 只選專用資料夾','電腦控制有此選項就先關閉','須由權責人員覆核','送出後收不回'])
+            assert.ok((await page.locator('#office-safety').innerText()).includes(rule),'visible without expanding: '+rule);
+          const promptFold=page.locator('#office-safety .prompt-fold');
+          assert.equal(await promptFold.evaluate(el=>el.open),false,'safety instructions collapsed by default');
+          await promptFold.locator('summary').click();
           const safetyPrompt=await page.locator('#office-safety-instructions').innerText();
+          await promptFold.locator('summary').click();
+          assert.ok(safetyPrompt.includes('不捏造資料'),'full instructions');
           await page.evaluate(()=>{
             window.__copiedSafety='';
             Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__copiedSafety=value;}}});
@@ -451,6 +459,7 @@ for (const device of viewports) {
             document.execCommand=()=>false;
           });
           await page.locator('#office-safety-copy').click();
+          assert.equal(await promptFold.evaluate(el=>el.open),true,'failed copy opens the instructions');
           assert.equal(await page.evaluate(()=>window.getSelection().toString()),safetyPrompt);
           const downloadPromise=page.waitForEvent('download');
           await page.locator('#office-safety-download').click();

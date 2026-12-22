@@ -110,7 +110,7 @@ function onZoomStepImage(event) {
     trigger: event.currentTarget,
     src: currentStep.value.image.src,
     alt: currentStep.value.image.alt,
-    title: `${currentStep.value.title}｜介面示意`,
+    title: `${currentStep.value.image.title || currentStep.value.title}｜介面示意`,
   });
 }
 
@@ -367,7 +367,7 @@ defineExpose({ setStep });
             <img id="guide-image-src" :src="currentStep.image?.src" :alt="currentStep.image?.alt || ''" />
             <span>點圖放大 ↗</span>
           </button>
-          <p class="small" id="guide-image-caption">操作介面示意｜非實機截圖；點圖放大。</p>
+          <p class="small" id="guide-image-caption">{{ currentStep.image?.caption || '操作介面示意｜非實機截圖；點圖放大。' }}</p>
         </div>
 
         <div class="prompt" id="guide-prompt" :hidden="!currentStep.prompt">
@@ -392,7 +392,7 @@ defineExpose({ setStep });
         </details>
       </article>
 
-      <p class="guide-footnote">可自由切換教學；本頁不讀取 Claude 對話，請自行核對實際成果。</p>
+      <p class="guide-footnote">可自由切換教學；本頁不讀取 Claude 對話。</p>
     </div>
   </section>
 </template>
