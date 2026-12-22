@@ -992,8 +992,8 @@ const landed = async (page, id) => {
   await page.waitForFunction(id => {
     const el = document.getElementById(id);
     for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
-    const box = el.getBoundingClientRect();
-    return box.top < innerHeight - 40 && box.bottom > 40 && box.top > -40;
+    const top = el.getBoundingClientRect().top;
+    return top > -2 && top < innerHeight - 40;
   }, id, {timeout: 5000});
 };
 for (const device of viewports) {
