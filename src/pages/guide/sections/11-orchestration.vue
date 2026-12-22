@@ -26,10 +26,10 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <details class="lab-accordion" id="orca-ui-visual-guide">
         <summary>新版介面圖解：跟著畫面操作（官方圖片與版本說明）</summary>
         <div class="detail-body">
-          <p><b>教材版本基準：Orca Desktop v1.4.316（2026-12-20 發布）。</b>下列 4 張 Repo 圖片固定於該版本的官方 Git commit <code>2c4d6387ff75d332e5c5189f6b1e575cd877dfef</code>；Workspace Launcher 圖片則直接取自官方 First Session 文件。它們是官方產品展示／操作參考，不是本機逐像素擷取，也不代表每個平台的入口完全一致。若你安裝版本比 v1.4.316 新，請以該版本的介面及官方 Changelog 為準。</p>
+          <p><b>最新穩定版：v1.4.319（2026-12-22）；圖片版本：v1.4.316。</b>下列 4 張 Repo 圖片固定於 v1.4.316的官方 Git commit <code>2c4d6387ff75d332e5c5189f6b1e575cd877dfef</code>；Workspace Launcher 圖片則直接取自官方 First Session 文件。它們是官方產品展示／操作參考，不是本機逐像素擷取，也不代表每個平台的入口完全一致。新版介面以官方 Changelog 為準。</p>
 
           <figure style="margin:18px 0;">
-            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" alt="Orca 官方目前桌面主介面：左側 App rail 與 Sidebar、中間 Bot Chat、右側 Diff 與檔案變更，並展示手機協作" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
+            <img src="https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" alt="Orca 官方桌面主介面：左側 App rail 與 Sidebar、中間 Bot Chat、右側 Diff 與檔案變更，並展示手機協作" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;" />
             <figcaption><b>圖 1｜新版桌面總覽（官方 README 主視覺，固定於 v1.4.316 官方發布版本（2026-12-20））。</b>可辨識左側 App rail／Sidebar、中間 Structured Chat、右側 Diff／檔案清單，以及手機協作預覽。這張圖比舊版 split-screen 更接近目前主介面；但畫面內容是官方展示資料，不是本機使用者環境。來源：<a href="https://github.com/stablyai/orca/blob/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg" target="_blank" rel="noopener noreferrer">Orca v1.4.316 官方發布版本圖片</a>。</figcaption>
           </figure>
 
@@ -105,11 +105,12 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <li><b>Chat UI：</b>在 Settings → Chat UI 或 Settings → Agents，逐個 Agent 選 Chat／CLI。Structured Chat 支援 inline visuals、slash skills、queued follow-ups、subagent 視圖與 terminal handoff；部分 SSH／WSL 或不支援的 Agent 仍使用 terminal-backed Chat／Terminal。</li>
             <li><b>Agent 與模型切換：</b>支援的 Chat 可在 Composer 內切換 Agent；Bot 可在 Bot Settings 設定專屬模型與 Effort。每個 Worker／Bot 的模型設定不應被誤認為整個 Orca 全域設定。</li>
             <li><b>多視窗與資料夾：</b>可把 Bot、Project、Workspace 或 Tab 拖出成獨立視窗；v1.4.315 起可將 Bots 與群組聊天整理到 Sidebar 資料夾。建立方式：Sidebar 上方按 + → New folder；以 Move to folder 或手動排序拖曳加入，資料夾可改圖示、重新命名及排序，折疊後仍會顯示需要你處理的項目數。</li>
-            <li><b>Threads view（v1.4.316，Experimental）：</b>在 Settings → Experimental 啟用後，可從左側開始不依附 Project／Bot 的快速對話，並集中查看跨 Workspace 的 Agent conversations；完成的對話可移至 Done。它是獨立的對話入口，不等於 Agents Feed（跨 Worktree 事件回顧），也不等於 Activity Center（Needs you／權限請求等待處理收件匣）。功能仍在早期迭代，勿把它當成穩定的正式工作佇列。</li>
+            <li><b>Threads view（v1.4.316，Experimental）：</b>在 Settings 搜尋 Threads 啟用後，可從左側欄開始不依附 Project／Bot 的快速對話，並集中查看跨 Workspace 的 Agent conversations；完成的對話可移至 Done。它是獨立的對話入口，不等於 Agents Feed（跨 Worktree 事件回顧），也不等於 Activity Center（Needs you／權限請求等待處理收件匣）。功能仍在早期迭代，勿把它當成穩定的正式工作佇列。</li>
             <li><b>新版 Agent Launcher（v1.4.316）：</b>可在 Agent 旁的箭頭展開提示詞輸入，再選模型與啟動；新桌面設定檔的 Plugins 也會出現在 App rail。</li>
-            <li><b>手機新 Home：</b>新版手機 Home 可跨配對電腦瀏覽 Sessions 與 Workspaces，Activity 可篩選未讀；手機端功能需搭配相容的 App 與桌面 Host 版本。</li>
+            <li><b>手機新 Home：</b>可跨配對電腦瀏覽 Sessions 與 Workspaces。v1.4.317 起新增 Activity 分頁（Usage 移到 More），須更新手機 App。</li>
+            <li><b>Agent 自動更新（v1.4.319）：</b>預設開啟；macOS／Linux 原生安裝的 Claude Code 於閒置時更新，可改回提醒。</li>
           </ul>
-          <p class="note">v1.4.316 的 Threads view 與 Activity Center 都是 Experimental，但用途不同；Activity Center 收件匣需要 App rail 與 Activity Center 兩項實驗設定同時開啟；Agents Feed 預設開啟且不會被兩者取代。若找不到入口，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找相同位置。官方目前未提供可確認版本的 Agents Feed／Activity Center 獨立完整截圖，因此本節不以第三方插件畫面或生成圖冒充內建介面。</p>
+          <p class="note">找不到入口時，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找。官方未提供可確認版本的 Agents Feed／Activity Center 完整截圖，本節不以插件畫面或生成圖代替。</p>
         </div>
       </details>
 
