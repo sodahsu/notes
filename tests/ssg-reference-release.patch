@@ -1708,6 +1708,41 @@ index 4f15a51..09a761d 100644
      await writeFile(`dist/${name}`, html);
    }
  } finally { await server.close(); }
+diff --git a/src/client.js b/src/client.js
+index 2421bf0..b2a1783 100644
+--- a/src/client.js
++++ b/src/client.js
+@@ -13,7 +13,18 @@ if (entry) {
+ const openForHash = () => {
+   let target = null;
+   try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* malformed hash */ }
+-  for (let d = target?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
++  let opened = false;
++  for (let d = target?.closest('details'); d; d = d.parentElement?.closest('details')) {
++    opened ||= !d.open;
++    d.open = true;
++  }
++  // The browser scrolled before the content had its final height.
++  if (opened) target.scrollIntoView();
+ };
+ window.addEventListener('hashchange', openForHash);
++// Following the current hash again fires no hashchange, so reopen on the click itself.
++document.addEventListener('click', event => {
++  const link = event.target.closest?.('a[href]');
++  if (link?.hash && link.href === location.href) setTimeout(openForHash);
++});
+ openForHash();
+diff --git a/src/components/Accordion.vue b/src/components/Accordion.vue
+index 3290f17..1ddbac9 100644
+--- a/src/components/Accordion.vue
++++ b/src/components/Accordion.vue
+@@ -1,4 +1,5 @@
+ <script setup>
+ defineProps({ title: String, initialOpen: Boolean });
++// 不需要預設展開時完全不綁 open：否則 hydration 會把深層連結剛展開的區塊又收起來。
+ </script>
+-<template><details class="lab-accordion" :open="initialOpen"><summary>{{ title }}</summary><slot /></details></template>
++<template><details class="lab-accordion" v-bind="initialOpen ? { open: true } : {}"><summary>{{ title }}</summary><slot /></details></template>
 diff --git a/src/components/ModelReasoningTable.vue b/src/components/ModelReasoningTable.vue
 index 86edd32..71d7c2a 100644
 --- a/src/components/ModelReasoningTable.vue
@@ -2488,7 +2523,7 @@ index 0000000..df33a4f
 +// Office Safety Skill 的獨立 ZIP 資料；不併入 ASSETS，以維持原 49 份練習素材不變。
 +export const OFFICE_SAFETY_ASSET = {"name":"office-safety.zip","mime":"application/zip","b64":"UEsDBBQAAAAIAAAAgl3OTL1AIQQAANYGAAAWAAAAb2ZmaWNlLXNhZmV0eS9TS0lMTC5tZGVUSW/iWBC+8yss5Uyk2S59nuNIM1L/glZPIuUw3aPpvswNCGCzxSQNJgbSBJrFOCyBkOA2jvkx7XrLKX9hqvyyMDOSD8/Wc9W3VSWTycS7N38cvNLeHx4evT1IfnhzePDx78TvBx/e/nX058ej9+9eaSIcQm4ibnRm2TArQM5hZlXmz4ShR74P64EY5tml9y2V4fW76H7La45I5ZhvQcYWdp1X86JbZrUts/Roc/ctlca/sJoqiK9i2YWSDZcL0XXwVdpZde2xYz/EM/QteexgL8itmWGx6RcIzOi+zQZTZmdUUwSQSCKhxJ72a8xGe63YJFh7woopcXzPzucKO5hFLEYFbtPcKbGyDkH9IShHXgXvaD//8hs2ZZOitKvsZMRnXWwKwRqMO1arMcPFXmDOsSL90D4Wuguluhh53A4eghZ+pGZnfWh9hvVSIn7d580sKgDTBpZ64pihm8M0PmyB5yJkbljdZNmO4h5tBsztsc5AyU4EE3t7mhJVIU8kvtvXpFWCUQkKFUXu2QMwXfwShS30D0wPTQI9jzjkxWc27mAn1UYh5j0fZk1UE9JtNu1F3lCMe4BoJkWxnJDTn7qE4Pt9TZQGSJSbIbdOoyCAVAkLkWOWSxW9HOSL5CRq3i2DdyPsDnk4z/NeQLrmT8W0QIe2i8gQvYqAQkP2jjt4GaoGX2XRFAWItzzZaCvuyimpV8T2Gk46qCsie3S27ZDd4w4fbaTdV3KySTa6r1DHWE7ZXIgGkRdOEZMg/Csw8ugVO3Fkz5FNl5rmK7y2UAFXwmELIh5TFm4fvSIY4YUSV6aaGGF0BHxTgSSxftjX4DinDMEkPDugwsfnWWhXXmKguzQpn1bQHzG3xroGIuZ3S7Gek5qpL+xkALZDAukFLEjNAlOllPjH8xV5U0paGc99MbR4xn8yOZYsfQuhq/IG23teH+Bg8qlF0qzGsr188UDBiIsT4NwIZl+J0o/7WrSdsdpXzJtwXXZ+wlszvIHrQPEh8UwLwgZUyyxrYpCi7QWv22gUphSJqbzhBSQceRuYZ6NtlwJiuORYPNt8lZLlLH3srFGUaHPOJiHBWlBK0ZbIL+EjL3OE6SfMZIDS+qJS4M4WW4LRwFfZTiHXFxOvKwg0CvPMrxLjuofjSD3SmIQpJuF5DJ5Lq050+aYOIR24k6OsGroKLQJC/TAqu3Milpd4fppXvl7x7dlDYOAMkx92i+G0Vi4xkk/eFBKJpKbW5EPQxJgpi1h9hUGC6tXuRNAAx/uDhN74YnqNZtDAq7rxHXZ6jhXijaipdfuvsvOaCI5xlUK1sjuz/yn4nFYe9uVVjd8uhGPgnceddG2q77uDozoqZXY7qt2GRHZ3AsXKu/l/X0VEzSyaIvVT2aVUPW632E05bvBZQ4V6NyIE4B9QSwECFAMUAAAACAAAAIJdzky9QCEEAADWBgAAFgAAAAAAAAAAAAAAgAEAAAAAb2ZmaWNlLXNhZmV0eS9TS0lMTC5tZFBLBQYAAAAAAQABAEQAAABVBAAAAAA="};
 diff --git a/src/pages/claude-guide/page.css b/src/pages/claude-guide/page.css
-index fdc02a5..e4fdd42 100644
+index fdc02a5..aedecdf 100644
 --- a/src/pages/claude-guide/page.css
 +++ b/src/pages/claude-guide/page.css
 @@ -72,20 +72,23 @@ button:disabled { opacity: 0.45; cursor: default; }
@@ -2953,7 +2988,18 @@ index fdc02a5..e4fdd42 100644
  
  /* Tablet breakpoint */
  @media (max-width: 960px) {
-@@ -1329,7 +1332,7 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1319,8 +1322,8 @@ button:disabled { opacity: 0.45; cursor: default; }
+   .claude-page .lab-hero {
+     display: flex;
+     flex-direction: column;
+-    gap: 20px;
+-    padding-top: 32px;
++    gap: 16px;
++    padding-top: 24px;
+   }
+   .claude-page .lab-hero-copy {
+     order: 1;
+@@ -1329,38 +1332,10 @@ button:disabled { opacity: 0.45; cursor: default; }
      gap: 14px;
    }
    .claude-page .lab-hero-descriptions {
@@ -2961,8 +3007,40 @@ index fdc02a5..e4fdd42 100644
 +    grid-template-columns: 1fr;
      gap: 16px;
    }
-   .claude-page .lab-hero-marker {
-@@ -1393,3 +1396,26 @@ button:disabled { opacity: 0.45; cursor: default; }
+-  .claude-page .lab-hero-marker {
+-    order: 2;
+-    writing-mode: horizontal-tb;
+-    border-left: 0;
+-    height: auto;
+-    padding: 0;
+-    align-self: flex-start;
+-    color: #4a4a48;
+-  }
+-  .claude-page .lab-hero-number {
+-    order: 3;
+-    writing-mode: horizontal-tb;
+-    align-self: flex-start;
+-    margin-top: 0;
+-    font-size: 48px;
+-    line-height: 1;
+-  }
+-  .claude-page .lab-hero-band {
+-    order: 4;
+-    width: calc(100% + 2 * var(--lab-gutter));
+-    margin: 40px calc(-1 * var(--lab-gutter)) 0;
+-    min-height: 128px;
+-  }
+-  .claude-page .lab-hero-words {
+-    right: var(--lab-gutter);
+-    bottom: 84px;
+-    font-size: 64px;
+-    line-height: 0.85;
+-  }
++  .claude-page .lab-hero-band { order: 2; width: calc(100% + 2 * var(--lab-gutter)); margin-inline: calc(-1 * var(--lab-gutter)); }
+ 
+   .claude-page .lab-section { margin-top: 72px; padding-top: 24px; }
+   .claude-page .library-label strong { font-size: 22px; }
+@@ -1393,3 +1368,26 @@ button:disabled { opacity: 0.45; cursor: default; }
    .claude-page #image-dialog { display: none !important; }
    body { background: #ffffff; }
  }
@@ -3047,39 +3125,42 @@ index 0000000..4eb332a
 +  return { text, sections };
 +}
 diff --git a/src/pages/codex-models/Content.vue b/src/pages/codex-models/Content.vue
-index ed92994..6ed9067 100644
+index ed92994..c0551e2 100644
 --- a/src/pages/codex-models/Content.vue
 +++ b/src/pages/codex-models/Content.vue
-@@ -8,15 +8,23 @@ import effort from './effort.vue';
- import ultra from './ultra.vue';
- import cost from './cost.vue';
+@@ -1,22 +1,19 @@
+ <script setup>
+ import SectionHeading from '../../components/SectionHeading.vue';
+ import NextTopic from '../../components/NextTopic.vue';
+-import ModelReasoningTable from '../../components/ModelReasoningTable.vue';
+ import PageHero from './hero.vue';
+-import models from './models-after-frame.vue';
++import models from './models.vue';
+ import effort from './effort.vue';
+-import ultra from './ultra.vue';
+-import cost from './cost.vue';
  import dispatch from './dispatch.vue';
 +import luna from './luna.vue';
-+import lunaTasks from './luna-tasks.vue';
-+import lunaFleet from './luna-fleet.vue';
-+import lunaRules from './luna-rules.vue';
  import sources from './sources.vue';
 -const next = [{ href:'luna-ultracode-guide.html', title:'Luna × UltraCode', description:'有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工；評級仍是暫定。' }];
 +const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。' }];
  const sections = [
    { id: 'models', number: '01', eyebrow: 'CODEX / GUIDE', title: '手上的工作該用哪個模型？', content: models },
 -  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理等級', content: effort },
-+  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理程度', content: effort },
-   { id: 'ultra', number: '03', eyebrow: 'CODEX / GUIDE', title: '什麼時候需要 Max 或 Ultra？', content: ultra },
-   { id: 'cost', number: '04', eyebrow: 'CODEX / GUIDE', title: '成本與有效成果', content: cost },
+-  { id: 'ultra', number: '03', eyebrow: 'CODEX / GUIDE', title: '什麼時候需要 Max 或 Ultra？', content: ultra },
+-  { id: 'cost', number: '04', eyebrow: 'CODEX / GUIDE', title: '成本與有效成果', content: cost },
 -  { id: 'dispatch', number: '05', eyebrow: 'CODEX / GUIDE', title: 'Orca 派工建議', content: dispatch },
 -  { id: 'sources', number: '06', eyebrow: 'CODEX / GUIDE', title: '官方來源', content: sources }
-+  { id: 'dispatch', number: '05', eyebrow: 'CODEX / DISPATCH', title: 'Orca 派工建議', content: dispatch },
-+  { id: 'luna', number: '06', eyebrow: 'LUNA × ULTRACODE', title: 'Luna × UltraCode：把小任務分給多個 AI', content: luna },
-+  { id: 'luna-tasks', number: '07', eyebrow: 'LUNA × ULTRACODE', title: '哪些任務適合先交給 Luna？', content: lunaTasks },
-+  { id: 'luna-fleet', number: '08', eyebrow: 'LUNA × ULTRACODE', title: '派工配置：Sol 拆解、Luna 執行、Sol 審查', content: lunaFleet },
-+  { id: 'luna-rules', number: '09', eyebrow: 'LUNA × ULTRACODE', title: '何時值得開 UltraCode，怎麼證明划算？', content: lunaRules },
-+  { id: 'sources', number: '10', eyebrow: 'CODEX / GUIDE', title: '官方來源', content: sources }
++  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理程度、Max／Ultra 與成本', content: effort },
++  { id: 'dispatch', number: '03', eyebrow: 'CODEX / DISPATCH', title: 'Orca 派工建議', content: dispatch },
++  { id: 'luna', number: '04', eyebrow: 'LUNA × ULTRACODE', title: 'Luna × UltraCode：把小任務分給多個 AI', content: luna },
++  { id: 'sources', number: '05', eyebrow: 'CODEX / GUIDE', title: '官方來源', content: sources }
  ];
  </script>
- <template><main class="shell"><PageHero /><section v-for="section in sections" :id="section.id" :key="section.id" class="panel"><SectionHeading :number="section.number" :eyebrow="section.eyebrow" :title="section.title" /><div class="lesson-body"><ModelReasoningTable v-if="section.id === 'models'" model="官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。" reasoning="推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。" collaboration="如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。" /><div class="lesson-html"><component :is="section.content" /></div></div></section></main><NextTopic class-name="next-topic" :links="next" /></template>
+-<template><main class="shell"><PageHero /><section v-for="section in sections" :id="section.id" :key="section.id" class="panel"><SectionHeading :number="section.number" :eyebrow="section.eyebrow" :title="section.title" /><div class="lesson-body"><ModelReasoningTable v-if="section.id === 'models'" model="官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。" reasoning="推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。" collaboration="如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。" /><div class="lesson-html"><component :is="section.content" /></div></div></section></main><NextTopic class-name="next-topic" :links="next" /></template>
++<template><main class="shell"><PageHero /><section v-for="section in sections" :id="section.id" :key="section.id" class="panel"><SectionHeading :number="section.number" :eyebrow="section.eyebrow" :title="section.title" /><div class="lesson-body"><div class="lesson-html"><component :is="section.content" /></div></div></section></main><NextTopic class-name="next-topic" :links="next" /></template>
 diff --git a/src/pages/codex-models/PageBar.vue b/src/pages/codex-models/PageBar.vue
-index 5391e35..5c9e585 100644
+index 5391e35..bd93d38 100644
 --- a/src/pages/codex-models/PageBar.vue
 +++ b/src/pages/codex-models/PageBar.vue
 @@ -1,4 +1,4 @@
@@ -3087,7 +3168,7 @@ index 5391e35..5c9e585 100644
  import SiteLink from '../../components/SiteLink.vue';
  </script>
 -<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與推理程度<small>模型選型 · 2026.12.01</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="learning.html">返回學習中心</SiteLink><SiteLink href="./">Orca 首頁</SiteLink></nav></header></template>
-+<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與派工<small>模型選型與派工 · 2026.12</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="#models">選模型</SiteLink><SiteLink href="#effort">推理程度</SiteLink><SiteLink href="#ultra">Max／Ultra</SiteLink><SiteLink href="#dispatch">派工建議</SiteLink><SiteLink href="#luna">Luna 分工</SiteLink><SiteLink href="#sources">官方來源</SiteLink></nav></header></template>
++<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與派工<small>模型選型與派工 · 2026.12</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="#models">選模型</SiteLink><SiteLink href="#effort">推理程度</SiteLink><SiteLink href="#dispatch">派工建議</SiteLink><SiteLink href="#luna">Luna 分工</SiteLink><SiteLink href="#sources">官方來源</SiteLink></nav></header></template>
 diff --git a/src/pages/codex-models/PageTop.vue b/src/pages/codex-models/PageTop.vue
 index a94440f..23276de 100644
 --- a/src/pages/codex-models/PageTop.vue
@@ -3106,14 +3187,14 @@ index cf7a54b..60a768f 100644
 -<template><div><footer class="shell"><span>AI Learning Hub · Codex 模型與推理比較</span><a href="learning.html">返回學習中心</a></footer></div></template>
 +<template><div><footer class="shell"><span>AI Learning Hub · Codex 模型與派工</span><a href="learning.html">返回學習中心</a></footer></div></template>
 diff --git a/src/pages/codex-models/cost.vue b/src/pages/codex-models/cost.vue
-index fcaa3a3..4524740 100644
+deleted file mode 100644
+index fcaa3a3..0000000
 --- a/src/pages/codex-models/cost.vue
-+++ b/src/pages/codex-models/cost.vue
-@@ -1,3 +1,3 @@
- <template>
++++ /dev/null
+@@ -1,3 +0,0 @@
+-<template>
 -<p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型及該特定任務的 API 實測，不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th>有效發現</th><th>每項發現 API 成本</th></tr></thead><tbody><tr><td>GPT-6 Astra Ultra</td><td>142</td><td>US$0.77</td></tr><tr><td>GPT-6.1 Sol Ultra</td><td>131</td><td>US$0.12</td></tr><tr><td>GPT-6.1 Sol Medium</td><td>86</td><td>US$0.06</td></tr></tbody></table></div><p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
-+<p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型（GPT-6 Astra、GPT-6.1 Sol）在該特定任務的 API 實測，不含 GPT-6.3 Astra，也不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th>有效發現</th><th>每項發現 API 成本</th></tr></thead><tbody><tr><td data-label="模型／推理">GPT-6 Astra Ultra</td><td data-label="有效發現">142</td><td data-label="每項發現 API 成本">US$0.77</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Ultra</td><td data-label="有效發現">131</td><td data-label="每項發現 API 成本">US$0.12</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Medium</td><td data-label="有效發現">86</td><td data-label="每項發現 API 成本">US$0.06</td></tr></tbody></table></div><p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
- </template>
+-</template>
 diff --git a/src/pages/codex-models/dispatch.vue b/src/pages/codex-models/dispatch.vue
 index 098d6bd..47eb82c 100644
 --- a/src/pages/codex-models/dispatch.vue
@@ -3126,14 +3207,19 @@ index 098d6bd..47eb82c 100644
 +<div class="table-wrap" tabindex="0" role="region" aria-label="角色派工建議"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>角色／任務</th><th>建議模型</th></tr></thead><tbody><tr><td data-label="角色／任務">Commander（拆解、指派任務的主代理）規劃整合</td><td data-label="建議模型">GPT-6.2 Sol · Medium</td></tr><tr><td data-label="角色／任務">完整功能、複雜 Review</td><td data-label="建議模型">GPT-6.2 Sol · Medium／High</td></tr><tr><td data-label="角色／任務">Vue／PrimeVue 切版、局部修正</td><td data-label="建議模型">GPT-6.1 Terra · Low／Medium</td></tr><tr><td data-label="角色／任務">文件、分類、例行驗證</td><td data-label="建議模型">GPT-6 Luna · Low 起步</td></tr><tr><td data-label="角色／任務">架構、高風險專項分析</td><td data-label="建議模型">GPT-6.3 Astra · Medium／High</td></tr></tbody></table></div><p>先選一個可獨立驗收的小任務，依表格指定模型與推理程度，完成後檢查變更及測試結果。Ultra 適合能分開調查、需要更深入驗證且有額度預算的工作。避免層層派出子代理造成重複讀取；預設唯讀、限制可修改的檔案，不讓多個代理同時修改同一份檔案，高風險變更仍由人員審查。</p><p><SiteLink href="#luna">延伸：Luna × UltraCode 分工 →</SiteLink> · <SiteLink href="guide.html#orchestration">Orca 完整協作教學 →</SiteLink></p>
  </template>
 diff --git a/src/pages/codex-models/effort.vue b/src/pages/codex-models/effort.vue
-index 6e04884..0587fa8 100644
+index 6e04884..20cc3c1 100644
 --- a/src/pages/codex-models/effort.vue
 +++ b/src/pages/codex-models/effort.vue
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,9 @@
++<script setup>
++import Accordion from '../../components/Accordion.vue';
++</script>
  <template>
 -<p>推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理等級比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td>None</td><td>部分模型的最輕量任務</td><td>依支援而定</td></tr><tr><td>Low</td><td>切版、明確局部修改、格式整理</td><td>低</td></tr><tr><td>Medium</td><td>一般功能開發、除錯</td><td>均衡</td></tr><tr><td>High</td><td>複雜功能、審查</td><td>較高</td></tr><tr><td>Extra High / xhigh</td><td>跨模組除錯、深入驗證</td><td>高</td></tr><tr><td>Max</td><td>棘手問題、架構權衡</td><td>最高單次推理投入</td></tr><tr><td>Ultra</td><td>適合拆解為平行子任務的複雜工作</td><td>可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 支援 Low 至 Max；Terra、Luna 另支援 None。Codex 介面實際顯示的選項可能不同，Ultra 不是每個模型都可用。</p>
-+<p>推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理程度比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td data-label="等級">None</td><td data-label="適用情境">部分模型的最輕量任務</td><td data-label="相對投入">依支援而定</td></tr><tr><td data-label="等級">Low</td><td data-label="適用情境">切版、明確局部修改、格式整理</td><td data-label="相對投入">低</td></tr><tr><td data-label="等級">Medium</td><td data-label="適用情境">一般功能開發、除錯</td><td data-label="相對投入">均衡</td></tr><tr><td data-label="等級">High</td><td data-label="適用情境">複雜功能、審查</td><td data-label="相對投入">較高</td></tr><tr><td data-label="等級">Extra High / xhigh</td><td data-label="適用情境">跨模組除錯、深入驗證</td><td data-label="相對投入">高</td></tr><tr><td data-label="等級">Max</td><td data-label="適用情境">棘手問題、架構權衡</td><td data-label="相對投入">最高單次推理投入</td></tr><tr><td data-label="等級">Ultra</td><td data-label="適用情境">適合拆解為平行子任務的複雜工作</td><td data-label="相對投入">可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.3 Astra、GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 都支援 Low 至 Max；Terra、Luna 另支援 None。Luna 最高到 Max，不支援 Ultra。桌面版與 ChatGPT 介面把 Low 顯示成 Light；若看不到 Max 或 Ultra，要先到設定打開。Codex 介面實際顯示的選項可能不同，在 CLI 用 /model 再選「More reasoning…」查看。</p>
-+<p><strong>GPT-6 Luna 的推理程度：</strong>先用低成本設定，不足再逐級提高。推理越高不一定越划算；UltraCode 亦不是 Luna 原生的推理程度。以實際 Codex 模型選單與版本為準。</p><div class="table-wrap" tabindex="0" role="region" aria-label="GPT-6 Luna 推理程度用法"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>推理程度</th><th>Luna 適用情境</th><th>說明</th></tr></thead><tbody><tr><td data-label="推理程度">Low</td><td data-label="Luna 適用情境">明確小修改、資料抽取、格式整理</td><td data-label="說明">官方 Luna 範例</td></tr><tr><td data-label="推理程度">Medium</td><td data-label="Luna 適用情境">需要少量判斷的局部任務</td><td data-label="說明">如環境支援，可作為試行設定</td></tr><tr><td data-label="推理程度">High</td><td data-label="Luna 適用情境">需要分析、修正及驗證的 Worker（接手子任務的子代理）</td><td data-label="說明">官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</td></tr><tr><td data-label="推理程度">Extra High</td><td data-label="Luna 適用情境">有清楚限制條件的較困難問題</td><td data-label="說明">官方 Luna 範例；可在結果不足時升級</td></tr><tr><td data-label="推理程度">Max／Ultra</td><td data-label="Luna 適用情境">Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</td><td data-label="說明">官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</td></tr></tbody></table></div>
++<p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
++<h3 id="ultra">什麼時候需要 Max 或 Ultra？</h3>
++<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>適合能分開調查的工作，代理分工後再整合。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。GPT-6.3 Astra 另有 Persistent 模式，可分階段做完長任務，但可能明顯增加用量；CLI 用 /persistent 開關（<a href="https://learn.chatgpt.com/docs/long-running-work" target="_blank" rel="noopener noreferrer">官方說明</a>）。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
++<Accordion title="各推理程度、GPT-6 Luna 用法與成本實測"><div class="table-wrap" tabindex="0" role="region" aria-label="推理程度比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td data-label="等級">None</td><td data-label="適用情境">部分模型的最輕量任務</td><td data-label="相對投入">依支援而定</td></tr><tr><td data-label="等級">Low</td><td data-label="適用情境">切版、明確局部修改、格式整理</td><td data-label="相對投入">低</td></tr><tr><td data-label="等級">Medium</td><td data-label="適用情境">一般功能開發、除錯</td><td data-label="相對投入">均衡</td></tr><tr><td data-label="等級">High</td><td data-label="適用情境">複雜功能、審查</td><td data-label="相對投入">較高</td></tr><tr><td data-label="等級">Extra High / xhigh</td><td data-label="適用情境">跨模組除錯、深入驗證</td><td data-label="相對投入">高</td></tr><tr><td data-label="等級">Max</td><td data-label="適用情境">棘手問題、架構權衡</td><td data-label="相對投入">最高單次推理投入</td></tr><tr><td data-label="等級">Ultra</td><td data-label="適用情境">適合拆解為平行子任務的複雜工作</td><td data-label="相對投入">可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.3 Astra、GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 都支援 Low 至 Max；Terra、Luna 另支援 None。桌面版與 ChatGPT 介面把 Low 顯示成 Light；若看不到 Max 或 Ultra，要先到設定打開。Codex 介面實際顯示的選項可能不同，在 CLI 用 /model 再選「More reasoning…」查看。</p><h3>GPT-6 Luna 的推理程度</h3><p>先用低成本設定，不足再逐級提高。推理越高不一定越划算；UltraCode 亦不是 Luna 原生的推理程度。以實際 Codex 模型選單與版本為準。</p><div class="table-wrap" tabindex="0" role="region" aria-label="GPT-6 Luna 推理程度用法"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>推理程度</th><th>Luna 適用情境</th><th>說明</th></tr></thead><tbody><tr><td data-label="推理程度">Low</td><td data-label="Luna 適用情境">明確小修改、資料抽取、格式整理</td><td data-label="說明">官方 Luna 範例</td></tr><tr><td data-label="推理程度">Medium</td><td data-label="Luna 適用情境">需要少量判斷的局部任務</td><td data-label="說明">如環境支援，可作為試行設定</td></tr><tr><td data-label="推理程度">High</td><td data-label="Luna 適用情境">需要分析、修正及驗證的 Worker（接手子任務的子代理）</td><td data-label="說明">官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</td></tr><tr><td data-label="推理程度">Extra High</td><td data-label="Luna 適用情境">有清楚限制條件的較困難問題</td><td data-label="說明">官方 Luna 範例；可在結果不足時升級</td></tr><tr><td data-label="推理程度">Max／Ultra</td><td data-label="Luna 適用情境">Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</td><td data-label="說明">官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</td></tr></tbody></table></div><h3 id="cost">成本與有效成果</h3><p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型（GPT-6 Astra、GPT-6.1 Sol）在該特定任務的 API 實測，不含 GPT-6.3 Astra，也不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th class="num">有效發現</th><th class="num">每項發現 API 成本</th></tr></thead><tbody><tr><td data-label="模型／推理">GPT-6 Astra Ultra</td><td class="num" data-label="有效發現">142</td><td class="num" data-label="每項發現 API 成本">US$0.77</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Ultra</td><td class="num" data-label="有效發現">131</td><td class="num" data-label="每項發現 API 成本">US$0.12</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Medium</td><td class="num" data-label="有效發現">86</td><td class="num" data-label="每項發現 API 成本">US$0.06</td></tr></tbody></table></div></Accordion>
  </template>
 diff --git a/src/pages/codex-models/head.html b/src/pages/codex-models/head.html
 index f838045..b309a36 100644
@@ -3148,63 +3234,61 @@ index f838045..b309a36 100644
  .frame-table { max-width: 100%; contain: inline-size; overflow-x: auto; margin: 16px 0; }
  .frame-table #frame-title { margin: 0 0 8px; color: #2a0e0a; }
 diff --git a/src/pages/codex-models/hero.vue b/src/pages/codex-models/hero.vue
-index a55333e..4a97944 100644
+index a55333e..d070a3e 100644
 --- a/src/pages/codex-models/hero.vue
 +++ b/src/pages/codex-models/hero.vue
 @@ -1 +1 @@
 -<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12.01</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>推理程度</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。</p><p>需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊派工建議，不代表官方固定用量。</p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="查看模型比較">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
-+<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。</p><p>需要更深入分析時，比較 Max、Ultra 與成本；有多個邊界明確的小任務時，看 Luna × UltraCode 怎麼分工與驗收。UltraCode 是一種工作方式的稱呼：拆分任務、指派多個 AI 同時處理，再整合結果。以下為團隊派工建議，不代表官方固定用量。<span class="checked-date">資料核對日 2026-12-22</span></p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="查看模型比較">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
-diff --git a/src/pages/codex-models/luna-fleet.vue b/src/pages/codex-models/luna-fleet.vue
-new file mode 100644
-index 0000000..548c68b
---- /dev/null
-+++ b/src/pages/codex-models/luna-fleet.vue
-@@ -0,0 +1,3 @@
-+<template>
-+<p>先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p><div class="flow" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查"><div><strong>01 拆解：Sol High</strong><p>拆解任務、訂定邊界與驗收條件。</p></div><div><strong>02 執行：Luna × UltraCode</strong><p>平行處理版面、Mock、測試、文件等獨立任務，避免同時修改相同檔案。</p></div><div><strong>03 審查：Sol High</strong><p>獨立審查、回歸測試、判斷是否通過。</p></div></div><div class="note"><strong>升級原則：</strong>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</div>
-+</template>
-diff --git a/src/pages/codex-models/luna-rules.vue b/src/pages/codex-models/luna-rules.vue
-new file mode 100644
-index 0000000..a38fe37
---- /dev/null
-+++ b/src/pages/codex-models/luna-rules.vue
-@@ -0,0 +1,3 @@
-+<template>
-+<div class="flow"><div><strong>能拆分</strong><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div><strong>能控制</strong><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div><strong>能驗收</strong><p>有明確成功條件與測試方式。</p></div></div><p>三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p><div class="table-wrap" tabindex="0" role="region" aria-label="UltraCode 成本驗證指標"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>指標</th><th>看什麼</th></tr></thead><tbody><tr><td data-label="指標">首次通過率</td><td data-label="看什麼">首次驗收是否成功</td></tr><tr><td data-label="指標">重工次數</td><td data-label="看什麼">修改與修正的輪數</td></tr><tr><td data-label="指標">端到端耗時</td><td data-label="看什麼">含排隊、編排與審查</td></tr><tr><td data-label="指標">總額度消耗</td><td data-label="看什麼">含全部代理及重試</td></tr></tbody></table></div><p>第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p>
-+</template>
-diff --git a/src/pages/codex-models/luna-tasks.vue b/src/pages/codex-models/luna-tasks.vue
-new file mode 100644
-index 0000000..ecb88f3
---- /dev/null
-+++ b/src/pages/codex-models/luna-tasks.vue
-@@ -0,0 +1,3 @@
-+<template>
-+<p>先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p><div class="flow"><div><strong>✓ 優先使用｜明確、局部、可驗證</strong><p>CSS 批次修改、Vue 局部切版；Mock 資料、單元測試初稿；文件整理、規格差異盤點。</p></div><div><strong>△ 有條件使用｜先拆解，再驗收</strong><p>跨檔案功能實作；低風險 SonarQube 修復；局部 Bug 修復、元件改造。</p></div><div><strong>× 不宜獨立承擔｜高風險、需要理解整體系統</strong><p>系統架構與重大重構；複雜 Bug 根因分析；高風險資安審查與核准。</p></div></div>
-+</template>
++<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p><span class="checked-date">資料核對日 2026-12-22</span></p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="看該選哪個模型">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
 diff --git a/src/pages/codex-models/luna.vue b/src/pages/codex-models/luna.vue
 new file mode 100644
-index 0000000..0fbae7b
+index 0000000..e598200
 --- /dev/null
 +++ b/src/pages/codex-models/luna.vue
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,10 @@
++<script setup>
++import Accordion from '../../components/Accordion.vue';
++</script>
 +<template>
-+<p>GPT-6 Luna 是小型、快速的模型，推理程度最高到 Max、不支援 Ultra；適合範圍清楚、可獨立驗收的任務，複雜架構判斷交給 Sol 或 Astra。UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本，也不是第五種模型。</p><div class="flow"><div><strong>模型｜GPT-6 Luna</strong><p>負責執行任務，擅長範圍明確的小型工作。</p></div><div><strong>協作｜UltraCode</strong><p>由編排工具拆分任務、指派 AI 同時處理，再整合結果；實際行為依工具而異。</p></div><div><strong>成果｜批次處理能力</strong><p>有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p></div></div><div class="note"><strong>別混淆：</strong>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式，並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</div>
++<p>GPT-6 Luna 是小型、快速的模型，適合範圍清楚、可獨立驗收的任務；複雜架構判斷交給 Sol 或 Astra。UltraCode 是一種工作方式的稱呼：拆分任務、指派多個 AI 同時處理，再整合結果。它不是 Luna 的新模型版本，也不是第五種模型。有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p>
++<div class="note"><strong>別混淆：</strong>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式（實際行為依工具而異），並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</div>
++<h3 id="luna-tasks">哪些任務適合先交給 Luna？</h3><p>先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p><div class="flow"><div><strong>✓ 優先使用｜明確、局部、可驗證</strong><p>CSS 批次修改、Vue 局部切版；Mock 資料、單元測試初稿；文件整理、規格差異盤點。</p></div><div><strong>△ 有條件使用｜先拆解，再驗收</strong><p>跨檔案功能實作；低風險 SonarQube 修復；局部 Bug 修復、元件改造。</p></div><div><strong>× 不宜獨立承擔｜高風險、需要理解整體系統</strong><p>系統架構與重大重構；複雜 Bug 根因分析；高風險資安審查與核准。</p></div></div>
++<h3 id="luna-fleet">派工配置：Sol 拆解、Luna 執行、Sol 審查</h3><p>先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p><div class="flow" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查"><div><strong>01 拆解：Sol High</strong><p>拆解任務、訂定邊界與驗收條件。</p></div><div><strong>02 執行：Luna × UltraCode</strong><p>平行處理版面、Mock、測試、文件等獨立任務，避免同時修改相同檔案。</p></div><div><strong>03 審查：Sol High</strong><p>獨立審查、回歸測試、判斷是否通過。</p></div></div><div class="note"><strong>升級原則：</strong>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</div>
++<h3 id="luna-rules">何時值得開 UltraCode，怎麼證明划算？</h3><div class="flow"><div><strong>能拆分</strong><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div><strong>能控制</strong><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div><strong>能驗收</strong><p>有明確成功條件與測試方式。</p></div></div><p>三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p><Accordion title="怎麼證明划算：四個指標與第一次試用方法"><div class="table-wrap" tabindex="0" role="region" aria-label="UltraCode 成本驗證指標"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>指標</th><th>看什麼</th></tr></thead><tbody><tr><td data-label="指標">首次通過率</td><td data-label="看什麼">首次驗收是否成功</td></tr><tr><td data-label="指標">重工次數</td><td data-label="看什麼">修改與修正的輪數</td></tr><tr><td data-label="指標">端到端耗時</td><td data-label="看什麼">含排隊、編排與審查</td></tr><tr><td data-label="指標">總額度消耗</td><td data-label="看什麼">含全部代理及重試</td></tr></tbody></table></div><p>第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p></Accordion>
 +</template>
 diff --git a/src/pages/codex-models/models-after-frame.vue b/src/pages/codex-models/models-after-frame.vue
-index f833a7b..08eeda1 100644
+deleted file mode 100644
+index f833a7b..0000000
 --- a/src/pages/codex-models/models-after-frame.vue
-+++ b/src/pages/codex-models/models-after-frame.vue
-@@ -1,4 +1,4 @@
- <template>
- 
++++ /dev/null
+@@ -1,4 +0,0 @@
+-<template>
+-
 -<blockquote class="lab-quote pilot-code">一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra。</blockquote><p class="note">第一次選模型：一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra。以下比較表可用來核對選擇。</p><div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型</th><th>主要優勢</th><th>建議工作</th><th>推理起步</th></tr></thead><tbody><tr><td><strong>GPT-6.2 Astra</strong></td><td>高難度工程</td><td>架構、跨系統除錯、重大重構</td><td>Low–Medium，再依難度升級</td></tr><tr><td><strong>GPT-6.2 Sol</strong></td><td>日常主力</td><td>功能開發、除錯、整合、程式碼審查（Code Review）</td><td>Medium</td></tr><tr><td><strong>GPT-6.1 Terra</strong></td><td>視覺理解、局部修改</td><td>畫面、介面操作、局部修正</td><td>Low 起步，必要時 Medium</td></tr><tr><td><strong>GPT-6 Luna</strong></td><td>高頻、小型任務</td><td>分類、資料擷取、文件整理、規則比對</td><td>Low–High 依任務調整</td></tr></tbody></table></div><p>官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。以上推理起步為教材的使用策略，非宣稱每個客戶端的預設值。GPT-6.2 需 Codex CLI 0.166.0 或更新；可用模型依方案、工作區及客戶端而異。</p><div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
-+<blockquote class="lab-quote pilot-code">第一次選模型：一般功能先用 Sol；畫面問題可試 Terra（切版也是）；文件或重複小任務可試 Luna；複雜架構再考慮 Astra（選單有 GPT-6.3 Astra 才選得到）。</blockquote><div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型</th><th>主要優勢</th><th>建議工作</th><th>推理起步</th></tr></thead><tbody><tr><td data-label="模型"><strong>GPT-6.3 Astra</strong></td><td data-label="主要優勢">高難度工程</td><td data-label="建議工作">架構、跨系統除錯、重大重構</td><td data-label="推理起步">Low–Medium，再依難度升級</td></tr><tr><td data-label="模型"><strong>GPT-6.2 Sol</strong></td><td data-label="主要優勢">日常主力</td><td data-label="建議工作">功能開發、除錯、整合、程式碼審查（Code Review）</td><td data-label="推理起步">Medium</td></tr><tr><td data-label="模型"><strong>GPT-6.1 Terra</strong></td><td data-label="主要優勢">視覺理解、局部修改</td><td data-label="建議工作">切版、畫面、介面操作、局部修正</td><td data-label="推理起步">Low 起步，必要時 Medium</td></tr><tr><td data-label="模型"><strong>GPT-6 Luna</strong></td><td data-label="主要優勢">高頻、小型任務</td><td data-label="建議工作">分類、資料擷取、文件整理、規則比對</td><td data-label="推理起步">Low–High 依任務調整</td></tr></tbody></table></div><p>官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。推理起步是教材建議，不是客戶端預設值。CLI 請更新到最新版（0.179.0）。0.178.0 起，未設定模型的符合資格帳號，新對話預設 Astra；要省用量可自選 Sol（教材建議）。GPT-5.6 Sol／Terra 的舊對話 12-23 起改用 6.2 Sol／6.1 Terra（<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener noreferrer">更新紀錄</a>）。可選模型依方案而異，用 /model 查看。</p><div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
- </template>
+-</template>
+diff --git a/src/pages/codex-models/models.vue b/src/pages/codex-models/models.vue
+new file mode 100644
+index 0000000..76245d6
+--- /dev/null
++++ b/src/pages/codex-models/models.vue
+@@ -0,0 +1,12 @@
++<script setup>
++import ModelReasoningTable from '../../components/ModelReasoningTable.vue';
++import Accordion from '../../components/Accordion.vue';
++</script>
++<template>
++<p>第一次選模型：看手上的工作屬於哪一列。</p>
++<div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><table><thead><tr><th>我要做什麼</th><th>模型 · 推理起步</th></tr></thead><tbody><tr><td data-label="我要做什麼">功能開發、除錯、整合、程式碼審查（Code Review）</td><td data-label="模型 · 推理起步"><strong>GPT-6.2 Sol</strong> · Medium</td></tr><tr><td data-label="我要做什麼">切版、畫面、介面操作、局部修正</td><td data-label="模型 · 推理起步"><strong>GPT-6.1 Terra</strong> · Low 起步，必要時 Medium</td></tr><tr><td data-label="我要做什麼">分類、資料擷取、文件整理、規則比對</td><td data-label="模型 · 推理起步"><strong>GPT-6 Luna</strong> · Low–High 依任務調整</td></tr><tr><td data-label="我要做什麼">架構、跨系統除錯、重大重構</td><td data-label="模型 · 推理起步"><strong>GPT-6.3 Astra（選單有才選得到）</strong> · Low–Medium，再依難度升級</td></tr></tbody></table></div>
++<div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
++<p>以上是團隊派工建議，不代表官方固定用量，推理程度也不是客戶端預設值。可選模型依方案而異，用 /model 查看。</p>
++<Accordion title="新對話預設 Astra：CLI 版本與 12-23 起舊對話改版"><p>CLI 請更新到最新版（0.179.0）。0.178.0 起，未設定模型的符合資格帳號，新對話預設 Astra；要省用量可自選 Sol（教材建議）。GPT-5.6 Sol／Terra 的舊對話 12-23 起改用 6.2 Sol／6.1 Terra（<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener noreferrer">更新紀錄</a>）。</p></Accordion>
++<ModelReasoningTable model="官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。" reasoning="推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。" collaboration="如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。" />
++</template>
 diff --git a/src/pages/codex-models/page.css b/src/pages/codex-models/page.css
-index 6287dc3..751065d 100644
+index 6287dc3..afb31bc 100644
 --- a/src/pages/codex-models/page.css
 +++ b/src/pages/codex-models/page.css
-@@ -5,19 +5,19 @@ html[data-page="codex-models.html"] .shell {width:min(var(--lab-width),calc(100%
+@@ -5,35 +5,37 @@ html[data-page="codex-models.html"] .shell {width:min(var(--lab-width),calc(100%
  html[data-page="codex-models.html"] :is(.site-nav,.page-bar) {background:#e4e4e2;border-bottom:1px solid #111;min-height:44px;height:44px;padding-block:0;padding-inline:max(var(--lab-gutter),calc((100% - 1200px)/2))}
  html[data-page="codex-models.html"] .site-nav {gap:0}html[data-page="codex-models.html"] .site-nav a {color:#111;background:transparent;border-radius:0;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .site-nav a[aria-current=page] {border-bottom:2px solid #111}
  html[data-page="codex-models.html"] .page-bar .page-mark {display:none}html[data-page="codex-models.html"] .page-bar .page-brand {color:#111;font:600 14px/1.2 var(--lab-cjk)}html[data-page="codex-models.html"] .page-bar .page-brand small {color:#111;font:400 12px/1.2 var(--lab-cjk)}
@@ -3214,7 +3298,7 @@ index 6287dc3..751065d 100644
  html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 8;grid-row:1;color:#111;border:0;border-radius:0;padding:0;font:600 12px/1.2 var(--lab-cjk);letter-spacing:.12em}
  html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 8;grid-row:2 / 4;align-self:center}html[data-page="codex-models.html"] .hero .pilot-title h1 {color:#111;font:700 var(--lab-hero-title)/1.15 var(--lab-cjk);letter-spacing:-.01em;margin:0}html[data-page="codex-models.html"] .hero .pilot-title h1 span {color:#111}html[data-page="codex-models.html"] .pilot-title h1 span,html[data-page="codex-models.html"] .pilot-subtitle span {display:inline-block;white-space:nowrap}html[data-page="codex-models.html"] .hero .pilot-title .pilot-subtitle {max-width:none;margin:16px 0 0;color:#4a4a48;font:500 var(--lab-hero-subtitle)/1.3 var(--lab-cjk)}
 -html[data-page="codex-models.html"] .hero>p:nth-of-type(1),html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-row:1 / 3;max-width:28ch;margin:0;color:#111;font:400 12px/1.8 var(--lab-cjk)}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:8 / 10}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:10 / 12}
-+html[data-page="codex-models.html"] .hero>p:nth-of-type(1),html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-row:4;max-width:none;margin:0;color:#111;font:400 var(--lab-text-body)/1.8 var(--lab-cjk)}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:1 / 4}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:4 / 8}
++html[data-page="codex-models.html"] .hero>p {grid-column:1 / 4;grid-row:4;max-width:none;margin:0;color:#111;font:400 var(--lab-text-body)/1.8 var(--lab-cjk)}
  html[data-page="codex-models.html"] .hero::after {content:'CODEX / LEARN 2026';grid-column:12;grid-row:1 / 4;align-self:start;height:80px;white-space:nowrap;writing-mode:vertical-rl;border-left:1px solid #111;font-size:12px;letter-spacing:.12em}
 -html[data-page="codex-models.html"] .hero::before {content:'001';display:block;grid-column:1 / 4;grid-row:4;align-self:end;background:transparent;width:max-content;min-height:0;color:#111;font:800 64px/.9 var(--font-display);writing-mode:vertical-rl}
 -html[data-page="codex-models.html"] .pilot-band {position:relative;display:flex;align-items:end;grid-column:4 / 13;grid-row:4;min-height:160px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));margin:32px 0 0;background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
@@ -3222,32 +3306,42 @@ index 6287dc3..751065d 100644
 +html[data-page="codex-models.html"] .pilot-band {position:relative;display:flex;align-items:end;grid-column:4 / 13;grid-row:5;min-height:160px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));margin:32px 0 0;background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
  html[data-page="codex-models.html"] .pilot-arrow {position:relative;z-index:1;display:grid;place-items:center;flex:none;width:56px;height:56px;background:#111;color:white;font-size:28px;text-decoration:none;transition:transform .2s}html[data-page="codex-models.html"] .pilot-arrow:hover {transform:translateX(4px)}
  html[data-page="codex-models.html"] .pilot-words {right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0}
- html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:96px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
+-html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:96px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
++html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:80px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
++html[data-page="codex-models.html"] .shell>div+.panel {margin-top:48px}
  html[data-page="codex-models.html"] .panel:hover {border-left:0;transform:none;box-shadow:none}html[data-page="codex-models.html"] :is(.panel,.next-topic)::after,html[data-page="codex-models.html"] .panel>h2::before {content:none}
 -html[data-page="codex-models.html"] .panel>*,html[data-page="codex-models.html"] .panel>.lesson-body>*,html[data-page="codex-models.html"] .panel .lesson-html>* {grid-column:4 / 13;min-width:0;margin:0}html[data-page="codex-models.html"] .panel>:is(p,.note,.pilot-code),html[data-page="codex-models.html"] .panel>.lesson-body>:is(p,.note,.pilot-code),html[data-page="codex-models.html"] .panel .lesson-html>:is(p,.note,.pilot-code) {grid-column:4 / 11;max-width:none}
-+html[data-page="codex-models.html"] .panel>*,html[data-page="codex-models.html"] .panel>.lesson-body>*,html[data-page="codex-models.html"] .panel .lesson-html>* {grid-column:4 / 13;min-width:0;margin:0}html[data-page="codex-models.html"] .panel>:is(p,.note,.pilot-code),html[data-page="codex-models.html"] .panel>.lesson-body>:is(p,.note,.pilot-code),html[data-page="codex-models.html"] .panel .lesson-html>:is(p,.note,.pilot-code) {grid-column:4 / 11;max-width:var(--lab-measure)}
++html[data-page="codex-models.html"] .panel>*,html[data-page="codex-models.html"] .panel>.lesson-body>*,html[data-page="codex-models.html"] .panel .lesson-html>* {grid-column:4 / 13;min-width:0;margin:0}html[data-page="codex-models.html"] .panel>:is(p,.note),html[data-page="codex-models.html"] .panel>.lesson-body>:is(p,.note),html[data-page="codex-models.html"] .panel .lesson-html>:is(p,.note) {grid-column:4 / 11;max-width:var(--lab-measure)}
  html[data-page="codex-models.html"] .panel>.lab-section-meta {grid-column:1 / 4;grid-row:1;display:flex;align-items:baseline;gap:16px;font:600 14px/1.2 var(--lab-cjk)}html[data-page="codex-models.html"] .lab-section-meta small {color:#4a4a48;font:600 12px/1.2 var(--lab-cjk);letter-spacing:.12em}
  html[data-page="codex-models.html"] .panel>h2 {grid-column:4 / 13;grid-row:1;min-height:0;margin:0;font:700 28px/1.2 var(--lab-cjk);letter-spacing:-.01em}
- html[data-page="codex-models.html"] .pilot-code {white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;color:#111;border:0;padding:0;margin:32px 0;font:700 20px/1.8 var(--lab-cjk)}
-@@ -25,14 +25,14 @@ html[data-page="codex-models.html"] :is(.panel p,.note,.flow p) {color:#4a4a48;f
- html[data-page="codex-models.html"] .note {background:transparent;border:0;border-left:2px solid #111;padding:0 0 0 16px;color:#111}html[data-page="codex-models.html"] .note.warning {border-left-color:#ff4a1c}
+-html[data-page="codex-models.html"] .pilot-code {white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;color:#111;border:0;padding:0;margin:32px 0;font:700 20px/1.8 var(--lab-cjk)}
+ html[data-page="codex-models.html"] :is(.panel p,.note,.flow p) {color:#4a4a48;font:400 16px/1.8 var(--lab-cjk)}html[data-page="codex-models.html"] .panel a {color:#111;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}html[data-page="codex-models.html"] .panel a:hover {text-decoration-color:#a82c0c}
+-html[data-page="codex-models.html"] .note {background:transparent;border:0;border-left:2px solid #111;padding:0 0 0 16px;color:#111}html[data-page="codex-models.html"] .note.warning {border-left-color:#ff4a1c}
++html[data-page="codex-models.html"] .note {background:transparent;border:0;border-radius:0;border-left:2px solid #111;padding:0 0 0 16px;color:#111}html[data-page="codex-models.html"] .note.warning {border-left-color:#ff4a1c}
  html[data-page="codex-models.html"] .flow>div {padding:20px 0 0;border:0;border-top:1px solid #c4c4c1;border-radius:0;background:transparent}
- html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) {max-width:100%;overflow-x:auto;border:0;border-radius:0}html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) table {min-width:36rem;border-collapse:collapse;table-layout:auto}html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) thead {border-top:1px solid #111}
+-html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) {max-width:100%;overflow-x:auto;border:0;border-radius:0}html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) table {min-width:36rem;border-collapse:collapse;table-layout:auto}html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) thead {border-top:1px solid #111}
 -html[data-page="codex-models.html"] :is(th,td,.frame-table th,.frame-table td) {border:0;border-bottom:1px solid #c4c4c1;background:transparent;padding:15px 12px;color:#111;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}html[data-page="codex-models.html"] :is(th,.frame-table th) {color:#4a4a48;font-size:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}html[data-page="codex-models.html"] :is(.frame-table td,.table-wrap td):first-child {font-weight:600}html[data-page="codex-models.html"] #cost :is(td,th):nth-child(n+2) {text-align:right}
-+html[data-page="codex-models.html"] :is(th,td,.frame-table th,.frame-table td) {border:0;border-bottom:1px solid #c4c4c1;background:transparent;padding:15px 12px;color:#111;font-size:var(--lab-text-body);line-height:var(--lab-leading);font-variant-numeric:tabular-nums}html[data-page="codex-models.html"] :is(th,.frame-table th) {color:#4a4a48;font-size:var(--lab-text-min);letter-spacing:.04em;font-weight:600;text-transform:uppercase}html[data-page="codex-models.html"] :is(.frame-table td,.table-wrap td):first-child {font-weight:600}html[data-page="codex-models.html"] #cost :is(td,th):nth-child(n+2) {text-align:right}
- html[data-page="codex-models.html"] .next-topic {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:128px auto 0;border:0;border-top:1px solid #c4c4c1;border-radius:0;background:transparent;box-shadow:none;padding:32px 0}html[data-page="codex-models.html"] .next-topic h2 {font-size:0;margin:0 0 16px}html[data-page="codex-models.html"] .next-topic h2::after {content:'NEXT';color:#4a4a48;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .next-topic a {position:relative;border:0;border-radius:0;padding:0 64px 0 0;background:transparent;color:#111}html[data-page="codex-models.html"] .next-topic a:hover {border:0;transform:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}html[data-page="codex-models.html"] .next-topic strong {color:#111;font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}html[data-page="codex-models.html"] .next-topic a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:#fff;background:#111;transition:transform .2s}html[data-page="codex-models.html"] .next-topic a:hover::after {transform:translateX(4px)}html[data-page="codex-models.html"] .next-topic span {display:block;margin-top:12px;color:#4a4a48;font-size:16px;line-height:1.7}
+-html[data-page="codex-models.html"] .next-topic {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:128px auto 0;border:0;border-top:1px solid #c4c4c1;border-radius:0;background:transparent;box-shadow:none;padding:32px 0}html[data-page="codex-models.html"] .next-topic h2 {font-size:0;margin:0 0 16px}html[data-page="codex-models.html"] .next-topic h2::after {content:'NEXT';color:#4a4a48;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .next-topic a {position:relative;border:0;border-radius:0;padding:0 64px 0 0;background:transparent;color:#111}html[data-page="codex-models.html"] .next-topic a:hover {border:0;transform:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}html[data-page="codex-models.html"] .next-topic strong {color:#111;font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}html[data-page="codex-models.html"] .next-topic a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:#fff;background:#111;transition:transform .2s}html[data-page="codex-models.html"] .next-topic a:hover::after {transform:translateX(4px)}html[data-page="codex-models.html"] .next-topic span {display:block;margin-top:12px;color:#4a4a48;font-size:16px;line-height:1.7}
++html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) {max-width:100%;overflow-x:auto;border:0;border-radius:0}html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) table {min-width:30rem;border-collapse:collapse;table-layout:auto}html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) thead {border-top:1px solid #111}
++html[data-page="codex-models.html"] :is(th,td,.frame-table th,.frame-table td) {border:0;border-bottom:1px solid #c4c4c1;background:transparent;padding:15px 12px;color:#111;font-size:var(--lab-text-body);line-height:var(--lab-leading);font-variant-numeric:tabular-nums}html[data-page="codex-models.html"] :is(th,.frame-table th) {color:#4a4a48;font-size:var(--lab-text-min);letter-spacing:.04em;font-weight:600;text-transform:uppercase}html[data-page="codex-models.html"] :is(.frame-table td,.table-wrap td):first-child {font-weight:600}html[data-page="codex-models.html"] .panel :is(th,td).num {text-align:right}
++html[data-page="codex-models.html"] .next-topic {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:96px auto 0;border:0;border-top:1px solid #c4c4c1;border-radius:0;background:transparent;box-shadow:none;padding:32px 0}html[data-page="codex-models.html"] .next-topic h2 {font-size:0;margin:0 0 16px}html[data-page="codex-models.html"] .next-topic h2::after {content:'NEXT';color:#4a4a48;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .next-topic a {position:relative;border:0;border-radius:0;padding:0 64px 0 0;background:transparent;color:#111}html[data-page="codex-models.html"] .next-topic a:hover {border:0;transform:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}html[data-page="codex-models.html"] .next-topic strong {color:#111;font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}html[data-page="codex-models.html"] .next-topic a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:#fff;background:#111;transition:transform .2s}html[data-page="codex-models.html"] .next-topic a:hover::after {transform:translateX(4px)}html[data-page="codex-models.html"] .next-topic span {display:block;margin-top:12px;color:#4a4a48;font-size:16px;line-height:1.7}
  html[data-page="codex-models.html"] footer {border-top:1px solid #111;background:#111;color:white;padding:32px}html[data-page="codex-models.html"] footer a {color:white}html[data-page="codex-models.html"] footer::before {content:'learn.';display:block;flex-basis:100%;font:800 clamp(3rem,6vw,6rem)/.9 var(--font-display);letter-spacing:-.04em}
  html[data-page="codex-models.html"] :is(a,button):focus-visible {outline:2px solid #111;outline-offset:3px}
  @media (max-width:767px) {
-  .pilot-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
+- .pilot-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
 - html[data-page="codex-models.html"] .page-bar {flex-direction:row;align-items:center;gap:8px}html[data-page="codex-models.html"] .page-bar .page-brand small {display:none}html[data-page="codex-models.html"] .page-bar .page-menu {width:auto}
 - html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:48px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:1 / 3;grid-row:3}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:3 / 5;grid-row:3}html[data-page="codex-models.html"] .hero::after {grid-column:1 / 5;grid-row:4;height:auto;writing-mode:horizontal-tb;border:0}html[data-page="codex-models.html"] .hero::before {grid-column:1;grid-row:5;font-size:48px;writing-mode:horizontal-tb}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:6;width:calc(100% + 2 * var(--lab-gutter));margin:64px calc(-1 * var(--lab-gutter)) 0;min-height:128px}html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:64px}
+- html[data-page="codex-models.html"] .panel {display:block;margin-top:72px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
++ html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:18px;flex-direction:row;column-gap:12px;font-size:28px;line-height:.85}
 + html[data-page="codex-models.html"] .page-bar {flex-direction:column;align-items:stretch;gap:0;height:auto}html[data-page="codex-models.html"] .page-bar .page-brand small {display:none}html[data-page="codex-models.html"] .page-bar .page-menu {width:100%}
-+ html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:48px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:1 / 5;grid-row:3}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:1 / 5;grid-row:4}html[data-page="codex-models.html"] .hero::after {grid-column:1 / 5;grid-row:5;height:auto;writing-mode:horizontal-tb;border:0}html[data-page="codex-models.html"] .hero::before {grid-column:1;grid-row:6;font-size:48px;writing-mode:horizontal-tb}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:7;width:calc(100% + 2 * var(--lab-gutter));margin:64px calc(-1 * var(--lab-gutter)) 0;min-height:128px}html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:64px}
-  html[data-page="codex-models.html"] .panel {display:block;margin-top:72px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
++ html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:20px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero .pilot-title .pilot-subtitle {margin-top:8px}html[data-page="codex-models.html"] .hero>p {grid-column:1 / 5;grid-row:3}html[data-page="codex-models.html"] .hero .checked-date {margin-top:0}html[data-page="codex-models.html"] .hero::before,html[data-page="codex-models.html"] .hero::after {content:none}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:4;width:calc(100% + 2 * var(--lab-gutter));margin:0 calc(-1 * var(--lab-gutter));min-height:64px;align-items:center}
++ html[data-page="codex-models.html"] .shell>div+.panel {margin-top:32px}
++ html[data-page="codex-models.html"] .next-topic {margin-top:64px}
++ html[data-page="codex-models.html"] .panel {display:block;margin-top:48px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
  html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.html"] .lesson-html {display:contents}
  @media(max-width:767px){html[data-page="codex-models.html"] .lesson-body>* {margin-top:16px}}
-@@ -50,3 +50,8 @@ html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.ht
+ 
+@@ -50,3 +52,13 @@ html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.ht
  .next-topic strong{display:block}
  @media print{.page-bar{display:none}}
  .panel,.next-topic{position:relative}
@@ -3255,7 +3349,12 @@ index 6287dc3..751065d 100644
 +@media (min-width:768px){html[data-page="codex-models.html"] .flow:has(>:nth-child(3)) {grid-template-columns:repeat(3,minmax(0,1fr))}}
 +
 +/* Hero 的資料核對日（HUB-03） */
-+html[data-page="codex-models.html"] .hero .checked-date {display:block;margin-top:8px;color:#4a4a48}
++html[data-page="codex-models.html"] .hero .checked-date {display:block;white-space:nowrap;margin-top:8px;color:#4a4a48}
++
++/* 手機的 panel 是區塊排版，子元素間距要自己給（桌機靠 grid row-gap） */
++@media (max-width:767px) {
++ html[data-page="codex-models.html"] .panel .lesson-html>*+* {margin-top:16px}
++}
 diff --git a/src/pages/codex-models/sources.vue b/src/pages/codex-models/sources.vue
 index da5117d..f090fe5 100644
 --- a/src/pages/codex-models/sources.vue
@@ -3266,14 +3365,14 @@ index da5117d..f090fe5 100644
 +<ul class="source-list"><li><a href="https://developers.openai.com/codex/models" target="_blank" rel="noopener noreferrer">Codex 模型與 CLI 版本</a></li><li><a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener noreferrer">Codex 更新紀錄</a></li><li><a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI Model selection</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist" target="_blank" rel="noopener noreferrer">API reasoning effort 支援範圍</a></li><li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener noreferrer">Work and Codex 模型可用性</a></li><li><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">GPT-5.6 發布：Max 與 Ultra</a></li><li><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family" target="_blank" rel="noopener noreferrer">過時實驗稽核成本實測</a></li><li><a href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener noreferrer">ChatGPT Learn — Models</a></li><li><a href="https://openai.com/index/practical-guide-building-gpt-6/" target="_blank" rel="noopener noreferrer">GPT-6 model guide</a></li></ul><p class="muted">2026-12-22 依官方文件與 CLI 更新紀錄核對。模型陣容變動快，請以你帳號的模型選單為準；這不是帳號即時用量或性能保證。</p><p class="muted">Luna × UltraCode 的派工建議以 Codex／AI 艦隊派工為情境，不是官方 benchmark，也沒有實測效能或節省額度數據。UltraCode 的具體實作及 Luna 支援設定需依實際工具版本確認。</p>
  </template>
 diff --git a/src/pages/codex-models/ultra.vue b/src/pages/codex-models/ultra.vue
-index 99c9cb5..b3505a7 100644
+deleted file mode 100644
+index 99c9cb5..0000000
 --- a/src/pages/codex-models/ultra.vue
-+++ b/src/pages/codex-models/ultra.vue
-@@ -1,3 +1,3 @@
- <template>
++++ /dev/null
+@@ -1,3 +0,0 @@
+-<template>
 -<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
-+<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。GPT-6.3 Astra 另有 Persistent 模式，可分階段做完長任務，但可能明顯增加用量；CLI 用 /persistent 開關（<a href="https://learn.chatgpt.com/docs/long-running-work" target="_blank" rel="noopener noreferrer">官方說明</a>）。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
- </template>
+-</template>
 diff --git a/src/pages/guide/Content.vue b/src/pages/guide/Content.vue
 index 931adc6..6460b81 100644
 --- a/src/pages/guide/Content.vue
@@ -5976,7 +6075,7 @@ index 3f866ec..1fd57b6 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><link rel="canonical" href="https://sodahsu.github.io/notes/"><meta property="og:title" content="Orca｜AI 開發協作入門"><meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><meta property="og:url" content="https://sodahsu.github.io/notes/"><meta property="og:type" content="website"><title>Orca｜AI 開發協作入門</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/"><meta property="og:title" content="Orca × OpenSpec｜AI 開發協作入門"><meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><meta property="og:url" content="https://sodahsu.github.io/notes/"><meta property="og:type" content="website"><title>Orca × OpenSpec｜AI 開發協作入門</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/index/page.css b/src/pages/index/page.css
-index 108f637..b66c5a4 100644
+index 108f637..6cd2ecb 100644
 --- a/src/pages/index/page.css
 +++ b/src/pages/index/page.css
 @@ -13,65 +13,62 @@ body:has(.index-page){background:#e4e4e2;color:#111}
@@ -6013,8 +6112,10 @@ index 108f637..b66c5a4 100644
 -.index-page .section-desc,.index-page .index-next-step>p{grid-column:4/11;color:#4a4a48;max-width:68ch}
 +.index-page .section-desc,.index-page .index-next-step>p{grid-column:4/11;color:#4a4a48;max-width: var(--lab-measure)}
  .index-page .missions{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0 24px}
- .index-page .mission-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;min-height:152px;padding:16px 0;text-align:left;border:0;border-top:1px solid #111;background:transparent;color:#111;cursor:pointer;transition:background-color .16s}
- .index-page .mission-tab:hover{background:#f4f4f2}
+-.index-page .mission-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;min-height:152px;padding:16px 0;text-align:left;border:0;border-top:1px solid #111;background:transparent;color:#111;cursor:pointer;transition:background-color .16s}
+-.index-page .mission-tab:hover{background:#f4f4f2}
++.index-page .mission-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;min-height:152px;padding:16px 0;text-align:left;border:0;border-top:1px solid #111;background:transparent;color:#111;cursor:pointer}
++.index-page .mission-tab:hover strong{text-decoration:underline;text-underline-offset:4px}
  .index-page .mission-tab[aria-selected=true]{border-top:2px solid #111;padding-top:15px}
  .index-page .mission-n{display:block;color:#4a4a48;font-size:12px;letter-spacing:.08em;margin-bottom:8px}
  .index-page .mission-tab strong{display:block;font-size:20px;line-height:1.4;font-weight:700}
@@ -6291,7 +6392,7 @@ index 084cb09..9703a14 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI Learning Hub｜AI 實務學習中心"><meta property="og:description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI Learning Hub｜AI 實務學習中心</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude App、Orca × OpenSpec 或 Codex 模型與派工的繁體中文實務教學。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI 實務學習中心｜AI Learning Hub"><meta property="og:description" content="依工作情境選擇 Claude App、Orca × OpenSpec 或 Codex 模型與派工的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI 實務學習中心｜AI Learning Hub</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/learning/page.css b/src/pages/learning/page.css
-index c84c172..9ed34b1 100644
+index c84c172..4cac735 100644
 --- a/src/pages/learning/page.css
 +++ b/src/pages/learning/page.css
 @@ -4,27 +4,26 @@ body:has(.learning-main) .lab-nav,
@@ -6316,7 +6417,8 @@ index c84c172..9ed34b1 100644
 +.learning-main .lab-hero-descriptions { display:block; max-width:44ch; margin-top:16px; }
  .learning-main .lab-hero-descriptions p { margin:0; color:#111; font-size:16px; line-height:1.8; text-wrap:pretty; line-break:strict; }
  .learning-main .lab-hero-marker { grid-column:12; color:#4a4a48; border-color:#111; }
- .learning-main .lab-hero-marker { align-self:start; min-height:0; height:144px; }
+-.learning-main .lab-hero-marker { align-self:start; min-height:0; height:144px; }
++.learning-main .lab-hero-marker { align-self:start; min-height:0; white-space:nowrap; }
  .learning-main .lab-hero-number { display:none; }
 -.learning-main .lab-hero-band { grid-column:4/13; min-height:112px; margin-top:32px; width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2)); }
 -.learning-main .lab-hero-band > span { position:absolute; z-index:1; left:68px; bottom:12px; font-size:12px; }
@@ -6329,7 +6431,7 @@ index c84c172..9ed34b1 100644
  .learning-intro > * { grid-column:4/11; margin:0; }
  .learning-intro p { font-size:20px; font-weight:700; }
  .learning-intro ol { padding-left:1.5em; }
-@@ -34,47 +33,55 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
+@@ -34,47 +33,56 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
  .learning-section .lab-section-meta small { color:#4a4a48; font-size:12px; letter-spacing:.12em; }
  .learning-section > .lab-section-title { grid-column:4/13; grid-row:1; margin:0; color:#111; font:700 32px/1.2 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
  .learning-content { grid-column:4/13; min-width:0; }
@@ -6374,6 +6476,8 @@ index c84c172..9ed34b1 100644
  body:has(.learning-main) .lab-footer { margin-top:0; }
  body:has(.learning-main) .lab-footer > div { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
  body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px; }
++/* 平板寬度的橘帶較窄，原字級的 Codex 會蓋到「瀏覽學習專題」 */
++@media(min-width:768px) and (max-width:899px) { .learning-main .lab-hero-words { font-size:40px; } }
  @media(max-width:767px) {
    .learning-main { width:calc(100% - 40px); }
 -  .learning-main .lab-hero { padding-top:48px; }
@@ -6383,13 +6487,13 @@ index c84c172..9ed34b1 100644
 +  #topics > .lab-section-meta { margin-bottom:4px; }
 +  #topics > .lab-section-title { margin-bottom:8px; }
    .learning-main .lab-hero-copy { grid-column:1/13; }
-   .learning-main .lab-hero-marker { display:none; }
+-  .learning-main .lab-hero-marker { display:none; }
 -  .learning-main .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; min-height:112px; }
 -  .learning-main .lab-hero-words { bottom:0; display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; max-width:calc(100% - 76px); column-gap:8px; font-size:48px; }
 -  .learning-main .lab-hero-band > span { display:none; }
 -  .learning-intro { display:block; margin:64px 0 72px; padding-top:16px; }
-+  .learning-main .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; min-height:80px; margin-top:0; }
-+  .learning-main .lab-hero-words { bottom:40px; display:flex; flex-direction:row; justify-content:flex-end; column-gap:10px; font-size:32px; }
++  .learning-main .lab-hero .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; min-height:72px; align-items:flex-end; }
++  .learning-main .lab-hero .lab-hero-words { bottom:40px; display:flex; flex-direction:row; justify-content:flex-end; column-gap:10px; font-size:28px; }
 +  .learning-main .lab-hero-band > span { font-weight:600; }
 +  .learning-intro { display:block; margin:0 0 72px; padding-top:16px; }
    .learning-intro > * { margin:0; }
@@ -6589,7 +6693,7 @@ index 4e601cc..45d92e1 100644
  /* 章節編號與眉標同列：桌機在左側欄，手機在標題上方（與 codex-models 一致）。 */
  .lab-section-head>.lab-section-no,.lab-section-head>.lab-section-eyebrow{grid-column:1/4;grid-row:1;margin:0;align-self:start}
 diff --git a/src/styles/main.css b/src/styles/main.css
-index a717dbf..73ff041 100644
+index a717dbf..b6d7870 100644
 --- a/src/styles/main.css
 +++ b/src/styles/main.css
 @@ -13,10 +13,15 @@
@@ -6652,7 +6756,7 @@ index a717dbf..73ff041 100644
  .table-scroll-hint {display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
  .lab-quote {background:transparent;border:0;padding:0;margin:40px 0;font:700 20px/1.8 var(--lab-cjk);color:#111}
  .lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px}
-@@ -65,10 +77,24 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -65,10 +77,29 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  @media(max-width:767px) {
   .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
   .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
@@ -6660,6 +6764,11 @@ index a717dbf..73ff041 100644
 + .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr}
   .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
 - .table-scroll-hint {display:block;position:sticky;left:0;width:max-content;margin:8px 0}
++ /* HUB-15 手機 Hero：不放裝飾用的 001 與直排標記，橘帶縮成一列，首屏留給正文與主要行動。
++    html body 與 .lab-hero 用來壓過各頁以 .xxx-page 前綴寫死的桌機尺寸 */
++ html body .lab-hero :is(.lab-hero-number,.lab-hero-marker) {display:none}
++ html body .lab-hero .lab-hero-band {min-height:64px;margin-top:0;align-items:center}
++ html body .lab-hero .lab-hero-words {bottom:18px;column-gap:10px;font-size:28px}
 + :root {--lab-text-min:15px}
 + /* 手機表格一律不橫向捲動：2 欄改為 100% 寬自然換行（第一欄保留 6em 避免被擠成 2 字寬）；3 欄以上手機寬度下每欄不到 6 字，堆疊成卡片，欄名取自 td 的 data-label。[role=region] 重複是為了壓過各頁（含 Nuxt 的 html[data-page] 前綴）寫死的 36rem 最小寬度 */
 + html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) {overflow-x:visible}
