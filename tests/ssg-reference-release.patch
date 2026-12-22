@@ -3275,14 +3275,15 @@ index 99c9cb5..b3505a7 100644
 +<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。GPT-6.3 Astra 另有 Persistent 模式，可分階段做完長任務，但可能明顯增加用量；CLI 用 /persistent 開關（<a href="https://learn.chatgpt.com/docs/long-running-work" target="_blank" rel="noopener noreferrer">官方說明</a>）。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
  </template>
 diff --git a/src/pages/guide/Content.vue b/src/pages/guide/Content.vue
-index 931adc6..cd2ae05 100644
+index 931adc6..6460b81 100644
 --- a/src/pages/guide/Content.vue
 +++ b/src/pages/guide/Content.vue
 @@ -1,11 +1,12 @@
  <script setup>
  import {onMounted,onUnmounted} from 'vue';
- import PageHeader from '../../components/PageHeader.vue';import Hero from '../../components/Hero.vue';import nav from './navigation.html?raw';
+-import PageHeader from '../../components/PageHeader.vue';import Hero from '../../components/Hero.vue';import nav from './navigation.html?raw';
 -import S00 from './sections/00-hero.vue';import S01 from './sections/01-why.vue';import S02 from './sections/02-journey.vue';import S03 from './sections/03-crossroles.vue';import S04 from './sections/04-teamwork.vue';import S05 from './sections/05-quickstart.vue';import S06 from './sections/06-planning.vue';import S07 from './sections/07-openspec.vue';import S08 from './sections/08-designer.vue';import S09 from './sections/09-frontend.vue';import S10 from './sections/10-problems.vue';import S11 from './sections/11-orchestration.vue';import S12 from './sections/12-watchdog.vue';import S13 from './sections/13-safety.vue';import S14 from './sections/14-mobile.vue';import S15 from './sections/15-reference.vue';import S16 from './sections/16-closing.vue';
++import PageHeader from '../../components/PageHeader.vue';import Hero from '../../components/Hero.vue';
 +import S00 from './sections/00-hero.vue';import S01 from './sections/01-why.vue';import S02 from './sections/02-quickstart.vue';import S03 from './sections/03-journey.vue';import S04 from './sections/04-crossroles.vue';import S05 from './sections/05-planning.vue';import S06 from './sections/06-openspec.vue';import S07 from './sections/07-designer.vue';import S08 from './sections/08-frontend.vue';import S09 from './sections/09-mobile.vue';import S10 from './sections/10-teamwork.vue';import S11 from './sections/11-orchestration.vue';import S12 from './sections/12-safety.vue';import S13 from './sections/13-problems.vue';import S14 from './sections/14-watchdog.vue';import S15 from './sections/15-reference.vue';import S16 from './sections/16-closing.vue';
  let media, sync;
 -function updateNav(){let target;try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{target=null}for(let detail=target?.closest('details');detail;detail=detail.parentElement?.closest('details'))detail.open=true;document.querySelectorAll('.topnav a').forEach(a=>{if(location.hash&&a.getAttribute('href')===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
@@ -3294,7 +3295,7 @@ index 931adc6..cd2ae05 100644
  onUnmounted(()=>{media?.removeEventListener('change',sync);window.removeEventListener('hashchange',updateNav);document.removeEventListener('click',jump)});
  </script>
 -<template><PageHeader class="page-bar" title="Orca 完整手冊" subtitle="依工作情境查步驟、技術細節與 Prompt" href="guide.html" :links="[{href:'./',label:'← 返回 Orca 入門頁'},{href:'learning.html',label:'AI 學習中心'}]"/><main class="wrap"><div v-html="nav"></div><Hero eyebrow="ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL" title="從一件你想完成的工作開始" description="先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。" description-secondary="每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。" marker="ORCA GUIDE / 2026" :hero-words="['Spec','Agent']" href="#journey" cta="先看 Orca 能完成什麼"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
-+<template><PageHeader class="page-bar" title="Orca × OpenSpec 完整手冊" subtitle="依工作情境查步驟、技術細節與 Prompt" href="guide.html" :links="[{href:'./',label:'Orca 入門頁'},{href:'#quickstart',label:'第一次開始'},{href:'#problems',label:'遇到問題'},{href:'#reference',label:'速查'}]"/><main class="wrap"><div v-html="nav"></div><Hero eyebrow="ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL" title="從一件你想完成的工作開始" description="先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。" description-secondary="每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。" marker="ORCA GUIDE / 2026.12" :hero-words="['Spec','Agent']" href="#quickstart" cta="從第一個任務開始"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
++<template><PageHeader class="page-bar" title="Orca × OpenSpec 完整手冊" subtitle="依工作情境查步驟、技術細節與 Prompt" href="guide.html" :links="[{href:'./',label:'Orca 入門頁'},{href:'#quickstart',label:'第一次開始'},{href:'#problems',label:'遇到問題'},{href:'#reference',label:'速查'}]"/><main class="wrap"><Hero eyebrow="ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL" title="從一件你想完成的工作開始" description="先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。" description-secondary="每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。" marker="ORCA GUIDE / 2026.12" :hero-words="['Spec','Agent']" href="#quickstart" cta="從第一個任務開始"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
 diff --git a/src/pages/guide/CopyPrompt.vue b/src/pages/guide/CopyPrompt.vue
 new file mode 100644
 index 0000000..ef0c3c7
@@ -3390,12 +3391,13 @@ index f2c6914..ea938e6 100644
    <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 \ No newline at end of file
 diff --git a/src/pages/guide/navigation.html b/src/pages/guide/navigation.html
-index 69a0eee..b4917e9 100644
+deleted file mode 100644
+index 69a0eee..0000000
 --- a/src/pages/guide/navigation.html
-+++ b/src/pages/guide/navigation.html
-@@ -1,15 +1,2 @@
- 
-     <p class="note" style="margin:0 0 14px;">這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。</p>
++++ /dev/null
+@@ -1,15 +0,0 @@
+-
+-    <p class="note" style="margin:0 0 14px;">這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。</p>
 -<nav class="topnav" aria-label="快速導覽">
 -    <a href="#why">Orca 能幫什麼</a>
 -    <a href="#journey">看一個任務如何完成</a>
@@ -5038,7 +5040,7 @@ index bbeee66..0000000
 -</template>
 diff --git a/src/pages/guide/sections/10-teamwork.vue b/src/pages/guide/sections/10-teamwork.vue
 new file mode 100644
-index 0000000..8337965
+index 0000000..2c16684
 --- /dev/null
 +++ b/src/pages/guide/sections/10-teamwork.vue
 @@ -0,0 +1,64 @@
@@ -5081,8 +5083,13 @@ index 0000000..8337965
 +          <b>Agent Dashboard（若你的版本有）的 Working／Done／Needs You：</b>代表代理的執行或等待狀態，<b>不等於 PM 驗收或正式交付完成</b>。</p>
 +        </div>
 +      </div>
++      <h3 style="margin-block:20px 12px;">進階功能：何時使用？</h3>
++      <div class="grid two">
++        <div class="card"><strong>Skills／MCP</strong><p>把公司重複的規格稽核、品牌檢查、前端資安與 API 對照流程標準化。檢查來源和權限，避免跨專案讀取不該看的資料。</p></div>
++        <div class="card"><strong>Automations／SSH</strong><p>有固定節奏或遠端開發需求時才啟用；先確認觸發時間、執行主機、授權和是否可能修改正式環境。</p></div>
++      </div>
 +      <details class="lab-accordion">
-+        <summary>PM 實務與進階功能何時用</summary>
++        <summary>PM 實務與 Checkpoint 用法</summary>
 +        <div class="detail-body">
 +        <div class="card accent">
 +          <strong>PM 實務：從 Issue 走到可驗收交付</strong>
@@ -5091,12 +5098,7 @@ index 0000000..8337965
 +          3. 在實際連接任務來源的 Orca 中，將 Issue 關聯到正確 Repo 的功能 Worktree。<br>
 +          4. 追蹤 PR、CI、驗收、風險及上線 Gate；由 PM 關閉已完成的交付項目。</p>
 +        </div>
-+        <h3 style="margin-block:20px 12px;">進階功能：何時使用？</h3>
-+        <div class="grid three">
-+        <div class="card"><strong>Skills／MCP</strong><p>把公司重複的規格稽核、品牌檢查、前端資安與 API 對照流程標準化。檢查來源和權限，避免跨專案讀取不該看的資料。</p></div>
 +        <div class="card"><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目；仍須以 Issue、Git 與驗收證據作為實際交付依據。</p></div>
-+        <div class="card"><strong>Automations／SSH</strong><p>有固定節奏或遠端開發需求時才啟用；先確認觸發時間、執行主機、授權和是否可能修改正式環境。</p></div>
-+      </div>
 +        </div>
 +      </details>
 +      <div class="callout"><b>版本與連線注意：</b>此流程是整合工作法，不代表所有提供者在你的 Orca 都已登入或已取得寫入權限。官方參考：<a href="https://orca.dev/docs/review/github" target="_blank" rel="noopener noreferrer">GitHub Tasks／PR／Actions</a>、<a href="https://orca.dev/docs/review/jira" target="_blank" rel="noopener noreferrer">Jira</a>、<a href="https://orca.dev/docs/model/worktrees" target="_blank" rel="noopener noreferrer">Worktree 與 Issue 關聯</a>。</div>
