@@ -855,3 +855,65 @@ for (const device of viewports) {
     assert.equal(await page.locator('.nojs-case .case-swap').count(), 18);
   }));
 }
+
+for (const device of viewports) {
+  test('HUB-28 ' + device.name + ': library search lists chapters, subsections and cases', () => onGuide(device, {}, async page => {
+    const requests = [];
+    await page.goto(getPageUrl('claude-guide.html'), {waitUntil: 'networkidle'});
+    page.on('request', request => requests.push(request.url()));
+    await page.locator('#library > summary').click();
+    const search = page.locator('#search');
+    const status = page.locator('#search-status');
+    const chapters = () => page.locator('.lesson:not([hidden])').evaluateAll(items => items.map(item => item.id));
+    const sections = () => page.locator('.section-link').evaluateAll(links => links.map(a => a.getAttribute('href').slice(1)));
+    assert.equal(await status.textContent(), '');
+
+    for (const query of ['額度用完', '配額', '用量']) {
+      await search.fill(query);
+      assert.ok((await chapters()).includes('ch3'), query);
+    }
+    await search.fill('附件上傳失敗');
+    assert.deepEqual(await chapters(), ['ch5']);
+    assert.deepEqual(await sections(), [], 'synonym-only match lists the chapter itself');
+    assert.equal(await status.textContent(), '找到 1 章、0 個職務案例');
+
+    // 每章都插入的職務練習文字不算內容
+    await search.fill('下載素材、操作、比對解答');
+    assert.deepEqual(await chapters(), []);
+
+    await search.fill('附件 失敗');
+    assert.ok((await sections()).includes('ch5-s4'));
+    const link = page.locator('.section-link[href="#ch5-s4"]');
+    assert.ok(await height(link) >= 44, 'touch target');
+    await link.click();
+    await page.waitForURL(/#ch5-s4$/);
+    assert.equal(await page.locator('#ch5').evaluate(el => el.open), true);
+    await inView(page, '#ch5-s4');
+    assert.equal(await search.inputValue(), '附件 失敗', 'opening a subsection keeps the query');
+
+    await search.fill('附件');
+    const count = await page.locator('.case-result').count();
+    assert.ok(count > 0);
+    assert.equal(await status.textContent(), '找到 ' + (await chapters()).length + ' 章、' + count + ' 個職務案例');
+    const above = await page.evaluate(() => document.querySelector('#case-search-results').getBoundingClientRect().top
+      < document.querySelector('.chapter-nav').getBoundingClientRect().top);
+    assert.ok(above, 'case results come before the chapter list');
+
+    await search.fill('zzz-no-such-word');
+    assert.ok(await page.locator('#empty').isVisible());
+    const suggestions = page.locator('#empty .suggest button');
+    for (let i = 0; i < await suggestions.count(); i++) {
+      await search.fill('zzz-no-such-word');
+      const term = (await suggestions.nth(i).textContent()).trim();
+      assert.ok(await height(suggestions.nth(i)) >= 44, term);
+      await suggestions.nth(i).click();
+      assert.equal(await search.inputValue(), term);
+      assert.ok((await chapters()).length > 0, term);
+    }
+    const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
+    assert.ok(size.scroll <= size.view + 2, JSON.stringify(size));
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
+    assert.ok(requests.every(url => !/[?&](q|query|search)=/.test(url)), requests.join());
+    assert.equal(new URL(page.url()).search, '');
+  }));
+}
