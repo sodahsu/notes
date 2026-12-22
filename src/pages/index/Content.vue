@@ -70,12 +70,12 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
     <section id="journey" class="scroll-mt-6" aria-label="選擇工作情境">
       <Container class="pt-6 pb-16 md:pt-8 md:pb-24">
         <SectionTitle title="選擇工作情境">不用裝工具。</SectionTitle>
-        <!-- md 以上三張卡共用列高（subgrid）讓角色、標題、說明逐列對齊（LANDING-01）。右下箭頭只是視覺提示，讀屏由 aria-selected 得知 -->
+        <!-- md 以上三張卡共用列高（subgrid）讓角色、標題、說明逐列對齊（LANDING-01）。右下箭頭只是視覺提示，讀屏由 aria-selected 得知。標題在逗號後放 wbr：WebKit 的 keep-all 不會在全形逗號後換行，整句會撐破卡片 -->
         <div class="missions grid gap-3 md:grid-cols-3 md:gap-x-6 md:gap-y-0" role="tablist" aria-label="選擇工作情境">
           <button v-for="(mission, index) in missions" :id="mission.id" :key="mission.id" ref="tabs" :class="['mission-tab group relative block min-w-0 cursor-pointer border border-ink p-4 text-left md:row-span-3 md:grid md:grid-cols-1 md:grid-rows-subgrid md:p-5', selectedId === mission.id ? 'bg-ink text-white' : 'bg-surface']" type="button" role="tab" :aria-selected="selectedId === mission.id" aria-controls="missionPanel" :tabindex="selectedId === mission.id ? 0 : -1" @click="choose(mission.id)" @keydown="moveTab($event,index)">
             <Icon :name="mission.icon" :class="['absolute top-4 right-4 m-0! lg:size-12!', { 'stroke-white!': selectedId === mission.id }]" />
             <span class="mission-n block pr-14 text-note md:max-lg:min-h-12">{{ mission.label }}</span>
-            <strong class="mt-1 block break-keep text-balance pr-14 md:max-lg:pr-0 text-lead font-bold underline-offset-4 group-hover:underline">{{ mission.title }}</strong>
+            <strong class="mt-1 block break-keep text-balance pr-14 md:max-lg:pr-0 text-lead font-bold underline-offset-4 group-hover:underline"><template v-for="part in mission.title.split(/(?<=，)/)" :key="part">{{ part }}<wbr></template></strong>
             <small class="mt-1 block pr-8 text-note md:mt-3 md:max-lg:pr-0 md:max-lg:pb-7">{{ mission.hint }}</small>
             <span class="absolute right-4 bottom-3 text-2xl/none" aria-hidden="true">{{ selectedId === mission.id ? '↓' : '→' }}</span>
           </button>
