@@ -982,3 +982,35 @@ for (const device of viewports) {
     }
   }));
 }
+
+// HUB-06：樣式在 <head> 載入。延遲本站 CSS，逐影格記錄外觀，換頁時不得先畫出無樣式內容。
+for (const device of viewports) {
+  test('HUB-06 ' + device.name + ': content is styled from the first painted frame', () => onGuide(device, {}, async page => {
+    await page.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+    await page.route(url => url.hostname === '127.0.0.1' && url.pathname.endsWith('.css'), async route => {
+      await new Promise(done => setTimeout(done, 400));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      window.__frames = [];
+      const tick = () => {
+        if (document.querySelector('h1')) {
+          const style = getComputedStyle(document.body);
+          const nav = document.querySelector('nav');
+          window.__frames.push([style.backgroundColor, style.fontFamily, nav ? getComputedStyle(nav).display : 'none'].join(' | '));
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const flashes = [];
+    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html']) {
+      await page.goto(getPageUrl(path), {waitUntil: 'load'});
+      // 沒記到影格代表沒有觀察到任何事，不能當成通過。
+      await page.waitForFunction(() => window.__frames.length >= 5);
+      const looks = await page.evaluate(() => [...new Set(window.__frames)]);
+      if (looks.length !== 1) flashes.push({path, looks});
+    }
+    assert.deepEqual(flashes, []);
+  }));
+}
