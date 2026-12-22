@@ -31,7 +31,9 @@ test("shared Claude palette, optional font and unified introduction",()=>{
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
   assert.match(stripSlotBoundaries(hub),/<h1[^>]*>AI 實務<wbr>學習中心<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,3);assert.match(hub,/教材使用說明/);
-  const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/Noto Sans TC/);assert.match(readme,/Maple Mono NF CN/);assert.match(readme,/dev/);assert.match(readme,/第三方靜態資源/);
+  const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/第三方靜態資源/);assert.match(readme,/\]\(docs\/maintaining\.md\)/);
+  // 字體與分支規範是維護者資訊，由 README 連到的維護文件承載。
+  const docs=read("docs/maintaining.md");assert.match(docs,/Noto Sans TC/);assert.match(docs,/Maple Mono NF CN/);assert.match(docs,/`dev`/);
 });
 
 // The four existing cards explain a concrete task, its result, and the next action.
