@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import Disclosure from '../../components/ui/Disclosure.vue';
 import { QUIZ_ITEMS } from './data.js';
 
 const revealed = ref(false);
@@ -17,29 +18,18 @@ function onReset() {
 </script>
 
 <template>
-  <section class="lab-section claude-collapsible-section">
-    <div class="lab-section-meta">
-      <span>05</span>
-      <small>KNOWLEDGE CHECK</small>
-    </div>
-    <details class="lab-accordion library-panel" id="quiz-panel">
-      <summary>
-        <span class="library-label">
-          <small>選填 / 課後練習</small>
-          <strong>確認自己是否學會</strong>
-          <span>13 題觀念測驗，作答後查看解答</span>
+  <Disclosure class="library-panel border! border-ink! bg-surface px-4 md:px-6" id="quiz-panel">
+      <template #summary>
+        <span class="library-label min-w-0 py-2">
+          <strong class="block text-card font-bold text-balance">確認自己是否學會</strong>
+          <span class="block text-body font-normal text-ink-2">13 題觀念測驗，作答後查看解答</span>
         </span>
-      </summary>
+      </template>
       <section class="section" id="quiz">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">06 / KNOWLEDGE CHECK</p>
-            <h2>學完請自我檢查</h2>
-          </div>
-          <p>可自由練習並查看參考答案，不評分。觀念練習不代表公司授權或實作通過。</p>
-        </div>
+        <h2 class="sr-only">學完請自我檢查</h2>
+        <p class="mb-4">可自由練習並查看參考答案，不評分。觀念練習不代表公司授權或實作通過。</p>
         <form class="quiz-card" id="quiz-form" @submit.prevent="onSubmit" @reset="onReset">
-          <div class="quiz-grid">
+          <div class="quiz-grid grid gap-x-6 gap-y-5 lg:grid-cols-2">
             <fieldset
               v-for="(item, idx) in QUIZ_ITEMS"
               :key="item.num"
@@ -57,13 +47,12 @@ function onReset() {
               </p>
             </fieldset>
           </div>
-          <div class="quiz-actions">
+          <div class="quiz-actions mt-6 flex flex-wrap items-center gap-3">
             <button class="btn primary" type="submit">查看參考答案</button>
             <button class="btn" type="reset">清除選項</button>
-            <span aria-live="polite" class="quiz-result" id="quiz-result">{{ resultMessage }}</span>
+            <span aria-live="polite" class="quiz-result text-note font-semibold" id="quiz-result">{{ resultMessage }}</span>
           </div>
         </form>
       </section>
-    </details>
-  </section>
+  </Disclosure>
 </template>

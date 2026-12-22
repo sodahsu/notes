@@ -1,9 +1,10 @@
 <script setup>
 import SiteFooter from '../../components/SiteFooter.vue';
 </script>
-<template><SiteFooter>
+<template><SiteFooter class="gap-6! max-md:flex-col! max-md:px-5! max-md:py-8!">
       <div>
-        <strong>Claude App · 行政、財務、人資 AI 工作實務</strong><br />
+        <!-- 不用 strong：全站 .lab-footer strong 是 learn. 字標的尺寸 -->
+        <b>Claude App · 行政、財務、人資 AI 工作實務</b><br />
         v3.0 引導式自學版｜2026.12｜以 Claude 官方說明及實際介面為準
       </div>
       <div>
