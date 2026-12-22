@@ -51,6 +51,7 @@ orca screenshot --worktree active --json</pre>
         <a class="btn primary" href="https://orca.dev/download" target="_blank" rel="noopener noreferrer">下載 Orca ↗</a>
         <a class="btn" href="https://orca.dev/docs" target="_blank" rel="noopener noreferrer">Orca 官方文件 ↗</a>
       </div>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

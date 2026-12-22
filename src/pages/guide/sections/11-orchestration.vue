@@ -215,6 +215,7 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
 Worker 完成後檢查 Diff、測試與規格，再決定 release、keep-open 或明確 retry。</pre>
       </div>
       <p class="note">官方操作文件：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

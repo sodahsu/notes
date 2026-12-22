@@ -66,6 +66,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <p>當你有多個獨立任務、長時間 Worker 或需要協調多個 Agent，才開始學 Orchestration、Heartbeat、Watchdog。不要為了使用 Orca 而刻意把簡單工作複雜化。</p>
         <div class="cta-row"><a class="btn" href="#orchestration">學多 Agent 協作 →</a><a class="btn" href="#watchdog">學心跳與故障恢復 →</a></div>
       </div>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

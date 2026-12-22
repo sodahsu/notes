@@ -33,6 +33,7 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
         <div class="label">開新功能時，先這樣跟 AI 說</div>
         <CodeBlock :code="promptText" />
       </div>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

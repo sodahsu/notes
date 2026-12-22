@@ -37,7 +37,8 @@ function applyFilter() {
   const q = searchQuery.value.trim().toLocaleLowerCase();
   const nextVisible = new Set();
   root.querySelectorAll('.lesson').forEach(el => {
-    const match = !q || el.textContent.toLocaleLowerCase().includes(q);
+    const back = el.querySelector('.chapter-back')?.textContent || '';
+    const match = !q || el.textContent.replace(back, '').toLocaleLowerCase().includes(q);
     const show = (stage.value === '全部' || el.dataset.stage === stage.value) && match;
     el.hidden = !show;
     if (show) nextVisible.add(el.id);
@@ -153,7 +154,7 @@ defineExpose({ openChapter });
           <p>點開需要的功能即可，不必一次學完。</p>
         </div>
 
-        <div class="reader">
+        <div class="reader" id="chapter-index">
           <aside aria-label="章節索引" class="reader-nav">
             <h3>章節索引</h3>
             <label class="small" for="search">搜尋功能或關鍵字</label>

@@ -617,10 +617,14 @@ for (const device of viewports) {
   }));
 }
 
-const inView = (page, selector) => page.waitForFunction(s => {
-  const box = document.querySelector(s).getBoundingClientRect();
-  return box.top >= -1 && box.top < innerHeight;
-}, selector);
+// 停用 JavaScript 時頁面的 rAF 不會跑，waitForFunction 不會重新輪詢，改由 Node 端輪詢
+const inView = async (page, selector) => {
+  for (const deadline = Date.now() + 15000; ; await new Promise(done => setTimeout(done, 100))) {
+    const {top, height} = await page.evaluate(s => ({top: document.querySelector(s).getBoundingClientRect().top, height: innerHeight}), selector);
+    if (top >= -1 && top < height) return;
+    assert.ok(Date.now() < deadline, selector + ' never came into view, top=' + top);
+  }
+};
 const isOpen = locator => locator.evaluate(el => el.open);
 
 for (const device of viewports) {
@@ -676,4 +680,56 @@ for (const device of viewports) {
       await inView(page, target + ' > summary');
     }
   }));
+}
+
+const guideChapters = sections.filter(id => id !== 'closing');
+const claudeChapters = contractIds('claude-chapter-group-contract', /^ch\d+$/);
+const backLinks = (page, selector) => page.evaluate(s => [...document.querySelectorAll(s)].map(box => {
+  const last = box.lastElementChild;
+  return {href: last?.matches('.chapter-back') ? last.querySelector('a')?.getAttribute('href') : null, text: last?.textContent.trim()};
+}), selector);
+const height = async locator => (await locator.boundingBox()).height;
+
+for (const device of viewports) {
+  for (const javaScriptEnabled of [true, false]) {
+    const mode = javaScriptEnabled ? 'with JavaScript' : 'without JavaScript';
+    test('HUB-12 ' + device.name + ' ' + mode + ': every guide chapter returns to the page index', () => onGuide(device, {javaScriptEnabled}, async page => {
+      await page.goto(pageUrl, {waitUntil: javaScriptEnabled ? 'networkidle' : 'domcontentloaded'});
+      assert.equal(guideChapters.length, 15);
+      assert.deepEqual(await backLinks(page, guideChapters.map(id => '#' + id + ' > .section-card').join()),
+        guideChapters.map(() => ({href: '#chapter-toc', text: '回本頁目錄'})));
+      const toc = page.locator('#chapter-toc > details');
+      const link = page.locator('#watchdog .chapter-back a');
+      assert.ok(await height(link) >= 44, 'touch target');
+      assert.equal(await link.evaluate(el => getComputedStyle(el.closest('p')).position), 'static', 'not a floating button');
+      // 手機有 JavaScript 時目錄預設收合
+      assert.equal(await isOpen(toc), !javaScriptEnabled || device.name === 'desktop');
+      for (let round = 0; round < 2; round++) {
+        if (javaScriptEnabled) await toc.evaluate(el => { el.open = false; });
+        await link.click();
+        assert.equal(await isOpen(toc), true, 'index must be open (round ' + round + ')');
+        await inView(page, '#chapter-toc summary');
+      }
+    }));
+
+    test('HUB-12 ' + device.name + ' ' + mode + ': every Claude chapter returns to the chapter index', () => onGuide(device, {javaScriptEnabled}, async page => {
+      await page.goto(getPageUrl('claude-guide.html'), {waitUntil: javaScriptEnabled ? 'networkidle' : 'domcontentloaded'});
+      assert.equal(claudeChapters.length, 16);
+      assert.deepEqual(await backLinks(page, claudeChapters.map(id => '#' + id + ' > .lesson-body').join()),
+        claudeChapters.map(() => ({href: '#chapter-index', text: '回章節索引'})));
+      await page.locator('#library > summary').click();
+      await page.locator('#ch16 > summary').click();
+      const link = page.locator('#ch16 .chapter-back a');
+      assert.ok(await height(link) >= 44, 'touch target');
+      await link.click();
+      await page.waitForURL(/#chapter-index$/);
+      await inView(page, '#chapter-index');
+      await inView(page, '.reader-nav h3');
+      if (javaScriptEnabled) {
+        await page.locator('#search').fill('回章節索引');
+        await page.waitForFunction(() => !document.querySelector('#empty').hidden);
+        assert.equal(await page.locator('.lesson:visible').count(), 0, 'back link text must not match the chapter search');
+      }
+    }));
+  }
 }

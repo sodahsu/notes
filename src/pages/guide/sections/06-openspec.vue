@@ -21,6 +21,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card"><strong>每個 Orca 功能旁邊都問一句</strong><p>這一步 OpenSpec 要幫我定範圍、接手、確認 UI 行為，還是驗收？</p></div>
         <div class="card"><strong>未知就保持未知</strong><p>SA / prototype / Mock 沒證據的業務規則，不要讓 AI 自己補成「既定規格」。標成待確認。</p></div>
       </div>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

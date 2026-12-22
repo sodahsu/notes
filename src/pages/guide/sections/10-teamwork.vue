@@ -50,6 +50,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card"><strong>Automations／SSH</strong><p>有固定節奏或遠端開發需求時才啟用；先確認觸發時間、執行主機、授權和是否可能修改正式環境。</p></div>
       </div>
       <div class="callout"><b>版本與連線注意：</b>此流程是整合工作法，不代表所有提供者在你的 Orca 都已登入或已取得寫入權限。官方參考：<a href="https://orca.dev/docs/review/github" target="_blank" rel="noopener noreferrer">GitHub Tasks／PR／Actions</a>、<a href="https://orca.dev/docs/review/jira" target="_blank" rel="noopener noreferrer">Jira</a>、<a href="https://orca.dev/docs/model/worktrees" target="_blank" rel="noopener noreferrer">Worktree 與 Issue 關聯</a>。</div>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

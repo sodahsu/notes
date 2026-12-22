@@ -11,6 +11,7 @@ import Problems from "../Problems.vue";
       </div>
 
       <Problems />
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

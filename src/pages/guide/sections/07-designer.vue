@@ -35,6 +35,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 
       <div class="callout"><b>設計師的工作不是「相信 AI」。</b> 你的價值是定義需求、看畫面、找出不對的地方、決定哪些修改可以收。</div>
       <div class="cta-row"><a class="btn" href="#mobile">手機與裝置測試指南 →</a></div>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

@@ -34,6 +34,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 只回報差異；經批准後才更新 Change、程式、文件與驗收測試。</pre>
       </div>
       <p class="note">官方權限參考：<a href="https://orca.dev/docs/agents/supported" target="_blank" rel="noopener noreferrer">Supported agents &amp; permission defaults</a>、<a href="https://orca.dev/docs/settings" target="_blank" rel="noopener noreferrer">Settings</a>。請依實際 Orca 版本確認設定名稱。</p>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

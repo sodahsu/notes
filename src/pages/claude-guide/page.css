@@ -1403,3 +1403,6 @@ button:disabled { opacity: 0.45; cursor: default; }
 .claude-page .guide-column > .callout { margin-top: 16px; }
 .claude-page #office-safety .guide-column > ol { margin: 12px 0 16px; padding-left: 1.5em; list-style: decimal; }
 .claude-page #office-safety .guide-column > ol > li { margin-bottom: 4px; padding-left: 4px; }
+
+/* 章末返回章節索引（HUB-12） */
+.claude-page .chapter-back a{display:inline-flex;align-items:center;min-height:44px}

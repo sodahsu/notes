@@ -76,3 +76,6 @@
 .guide-page .watchdog-triage td code.cmd{display:block}
 .guide-page .watchdog-triage td code.cmd+code.cmd{margin-top:8px}
 .guide-page .watchdog-triage td code span{white-space:nowrap}
+
+/* 章末返回本頁目錄（HUB-12） */
+.guide-page .chapter-back a{display:inline-flex;align-items:center;min-height:44px}
