@@ -89,5 +89,5 @@ body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px;
   .keyword-list { grid-template-columns:1fr; }
   .learning-grid { row-gap:32px; }
   .how-section .lab-accordion { margin-top:0; }
-  body:has(.learning-main) .lab-footer { padding:32px 20px; }
+  body:has(.learning-main) .lab-footer { flex-direction:column; gap:24px; padding:32px 20px; }
 }
