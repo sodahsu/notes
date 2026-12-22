@@ -13,7 +13,6 @@ import QuizPanel from './QuizPanel.vue';
 import { CASES } from './data.js';
 import fallback from './fallback.html?raw';
 import { buildNoscript } from './noscript.js';
-import heroArt from './hero-art.html?raw';
 const fallbackHtml = buildNoscript(fallback);
 const menu = [
   { href: '#office-safety', label: '安全入門' },
@@ -165,7 +164,6 @@ onUnmounted(() => {
           <div class="hero-links">
             <a href="https://claude.ai" rel="noopener noreferrer" target="_blank">開啟 Claude 網頁版 ↗</a>
           </div>
-          <div class="legacy-art" aria-hidden="true" v-html="heroArt" />
         </Hero>
       </div>
 
