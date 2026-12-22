@@ -33,7 +33,8 @@ const originalSubtitles = new Map([
   ["mobile", "先判斷你要測哪一種手機情境"],
   ["reference", "看到術語不用怕，先翻成白話"],
 ]);
-const claudeIds = `main top g w sh guide guide-title guide-stages guide-card guide-kicker step-title step-desc
+// g、w、sh 是已刪除的隱藏插畫內部漸層／濾鏡 id，沒有對外錨點用途，故不列入。
+const claudeIds = `main top guide guide-title guide-stages guide-card guide-kicker step-title step-desc
 guide-body roles role-intro practice case-role case-title practice-download case-downloads
 case-bundle case-select case-recommend cowork-notes role-skill role-schedule practice-prompt
 mode-help role-prompt practice-check role-checks case-answer expected-answer case-errors role-risk

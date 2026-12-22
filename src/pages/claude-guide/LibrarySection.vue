@@ -1,8 +1,23 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
-import { CASES, CHAPTER_GROUPS, ROLE_CHAPTERS, ROLE_KEYS, ROLES } from './data.js';
+import { computed, onMounted, provide, ref, toRef, watch } from 'vue';
+import { CASES, CHAPTER_GROUPS, ROLES } from './data.js';
 import { copyPromptFromButton, downloadAsset } from './actions.js';
-import chaptersHtml from './chapters.html?raw';
+import Ch01 from './chapters/Ch01.vue';
+import Ch02 from './chapters/Ch02.vue';
+import Ch03 from './chapters/Ch03.vue';
+import Ch04 from './chapters/Ch04.vue';
+import Ch05 from './chapters/Ch05.vue';
+import Ch06 from './chapters/Ch06.vue';
+import Ch07 from './chapters/Ch07.vue';
+import Ch08 from './chapters/Ch08.vue';
+import Ch09 from './chapters/Ch09.vue';
+import Ch10 from './chapters/Ch10.vue';
+import Ch11 from './chapters/Ch11.vue';
+import Ch12 from './chapters/Ch12.vue';
+import Ch13 from './chapters/Ch13.vue';
+import Ch14 from './chapters/Ch14.vue';
+import Ch15 from './chapters/Ch15.vue';
+import Ch16 from './chapters/Ch16.vue';
 import { includesAll, matchesChapter, readChapter, searchTerms, SUGGESTED_TERMS } from './search.js';
 
 const props = defineProps({
@@ -11,6 +26,10 @@ const props = defineProps({
 
 const emit = defineEmits(['notify', 'reveal', 'go-case', 'zoom']);
 
+// 章節內的職務練習與 Skill 下載依目前職務顯示。
+provide('claudeRole', toRef(props, 'role'));
+
+const CHAPTERS = [Ch01, Ch02, Ch03, Ch04, Ch05, Ch06, Ch07, Ch08, Ch09, Ch10, Ch11, Ch12, Ch13, Ch14, Ch15, Ch16];
 const STAGES = ['全部', '初階', '進階', '參考'];
 const searchQuery = ref('');
 const stage = ref('全部');
@@ -65,37 +84,6 @@ function applyFilter() {
   sectionHits.value = nextHits;
 }
 
-function syncRoleContexts() {
-  const root = lessonsRef.value;
-  if (!root) return;
-  const roleIdx = ROLE_KEYS.indexOf(props.role);
-  const roleObj = ROLES[props.role];
-  root.querySelectorAll('[data-context]').forEach(el => {
-    const ch = el.dataset.context;
-    const caseKey = roleObj.caseKeys[ROLE_CHAPTERS[ch][roleIdx]];
-    const c = CASES[caseKey];
-    const textEl = el.querySelector('.context-text');
-    if (textEl) textEl.textContent = `${roleObj.name}｜${c.title} · ${c.model}。下載素材、操作、比對解答與人工驗收。`;
-    const btn = el.querySelector('.context-go');
-    if (btn) btn.dataset.case = caseKey;
-  });
-  const skillBox = root.querySelector('#skill-downloads');
-  if (skillBox) {
-    const makeBtn = (assetId, label) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn asset-download';
-      btn.dataset.asset = assetId;
-      btn.textContent = label;
-      return btn;
-    };
-    skillBox.replaceChildren(
-      makeBtn(`${props.role}-skill`, `下載${roleObj.name} Skill（ZIP）`),
-      makeBtn(`${props.role}-skill-tests`, '下載三組 Skill 測試資料（TXT）'),
-    );
-  }
-}
-
 function setAllLessonsOpen(open) {
   const root = lessonsRef.value;
   if (!root) return;
@@ -140,11 +128,7 @@ function onLessonsClick(event) {
 }
 
 watch([searchQuery, stage], applyFilter);
-watch(() => props.role, syncRoleContexts);
-onMounted(() => {
-  syncRoleContexts();
-  applyFilter();
-});
+onMounted(applyFilter);
 
 defineExpose({ openChapter });
 </script>
@@ -248,7 +232,9 @@ defineExpose({ openChapter });
                 <button v-for="term in SUGGESTED_TERMS" :key="term" type="button" class="btn" @click="suggest(term)">{{ term }}</button>
               </p>
             </div>
-            <div class="lessons-list" ref="lessonsRef" v-html="chaptersHtml" @click="onLessonsClick" />
+            <div class="lessons-list" ref="lessonsRef" @click="onLessonsClick">
+              <component :is="chapter" v-for="(chapter, i) in CHAPTERS" :key="i" />
+            </div>
           </div>
         </div>
       </section>
