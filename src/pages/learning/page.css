@@ -49,6 +49,12 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 .learning-grid .tags { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
 .learning-grid .tags span { padding:2px 8px; border:1px solid #4a4a48; color:#4a4a48; font-size:12px; }
 .topic-link { display:inline-flex; min-height:44px; align-items:center; color:#111; text-underline-offset:4px; }
+.keyword-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; margin:0; padding:0; list-style:none; }
+.keyword-list li { min-width:0; border-top:1px solid #c4c4c1; }
+.keyword-link { display:block; min-height:44px; padding:12px 0; color:#111; text-decoration:none; }
+.keyword-link strong { display:block; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.keyword-link:hover strong { text-decoration-color:#a82c0c; }
+.keyword-link span { display:block; color:#4a4a48; line-break:strict; text-wrap:pretty; }
 .how-section { margin-bottom:128px; }
 .how-section .lab-callout { max-width: var(--lab-measure); padding:0 0 0 16px; border:0; border-left:2px solid #a82c0c; background:transparent; }
 .anchor-proxy { position:absolute; }
@@ -70,6 +76,7 @@ body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px;
   .learning-section > .lab-section-meta { display:flex; flex-direction:row; align-items:center; margin:0 0 8px; }
   .learning-section > .lab-section-title { margin:0 0 24px; font-size:24px; }
   .learning-grid { grid-template-columns:1fr; }
+  .keyword-list { grid-template-columns:1fr; }
   .learning-grid { row-gap:32px; }
   .how-section .lab-accordion { margin-top:0; }
   body:has(.learning-main) .lab-footer { padding:32px 20px; }

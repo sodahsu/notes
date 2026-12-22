@@ -917,3 +917,43 @@ for (const device of viewports) {
     assert.equal(new URL(page.url()).search, '');
   }));
 }
+
+const keywordTargets = readFileSync(new URL('../SPEC.md', import.meta.url), 'utf8')
+  .split('<!-- hub-keyword-contract:start -->')[1].split('<!-- hub-keyword-contract:end -->')[0]
+  .trim().split('\n').slice(2).map(line => line.split('|')[2].trim());
+
+for (const device of viewports) {
+  for (const javaScriptEnabled of [true, false]) {
+    const mode = javaScriptEnabled ? 'with JavaScript' : 'without JavaScript';
+    test('HUB-29 ' + device.name + ' ' + mode + ': every keyword lands on visible content', () => onGuide(device, {javaScriptEnabled}, async page => {
+      for (const href of keywordTargets) {
+        await page.goto(getPageUrl('learning.html'), {waitUntil: 'domcontentloaded'});
+        const link = page.locator('#keywords a[href="' + href + '"]');
+        assert.ok(await height(link) >= 44, href);
+        await link.click();
+        const [path, id] = href.split('#');
+        await page.waitForURL(url => url.pathname.endsWith('/' + path) && url.hash === '#' + id);
+        await page.waitForLoadState(javaScriptEnabled ? 'networkidle' : 'load');
+        const target = page.locator('#' + id);
+        // 無 JavaScript 時，收合章節本身維持原生行為：標題列要看得到、點一下可展開。
+        await target.waitFor({state: 'visible'});
+        // 停用 JavaScript 時 waitForFunction 不會執行，改由測試端輪詢；部分頁面是平滑捲動。
+        let inWindow = false;
+        for (let tries = 0; tries < 80 && !inWindow; tries++) {
+          inWindow = await target.evaluate(el => {
+            const box = el.getBoundingClientRect();
+            return box.top < innerHeight - 40 && box.bottom > 40 && box.top > -innerHeight / 2;
+          });
+          if (!inWindow) await page.waitForTimeout(100);
+        }
+        assert.ok(inWindow, href + ' is not scrolled into view');
+        if (javaScriptEnabled) {
+          assert.ok(await target.evaluate(el => {
+            for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
+            return true;
+          }), href + ' stays collapsed');
+        }
+      }
+    }));
+  }
+}
