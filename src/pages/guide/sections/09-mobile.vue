@@ -1,4 +1,5 @@
 <script setup>
+import Icon from "../../../components/Icon.vue";
 import SectionHeading from "../../../components/SectionHeading.vue";
 </script>
 <template>
@@ -9,9 +10,9 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       </div>
 
       <div class="grid three" style="margin-bottom:14px;">
-        <div class="card accent"><strong>只想看手機版排版？</strong><p>用瀏覽器的手機尺寸模擬。最快，適合前端與設計師。</p></div>
-        <div class="card"><strong>要測手機 App？</strong><p>用手機模擬器（iOS、Android）。可測鍵盤、旋轉、手勢、權限。</p></div>
-        <div class="card"><strong>人在外面看 AI？</strong><p>用 Orca 手機版。它是遙控器，不是測試工具。</p></div>
+        <div class="card accent icon-card"><Icon name="screen" /><strong>只想看手機版排版？</strong><p>用瀏覽器模擬手機尺寸，最快。</p></div>
+        <div class="card icon-card"><Icon name="phone" /><strong>要測手機 App？</strong><p>用手機模擬器，可測鍵盤和手勢。</p></div>
+        <div class="card icon-card"><Icon name="people" /><strong>人在外面看 AI？</strong><p>用 Orca 手機版遙控，它不能測試。</p></div>
       </div>
 
 
@@ -21,6 +22,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <details class="lab-accordion">
         <summary>操作步驟與手機檢查提示詞</summary>
         <div class="detail-body">
+        <p class="note"><b>只想看手機版排版？</b>用瀏覽器的手機尺寸模擬。最快，適合前端與設計師。<b>要測手機 App？</b>用手機模擬器（iOS、Android）。可測鍵盤、旋轉、手勢、權限。<b>人在外面看 AI？</b>用 Orca 手機版。它是遙控器，不是測試工具。</p>
         <p><b>工程用語：</b>Browser Device Emulation、iOS / Android Emulator、App / WebView、Mobile Companion。</p>
         <p>這章是進階驗證。只是看 RWD，先用 Browser Device Emulation；真的要測 App / WebView / 手勢，再進 Emulator。</p>
         <h3>A｜Browser Device Emulation：RWD 最常用</h3>

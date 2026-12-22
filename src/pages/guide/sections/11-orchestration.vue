@@ -12,7 +12,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <FlowMap label="分派的 AI 拆工作，三個執行的 AI 在授權範圍內分頭做，最後由分派的 AI 驗收" from="分派的 AI|拆工作" :items="['執行的 AI|工作 1','執行的 AI|工作 2','執行的 AI|工作 3']" to="分派的 AI|驗收" />
       <div class="callout"><b>禁止雙重派工：</b>同一件事不要派兩次。</div>
       <details class="lab-accordion" id="orca-ui-first-loop">
-        <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
+        <summary>先用介面完成一輪（推薦新手）</summary>
         <div class="detail-body">
           <p>多數日常工作不需要先打 Orchestration CLI。先用 Orca 桌面介面建立工作區、啟動 Agent、追蹤進度與審查 Diff；只有需要明確 Coordinator／Worker 任務生命週期、跨 Agent 派工或自動化時，才進一步使用下方 CLI 與原生 Orchestration。</p>
           <ol>

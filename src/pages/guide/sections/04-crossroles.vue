@@ -7,11 +7,9 @@ import CopyPrompt from "../CopyPrompt.vue";
     <div class="section-card">
       <div class="section-head">
         <div><SectionHeading number="04" eyebrow="入門" title="依職能找用法" /><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
-        <p>只看和自己有關的就好。這是建議做法，不是 Orca 內建功能。</p>
+        <p>這是建議做法，不是 Orca 內建功能。</p>
       </div>
       <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
-
-      <h3 style="margin-block:22px 12px;">各職能可複製的提示詞（貼給 AI 的話）</h3>
 
       <details class="lab-accordion" id="role-pm">
         <summary>PM 專案經理｜排計畫</summary>

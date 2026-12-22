@@ -11,7 +11,7 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
       </div>
 
       <div class="sop">
-        <span class="node">開獨立工作資料夾</span><span class="arrow">→</span>
+        <span class="node">開獨立資料夾</span><span class="arrow">→</span>
         <span class="node">讀規格</span><span class="arrow">→</span>
         <span class="node">AI 製作</span><span class="arrow">→</span>
         <span class="node">自動測試</span><span class="arrow">→</span>
@@ -21,7 +21,7 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
       </div>
 
       <div style="margin-top:14px;">
-        <div class="card"><strong>什麼叫完成？</strong><p>AI 說做好了還不算。規格對得上、自動檢查和測試通過、畫面試過、修改對照看過，才算。</p></div>
+        <div class="card"><strong>什麼叫完成？</strong><p>AI 說做好了還不算。規格、測試、畫面和修改對照都過了才算。</p></div>
       </div>
 
       <details class="lab-accordion">
