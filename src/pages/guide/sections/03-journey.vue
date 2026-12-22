@@ -1,6 +1,5 @@
 <script setup>
 import Icon from "../../../components/Icon.vue";
-import SectionHeading from "../../../components/SectionHeading.vue";
 import Tutorial from "../Tutorial.vue";
 import tutorials from "../tutorials.json";
 const tutorialDataScript = `<script type="application/json" id="tutorialData">${JSON.stringify(tutorials).replaceAll("<", "\\u003c")}</scr` + `ipt>`;
@@ -9,25 +8,25 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
 <section id="journey" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="03" eyebrow="入門" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
+        <div><p class="chapter-group">入門</p><h2>看一個任務如何完成</h2><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
       </div>
 
       <div class="grid three">
-        <article class="card accent icon-card">
+        <article class="card accent icon-card tile action">
           <Icon name="doc" />
           <h3>把一堆需求討論，整理成可以開發的工作</h3>
           <div class="callout"><b>成果：</b>需求與規格草稿，仍要人核准。</div>
           <a class="role-jump" href="#role-sa">看 SA 範例提示詞 →</a>
         </article>
 
-        <article class="card icon-card">
+        <article class="card icon-card tile action">
           <Icon name="screen" />
           <h3>把「這個畫面不順」變成改得動的問題</h3>
           <div class="callout"><b>成果：</b>改好的畫面，和看得懂的修改紀錄。</div>
           <a class="role-jump" href="#role-ux">看設計師範例提示詞 →</a>
         </article>
 
-        <article class="card icon-card">
+        <article class="card icon-card tile action">
           <Icon name="people" />
           <h3>幾個功能一起做，仍知道誰在做、怎麼驗收</h3>
           <div class="callout"><b>成果：</b>功能分開改好，附測試結果。</div>
@@ -71,7 +70,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
         <div class="detail-body">
         <p>先看你熟悉的工作，再理解背後用了哪些 Orca 功能。每個案例都標出 Agent 能做的事，以及仍需由人決定的部分。</p>
         <Tutorial />
-        <h3 style="margin-block:24px 12px;">依你的熟悉程度，逐步學習</h3>
+        <h3>依你的熟悉程度，逐步學習</h3>
         <div class="grid four">
         <a class="card entry" href="#quickstart"><strong><span class="badge">LEVEL 1</span> 先完成一件事</strong><p>一個 Agent、一個任務。先學會開始、看成果與驗收。</p></a>
         <a class="card entry" href="#designer"><strong><span class="badge">LEVEL 2</span> 日常工作流</strong><p>Browser、Design Mode、Worktree、Diff 與測試。</p></a>

@@ -61,7 +61,7 @@ for (const page of pages) {
 
   test(page + ": user-first hero and practical task examples are present", () => {
     const html = readFileSync(page, "utf8");
-    const hero = html.slice(html.indexOf('<section class="lab-hero">'), html.indexOf('<nav class="chapter-toc', html.indexOf('<section class="lab-hero">')));
+    const hero = html.slice(html.indexOf('<main'), html.indexOf('<nav class="chapter-toc'));
     const headings = [...hero.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
     assert.equal(headings.length, 1, "hero needs one main heading");
     assert.ok(headings[0][1].replace(/<[^>]*>/g, "").trim(), "hero heading must be readable text");
@@ -74,7 +74,7 @@ for (const page of pages) {
     for (const label of ["把需求變清楚", "把畫面做出來", "讓 AI 工作可管理"]) {
       assert.ok(!hero.includes(label), "hero must not repeat the value cards: " + label);
     }
-    assert.match(hero, /<a class="btn primary" href="#quickstart">/, "primary hero action starts the first task");
+    assert.match(hero, /data-hero-band[^>]*>[\s\S]*?<a href="#quickstart"/, "primary hero action starts the first task");
     const journeyStart = html.indexOf('<section id="journey"');
     const journeyEnd = html.indexOf('<section id="crossroles"', journeyStart);
     const journey = html.slice(journeyStart, journeyEnd);

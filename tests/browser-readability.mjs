@@ -16,7 +16,7 @@ const pages = [
   ['learning.html', '[data-hero-band] a'],
   ['claude-guide.html', '.lab-hero-band .lab-arrow'],
   ['index.html', '.lab-hero-band .lab-arrow'],
-  ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
+  ['guide.html', '[data-hero-band] a[href="#quickstart"]'],
   ['codex-models.html', '.page-menu a[href="#models"]'],
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
@@ -24,7 +24,7 @@ const wideContainers = {
   'learning.html': ['main.learning-main #topics > div'],
   'claude-guide.html': ['main.lab-container', '#office-safety'],
   'index.html': ['main.lab-container'],
-  'guide.html': ['main.wrap'],
+  'guide.html': ['#why > .section-card', '#chapter-toc'],
   'codex-models.html': ['main.shell'],
 };
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };

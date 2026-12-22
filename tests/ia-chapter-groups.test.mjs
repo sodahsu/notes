@@ -87,7 +87,7 @@ test("Orca chapter index covers the section contract in DOM order within each gr
   assert.match(toc, /aria-label="本頁目錄"/);
   // 預設展開：本頁目錄是唯一章節導覽，無 JavaScript 時桌機也要看得到；窄螢幕由腳本收合（HUB-12）
   assert.match(toc, /<details class="lab-accordion" open(?:="")?>\s*<summary>本頁目錄<\/summary>/);
-  const heroStart = orca.indexOf('<section class="lab-hero">');
+  const heroStart = orca.indexOf('data-hero-band');
   assert.ok(heroStart >= 0, "missing Orca hero");
   const heroEnd = orca.indexOf("</section>", heroStart);
   assert.ok(orca.indexOf(toc) > heroEnd && orca.indexOf(toc) < orca.indexOf(`<section id="${sectionIds[0]}"`),
@@ -97,11 +97,13 @@ test("Orca chapter index covers the section contract in DOM order within each gr
   const expected = [...groups.values()].flatMap(rows =>
     rows.toSorted(([left], [right]) => sectionIds.indexOf(left) - sectionIds.indexOf(right)));
   assert.deepEqual(groupedLinks(toc, "chapter-toc-group"), expected);
+  // 章首不放編號（HUB-12），編號只在目錄，仍須依章節順序 01–15
+  assert.deepEqual([...toc.matchAll(/data-n="(\d+)"/g)].map(([, n]) => n), sectionIds.map((_, i) => String(i + 1).padStart(2, "0")));
 });
 
 test("Orca headings and quick links use contract labels and use plain-language subtitles", () => {
   const headings = new Map([...orca.matchAll(
-    /<section id="([^"]+)" class="section">\s*<div[^>]*>\s*<div[^>]*>\s*<div>[\s\S]*?<h2 class="lab-section-title">([^<]+)<\/h2>[\s\S]*?<p class="chapter-subtitle">([^<]+)<\/p>/g,
+    /<section id="([^"]+)" class="section">\s*<div[^>]*>\s*<div[^>]*>\s*<div>[\s\S]*?<h2[^>]*>([^<]+)<\/h2>[\s\S]*?<p class="chapter-subtitle">([^<]+)<\/p>/g,
   )].map(([, id, heading, subtitle]) => [id, { heading, subtitle }]));
   for (const [id, , label] of orcaContract) {
     assert.ok([...label.replace(/\s/g, "")].length <= 10, `#${id} short label exceeds ten characters`);

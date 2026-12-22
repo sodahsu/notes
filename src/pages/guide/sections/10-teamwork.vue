@@ -1,24 +1,17 @@
 <script setup>
-import SectionHeading from "../../../components/SectionHeading.vue";
+import Flow from "../Flow.vue";
 </script>
 <template>
 <section id="teamwork" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="10" eyebrow="團隊協作" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
+        <div><p class="chapter-group">團隊協作</p><h2>從需求到交付</h2><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
       </div>
-      <div class="sop" aria-label="專案端到端交付流程">
-        <span class="node">需求登記</span><span class="arrow">→</span>
-        <span class="node human">SA／PO 核准</span><span class="arrow">→</span>
-        <span class="node">設計／製作</span><span class="arrow">→</span>
-        <span class="node">測試／資安</span><span class="arrow">→</span>
-        <span class="node human">送審／上線</span><span class="arrow">→</span>
-        <span class="node">監控／維運</span>
-      </div>
+      <Flow label="專案端到端交付流程" :steps="['需求登記', 'SA／PO 核准|human', '設計／製作', '測試／資安', '送審／上線|human', '監控／維運']" />
       <div class="callout"><b>AI 不能代簽核准。</b>價值、範圍、業務規則與接受條件，由 PO／業務確認。</div>
       <details class="lab-accordion">
         <summary>各階段誰負責、誰批准</summary>
-        <h3 style="margin-block:18px 12px;">責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
+        <h3>責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
       <div class="table-scroll">
         <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
           <thead><tr><th scope="col">階段</th><th scope="col">主要執行</th><th scope="col">人工決策／核准</th><th scope="col">必要證據與規格同步</th></tr></thead>
@@ -33,7 +26,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       </div>
       </details>
       <div>
-        <div class="card">
+        <div class="card tile">
           <strong>AI 顯示完成，不等於工作已驗收。</strong>
         </div>
       </div>
@@ -42,7 +35,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="detail-body">
         <p>進度和業務核准，仍以公司原本的系統為準。</p>
         <div class="callout"><b>注意：</b>這是建議做法。不代表你的 Orca 已登入這些服務，或有寫入權限。</div>
-      <h3 style="margin-block:20px 12px;">進階功能：何時使用？</h3>
+      <h3>進階功能：何時使用？</h3>
       <div class="grid two">
         <div class="card"><strong>固定做法與外接工具（Skills、MCP）</strong><p>把公司重複的規格、品牌、資安檢查固定下來。先查來源和權限，避免讀到別專案不該看的資料。</p></div>
         <div class="card"><strong>定時執行與遠端連線（Automations、SSH）</strong><p>需要時才開。先確認何時執行、在哪台電腦、誰授權、會不會改到正在使用的系統。</p></div>

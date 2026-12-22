@@ -1,62 +1,52 @@
-<script setup>
-import Callout from "../../../components/Callout.vue";
-import SectionHeading from "../../../components/SectionHeading.vue";
-</script>
 <template>
-<div class="guide-intro hero">
-
-
+  <div class="guide-intro hero">
     <div class="cta-row">
-      <a class="btn primary" href="#quickstart">從第一個任務開始 →</a>
-      <a class="btn" href="#crossroles">依職能找用法 →</a>
-      <a class="btn" href="#journey">看一個任務如何完成 →</a>
-      <a class="btn" href="#problems">我遇到問題，需要排查 →</a>
+      <a href="#crossroles">依職能找用法 <span aria-hidden="true">→</span></a>
+      <a href="#journey">看一個任務如何完成 <span aria-hidden="true">→</span></a>
+      <a href="#problems">我遇到問題，需要排查 <span aria-hidden="true">→</span></a>
     </div>
-    <Callout class="callout"><b>先說清楚：</b>Orca 讓多個 AI 助手分頭做事，再由你檢查。它不是 AI 模型，也不是專案管理工具。</Callout>
   </div>
 
-<nav class="chapter-toc section-card" id="chapter-toc" aria-label="本頁目錄">
+<nav class="chapter-toc" id="chapter-toc" aria-label="本頁目錄">
     <details class="lab-accordion" open>
       <summary>本頁目錄</summary>
       <div class="chapter-toc-groups">
         <div class="chapter-toc-group">
           <p>入門</p>
           <ul>
-            <li><a href="#why">Orca 能幫什麼</a></li>
-            <li><a href="#quickstart">第一次開始</a></li>
-            <li><a href="#journey">看一個任務如何完成</a></li>
-            <li><a href="#crossroles">依職能找用法</a></li>
+            <li><a href="#why" data-n="01">Orca 能幫什麼</a></li>
+            <li><a href="#quickstart" data-n="02">第一次開始</a></li>
+            <li><a href="#journey" data-n="03">看一個任務如何完成</a></li>
+            <li><a href="#crossroles" data-n="04">依職能找用法</a></li>
           </ul>
         </div>
         <div class="chapter-toc-group">
           <p>每天怎麼用</p>
           <ul>
-            <li><a href="#planning">計畫與規格</a></li>
-            <li><a href="#openspec">OpenSpec 同步</a></li>
-            <li><a href="#designer">設計師工作法</a></li>
-            <li><a href="#frontend">前端工程流程</a></li>
-            <li><a href="#mobile">手機與裝置測試</a></li>
+            <li><a href="#planning" data-n="05">計畫與規格</a></li>
+            <li><a href="#openspec" data-n="06">OpenSpec 同步</a></li>
+            <li><a href="#designer" data-n="07">設計師工作法</a></li>
+            <li><a href="#frontend" data-n="08">前端工程流程</a></li>
+            <li><a href="#mobile" data-n="09">手機與裝置測試</a></li>
           </ul>
         </div>
         <div class="chapter-toc-group">
           <p>團隊協作</p>
           <ul>
-            <li><a href="#teamwork">從需求到交付</a></li>
-            <li><a href="#orchestration">多 Agent 協作</a></li>
-            <li><a href="#safety">安全與權限</a></li>
+            <li><a href="#teamwork" data-n="10">從需求到交付</a></li>
+            <li><a href="#orchestration" data-n="11">多 Agent 協作</a></li>
+            <li><a href="#safety" data-n="12">安全與權限</a></li>
           </ul>
         </div>
         <div class="chapter-toc-group">
           <p>遇到問題查這裡</p>
           <ul>
-            <li><a href="#problems">常見痛點</a></li>
-            <li><a href="#watchdog">心跳與故障處理</a></li>
-            <li><a href="#reference">名詞與指令速查</a></li>
+            <li><a href="#problems" data-n="13">常見痛點</a></li>
+            <li><a href="#watchdog" data-n="14">心跳與故障處理</a></li>
+            <li><a href="#reference" data-n="15">名詞與指令速查</a></li>
           </ul>
         </div>
       </div>
     </details>
   </nav>
-
-
 </template>

@@ -1,11 +1,8 @@
-<script setup>
-import SectionHeading from "../../../components/SectionHeading.vue";
-</script>
 <template>
 <section id="reference" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="15" eyebrow="遇到問題查這裡" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
+        <div><p class="chapter-group">遇到問題查這裡</p><h2>名詞與指令速查</h2><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
       </div>
 
       <div class="glossary">
@@ -41,7 +38,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="term"><b>Runtime Supervisor</b><span>監督 Orca Server 程序並在異常退出後重啟，不是個別 Worker 的看門狗。</span></div>
         <div class="term"><b>Recovery</b><span>查證狀態後停止、保留或明確重試 Worker 的處置流程。</span></div>
       </div>
-        <div class="grid two" style="margin-top:14px;">
+        <div class="grid two">
         <div class="card">
           <strong>Browser / 手機常用</strong>
           <pre class="code">orca status --json

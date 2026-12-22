@@ -1,12 +1,11 @@
 <script setup>
-import SectionHeading from "../../../components/SectionHeading.vue";
 import Problems from "../Problems.vue";
 </script>
 <template>
 <section id="problems" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="13" eyebrow="遇到問題查這裡" title="常見痛點" /><p class="chapter-subtitle">我現在遇到這個問題，要用哪個 Orca 功能？</p></div>
+        <div><p class="chapter-group">遇到問題查這裡</p><h2>常見痛點</h2><p class="chapter-subtitle">我現在遇到這個問題，要用哪個 Orca 功能？</p></div>
       </div>
 
       <Problems />

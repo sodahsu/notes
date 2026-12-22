@@ -1,22 +1,21 @@
 <script setup>
 import Icon from "../../../components/Icon.vue";
-import SectionHeading from "../../../components/SectionHeading.vue";
 </script>
 <template>
 <section id="safety" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="12" eyebrow="團隊協作" title="安全與權限" /><p class="chapter-subtitle">先確認 AI 能做什麼，再決定放手到什麼程度</p></div>
+        <div><p class="chapter-group">團隊協作</p><h2>安全與權限</h2><p class="chapter-subtitle">先確認 AI 能做什麼，再決定放手到什麼程度</p></div>
         <p>獨立工作資料夾（Worktree）不是安全沙箱，擋不住 AI 碰到其他資料。</p>
       </div>
       <div class="grid three">
-        <div class="card accent icon-card"><Icon name="lock" /><strong>先檢查權限設定</strong><p>到 Settings → Agents → Agent Permissions 調到夠用就好。不要假設每個動作都會再問你。</p></div>
-        <div class="card icon-card"><Icon name="key" /><strong>密碼、金鑰和個資不給 AI</strong><p>客戶機密檔案也不行。改用去掉身分的測試資料。</p></div>
-        <div class="card icon-card"><Icon name="stop" /><strong>收不回的事，要指定人核准</strong><p>部署、刪除、改權限、對外寄送、付款，都要有人核准。AI 說完成，不能自動放行。</p></div>
+        <div class="card accent icon-card tile"><Icon name="lock" /><strong>先檢查權限設定</strong><p>到 Settings → Agents → Agent Permissions 調到夠用就好。不要假設每個動作都會再問你。</p></div>
+        <div class="card icon-card tile"><Icon name="key" /><strong>密碼、金鑰和個資不給 AI</strong><p>客戶機密檔案也不行。改用去掉身分的測試資料。</p></div>
+        <div class="card icon-card tile"><Icon name="stop" /><strong>收不回的事，要指定人核准</strong><p>部署、刪除、改權限、對外寄送、付款，都要有人核准。AI 說完成，不能自動放行。</p></div>
       </div>
-      <div class="grid two" style="margin-top:14px;">
-        <div class="card icon-card"><Icon name="plug" /><strong>外掛和模型服務先查來源</strong><p>確認來源、權限和資料會傳去哪。沒批准，不要接上客戶資料。</p></div>
-        <div class="card icon-card"><Icon name="hidden" /><strong>遮住畫面，不等於資料受保護</strong><p>誰能看資料，必須由後端伺服器把關。</p></div>
+      <div class="grid two">
+        <div class="card icon-card tile"><Icon name="plug" /><strong>外掛和模型服務先查來源</strong><p>確認來源、權限和資料會傳去哪。沒批准，不要接上客戶資料。</p></div>
+        <div class="card icon-card tile"><Icon name="hidden" /><strong>遮住畫面，不等於資料受保護</strong><p>誰能看資料，必須由後端伺服器把關。</p></div>
       </div>
       <details class="lab-accordion">
         <summary>完整安全說明與規格同步</summary>

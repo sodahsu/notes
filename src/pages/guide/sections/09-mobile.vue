@@ -1,18 +1,17 @@
 <script setup>
 import Icon from "../../../components/Icon.vue";
-import SectionHeading from "../../../components/SectionHeading.vue";
 </script>
 <template>
 <section id="mobile" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="09" eyebrow="每天怎麼用" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
+        <div><p class="chapter-group">每天怎麼用</p><h2>手機與裝置測試</h2><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
       </div>
 
-      <div class="grid three" style="margin-bottom:14px;">
-        <div class="card accent icon-card"><Icon name="screen" /><strong>只想看手機版排版？</strong><p>用瀏覽器模擬手機尺寸，最快。</p></div>
-        <div class="card icon-card"><Icon name="phone" /><strong>要測手機 App？</strong><p>用手機模擬器，可測鍵盤和手勢。</p></div>
-        <div class="card icon-card"><Icon name="people" /><strong>人在外面看 AI？</strong><p>用 Orca 手機版遙控，它不能測試。</p></div>
+      <div class="grid three">
+        <div class="card accent icon-card tile"><Icon name="screen" /><strong>只想看手機版排版？</strong><p>用瀏覽器模擬手機尺寸，最快。</p></div>
+        <div class="card icon-card tile"><Icon name="phone" /><strong>要測手機 App？</strong><p>用手機模擬器，可測鍵盤和手勢。</p></div>
+        <div class="card icon-card tile"><Icon name="people" /><strong>人在外面看 AI？</strong><p>用 Orca 手機版遙控，它不能測試。</p></div>
       </div>
 
 

@@ -1,22 +1,14 @@
 <script setup>
-import SectionHeading from "../../../components/SectionHeading.vue";
+import Flow from "../Flow.vue";
 </script>
 <template>
 <section id="designer" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="07" eyebrow="每天怎麼用" title="設計師工作法" /><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
+        <div><p class="chapter-group">每天怎麼用</p><h2>設計師工作法</h2><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
       </div>
 
-      <div class="sop" aria-label="設計師的七個步驟，橘色要由你判斷">
-        <span class="node">開獨立資料夾</span><span class="arrow">→</span>
-        <span class="node">AI 讀規格</span><span class="arrow">→</span>
-        <span class="node">打開預覽</span><span class="arrow">→</span>
-        <span class="node">Design Mode 點選</span><span class="arrow">→</span>
-        <span class="node human">看畫面</span><span class="arrow">→</span>
-        <span class="node human">看修改對照</span><span class="arrow">→</span>
-        <span class="node human">手機再看</span>
-      </div>
+      <Flow label="設計師的七個步驟，橘色要由你判斷" :steps="['開獨立資料夾', 'AI 讀規格', '打開預覽', 'Design Mode 點選', '看畫面|human', '看修改對照|human', '手機再看|human']" />
       <div class="callout"><b>橘色步驟別交給 AI。</b>哪些修改能收，由你決定。</div>
       <div class="cta-row"><a class="btn" href="#mobile">手機與裝置測試指南 →</a></div>
       <details class="lab-accordion">

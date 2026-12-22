@@ -1,5 +1,4 @@
 <script setup>
-import SectionHeading from "../../../components/SectionHeading.vue";
 import NextTopic from "../../../components/NextTopic.vue";
 </script>
 <template>
@@ -20,7 +19,8 @@ import NextTopic from "../../../components/NextTopic.vue";
     </div>
   </section>
 
-<nav class="chapter-quick-links section-card" aria-label="遇到問題查這裡">
+<div class="guide-tail guide-narrow">
+<nav class="chapter-quick-links" aria-label="遇到問題查這裡">
     <p>遇到問題查這裡</p>
     <ul>
       <li><a href="#problems">常見痛點</a></li>
@@ -32,7 +32,5 @@ import NextTopic from "../../../components/NextTopic.vue";
 
 <NextTopic class="next-topic" :links="[{href:'codex-models.html#dispatch',title:'Orca 派工建議',description:'分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。'}]" />
 <div class="sources">介面圖來自 Orca 官網與官方文件，換班案例是中文介面截圖。功能隨版本與授權而異。內容契約見 <a href="https://github.com/sodahsu/notes/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>。</div>
-
-
-
+</div>
 </template>

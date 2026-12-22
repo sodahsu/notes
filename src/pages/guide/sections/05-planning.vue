@@ -1,27 +1,20 @@
 <script setup>
-import SectionHeading from "../../../components/SectionHeading.vue";
+import Flow from "../Flow.vue";
 </script>
 <template>
 <section id="planning" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="05" eyebrow="每天怎麼用" title="計畫與規格" /><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
+        <div><p class="chapter-group">每天怎麼用</p><h2>計畫與規格</h2><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
       </div>
-      <div class="sop" aria-label="AI 計畫審查流程">
-        <span class="node">需求與來源</span><span class="arrow">→</span>
-        <span class="node">只讀不改的調查</span><span class="arrow">→</span>
-        <span class="node spec">草擬計畫</span><span class="arrow">→</span>
-        <span class="node human">人工確認</span><span class="arrow">→</span>
-        <span class="node">分工執行</span><span class="arrow">→</span>
-        <span class="node human">驗收與交接</span>
-      </div>
+      <Flow label="AI 計畫審查流程" :steps="['需求與來源', '只讀不改的調查', '草擬計畫', '人工確認|human', '分工執行', '驗收與交接|human']" />
       <div class="callout"><b>橘色步驟由人來做。</b>AI 不能代替 PM、SA 或業務負責人核准。</div>
       <details class="lab-accordion">
         <summary>三種分工與計畫提示詞</summary>
         <div class="detail-body">
         <div class="callout"><b>重要界線：</b>文件分析不必預設建立 Git Worktree。只有要修改版本控管內容、開發或測試時才依實際權限使用。Orchestration 的 Worker 也不能取代 PM、SA 或業務負責人的核准。</div>
         <p>Planning 是一種工作方法，不是 Orca 內建的專案管理模組。PM／SA、設計師與工程師都可用 Agent 整理證據、範圍、依賴、風險與驗收；計畫仍須由有權責的人核准。</p>
-        <div class="grid three" style="margin-top:14px;">
+        <div class="grid three">
         <div class="card"><strong>簡單任務｜Solo</strong><p>單一 Agent 調查與列出修改方案。適合小幅文件修訂、單一 UI 缺陷；不為了形式而開多個 Worker。</p></div>
         <div class="card"><strong>複雜分析｜Recon Fleet</strong><p>多個唯讀角色從需求、流程、技術、測試角度交叉檢視；由一個協調者整合證據，先不修改檔案。</p></div>
         <div class="card"><strong>獨立功能｜Worktree Fleet</strong><p>只有可獨立驗收、檔案邊界清楚的多功能實作，才各開一個 Worktree。相同功能的 UI、Mock、互動通常同一個 Worktree。</p></div>

@@ -1,16 +1,17 @@
 <script setup>
-import SectionHeading from "../../../components/SectionHeading.vue";
 import CopyPrompt from "../CopyPrompt.vue";
 </script>
 <template>
 <section id="crossroles" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="04" eyebrow="入門" title="依職能找用法" /><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
+        <div><p class="chapter-group">入門</p><h2>依職能找用法</h2><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
         <p>這是建議做法，不是 Orca 內建功能。</p>
       </div>
+      <div class="callout">Orca 幫忙協作和留紀錄；決定與品質由人負責。</div>
       <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
 
+      <div class="role-columns">
       <details class="lab-accordion" id="role-pm">
         <summary>PM 專案經理｜排計畫</summary>
         <div class="detail-body">
@@ -287,6 +288,7 @@ API 未確認時不得自行新增業務規則。
           <p><b>人工驗收：</b>主管確認資源與優先順序；Coordinator 可協調技術決策，但不能代替業務批准。</p>
         </div>
       </details>
+      </div>
 
       <details class="lab-accordion">
         <summary>12 種職能各負責什麼</summary>
@@ -307,7 +309,6 @@ API 未確認時不得自行新增業務規則。
       </div>
         </div>
       </details>
-      <div class="callout">Orca 幫忙協作和留紀錄；決定與品質由人負責。</div>
       <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>

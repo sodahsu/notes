@@ -1,21 +1,18 @@
 <script setup>
-import SectionHeading from "../../../components/SectionHeading.vue";
+import Flow from "../Flow.vue";
 </script>
 <template>
 <section id="openspec" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="06" eyebrow="每天怎麼用" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 帶 AI 做事，OpenSpec 記下該做成什麼</p></div>
+        <div><p class="chapter-group">每天怎麼用</p><h2>OpenSpec 同步</h2><p class="chapter-subtitle">Orca 帶 AI 做事，OpenSpec 記下該做成什麼</p></div>
       </div>
 
-      <div class="sop" aria-label="OpenSpec 在一件工作中的用法">
-        <span class="node">開工定範圍</span><span class="arrow">→</span>
-        <span class="node">照規格做</span><span class="arrow">→</span>
-        <span class="node">收工比對</span>
-      </div>
+      <Flow label="OpenSpec 在一件工作中的用法" :steps="['開工定範圍', '照規格做', '收工比對']" />
+      <div class="callout-pair">
       <div class="callout"><b>規格和實際做法不同時：</b>先標記並指定負責人，不可自動改任何一邊。</div>
-
       <div class="callout"><b>沒有證據的規則：</b>標成「待確認」，不讓 AI 自己補。</div>
+      </div>
       <details class="lab-accordion">
         <summary>OpenSpec 是什麼、該問哪一句</summary>
         <div class="detail-body">
