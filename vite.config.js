@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue';
 import tailwindcss from '@tailwindcss/vite';
 import { pages } from './src/pages.js';
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 
@@ -19,7 +20,11 @@ export default defineConfig({
           const Page = (await server.ssrLoadModule(entry[1])).default;
           const markup = await renderToString(createSSRApp(Page));
           const head = await readFile(entry[2], 'utf8');
-          const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${filename}"><head>${head}</head><body><div id="app">${markup}</div><script type="module" src="/src/client.js"></script></body></html>`;
+          // 開發伺服器原本等 JavaScript 才注入樣式；先在 <head> 連結同一批 CSS，首次繪製就有樣式（HUB-06）。
+          const css = ['/src/styles/main.css', entry[1].replace(/Page\.vue$/, 'page.css')]
+            .filter(path => existsSync(new URL(`.${path}`, import.meta.url)))
+            .map(path => `<link rel="stylesheet" href="${path}">`).join('');
+          const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${filename}"><head>${head}${css}</head><body><div id="app">${markup}</div><script type="module" src="/src/client.js"></script></body></html>`;
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.end(await server.transformIndexHtml(req.url, html));
         } catch (error) { next(error); }

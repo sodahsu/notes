@@ -1,5 +1,6 @@
 import { ASSETS } from './data.js';
 import { OFFICE_SAFETY_ASSET } from './office-safety-asset.js';
+import { copyPre } from '../../components/copy-text.js';
 
 export function downloadAsset(assetId, notify) {
   try {
@@ -24,37 +25,5 @@ export function downloadAsset(assetId, notify) {
 export async function copyPromptFromButton(button, notify) {
   const pre = button?.closest('.prompt')?.querySelector('pre');
   if (!pre) return;
-  const text = pre.textContent ?? '';
-  let ok = false;
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      ok = true;
-    }
-  } catch {
-    ok = false;
-  }
-  if (!ok) {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.style.position = 'fixed';
-    area.style.left = '-10000px';
-    document.body.append(area);
-    area.select();
-    try {
-      ok = Boolean(document.execCommand('copy'));
-    } catch {
-      ok = false;
-    }
-    area.remove();
-    button.focus();
-  }
-  if (!ok) {
-    const sel = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(pre);
-    sel.removeAllRanges();
-    sel.addRange(range);
-  }
-  notify(ok ? '已複製提示詞' : '已選取文字，請手動複製');
+  notify(await copyPre(pre, button) ? '已複製提示詞' : '已選取文字，請手動複製');
 }

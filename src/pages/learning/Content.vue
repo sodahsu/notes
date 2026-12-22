@@ -16,16 +16,33 @@ const groups = [
     { category: '03 · 模型與派工', title: 'Codex 模型與派工', question: '這個開發任務該用哪個模型？一批小任務能不能分給多個 AI？', audience: '適合：AI 開發使用者、團隊主管', description: '從切版、功能開發、除錯等工作出發，比較 Astra、Sol、Terra、Luna，再看推理程度（Effort）、Max、Ultra 與成本；有多個邊界明確的小任務時，看 Luna × UltraCode 怎麼分工與驗收。', outcome: '能為手上的任務選擇模型和推理程度，判斷何時讓 Luna 分工、何時交給更強的模型。', tags: ['選型比較', '派工策略'], action: '比較模型與派工方式 →', href: 'codex-models.html' },
   ] },
 ];
+
+// 查詢用索引：只連到直接回答該詞的章節，清單與 SPEC 的 hub-keyword-contract 一致（HUB-29）。
+const keywords = [
+  { term: '額度', hint: '額度快用完或已用完，怎麼查看、怎麼省。', href: 'claude-guide.html#ch3' },
+  { term: '附件上傳失敗', hint: '檔案傳不上去或讀不到時，先檢查什麼。', href: 'claude-guide.html#ch5-s4' },
+  { term: 'Skill', hint: '把固定的工作方法存起來，下次直接套用。', href: 'claude-guide.html#ch10' },
+  { term: 'MCP', hint: '讓 Claude 連接公司核准的外部工具。', href: 'claude-guide.html#ch13' },
+  { term: 'Projects', hint: '把同一類工作的資料和指示放在一起。', href: 'claude-guide.html#ch6' },
+  { term: 'Cowork', hint: '把多步驟的工作交給 Claude 處理。', href: 'claude-guide.html#ch8' },
+  { term: '排程', hint: '讓例行工作照時間自動開始。', href: 'claude-guide.html#ch12' },
+  { term: '文件比對', hint: '比對兩版文件，核對試算表與資料。', href: 'claude-guide.html#ch7' },
+  { term: '個資與資安', hint: '哪些資料不能交給 AI，授權到哪裡。', href: 'claude-guide.html#office-safety' },
+  { term: 'Worktree', hint: 'Worktree、Branch、Task 這些名詞是什麼意思。', href: 'guide.html#reference' },
+  { term: 'Worker 沒回應', hint: 'AI 停住時先查什麼，再決定停止或重試。', href: 'guide.html#watchdog' },
+  { term: 'OpenSpec', hint: '開工前把要改什麼、怎麼驗收寫清楚。', href: 'guide.html#openspec' },
+  { term: '推理程度（Effort）', hint: '讓模型想多深，什麼工作選哪一級。', href: 'codex-models.html#effort' },
+  { term: 'Ultra／UltraCode', hint: '多個 AI 分工，和讓模型想更深有什麼不同。', href: 'codex-models.html#luna' },
+];
 </script>
 
 <template>
   
-  <PageHeader title="AI 實務學習中心" subtitle="AI Learning Hub" href="learning.html" :links="[{label:'學習專題',href:'#topics'},{label:'使用說明',href:'#how'},{label:'GitHub',href:'https://github.com/sodahsu/notes'}]" />
+  <PageHeader title="AI 實務學習中心" subtitle="AI Learning Hub" href="learning.html" :links="[{label:'學習專題',href:'#topics'},{label:'依關鍵字找',href:'#keywords'},{label:'使用說明',href:'#how'},{label:'GitHub',href:'https://github.com/sodahsu/notes'}]" />
   <main class="learning-main">
     <Hero id="hub-title" eyebrow="AI LEARNING HUB" title="AI 實務學習中心" subtitle="從手上的工作，選一套教材開始。" description="想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" :hero-words="['Claude','Orca','Codex']">
       <template #description-end> 不確定怎麼用這些教材？先看<SiteLink class="learning-hero-link" href="#how">學習方式</SiteLink>。</template>
     </Hero>
-    <div class="learning-intro" aria-label="建議學習方式"><p><strong>第一次來，這樣開始</strong></p><ol><li>選一件你想完成的工作。</li><li>跟著畫面或範例練習一次。</li><li>檢查結果，有需要再學進階功能。</li></ol></div>
 
     <section id="topics" class="learning-section" aria-label="學習專題">
       <SectionHeading number="01" eyebrow="LEARNING TOPICS" title="學習專題" />
@@ -42,8 +59,20 @@ const groups = [
       </div>
     </section>
 
+    <div class="learning-intro" aria-label="建議學習方式"><p><strong>第一次來，這樣開始</strong></p><ol><li>選一件你想完成的工作。</li><li>跟著畫面或範例練習一次。</li><li>檢查結果，有需要再學進階功能。</li></ol></div>
+
+    <section id="keywords" class="learning-section" aria-label="依關鍵字找">
+      <SectionHeading number="02" eyebrow="FIND BY KEYWORD" title="依關鍵字找" />
+      <div class="learning-content">
+        <p class="section-desc">已經知道要查什麼，從這裡直接到那一段。</p>
+        <ul class="keyword-list">
+          <li v-for="item in keywords" :key="item.term"><SiteLink class="keyword-link" :href="item.href"><strong>{{ item.term }}</strong><span>{{ item.hint }}</span></SiteLink></li>
+        </ul>
+      </div>
+    </section>
+
     <section id="how" class="learning-section how-section" aria-label="教材使用說明">
-      <SectionHeading number="02" eyebrow="HOW TO USE" title="教材使用說明" />
+      <SectionHeading number="03" eyebrow="HOW TO USE" title="教材使用說明" />
       <div class="learning-content">
         <details class="lab-accordion" open>
           <summary>教材使用說明</summary>

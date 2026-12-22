@@ -12,6 +12,7 @@ import {
   STAGE_LABELS,
 } from './data.js';
 import { copyPromptFromButton, downloadAsset } from './actions.js';
+import { caseSwapLine } from './case-swap.js';
 
 const props = defineProps({
   state: { type: Object, required: true },
@@ -270,6 +271,7 @@ defineExpose({ setStep });
                     </div>
                     <pre id="role-prompt">{{ currentCase[state.mode] }}</pre>
                   </div>
+                  <p class="case-swap" id="role-swap">{{ caseSwapLine(currentCase) }}</p>
                 </div>
 
                 <div class="practice-substep" id="practice-check" :hidden="state.guideStep !== 9">

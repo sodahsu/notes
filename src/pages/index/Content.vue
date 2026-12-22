@@ -10,10 +10,13 @@ import { missions, oldSections } from './data.js';
 const selectedId = ref(missions[0].id);
 const selected = computed(() => missions.find(item => item.id === selectedId.value));
 const copyStatus = ref('');
+// 只存在目前畫面：切換情境就回到原文，不寫入任何儲存空間。
+const draft = ref(selected.value.prompt);
 const promptField = ref(null);
 const promptDetails = ref(null);
 const tabs = ref([]);
 function choose(id, focus = false) {
+  if (id !== selectedId.value) draft.value = missions.find(item => item.id === id).prompt;
   selectedId.value = id;
   copyStatus.value = '';
   if (promptDetails.value) promptDetails.value.open = false;
@@ -30,7 +33,7 @@ async function copyPrompt() {
   const previous = selectedId.value;
   try {
     if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
-    await navigator.clipboard.writeText(selected.value.prompt);
+    await navigator.clipboard.writeText(promptField.value.value);
     if (previous === selectedId.value) copyStatus.value = '已複製，可以貼到 Agent。';
   } catch {
     if (previous === selectedId.value) {
@@ -87,12 +90,13 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
           <div>
             <p>複製下方提示詞（Prompt），貼到你有權使用的 AI 或 Orca Agent。請改用不含機敏資訊的練習資料，不要貼入客戶個資。</p>
             <label for="missionPrompt" class="section-eyebrow">第一句 Prompt</label>
-            <textarea id="missionPrompt" ref="promptField" readonly rows="4" spellcheck="false" :value="selected.prompt"></textarea>
+            <textarea id="missionPrompt" ref="promptField" v-model="draft" rows="4" spellcheck="false" autocomplete="off" aria-describedby="missionSwap"></textarea>
+            <p id="missionSwap">{{ selected.swap }}文字框可以直接修改，複製的是框內目前內容；切換情境會回到原文，不會儲存。</p>
             <div class="prompt-actions"><button type="button" id="copyMission" class="copy-btn" @click="copyPrompt">複製這句話</button><span id="missionCopyStatus" class="copy-status" role="status" aria-live="polite">{{ copyStatus }}</span></div>
           </div>
         </details>
       </div>
-      <noscript data-allow-mismatch="children"><section class="nojs-missions" aria-label="三個工作情境示範內容"><article v-for="mission in missions" :key="mission.id"><h3>{{ mission.title }}</h3><p>{{ mission.before }}</p><h4>{{ mission.afterTitle }}</h4><ul><li v-for="([label,text]) in mission.outputs" :key="label">{{ label }}：{{ text }}</li></ul><p>Prompt：{{ mission.prompt }}</p><a :href="`guide.html?case=${mission.guide}#tutorialLab`">前往 {{ mission.steps }} 完整操作</a></article></section></noscript>
+      <noscript data-allow-mismatch="children"><section class="nojs-missions" aria-label="三個工作情境示範內容"><article v-for="mission in missions" :key="mission.id"><h3>{{ mission.title }}</h3><p>{{ mission.before }}</p><h4>{{ mission.afterTitle }}</h4><ul><li v-for="([label,text]) in mission.outputs" :key="label">{{ label }}：{{ text }}</li></ul><p>Prompt：{{ mission.prompt }}</p><p>{{ mission.swap }}</p><a :href="`guide.html?case=${mission.guide}#tutorialLab`">前往 {{ mission.steps }} 完整操作</a></article></section></noscript>
     </section>
     <section class="index-next-step" id="learn">
       <SectionHeading number="02" eyebrow="NEXT STEP" title="完整操作與進階教學" />

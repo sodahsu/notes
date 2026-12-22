@@ -79,3 +79,7 @@
 
 /* 章末返回本頁目錄（HUB-12） */
 .guide-page .chapter-back a{display:inline-flex;align-items:center;min-height:44px}
+
+/* 職能 Prompt 複製列（ROLE-05） */
+.guide-page .prompt-copy{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
+.guide-page .prompt-copy button{min-height:44px}

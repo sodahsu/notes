@@ -123,3 +123,14 @@ test("Office Safety download is a single safe ZIP skill and preserves original p
   assert.equal(zip.subarray(central+46,central+46+nameLength).toString(),"office-safety/SKILL.md");
   assert.equal(central+zip.readUInt32LE(end+12),end);
 });
+
+test("HUB-03 HUB-30: intro steps follow the topic cards and Codex states its check date and terms",()=>{
+  assert.ok(hub.indexOf('class="learning-intro"')>hub.lastIndexOf('class="lab-card topic-card"'),'intro steps come after the topic cards');
+  assert.match(codex,/資料核對日 2026-12-12/);
+  assert.match(spec,/資料核對日 2026-12-12/);
+  assert.match(codex,/畫面問題可試 Terra（切版也是）/);
+  assert.match(codex,/<td data-label="建議工作">切版、畫面、介面操作、局部修正<\/td>/);
+  assert.match(codex,/UltraCode 是一種工作方式的稱呼/);
+  assert.ok(codex.indexOf('Commander（拆解、指派任務的主代理）')===codex.indexOf('Commander'),'first Commander is explained');
+  assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');
+});

@@ -1406,3 +1406,16 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 /* 章末返回章節索引（HUB-12） */
 .claude-page .chapter-back a{display:inline-flex;align-items:center;min-height:44px}
+
+/* 案例提示詞下方的替換說明（HUB-27） */
+.claude-page .case-swap { margin: 8px 0 16px; }
+
+/* 教材搜尋：結果數、命中小節、改搜建議（HUB-28） */
+.claude-page .search-status:not(:empty) { margin: 8px 0 0; }
+.claude-page .section-hits { margin: 0 0 4px; padding: 0 0 0 20px; list-style: none; border-left: 1px solid #c4c4c1; }
+.claude-page .section-link { display: flex; align-items: center; min-height: 44px; font-size: var(--lab-text-min); color: #111111; text-decoration: underline; text-underline-offset: 3px; }
+.claude-page .lesson-body h3 { scroll-margin-top: 96px; }
+.claude-page #case-results-list { max-height: 15rem; overflow: auto; }
+.claude-page .case-result { min-height: 44px; }
+.claude-page .empty .suggest { display: flex; flex-wrap: wrap; gap: 8px; }
+.claude-page .empty .suggest .btn { min-height: 44px; min-width: 44px; }
