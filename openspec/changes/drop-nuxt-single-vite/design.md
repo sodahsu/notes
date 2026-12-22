@@ -3,13 +3,16 @@
 ## 換頁
 `head` 內放三件事：底色、`@view-transition`（僅 `prefers-reduced-motion: no-preference`，150ms）、speculation rules（`prerender`、`eagerness: moderate`，以 `selector_matches` 選站內相對連結；實測 `href_matches: "./*"` 一條都比不到）。樣式由建置直接寫成 `<link>`，不靠 JavaScript 插入。
 
-量測：每個請求模擬延遲 100ms，點擊到目的頁 h1 繪出的中位數（ms），Chromium 用 puppeteer（Playwright 連線時會停用 prerender）。
+量測：每個請求模擬延遲 100ms、可快取，點擊到目的頁 h1 繪出的時間，格式為中位數（最大值）ms。首次為四頁各第一次造訪（4 筆，其中 learning 是起始頁、已在快取），重訪為其後兩輪（8 筆）。Chromium 用 puppeteer（Playwright 連線時會停用 prerender），WebKit 用 Playwright。
 
 | 情境 | 改前（Nuxt）首次／重訪 | 改後首次／重訪 |
 |---|---|---|
-| Chromium，不停留就點 | 118／20 | 219／177 |
-| Chromium，停留 300ms | 36／18 | 140／120 |
-| WebKit | 33–89／31–36 | 231–242／22–24 |
+| Chromium，不停留就點（有 prerender） | 119（134）／19（25） | 227（234）／176（185） |
+| Chromium，停留 300ms（有 prerender） | 29（35）／18（29） | 140（140）／118（128） |
+| WebKit，不停留就點（無 prerender） | 96（106）／37（67） | 231（283）／20（36） |
+| WebKit，停留 300ms（無 prerender） | 49（94）／39（64） | 231（281）／23（39） |
+
+閃白：Chromium screencast 改後 207 個畫格、改前 36 個畫格，沒有任何一格缺導覽列；錄影時 prerender 會停用，所以 prerender 啟用後的畫格未驗證。`tests/browser-transitions.mjs` 另在 Chromium 與 WebKit 檢查每個新文件最初 5 個畫格有樣式、導覽與標題。
 
 取捨：有 prerender 時，view transition 本身固定約 90ms（轉場時間設 0 或 0.4s 都一樣）。拿掉 `@view-transition`、只留 prerender，停留後點擊約 22–35ms，不閃白改靠瀏覽器的 paint holding。本次照需求保留 view transition。
 
