@@ -21,7 +21,7 @@ const fallbackHtml = Object.values(CASES).reduce(
 );
 const menu = [
   { href: '#office-safety', label: '安全入門' },
-  { href: '#compare', label: 'Chat 或 Cowork' },
+  { href: '#compare', label: '提問或交辦' },
   { href: '#guide', label: '跟著學' },
   { href: '#advanced', label: '進階選學' },
   { href: '#library', label: '完整教材' },

@@ -226,7 +226,7 @@ defineExpose({ setStep });
                     </div>
                   </div>
                   <details class="lab-accordion guide-options">
-                    <summary><span>選擇其他案例或工作方式（Cowork）</span></summary>
+                    <summary><span>選擇其他案例，或改用交辦練習</span></summary>
                     <div class="guide-options-body">
                       <div class="practice-select">
                         <label for="case-select"><strong>選擇練習（先做初階）</strong></label>
@@ -237,16 +237,16 @@ defineExpose({ setStep });
                         </select>
                         <p class="small" id="case-recommend">{{ currentCase.stage }} · 建議 {{ currentCase.model }} · 完成後比對參考解答</p>
                       </div>
-                      <p class="small">第一次練習先使用對話（Chat）。熟悉後若想試用 Cowork，再下載對應的完整練習資料夾。</p>
+                      <p class="small">第一次練習先上傳附件、逐步提問。熟悉後想試著交辦整件工作，再下載完整練習資料夾。</p>
                       <div aria-label="練習工作方式" class="segmented">
-                        <button type="button" data-mode="chat" :aria-pressed="String(state.mode === 'chat')" @click="selectMode('chat')">對話 Chat</button>
-                        <button type="button" data-mode="cowork" :aria-pressed="String(state.mode === 'cowork')" @click="selectMode('cowork')">Cowork</button>
+                        <button type="button" data-mode="chat" :aria-pressed="String(state.mode === 'chat')" @click="selectMode('chat')">提問（上傳附件）</button>
+                        <button type="button" data-mode="cowork" :aria-pressed="String(state.mode === 'cowork')" @click="selectMode('cowork')">交辦（授權資料夾）</button>
                       </div>
                       <details class="lab-accordion optional-notes" id="cowork-notes" ref="coworkNotesRef" :hidden="state.mode !== 'cowork'">
-                        <summary><span>進階：Cowork 資料夾與工作流程</span></summary>
+                        <summary><span>進階：交辦用的資料夾與工作流程</span></summary>
                         <div class="optional-notes-body">
                           <div class="callout warning">
-                            Cowork：解壓 ZIP，僅授權該 <strong>claude-practice-…</strong> 父資料夾。input 為來源副本（不得修改）；output 為成果。先用手動核准、確認計畫，禁止讀取其他位置及正式系統。Chat 則上傳 input 內相同素材。
+                            交辦（舊版選 Cowork）：解壓 ZIP，僅授權該 <strong>claude-practice-…</strong> 父資料夾。input 為來源副本（不得修改）；output 為成果。先用手動核准、確認計畫，禁止讀取其他位置及正式系統。提問則上傳 input 內相同素材。
                           </div>
                           <div aria-label="可重複工作流程" class="flow">
                             <span>核准資料</span><i aria-hidden="true">→</i><span id="role-skill">{{ currentRole.skill }}</span><i aria-hidden="true">→</i><span>人工驗收</span><i aria-hidden="true">→</i><span id="role-schedule">{{ currentRole.schedule }}</span>
@@ -352,7 +352,7 @@ defineExpose({ setStep });
                 <div><strong>5 小時額度</strong><p>短時間內的使用量，依帳號顯示的時間重設。</p></div>
                 <div><strong>每週額度</strong><p>整週累積用量；短期額度恢復，不代表每週額度也恢復。</p></div>
               </div>
-              <p class="guide-margin">打開設定 → 使用量（Usage），查看剩餘用量與重設時間。Chat、Cowork、Code 可能共用訂閱用量；不同方案另有例外。</p>
+              <p class="guide-margin">打開設定 → 使用量（Usage），查看剩餘用量與重設時間。提問、交辦與 Code 可能共用訂閱用量；不同方案另有例外。</p>
             </template>
 
             <template v-else-if="state.guideStep === 10">
