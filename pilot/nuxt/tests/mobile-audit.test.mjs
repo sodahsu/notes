@@ -49,7 +49,10 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
             });
             const page=await context.newPage(),errors=[];
             page.on('pageerror',e=>errors.push(e.message));
-            await page.goto(server.base+filename);await page.locator('[data-pilot-ready=true]').waitFor();
+            await page.goto(server.base+filename);
+            // 轉址頁（HUB-23）載入後立即離開；等它抵達目的頁再量，否則量到一半執行環境會被銷毀。
+            if(filename==='luna-ultracode-guide.html')await page.waitForURL(url=>url.pathname.endsWith('/codex-models.html'));
+            await page.locator('[data-pilot-ready=true]').waitFor();
             await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
             const metrics=await page.evaluate(()=>{
               const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none';
