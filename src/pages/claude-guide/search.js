@@ -7,7 +7,7 @@ export const CHAPTER_SYNONYMS = {
   ch5: ['上傳失敗', '附件上傳失敗', '讀不到檔案', '檔案打不開', '傳不上去', '個資'],
   ch6: ['Projects', '專案', '範本', '固定指示'],
   ch7: ['文件比對', '版本比對', 'Excel', 'CSV', '查證'],
-  ch8: ['Cowork', '委派', '資料夾'],
+  ch8: ['Cowork', 'Chat', '交辦', '委派', '資料夾'],
   ch9: ['Claude Code', '寫程式', '小工具'],
   ch10: ['Skill', '技能'],
   ch11: ['Agent', '代理人', '分工'],

@@ -10,7 +10,7 @@
 
 | 專題 | 適用對象 | 學習內容與成果 |
 | --- | --- | --- |
-| [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 從第一次對話、模型與額度設定開始，選職務練習文件整理及資料核對；熟悉後再選學 Cowork、Projects、Skills、代理人、排程、MCP、Claude Code |
+| [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 從第一次對話、模型與額度設定開始，選職務練習文件整理及資料核對；熟悉後再選學交辦多步驟工作（Cowork）、Projects、Skills、代理人、排程、MCP、Claude Code |
 | [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計、工程 | 先選需求、畫面或多 AI 協作的問題，查看示範成果，再依完整手冊操作並驗收；學習規格對齊與 Worktree |
 | [Codex 模型與派工](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者、團隊主管 | 從切版、功能開發及除錯選模型與推理程度，再比較 Max／Ultra 與成本；有多個獨立小任務時，看 Luna × UltraCode 怎麼分工並驗收（適用範圍依官方事實說明，非 benchmark） |
 

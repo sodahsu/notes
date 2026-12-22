@@ -34,14 +34,14 @@ export const GUIDE_STEPS = [
   { title: '不用重來，直接請 Claude 修改', desc: '留在原本的對話，像跟同事溝通一樣，提出更明確的修改要求。', prompt: 'follow', help: '若結果不符合需求，直接指出哪一段不對，再要求重新調整。不要因為回答看起來有自信就直接採用。', ref: 'ch4' },
   { title: '選擇適合的模型', desc: '模型越強不代表每次都要用最強的。簡單工作先用較省用量的模型。', image: { src: './claude-guide-assets/screen-03.png', alt: '模型與推理程度：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到選單可能與版本、方案或公司管理員設定有關。不必為了練習升級方案；使用帳號可用模型即可。模型也不能取代人工查核。', ref: 'ch2' },
   { title: '查看使用量，不要等到額度用完', desc: '一般訂閱可能同時有 5 小時與每週的用量限制。', image: { src: './claude-guide-assets/screen-04.png', alt: '額度查看：依官方說明重繪的操作介面，非實機截圖' }, help: '額度用完時，先保留草稿，依實際重設時間再使用。不要為了練習自行購買額外用量。方案例外與模型額度詳見完整教材。', ref: 'ch3' },
-  { title: '下載一份職務練習資料', desc: '接下來要完成一件真正的職務練習。第一次先用預設案例與對話模式。', help: '若下載失敗，檢查瀏覽器下載權限或下載資料夾。請勿以正式公司資料取代練習檔。想改用 Cowork 時，先讀進階授權說明。', ref: 'ch5' },
-  { title: '加入附件，請 Claude 處理', desc: '使用剛下載的虛構素材，讓 Claude 依照資料完成工作。', image: { src: './claude-guide-assets/screen-05.png', alt: '上傳檔案與查核：依官方說明重繪的操作介面，非實機截圖' }, help: '上傳失敗時確認檔案格式、大小與帳號權限。Cowork 若不能使用授權資料夾，可返回上一步改用對話。先確認實際成果。', ref: 'ch5' },
+  { title: '下載一份職務練習資料', desc: '接下來要完成一件真正的職務練習。第一次先用預設案例，上傳附件提問。', help: '若下載失敗，檢查瀏覽器下載權限或下載資料夾。請勿以正式公司資料取代練習檔。想改成交辦整件工作時，先讀進階授權說明。', ref: 'ch5' },
+  { title: '加入附件，請 Claude 處理', desc: '使用剛下載的虛構素材，讓 Claude 依照資料完成工作。', image: { src: './claude-guide-assets/screen-05.png', alt: '上傳檔案與查核：依官方說明重繪的操作介面，非實機截圖' }, help: '上傳失敗時確認檔案格式、大小與帳號權限。若不能授權資料夾，可返回上一步改用上傳附件提問。先確認實際成果。', ref: 'ch5' },
   { title: '對照參考答案，確認成果', desc: 'AI 的回答不一定正確。先確認資料、數字及缺漏，再決定是否完成練習。', help: '若不符合參考答案，回到 Claude 指出錯誤、要求修正，再核對一次。仍有疑問時請同事協助，不要直接拿去正式作業。', ref: 'ch15' },
   { title: '初階學習告一段落', desc: '可以自由回顧練習。接下來可以依工作需求選學一個進階功能。', help: '進階不是必修。若要回顧，使用上一步或完整教材。未核准的工具、程式或連接器先不要啟用。', ref: 'ch8' },
 ];
 
 export const ADVANCED_TOPICS = [
-  { task: '多份文件一起整理', name: 'Cowork', desc: '讓 AI 規劃並執行多步驟工作。', id: 'ch8' },
+  { task: '多份文件一起整理', name: '交辦工作', desc: '讓 AI 規劃並執行多步驟工作（舊版叫 Cowork）。', id: 'ch8' },
   { task: '固定主題與背景', name: 'Projects 專案', desc: '將核准資料與規則放在同一工作區。', id: 'ch6' },
   { task: '每次用相同格式', name: 'Skills 技能', desc: '保存可重複使用的工作步驟。', id: 'ch10' },
   { task: '需要分工與審查', name: 'Agent 代理人', desc: '將複雜工作拆成可核對的子任務。', id: 'ch11' },
@@ -97,7 +97,7 @@ export const CHAPTER_GROUPS = [
       {
         "id": "ch8",
         "num": "08",
-        "label": "Cowork：讓 Claude 完成多步驟工作"
+        "label": "交辦工作：讓 Claude 完成多步驟任務"
       },
       {
         "id": "ch9",
@@ -154,11 +154,11 @@ export const QUIZ_ITEMS = [
     "answer": "0",
     "question": "需要反覆修改一封內部通知，優先選什麼？",
     "options": [
-      "對話 Chat",
-      "直接啟用 Cowork 自動寄送",
+      "直接在對話裡提問、逐輪修改",
+      "交辦 Claude 自動寄送",
       "一定使用 Claude Code"
     ],
-    "feedback": "先用對話逐輪修訂；未經核准不得寄送。"
+    "feedback": "先逐輪提問、修訂；未經核准不得寄送。"
   },
   {
     "num": "02",
@@ -167,9 +167,9 @@ export const QUIZ_ITEMS = [
     "options": [
       "全部模型立即恢復",
       "仍須等每週額度重設，或依核准方案處理",
-      "改用 Cowork 就有獨立額度"
+      "改成交辦工作就有獨立額度"
     ],
-    "feedback": "同一訂閱的 Chat、Cowork 與 Code 通常共用額度。"
+    "feedback": "同一訂閱的提問、交辦與 Code 通常共用額度。"
   },
   {
     "num": "03",
@@ -185,7 +185,7 @@ export const QUIZ_ITEMS = [
   {
     "num": "04",
     "answer": "0",
-    "question": "Cowork 完成財務差異表後，接下來應該？",
+    "question": "Claude 完成交辦的財務差異表後，接下來應該？",
     "options": [
       "核對來源、金額、公式與原檔，再由權責人員確認",
       "直接付款及過帳",
@@ -262,7 +262,7 @@ export const QUIZ_ITEMS = [
   {
     "num": "11",
     "answer": "2",
-    "question": "Cowork 排程顯示失敗怎麼辦？",
+    "question": "排程任務顯示失敗怎麼辦？",
     "options": [
       "忽略失敗當完成",
       "直接重複寄送",
@@ -273,13 +273,13 @@ export const QUIZ_ITEMS = [
   {
     "num": "12",
     "answer": "0",
-    "question": "新版沒有 Cowork 分頁怎麼辦？",
+    "question": "畫面上沒有 Chat／Cowork 選項怎麼辦？",
     "options": [
-      "在整合對話入口交代任務並確認權限",
+      "直接在新對話交代任務，並確認權限",
       "安裝第三方漢化補丁",
       "用私人帳號繞過限制"
     ],
-    "feedback": "新版整合對話與 Cowork，先檢查帳號及權限。"
+    "feedback": "新版已合併成單一入口，不用選模式；交辦前先檢查帳號與權限。"
   },
   {
     "num": "13",

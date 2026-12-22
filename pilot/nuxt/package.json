@@ -22,5 +22,10 @@
     "tailwindcss": "4.3.5",
     "postcss": "8.5.34",
     "playwright": "1.57.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "tar": "8.1.12"
+    }
   }
 }
