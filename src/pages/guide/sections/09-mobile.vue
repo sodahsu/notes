@@ -1,26 +1,23 @@
 <script setup>
+import Chapter from "../Chapter.vue";
+import Fold from "../Fold.vue";
+import Tile from "../Tile.vue";
 import Icon from "../../../components/Icon.vue";
 </script>
 <template>
-<section id="mobile" class="section">
-    <div class="section-card">
-      <div class="section-head">
-        <div><p class="chapter-group">每天怎麼用</p><h2>手機與裝置測試</h2><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
-      </div>
+<Chapter id="mobile" group="每天怎麼用" title="手機與裝置測試" subtitle="先判斷你要測哪一種手機情境">
 
-      <div class="grid three">
-        <div class="card accent icon-card tile"><Icon name="screen" /><strong>只想看手機版排版？</strong><p>用瀏覽器模擬手機尺寸，最快。</p></div>
-        <div class="card icon-card tile"><Icon name="phone" /><strong>要測手機 App？</strong><p>用手機模擬器，可測鍵盤和手勢。</p></div>
-        <div class="card icon-card tile"><Icon name="people" /><strong>人在外面看 AI？</strong><p>用 Orca 手機版遙控，它不能測試。</p></div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <Tile icon="screen" class="accent"><strong>只想看手機版排版？</strong><p>用瀏覽器模擬手機尺寸，最快。</p></Tile>
+        <Tile icon="phone"><strong>要測手機 App？</strong><p>用手機模擬器，可測鍵盤和手勢。</p></Tile>
+        <Tile icon="people"><strong>人在外面看 AI？</strong><p>用 Orca 手機版遙控，它不能測試。</p></Tile>
       </div>
 
 
 
 
 
-      <details class="lab-accordion">
-        <summary>操作步驟與手機檢查提示詞</summary>
-        <div class="detail-body">
+      <Fold title="操作步驟與手機檢查提示詞">
         <p class="note"><b>只想看手機版排版？</b>用瀏覽器的手機尺寸模擬。最快，適合前端與設計師。<b>要測手機 App？</b>用手機模擬器（iOS、Android）。可測鍵盤、旋轉、手勢、權限。<b>人在外面看 AI？</b>用 Orca 手機版。它是遙控器，不是測試工具。</p>
         <p><b>工程用語：</b>Browser Device Emulation、iOS / Android Emulator、App / WebView、Mobile Companion。</p>
         <p>這章是進階驗證。只是看 RWD，先用 Browser Device Emulation；真的要測 App / WebView / 手勢，再進 Emulator。</p>
@@ -56,7 +53,7 @@ orca skills get orca-emulator-android</pre>
 - 表格使用既定 mobile pattern，不由 AI 自行發明
 - WebView 與一般 Browser 不一致時先標記待確認</pre>
         <div class="prompt">
-        <div class="label">手機 QA Prompt</div>
+        <div class="label mb-1 text-note font-bold text-ink-2">手機 QA Prompt</div>
         <pre>先不要修改程式。
 
 請用 iPhone 12 viewport 檢查目前頁面，依 OpenSpec 驗證：
@@ -71,11 +68,8 @@ orca skills get orca-emulator-android</pre>
 先回報「問題 → 證據 → 最小修改建議」。
 我確認後再實作。</pre>
       </div>
-        </div>
-      </details>
-      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
-    </div>
-  </section>
+        </Fold>
+      </Chapter>
 
 
 </template>

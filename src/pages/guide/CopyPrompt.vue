@@ -13,8 +13,8 @@ async function copy(event) {
 }
 </script>
 <template>
-  <div v-if="ready" class="prompt-copy">
-    <button type="button" class="lab-button lab-button-secondary" @click="copy">複製這段 Prompt</button>
+  <div v-if="ready" class="prompt-copy mt-2 flex flex-wrap items-center gap-3">
+    <button type="button" class="lab-button lab-button-secondary py-2! font-semibold" @click="copy">複製這段 Prompt</button>
     <span role="status">{{ status }}</span>
   </div>
 </template>

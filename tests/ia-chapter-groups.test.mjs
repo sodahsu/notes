@@ -68,7 +68,7 @@ function links(html) {
 }
 
 function groupedLinks(html, groupClass) {
-  const pattern = new RegExp(`<div class="${groupClass}">\\s*<p[^>]*>([^<]+)</p>([\\s\\S]*?)</div>`, "g");
+  const pattern = new RegExp(`<div class="${groupClass}(?: [^"]*)?">\\s*<p[^>]*>([^<]+)</p>([\\s\\S]*?)</div>`, "g");
   const groups = [...html.matchAll(pattern)];
   const rows = groups.flatMap(([, group, content]) =>
     links(content).map(([id, label]) => [id, group, label]));
@@ -103,7 +103,7 @@ test("Orca chapter index covers the section contract in DOM order within each gr
 
 test("Orca headings and quick links use contract labels and use plain-language subtitles", () => {
   const headings = new Map([...orca.matchAll(
-    /<section id="([^"]+)" class="section">\s*<div[^>]*>\s*<div[^>]*>\s*<div>[\s\S]*?<h2[^>]*>([^<]+)<\/h2>[\s\S]*?<p class="chapter-subtitle">([^<]+)<\/p>/g,
+    /<section id="([^"]+)" class="section(?: [^"]*)?">\s*<div[^>]*>(?:\s|<!--.?-->)*<div[^>]*>\s*<div>[\s\S]*?<h2[^>]*>([^<]+)<\/h2>[\s\S]*?<p class="chapter-subtitle(?: [^"]*)?">([^<]+)<\/p>/g,
   )].map(([, id, heading, subtitle]) => [id, { heading, subtitle }]));
   for (const [id, , label] of orcaContract) {
     assert.ok([...label.replace(/\s/g, "")].length <= 10, `#${id} short label exceeds ten characters`);

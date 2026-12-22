@@ -1,29 +1,29 @@
 <script setup>
+import Callout from "../Callout.vue";
+import Card from "../Card.vue";
+import Chapter from "../Chapter.vue";
+import Fold from "../Fold.vue";
+import Jump from "../Jump.vue";
 import FlowMap from "../../../components/FlowMap.vue";
 </script>
 <template>
-<section id="watchdog" class="section">
-    <div class="section-card">
-      <div class="section-head">
-        <div><p class="chapter-group">遇到問題查這裡</p><h2>心跳與故障處理</h2><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
-      </div>
+<Chapter id="watchdog" group="遇到問題查這裡" title="心跳與故障處理" subtitle="不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復">
       <h3 id="watchdog-triage-title">看到什麼，先做什麼</h3>
-      <div class="duo-wide">
+      <div class="duo-wide xl:flex xl:items-start xl:gap-8 xl:[&>.flow-map]:w-105! xl:[&>.flow-map]:shrink-0 xl:[&>div]:min-w-0">
         <FlowMap label="AI 沒回話時先看狀態：還在跑就等它做完；確定停了才能重試；不確定就繼續查，不要停掉或重派" from="AI 沒回話|先看狀態" :items="['還在跑|等它做完','確定停了|才能重試','不確定|繼續查，不要停掉或重派']" />
         <div>
-      <div class="lab-table watchdog-triage" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
+      <div class="lab-table watchdog-triage [&_table]:w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top [&_td_code]:text-note [&_code.cmd]:block [&_code.cmd+code.cmd]:mt-2 [&_code_span]:whitespace-nowrap" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
         <thead><tr><th scope="col">看到什麼</th><th scope="col">先做什麼</th></tr></thead>
         <tbody>
           <tr><td data-label="看到什麼">看不到 AI 的狀態或看板</td><td data-label="先做什麼">看板是實驗功能，改用查看指令。</td></tr>
           <tr><td data-label="看到什麼">電腦顯示閒置，手機還顯示工作中</td><td data-label="先做什麼">以電腦為準，手機那一列重新整理。</td></tr>
         </tbody>
       </table></div>
-      <p class="note">Orca 沒有保證會自動停止、重啟或重派。指令在 <a class="role-jump" href="#watchdog-check-commands">A｜先檢查再恢復</a>。</p>
+      <p class="note">Orca 沒有保證會自動停止、重啟或重派。指令在 <Jump href="#watchdog-check-commands">A｜先檢查再恢復</Jump>。</p>
         </div>
       </div>
-      <details class="lab-accordion" id="watchdog-check-commands">
-        <summary>A｜AI 卡住：先查再恢復（含指令）</summary>
-        <div class="lab-table watchdog-triage" role="region" tabindex="0" aria-label="工程師對照表，含查看指令"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
+      <Fold id="watchdog-check-commands" title="A｜AI 卡住：先查再恢復（含指令）" bare>
+        <div class="lab-table watchdog-triage [&_table]:w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top [&_td_code]:text-note [&_code.cmd]:block [&_code.cmd+code.cmd]:mt-2 [&_code_span]:whitespace-nowrap" role="region" tabindex="0" aria-label="工程師對照表，含查看指令"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
         <thead><tr><th scope="col">症狀</th><th scope="col">先查什麼</th><th scope="col">指令</th></tr></thead>
         <tbody>
           <tr><td data-label="症狀">Worker 沒回應，超過團隊自訂的觀察門檻沒有 heartbeat</td><td data-label="先查什麼">Worker／Dispatch 狀態與 Terminal 最近輸出。沒有心跳不等於已停止。</td><td data-label="指令"><code class="cmd">orca orchestration worker-show <span>--dispatch &lt;dispatchId&gt;</span> <span>--json</span></code><code class="cmd">orca orchestration worker-read <span>--dispatch &lt;dispatchId&gt;</span> <span>--limit 50</span> <span>--json</span></code></td></tr>
@@ -47,29 +47,27 @@ orca orchestration worker-start \
   --worktree "id:&lt;repo-id&gt;::&lt;worktree-path&gt;" \
   --agent &lt;verified-agent-id&gt; --json</pre>
           <p>Orca 1.4.316 的 <code>worker-start --help</code> 說明：同一台機器重試時，若未給 <code>--worktree</code> 或 <code>--terminal</code>，會沿用原 Dispatch 的工作區；該工作區已不存在或沒有紀錄時，指令會失敗。本手冊建議重試時仍明確指定完整 Worktree ID 與 host，避免落在錯的工作區。<code>--retry-of</code> 指向最新一次已證實失敗的嘗試。<code>outcome_unknown</code>、遠端失聯或 <code>consumer_fenced</code> 都不是失敗證據；先查 Worker liveness、收件匣競爭、Dispatch 與終端輸出。若原 Worker 仍可能寫入相同檔案或資料，不得啟動第二個 Writer。</p>
-          <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談。只有積極證明前一個 Dispatch 已 failed／stopped，才可考慮明確 retry；<code>consumer_fenced</code>、<code>outcome_unknown</code>、遠端失聯或單純沒有新訊息，都不能單獨授權重派、release 或停止 Worker。</div>
+          <Callout><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談。只有積極證明前一個 Dispatch 已 failed／stopped，才可考慮明確 retry；<code>consumer_fenced</code>、<code>outcome_unknown</code>、遠端失聯或單純沒有新訊息，都不能單獨授權重派、release 或停止 Worker。</Callout>
         </div>
-      </details>
-      <div class="callout"><b>最重要的原則：</b>沒有回應，不等於停了。確認前一個真的停了，才能重試。</div>
-      <details class="lab-accordion">
-        <summary>四種心跳、監督表與長時間等待</summary>
-        <div class="detail-body">
+      </Fold>
+      <Callout><b>最重要的原則：</b>沒有回應，不等於停了。確認前一個真的停了，才能重試。</Callout>
+      <Fold title="四種心跳、監督表與長時間等待">
         <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
-        <div class="grid two">
-        <div class="card accent"><strong>Orca 原生已有的能力</strong><p>Orchestration heartbeat 訊息、Agent Dashboard（實驗功能，已不再提供給新使用者）、Mobile companion 狀態同步、Worker inspect／stop／明確 retry、Worker 程序結束時通知 Coordinator、Agent 結束後 Restart chip，以及 Runtime Supervisor（特定平台）。</p></div>
-        <div class="card"><strong>Orca 沒有明確保證的能力</strong><p>官方文件沒有承諾一個通用 Worker Watchdog 會因心跳逾時而自動判定死亡、殺掉程序並重派。Orca 只在能證明 Worker 程序已結束時，才把該次 Dispatch 標為失敗並通知 Coordinator；連續失敗三次會停止重試。這一層應先採用「偵測 → 查證 → 人工／Coordinator 決策 → 明確恢復」的策略。</p></div>
+        <div class="grid gap-6 md:grid-cols-2 my-4">
+        <Card class="accent"><strong>Orca 原生已有的能力</strong><p>Orchestration heartbeat 訊息、Agent Dashboard（實驗功能，已不再提供給新使用者）、Mobile companion 狀態同步、Worker inspect／stop／明確 retry、Worker 程序結束時通知 Coordinator、Agent 結束後 Restart chip，以及 Runtime Supervisor（特定平台）。</p></Card>
+        <Card><strong>Orca 沒有明確保證的能力</strong><p>官方文件沒有承諾一個通用 Worker Watchdog 會因心跳逾時而自動判定死亡、殺掉程序並重派。Orca 只在能證明 Worker 程序已結束時，才把該次 Dispatch 標為失敗並通知 Coordinator；連續失敗三次會停止重試。這一層應先採用「偵測 → 查證 → 人工／Coordinator 決策 → 明確恢復」的策略。</p></Card>
       </div>
         <h3>先分清楚四種「心跳／狀態」</h3>
-        <div class="grid two">
-        <div class="card"><strong>1. Worker Heartbeat｜Orchestration 訊息</strong><p>Orchestration 支援 heartbeat 訊息；只有目前 Worker preamble 明確要求時才送出，且需關聯正確的 <code>taskId</code> 與 <code>dispatchId</code>。不代表固定秒數的程序存活探針。</p></div>
-        <div class="card"><strong>2. Agent Dashboard｜執行狀態</strong><p>Agent Dashboard 是實驗功能，官方說明已不再提供給新使用者；先前已啟用的人，仍可在 Settings → Experimental 看到。看板顯示 Needs You、Working、Done、Idle（約 30 分鐘沒回報的安靜 Agent，預設隱藏）。它是狀態視圖，不是 Worker 程序存活保證。你的版本沒有這個看板時，用下方 hooks 指令與 worker-show 查狀態即可。</p><pre class="code">orca agent hooks status --json
-orca agent hooks on --json</pre></div>
-        <div class="card"><strong>3. Mobile Heartbeat｜手機狀態同步</strong><p>手機 companion 顯示桌面 Worktree／Agent 狀態、近期終端輸出與通知。桌面已 Idle 而手機仍顯示 Working 時，強制刷新 Worktree row；這是狀態同步，不是自動恢復 Worker。</p></div>
-        <div class="card"><strong>4. Runtime Supervisor｜Orca Server 程序監督</strong><p><code>orca serve --supervise</code> 可在 Orca Server 異常退出後重新啟動。它監督的是 Server，不是個別 Worker；官方 per-user service 支援 macOS LaunchAgent／Linux systemd user unit，Windows 尚不支援。</p></div>
+        <div class="grid gap-6 md:grid-cols-2 my-4">
+        <Card><strong>1. Worker Heartbeat｜Orchestration 訊息</strong><p>Orchestration 支援 heartbeat 訊息；只有目前 Worker preamble 明確要求時才送出，且需關聯正確的 <code>taskId</code> 與 <code>dispatchId</code>。不代表固定秒數的程序存活探針。</p></Card>
+        <Card><strong>2. Agent Dashboard｜執行狀態</strong><p>Agent Dashboard 是實驗功能，官方說明已不再提供給新使用者；先前已啟用的人，仍可在 Settings → Experimental 看到。看板顯示 Needs You、Working、Done、Idle（約 30 分鐘沒回報的安靜 Agent，預設隱藏）。它是狀態視圖，不是 Worker 程序存活保證。你的版本沒有這個看板時，用下方 hooks 指令與 worker-show 查狀態即可。</p><pre class="code">orca agent hooks status --json
+orca agent hooks on --json</pre></Card>
+        <Card><strong>3. Mobile Heartbeat｜手機狀態同步</strong><p>手機 companion 顯示桌面 Worktree／Agent 狀態、近期終端輸出與通知。桌面已 Idle 而手機仍顯示 Working 時，強制刷新 Worktree row；這是狀態同步，不是自動恢復 Worker。</p></Card>
+        <Card><strong>4. Runtime Supervisor｜Orca Server 程序監督</strong><p><code>orca serve --supervise</code> 可在 Orca Server 異常退出後重新啟動。它監督的是 Server，不是個別 Worker；官方 per-user service 支援 macOS LaunchAgent／Linux systemd user unit，Windows 尚不支援。</p></Card>
       </div>
         <h3>Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
         <div class="table-scroll">
-        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
+        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top">
           <thead><tr><th scope="col">判斷狀態</th><th scope="col">要看什麼證據</th><th scope="col">建議處理</th></tr></thead>
           <tbody>
             <tr><td data-label="判斷狀態"><b>Healthy｜正常</b></td><td data-label="要看什麼證據">收到 preamble 要求的 heartbeat／checkpoint；Task、Dispatch、Process 狀態一致。</td><td data-label="建議處理">繼續執行；在完成重要工作切片時更新 Worktree checkpoint。</td></tr>
@@ -96,11 +94,8 @@ orca serve service install --port 6768
 orca serve service status --json
 orca serve service uninstall --json</pre>
           <p>官方 per-user service 使用 macOS LaunchAgent 或 Linux systemd user unit；Windows 的 service 指令官方標示「尚未提供」。service 啟動時不會印出配對連結，要配對請另外執行 <code>orca pair</code>。若已有外部 service manager 或 container 管理程序，才直接使用 <code>orca serve --supervise</code>。</p>
-        </div>
-      </details>
-      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
-    </div>
-  </section>
+        </Fold>
+      </Chapter>
 
 
 </template>
