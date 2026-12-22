@@ -5,12 +5,16 @@ import NextTopic from "../../../components/NextTopic.vue";
 <template>
 <section class="section">
     <div class="section-card">
-      <p class="eyebrow">最後記住三種責任</p>
-      <div class="grid three">
+      <details class="lab-accordion">
+        <summary>最後記住三種責任</summary>
+        <div class="detail-body">
+        <div class="grid three">
         <div class="card"><strong>PM／PO／SA</strong><p>來源 → 計畫 → 核准規則 → Scenario → 變更可追溯</p></div>
         <div class="card"><strong>設計／工程／QA</strong><p>規格 → 原型／實作 → 測試證據 → Diff → 人工驗收</p></div>
         <div class="card"><strong>資安／維運／主管</strong><p>權限與風險 → 上線 Gate → 回復方案 → 維運交接</p></div>
       </div>
+        </div>
+      </details>
       <p class="note"><b>一句話：</b>Orca 管工作上下文與 Agent 協作；OpenSpec 管規格；Heartbeat 與 Watchdog 幫你及早發現停滯。</p>
       <p class="note"><a href="#reference">需要查 CLI 或術語？前往名詞與指令速查 →</a></p>
     </div>

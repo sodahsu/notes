@@ -8,7 +8,6 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
     <div class="section-card">
       <div class="section-head">
         <div><SectionHeading number="08" eyebrow="BUILD / 前端工程" title="前端工程流程" /><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
-        <p>工程師不需要另外一套教學。白話層往下一層，就是 branch、worktree、dev server、test、diff、commit。</p>
       </div>
 
       <div class="sop">
@@ -29,10 +28,16 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
         <div class="card"><strong>什麼叫完成？</strong><p>不是 Agent 說 Done。至少要有：OpenSpec 對齊、相關 typecheck / test / build、Browser 驗證、Diff Review。</p></div>
       </div>
 
-      <div class="prompt">
+      <details class="lab-accordion">
+        <summary>開新功能的第一段話（可複製）</summary>
+        <div class="detail-body">
+        <p>工程師不需要另外一套教學。白話層往下一層，就是 branch、worktree、dev server、test、diff、commit。</p>
+        <div class="prompt">
         <div class="label">開新功能時，先這樣跟 AI 說</div>
         <CodeBlock :code="promptText" />
       </div>
+        </div>
+      </details>
       <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>

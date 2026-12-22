@@ -1708,41 +1708,6 @@ index 4f15a51..09a761d 100644
      await writeFile(`dist/${name}`, html);
    }
  } finally { await server.close(); }
-diff --git a/src/client.js b/src/client.js
-index 2421bf0..b2a1783 100644
---- a/src/client.js
-+++ b/src/client.js
-@@ -13,7 +13,18 @@ if (entry) {
- const openForHash = () => {
-   let target = null;
-   try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* malformed hash */ }
--  for (let d = target?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
-+  let opened = false;
-+  for (let d = target?.closest('details'); d; d = d.parentElement?.closest('details')) {
-+    opened ||= !d.open;
-+    d.open = true;
-+  }
-+  // The browser scrolled before the content had its final height.
-+  if (opened) target.scrollIntoView();
- };
- window.addEventListener('hashchange', openForHash);
-+// Following the current hash again fires no hashchange, so reopen on the click itself.
-+document.addEventListener('click', event => {
-+  const link = event.target.closest?.('a[href]');
-+  if (link?.hash && link.href === location.href) setTimeout(openForHash);
-+});
- openForHash();
-diff --git a/src/components/Accordion.vue b/src/components/Accordion.vue
-index 3290f17..1ddbac9 100644
---- a/src/components/Accordion.vue
-+++ b/src/components/Accordion.vue
-@@ -1,4 +1,5 @@
- <script setup>
- defineProps({ title: String, initialOpen: Boolean });
-+// 不需要預設展開時完全不綁 open：否則 hydration 會把深層連結剛展開的區塊又收起來。
- </script>
--<template><details class="lab-accordion" :open="initialOpen"><summary>{{ title }}</summary><slot /></details></template>
-+<template><details class="lab-accordion" v-bind="initialOpen ? { open: true } : {}"><summary>{{ title }}</summary><slot /></details></template>
 diff --git a/src/components/ModelReasoningTable.vue b/src/components/ModelReasoningTable.vue
 index 86edd32..71d7c2a 100644
 --- a/src/components/ModelReasoningTable.vue
@@ -2523,7 +2488,7 @@ index 0000000..df33a4f
 +// Office Safety Skill 的獨立 ZIP 資料；不併入 ASSETS，以維持原 49 份練習素材不變。
 +export const OFFICE_SAFETY_ASSET = {"name":"office-safety.zip","mime":"application/zip","b64":"UEsDBBQAAAAIAAAAgl3OTL1AIQQAANYGAAAWAAAAb2ZmaWNlLXNhZmV0eS9TS0lMTC5tZGVUSW/iWBC+8yss5Uyk2S59nuNIM1L/glZPIuUw3aPpvswNCGCzxSQNJgbSBJrFOCyBkOA2jvkx7XrLKX9hqvyyMDOSD8/Wc9W3VSWTycS7N38cvNLeHx4evT1IfnhzePDx78TvBx/e/nX058ej9+9eaSIcQm4ibnRm2TArQM5hZlXmz4ShR74P64EY5tml9y2V4fW76H7La45I5ZhvQcYWdp1X86JbZrUts/Roc/ctlca/sJoqiK9i2YWSDZcL0XXwVdpZde2xYz/EM/QteexgL8itmWGx6RcIzOi+zQZTZmdUUwSQSCKhxJ72a8xGe63YJFh7woopcXzPzucKO5hFLEYFbtPcKbGyDkH9IShHXgXvaD//8hs2ZZOitKvsZMRnXWwKwRqMO1arMcPFXmDOsSL90D4Wuguluhh53A4eghZ+pGZnfWh9hvVSIn7d580sKgDTBpZ64pihm8M0PmyB5yJkbljdZNmO4h5tBsztsc5AyU4EE3t7mhJVIU8kvtvXpFWCUQkKFUXu2QMwXfwShS30D0wPTQI9jzjkxWc27mAn1UYh5j0fZk1UE9JtNu1F3lCMe4BoJkWxnJDTn7qE4Pt9TZQGSJSbIbdOoyCAVAkLkWOWSxW9HOSL5CRq3i2DdyPsDnk4z/NeQLrmT8W0QIe2i8gQvYqAQkP2jjt4GaoGX2XRFAWItzzZaCvuyimpV8T2Gk46qCsie3S27ZDd4w4fbaTdV3KySTa6r1DHWE7ZXIgGkRdOEZMg/Csw8ugVO3Fkz5FNl5rmK7y2UAFXwmELIh5TFm4fvSIY4YUSV6aaGGF0BHxTgSSxftjX4DinDMEkPDugwsfnWWhXXmKguzQpn1bQHzG3xroGIuZ3S7Gek5qpL+xkALZDAukFLEjNAlOllPjH8xV5U0paGc99MbR4xn8yOZYsfQuhq/IG23teH+Bg8qlF0qzGsr188UDBiIsT4NwIZl+J0o/7WrSdsdpXzJtwXXZ+wlszvIHrQPEh8UwLwgZUyyxrYpCi7QWv22gUphSJqbzhBSQceRuYZ6NtlwJiuORYPNt8lZLlLH3srFGUaHPOJiHBWlBK0ZbIL+EjL3OE6SfMZIDS+qJS4M4WW4LRwFfZTiHXFxOvKwg0CvPMrxLjuofjSD3SmIQpJuF5DJ5Lq050+aYOIR24k6OsGroKLQJC/TAqu3Milpd4fppXvl7x7dlDYOAMkx92i+G0Vi4xkk/eFBKJpKbW5EPQxJgpi1h9hUGC6tXuRNAAx/uDhN74YnqNZtDAq7rxHXZ6jhXijaipdfuvsvOaCI5xlUK1sjuz/yn4nFYe9uVVjd8uhGPgnceddG2q77uDozoqZXY7qt2GRHZ3AsXKu/l/X0VEzSyaIvVT2aVUPW632E05bvBZQ4V6NyIE4B9QSwECFAMUAAAACAAAAIJdzky9QCEEAADWBgAAFgAAAAAAAAAAAAAAgAEAAAAAb2ZmaWNlLXNhZmV0eS9TS0lMTC5tZFBLBQYAAAAAAQABAEQAAABVBAAAAAA="};
 diff --git a/src/pages/claude-guide/page.css b/src/pages/claude-guide/page.css
-index fdc02a5..aedecdf 100644
+index fdc02a5..e4fdd42 100644
 --- a/src/pages/claude-guide/page.css
 +++ b/src/pages/claude-guide/page.css
 @@ -72,20 +72,23 @@ button:disabled { opacity: 0.45; cursor: default; }
@@ -2988,18 +2953,7 @@ index fdc02a5..aedecdf 100644
  
  /* Tablet breakpoint */
  @media (max-width: 960px) {
-@@ -1319,8 +1322,8 @@ button:disabled { opacity: 0.45; cursor: default; }
-   .claude-page .lab-hero {
-     display: flex;
-     flex-direction: column;
--    gap: 20px;
--    padding-top: 32px;
-+    gap: 16px;
-+    padding-top: 24px;
-   }
-   .claude-page .lab-hero-copy {
-     order: 1;
-@@ -1329,38 +1332,10 @@ button:disabled { opacity: 0.45; cursor: default; }
+@@ -1329,7 +1332,7 @@ button:disabled { opacity: 0.45; cursor: default; }
      gap: 14px;
    }
    .claude-page .lab-hero-descriptions {
@@ -3007,40 +2961,8 @@ index fdc02a5..aedecdf 100644
 +    grid-template-columns: 1fr;
      gap: 16px;
    }
--  .claude-page .lab-hero-marker {
--    order: 2;
--    writing-mode: horizontal-tb;
--    border-left: 0;
--    height: auto;
--    padding: 0;
--    align-self: flex-start;
--    color: #4a4a48;
--  }
--  .claude-page .lab-hero-number {
--    order: 3;
--    writing-mode: horizontal-tb;
--    align-self: flex-start;
--    margin-top: 0;
--    font-size: 48px;
--    line-height: 1;
--  }
--  .claude-page .lab-hero-band {
--    order: 4;
--    width: calc(100% + 2 * var(--lab-gutter));
--    margin: 40px calc(-1 * var(--lab-gutter)) 0;
--    min-height: 128px;
--  }
--  .claude-page .lab-hero-words {
--    right: var(--lab-gutter);
--    bottom: 84px;
--    font-size: 64px;
--    line-height: 0.85;
--  }
-+  .claude-page .lab-hero-band { order: 2; width: calc(100% + 2 * var(--lab-gutter)); margin-inline: calc(-1 * var(--lab-gutter)); }
- 
-   .claude-page .lab-section { margin-top: 72px; padding-top: 24px; }
-   .claude-page .library-label strong { font-size: 22px; }
-@@ -1393,3 +1368,26 @@ button:disabled { opacity: 0.45; cursor: default; }
+   .claude-page .lab-hero-marker {
+@@ -1393,3 +1396,26 @@ button:disabled { opacity: 0.45; cursor: default; }
    .claude-page #image-dialog { display: none !important; }
    body { background: #ffffff; }
  }
@@ -3125,42 +3047,39 @@ index 0000000..4eb332a
 +  return { text, sections };
 +}
 diff --git a/src/pages/codex-models/Content.vue b/src/pages/codex-models/Content.vue
-index ed92994..c0551e2 100644
+index ed92994..6ed9067 100644
 --- a/src/pages/codex-models/Content.vue
 +++ b/src/pages/codex-models/Content.vue
-@@ -1,22 +1,19 @@
- <script setup>
- import SectionHeading from '../../components/SectionHeading.vue';
- import NextTopic from '../../components/NextTopic.vue';
--import ModelReasoningTable from '../../components/ModelReasoningTable.vue';
- import PageHero from './hero.vue';
--import models from './models-after-frame.vue';
-+import models from './models.vue';
- import effort from './effort.vue';
--import ultra from './ultra.vue';
--import cost from './cost.vue';
+@@ -8,15 +8,23 @@ import effort from './effort.vue';
+ import ultra from './ultra.vue';
+ import cost from './cost.vue';
  import dispatch from './dispatch.vue';
 +import luna from './luna.vue';
++import lunaTasks from './luna-tasks.vue';
++import lunaFleet from './luna-fleet.vue';
++import lunaRules from './luna-rules.vue';
  import sources from './sources.vue';
 -const next = [{ href:'luna-ultracode-guide.html', title:'Luna × UltraCode', description:'有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工；評級仍是暫定。' }];
 +const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。' }];
  const sections = [
    { id: 'models', number: '01', eyebrow: 'CODEX / GUIDE', title: '手上的工作該用哪個模型？', content: models },
 -  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理等級', content: effort },
--  { id: 'ultra', number: '03', eyebrow: 'CODEX / GUIDE', title: '什麼時候需要 Max 或 Ultra？', content: ultra },
--  { id: 'cost', number: '04', eyebrow: 'CODEX / GUIDE', title: '成本與有效成果', content: cost },
++  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理程度', content: effort },
+   { id: 'ultra', number: '03', eyebrow: 'CODEX / GUIDE', title: '什麼時候需要 Max 或 Ultra？', content: ultra },
+   { id: 'cost', number: '04', eyebrow: 'CODEX / GUIDE', title: '成本與有效成果', content: cost },
 -  { id: 'dispatch', number: '05', eyebrow: 'CODEX / GUIDE', title: 'Orca 派工建議', content: dispatch },
 -  { id: 'sources', number: '06', eyebrow: 'CODEX / GUIDE', title: '官方來源', content: sources }
-+  { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理程度、Max／Ultra 與成本', content: effort },
-+  { id: 'dispatch', number: '03', eyebrow: 'CODEX / DISPATCH', title: 'Orca 派工建議', content: dispatch },
-+  { id: 'luna', number: '04', eyebrow: 'LUNA × ULTRACODE', title: 'Luna × UltraCode：把小任務分給多個 AI', content: luna },
-+  { id: 'sources', number: '05', eyebrow: 'CODEX / GUIDE', title: '官方來源', content: sources }
++  { id: 'dispatch', number: '05', eyebrow: 'CODEX / DISPATCH', title: 'Orca 派工建議', content: dispatch },
++  { id: 'luna', number: '06', eyebrow: 'LUNA × ULTRACODE', title: 'Luna × UltraCode：把小任務分給多個 AI', content: luna },
++  { id: 'luna-tasks', number: '07', eyebrow: 'LUNA × ULTRACODE', title: '哪些任務適合先交給 Luna？', content: lunaTasks },
++  { id: 'luna-fleet', number: '08', eyebrow: 'LUNA × ULTRACODE', title: '派工配置：Sol 拆解、Luna 執行、Sol 審查', content: lunaFleet },
++  { id: 'luna-rules', number: '09', eyebrow: 'LUNA × ULTRACODE', title: '何時值得開 UltraCode，怎麼證明划算？', content: lunaRules },
++  { id: 'sources', number: '10', eyebrow: 'CODEX / GUIDE', title: '官方來源', content: sources }
  ];
  </script>
--<template><main class="shell"><PageHero /><section v-for="section in sections" :id="section.id" :key="section.id" class="panel"><SectionHeading :number="section.number" :eyebrow="section.eyebrow" :title="section.title" /><div class="lesson-body"><ModelReasoningTable v-if="section.id === 'models'" model="官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。" reasoning="推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。" collaboration="如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。" /><div class="lesson-html"><component :is="section.content" /></div></div></section></main><NextTopic class-name="next-topic" :links="next" /></template>
-+<template><main class="shell"><PageHero /><section v-for="section in sections" :id="section.id" :key="section.id" class="panel"><SectionHeading :number="section.number" :eyebrow="section.eyebrow" :title="section.title" /><div class="lesson-body"><div class="lesson-html"><component :is="section.content" /></div></div></section></main><NextTopic class-name="next-topic" :links="next" /></template>
+ <template><main class="shell"><PageHero /><section v-for="section in sections" :id="section.id" :key="section.id" class="panel"><SectionHeading :number="section.number" :eyebrow="section.eyebrow" :title="section.title" /><div class="lesson-body"><ModelReasoningTable v-if="section.id === 'models'" model="官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。" reasoning="推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。" collaboration="如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。" /><div class="lesson-html"><component :is="section.content" /></div></div></section></main><NextTopic class-name="next-topic" :links="next" /></template>
 diff --git a/src/pages/codex-models/PageBar.vue b/src/pages/codex-models/PageBar.vue
-index 5391e35..bd93d38 100644
+index 5391e35..5c9e585 100644
 --- a/src/pages/codex-models/PageBar.vue
 +++ b/src/pages/codex-models/PageBar.vue
 @@ -1,4 +1,4 @@
@@ -3168,7 +3087,7 @@ index 5391e35..bd93d38 100644
  import SiteLink from '../../components/SiteLink.vue';
  </script>
 -<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與推理程度<small>模型選型 · 2026.12.01</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="learning.html">返回學習中心</SiteLink><SiteLink href="./">Orca 首頁</SiteLink></nav></header></template>
-+<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與派工<small>模型選型與派工 · 2026.12</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="#models">選模型</SiteLink><SiteLink href="#effort">推理程度</SiteLink><SiteLink href="#dispatch">派工建議</SiteLink><SiteLink href="#luna">Luna 分工</SiteLink><SiteLink href="#sources">官方來源</SiteLink></nav></header></template>
++<template><header class="page-bar"><SiteLink class="page-brand" href="codex-models.html"><span class="page-mark" aria-hidden="true">◈</span><span>Codex 模型與派工<small>模型選型與派工 · 2026.12</small></span></SiteLink><nav class="page-menu" aria-label="本頁選單"><SiteLink href="#models">選模型</SiteLink><SiteLink href="#effort">推理程度</SiteLink><SiteLink href="#ultra">Max／Ultra</SiteLink><SiteLink href="#dispatch">派工建議</SiteLink><SiteLink href="#luna">Luna 分工</SiteLink><SiteLink href="#sources">官方來源</SiteLink></nav></header></template>
 diff --git a/src/pages/codex-models/PageTop.vue b/src/pages/codex-models/PageTop.vue
 index a94440f..23276de 100644
 --- a/src/pages/codex-models/PageTop.vue
@@ -3187,14 +3106,14 @@ index cf7a54b..60a768f 100644
 -<template><div><footer class="shell"><span>AI Learning Hub · Codex 模型與推理比較</span><a href="learning.html">返回學習中心</a></footer></div></template>
 +<template><div><footer class="shell"><span>AI Learning Hub · Codex 模型與派工</span><a href="learning.html">返回學習中心</a></footer></div></template>
 diff --git a/src/pages/codex-models/cost.vue b/src/pages/codex-models/cost.vue
-deleted file mode 100644
-index fcaa3a3..0000000
+index fcaa3a3..4524740 100644
 --- a/src/pages/codex-models/cost.vue
-+++ /dev/null
-@@ -1,3 +0,0 @@
--<template>
++++ b/src/pages/codex-models/cost.vue
+@@ -1,3 +1,3 @@
+ <template>
 -<p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型及該特定任務的 API 實測，不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th>有效發現</th><th>每項發現 API 成本</th></tr></thead><tbody><tr><td>GPT-6 Astra Ultra</td><td>142</td><td>US$0.77</td></tr><tr><td>GPT-6.1 Sol Ultra</td><td>131</td><td>US$0.12</td></tr><tr><td>GPT-6.1 Sol Medium</td><td>86</td><td>US$0.06</td></tr></tbody></table></div><p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
--</template>
++<p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型（GPT-6 Astra、GPT-6.1 Sol）在該特定任務的 API 實測，不含 GPT-6.3 Astra，也不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th>有效發現</th><th>每項發現 API 成本</th></tr></thead><tbody><tr><td data-label="模型／推理">GPT-6 Astra Ultra</td><td data-label="有效發現">142</td><td data-label="每項發現 API 成本">US$0.77</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Ultra</td><td data-label="有效發現">131</td><td data-label="每項發現 API 成本">US$0.12</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Medium</td><td data-label="有效發現">86</td><td data-label="每項發現 API 成本">US$0.06</td></tr></tbody></table></div><p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
+ </template>
 diff --git a/src/pages/codex-models/dispatch.vue b/src/pages/codex-models/dispatch.vue
 index 098d6bd..47eb82c 100644
 --- a/src/pages/codex-models/dispatch.vue
@@ -3207,19 +3126,14 @@ index 098d6bd..47eb82c 100644
 +<div class="table-wrap" tabindex="0" role="region" aria-label="角色派工建議"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>角色／任務</th><th>建議模型</th></tr></thead><tbody><tr><td data-label="角色／任務">Commander（拆解、指派任務的主代理）規劃整合</td><td data-label="建議模型">GPT-6.2 Sol · Medium</td></tr><tr><td data-label="角色／任務">完整功能、複雜 Review</td><td data-label="建議模型">GPT-6.2 Sol · Medium／High</td></tr><tr><td data-label="角色／任務">Vue／PrimeVue 切版、局部修正</td><td data-label="建議模型">GPT-6.1 Terra · Low／Medium</td></tr><tr><td data-label="角色／任務">文件、分類、例行驗證</td><td data-label="建議模型">GPT-6 Luna · Low 起步</td></tr><tr><td data-label="角色／任務">架構、高風險專項分析</td><td data-label="建議模型">GPT-6.3 Astra · Medium／High</td></tr></tbody></table></div><p>先選一個可獨立驗收的小任務，依表格指定模型與推理程度，完成後檢查變更及測試結果。Ultra 適合能分開調查、需要更深入驗證且有額度預算的工作。避免層層派出子代理造成重複讀取；預設唯讀、限制可修改的檔案，不讓多個代理同時修改同一份檔案，高風險變更仍由人員審查。</p><p><SiteLink href="#luna">延伸：Luna × UltraCode 分工 →</SiteLink> · <SiteLink href="guide.html#orchestration">Orca 完整協作教學 →</SiteLink></p>
  </template>
 diff --git a/src/pages/codex-models/effort.vue b/src/pages/codex-models/effort.vue
-index 6e04884..20cc3c1 100644
+index 6e04884..0587fa8 100644
 --- a/src/pages/codex-models/effort.vue
 +++ b/src/pages/codex-models/effort.vue
-@@ -1,3 +1,9 @@
-+<script setup>
-+import Accordion from '../../components/Accordion.vue';
-+</script>
+@@ -1,3 +1,4 @@
  <template>
 -<p>推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理等級比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td>None</td><td>部分模型的最輕量任務</td><td>依支援而定</td></tr><tr><td>Low</td><td>切版、明確局部修改、格式整理</td><td>低</td></tr><tr><td>Medium</td><td>一般功能開發、除錯</td><td>均衡</td></tr><tr><td>High</td><td>複雜功能、審查</td><td>較高</td></tr><tr><td>Extra High / xhigh</td><td>跨模組除錯、深入驗證</td><td>高</td></tr><tr><td>Max</td><td>棘手問題、架構權衡</td><td>最高單次推理投入</td></tr><tr><td>Ultra</td><td>適合拆解為平行子任務的複雜工作</td><td>可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 支援 Low 至 Max；Terra、Luna 另支援 None。Codex 介面實際顯示的選項可能不同，Ultra 不是每個模型都可用。</p>
-+<p>先用 Medium 做比較基準。記錄任務是否完成、重做幾次、花多少時間與額度；只有結果真的改善且值得額外成本，才提高推理投入。</p>
-+<h3 id="ultra">什麼時候需要 Max 或 Ultra？</h3>
-+<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>適合能分開調查的工作，代理分工後再整合。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。GPT-6.3 Astra 另有 Persistent 模式，可分階段做完長任務，但可能明顯增加用量；CLI 用 /persistent 開關（<a href="https://learn.chatgpt.com/docs/long-running-work" target="_blank" rel="noopener noreferrer">官方說明</a>）。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
-+<Accordion title="各推理程度、GPT-6 Luna 用法與成本實測"><div class="table-wrap" tabindex="0" role="region" aria-label="推理程度比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td data-label="等級">None</td><td data-label="適用情境">部分模型的最輕量任務</td><td data-label="相對投入">依支援而定</td></tr><tr><td data-label="等級">Low</td><td data-label="適用情境">切版、明確局部修改、格式整理</td><td data-label="相對投入">低</td></tr><tr><td data-label="等級">Medium</td><td data-label="適用情境">一般功能開發、除錯</td><td data-label="相對投入">均衡</td></tr><tr><td data-label="等級">High</td><td data-label="適用情境">複雜功能、審查</td><td data-label="相對投入">較高</td></tr><tr><td data-label="等級">Extra High / xhigh</td><td data-label="適用情境">跨模組除錯、深入驗證</td><td data-label="相對投入">高</td></tr><tr><td data-label="等級">Max</td><td data-label="適用情境">棘手問題、架構權衡</td><td data-label="相對投入">最高單次推理投入</td></tr><tr><td data-label="等級">Ultra</td><td data-label="適用情境">適合拆解為平行子任務的複雜工作</td><td data-label="相對投入">可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.3 Astra、GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 都支援 Low 至 Max；Terra、Luna 另支援 None。桌面版與 ChatGPT 介面把 Low 顯示成 Light；若看不到 Max 或 Ultra，要先到設定打開。Codex 介面實際顯示的選項可能不同，在 CLI 用 /model 再選「More reasoning…」查看。</p><h3>GPT-6 Luna 的推理程度</h3><p>先用低成本設定，不足再逐級提高。推理越高不一定越划算；UltraCode 亦不是 Luna 原生的推理程度。以實際 Codex 模型選單與版本為準。</p><div class="table-wrap" tabindex="0" role="region" aria-label="GPT-6 Luna 推理程度用法"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>推理程度</th><th>Luna 適用情境</th><th>說明</th></tr></thead><tbody><tr><td data-label="推理程度">Low</td><td data-label="Luna 適用情境">明確小修改、資料抽取、格式整理</td><td data-label="說明">官方 Luna 範例</td></tr><tr><td data-label="推理程度">Medium</td><td data-label="Luna 適用情境">需要少量判斷的局部任務</td><td data-label="說明">如環境支援，可作為試行設定</td></tr><tr><td data-label="推理程度">High</td><td data-label="Luna 適用情境">需要分析、修正及驗證的 Worker（接手子任務的子代理）</td><td data-label="說明">官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</td></tr><tr><td data-label="推理程度">Extra High</td><td data-label="Luna 適用情境">有清楚限制條件的較困難問題</td><td data-label="說明">官方 Luna 範例；可在結果不足時升級</td></tr><tr><td data-label="推理程度">Max／Ultra</td><td data-label="Luna 適用情境">Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</td><td data-label="說明">官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</td></tr></tbody></table></div><h3 id="cost">成本與有效成果</h3><p>OpenAI 曾公布一項過時實驗稽核案例，涵蓋 6,000 多個檔案、100 萬行以上程式碼。以下是舊版模型（GPT-6 Astra、GPT-6.1 Sol）在該特定任務的 API 實測，不含 GPT-6.3 Astra，也不是訂閱額度的固定比例。</p><div class="table-wrap" tabindex="0" role="region" aria-label="官方歷史實測成本"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型／推理</th><th class="num">有效發現</th><th class="num">每項發現 API 成本</th></tr></thead><tbody><tr><td data-label="模型／推理">GPT-6 Astra Ultra</td><td class="num" data-label="有效發現">142</td><td class="num" data-label="每項發現 API 成本">US$0.77</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Ultra</td><td class="num" data-label="有效發現">131</td><td class="num" data-label="每項發現 API 成本">US$0.12</td></tr><tr><td data-label="模型／推理">GPT-6.1 Sol Medium</td><td class="num" data-label="有效發現">86</td><td class="num" data-label="每項發現 API 成本">US$0.06</td></tr></tbody></table></div></Accordion>
++<p>推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。</p><div class="table-wrap" tabindex="0" role="region" aria-label="推理程度比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>等級</th><th>適用情境</th><th>相對投入</th></tr></thead><tbody><tr><td data-label="等級">None</td><td data-label="適用情境">部分模型的最輕量任務</td><td data-label="相對投入">依支援而定</td></tr><tr><td data-label="等級">Low</td><td data-label="適用情境">切版、明確局部修改、格式整理</td><td data-label="相對投入">低</td></tr><tr><td data-label="等級">Medium</td><td data-label="適用情境">一般功能開發、除錯</td><td data-label="相對投入">均衡</td></tr><tr><td data-label="等級">High</td><td data-label="適用情境">複雜功能、審查</td><td data-label="相對投入">較高</td></tr><tr><td data-label="等級">Extra High / xhigh</td><td data-label="適用情境">跨模組除錯、深入驗證</td><td data-label="相對投入">高</td></tr><tr><td data-label="等級">Max</td><td data-label="適用情境">棘手問題、架構權衡</td><td data-label="相對投入">最高單次推理投入</td></tr><tr><td data-label="等級">Ultra</td><td data-label="適用情境">適合拆解為平行子任務的複雜工作</td><td data-label="相對投入">可能極高</td></tr></tbody></table></div><p>API 文件中，GPT-6.3 Astra、GPT-6.2 Astra、Sol、GPT-6.1 Terra 與 GPT-6 Luna 都支援 Low 至 Max；Terra、Luna 另支援 None。Luna 最高到 Max，不支援 Ultra。桌面版與 ChatGPT 介面把 Low 顯示成 Light；若看不到 Max 或 Ultra，要先到設定打開。Codex 介面實際顯示的選項可能不同，在 CLI 用 /model 再選「More reasoning…」查看。</p>
++<p><strong>GPT-6 Luna 的推理程度：</strong>先用低成本設定，不足再逐級提高。推理越高不一定越划算；UltraCode 亦不是 Luna 原生的推理程度。以實際 Codex 模型選單與版本為準。</p><div class="table-wrap" tabindex="0" role="region" aria-label="GPT-6 Luna 推理程度用法"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>推理程度</th><th>Luna 適用情境</th><th>說明</th></tr></thead><tbody><tr><td data-label="推理程度">Low</td><td data-label="Luna 適用情境">明確小修改、資料抽取、格式整理</td><td data-label="說明">官方 Luna 範例</td></tr><tr><td data-label="推理程度">Medium</td><td data-label="Luna 適用情境">需要少量判斷的局部任務</td><td data-label="說明">如環境支援，可作為試行設定</td></tr><tr><td data-label="推理程度">High</td><td data-label="Luna 適用情境">需要分析、修正及驗證的 Worker（接手子任務的子代理）</td><td data-label="說明">官方建議 Luna 一般可從 High 開始；仍先確認實測成本，不必全員預設 High</td></tr><tr><td data-label="推理程度">Extra High</td><td data-label="Luna 適用情境">有清楚限制條件的較困難問題</td><td data-label="說明">官方 Luna 範例；可在結果不足時升級</td></tr><tr><td data-label="推理程度">Max／Ultra</td><td data-label="Luna 適用情境">Max 是單一任務想更久；Ultra 是多代理，Luna 沒有</td><td data-label="說明">官方文件：Luna 支援到 Max，不支援 Ultra；要用 Ultra 請改用 Sol 等模型。實際以 Codex 選單為準</td></tr></tbody></table></div>
  </template>
 diff --git a/src/pages/codex-models/head.html b/src/pages/codex-models/head.html
 index f838045..b309a36 100644
@@ -3234,61 +3148,63 @@ index f838045..b309a36 100644
  .frame-table { max-width: 100%; contain: inline-size; overflow-x: auto; margin: 16px 0; }
  .frame-table #frame-title { margin: 0 0 8px; color: #2a0e0a; }
 diff --git a/src/pages/codex-models/hero.vue b/src/pages/codex-models/hero.vue
-index a55333e..d070a3e 100644
+index a55333e..4a97944 100644
 --- a/src/pages/codex-models/hero.vue
 +++ b/src/pages/codex-models/hero.vue
 @@ -1 +1 @@
 -<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12.01</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>推理程度</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。</p><p>需要更深入分析或多個 AI 同時處理時，再比較 Max、Ultra 與成本。以下為團隊派工建議，不代表官方固定用量。</p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="查看模型比較">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
-+<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p><span class="checked-date">資料核對日 2026-12-22</span></p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="看該選哪個模型">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
++<template><div><section class="hero"><div class="kicker">MODEL SELECTION / 2026.12</div><header class="pilot-title"><h1><span>Codex</span> <span>模型與</span><span>派工</span></h1><p class="pilot-subtitle"><span>先選對模型，</span><span>再調推理。</span></p></header><p>要做切版、開發功能或找出難解的錯誤？先依工作選模型，再決定要投入多少推理。</p><p>需要更深入分析時，比較 Max、Ultra 與成本；有多個邊界明確的小任務時，看 Luna × UltraCode 怎麼分工與驗收。UltraCode 是一種工作方式的稱呼：拆分任務、指派多個 AI 同時處理，再整合結果。以下為團隊派工建議，不代表官方固定用量。<span class="checked-date">資料核對日 2026-12-22</span></p><div class="pilot-band"><a class="pilot-arrow" href="#models" aria-label="查看模型比較">→</a><div class="pilot-words" aria-hidden="true"><span>Sol</span><span>Terra</span><span>Luna</span></div></div></section></div></template>
+diff --git a/src/pages/codex-models/luna-fleet.vue b/src/pages/codex-models/luna-fleet.vue
+new file mode 100644
+index 0000000..548c68b
+--- /dev/null
++++ b/src/pages/codex-models/luna-fleet.vue
+@@ -0,0 +1,3 @@
++<template>
++<p>先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p><div class="flow" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查"><div><strong>01 拆解：Sol High</strong><p>拆解任務、訂定邊界與驗收條件。</p></div><div><strong>02 執行：Luna × UltraCode</strong><p>平行處理版面、Mock、測試、文件等獨立任務，避免同時修改相同檔案。</p></div><div><strong>03 審查：Sol High</strong><p>獨立審查、回歸測試、判斷是否通過。</p></div></div><div class="note"><strong>升級原則：</strong>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</div>
++</template>
+diff --git a/src/pages/codex-models/luna-rules.vue b/src/pages/codex-models/luna-rules.vue
+new file mode 100644
+index 0000000..a38fe37
+--- /dev/null
++++ b/src/pages/codex-models/luna-rules.vue
+@@ -0,0 +1,3 @@
++<template>
++<div class="flow"><div><strong>能拆分</strong><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div><strong>能控制</strong><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div><strong>能驗收</strong><p>有明確成功條件與測試方式。</p></div></div><p>三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p><div class="table-wrap" tabindex="0" role="region" aria-label="UltraCode 成本驗證指標"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>指標</th><th>看什麼</th></tr></thead><tbody><tr><td data-label="指標">首次通過率</td><td data-label="看什麼">首次驗收是否成功</td></tr><tr><td data-label="指標">重工次數</td><td data-label="看什麼">修改與修正的輪數</td></tr><tr><td data-label="指標">端到端耗時</td><td data-label="看什麼">含排隊、編排與審查</td></tr><tr><td data-label="指標">總額度消耗</td><td data-label="看什麼">含全部代理及重試</td></tr></tbody></table></div><p>第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p>
++</template>
+diff --git a/src/pages/codex-models/luna-tasks.vue b/src/pages/codex-models/luna-tasks.vue
+new file mode 100644
+index 0000000..ecb88f3
+--- /dev/null
++++ b/src/pages/codex-models/luna-tasks.vue
+@@ -0,0 +1,3 @@
++<template>
++<p>先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p><div class="flow"><div><strong>✓ 優先使用｜明確、局部、可驗證</strong><p>CSS 批次修改、Vue 局部切版；Mock 資料、單元測試初稿；文件整理、規格差異盤點。</p></div><div><strong>△ 有條件使用｜先拆解，再驗收</strong><p>跨檔案功能實作；低風險 SonarQube 修復；局部 Bug 修復、元件改造。</p></div><div><strong>× 不宜獨立承擔｜高風險、需要理解整體系統</strong><p>系統架構與重大重構；複雜 Bug 根因分析；高風險資安審查與核准。</p></div></div>
++</template>
 diff --git a/src/pages/codex-models/luna.vue b/src/pages/codex-models/luna.vue
 new file mode 100644
-index 0000000..e598200
+index 0000000..0fbae7b
 --- /dev/null
 +++ b/src/pages/codex-models/luna.vue
-@@ -0,0 +1,10 @@
-+<script setup>
-+import Accordion from '../../components/Accordion.vue';
-+</script>
+@@ -0,0 +1,3 @@
 +<template>
-+<p>GPT-6 Luna 是小型、快速的模型，適合範圍清楚、可獨立驗收的任務；複雜架構判斷交給 Sol 或 Astra。UltraCode 是一種工作方式的稱呼：拆分任務、指派多個 AI 同時處理，再整合結果。它不是 Luna 的新模型版本，也不是第五種模型。有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p>
-+<div class="note"><strong>別混淆：</strong>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式（實際行為依工具而異），並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</div>
-+<h3 id="luna-tasks">哪些任務適合先交給 Luna？</h3><p>先判斷任務是否清楚、修改範圍是否有限，以及完成後能否驗證。</p><div class="flow"><div><strong>✓ 優先使用｜明確、局部、可驗證</strong><p>CSS 批次修改、Vue 局部切版；Mock 資料、單元測試初稿；文件整理、規格差異盤點。</p></div><div><strong>△ 有條件使用｜先拆解，再驗收</strong><p>跨檔案功能實作；低風險 SonarQube 修復；局部 Bug 修復、元件改造。</p></div><div><strong>× 不宜獨立承擔｜高風險、需要理解整體系統</strong><p>系統架構與重大重構；複雜 Bug 根因分析；高風險資安審查與核准。</p></div></div>
-+<h3 id="luna-fleet">派工配置：Sol 拆解、Luna 執行、Sol 審查</h3><p>先由 Sol 拆分任務與定義驗收條件，讓 Luna 執行獨立工作，再由 Sol 審查。</p><div class="flow" role="group" aria-label="Sol 主代理拆解任務，Luna 工作者平行執行，Sol 獨立審查"><div><strong>01 拆解：Sol High</strong><p>拆解任務、訂定邊界與驗收條件。</p></div><div><strong>02 執行：Luna × UltraCode</strong><p>平行處理版面、Mock、測試、文件等獨立任務，避免同時修改相同檔案。</p></div><div><strong>03 審查：Sol High</strong><p>獨立審查、回歸測試、判斷是否通過。</p></div></div><div class="note"><strong>升級原則：</strong>Worker 遇到需求不明、跨模組風險、重複驗收失敗時，停止擴大修改，交回 Sol 判斷；必要時由 Astra 進行深度分析。</div>
-+<h3 id="luna-rules">何時值得開 UltraCode，怎麼證明划算？</h3><div class="flow"><div><strong>能拆分</strong><p>各項工作可以分開完成，不需要等待另一個任務的結果。</p></div><div><strong>能控制</strong><p>先限制同時運作的代理數量、可修改的檔案及額度。</p></div><div><strong>能驗收</strong><p>有明確成功條件與測試方式。</p></div></div><p>三項都符合才考慮平行派工。只有一件簡單任務時，通常直接交給一個 AI 處理更有效率。</p><Accordion title="怎麼證明划算：四個指標與第一次試用方法"><div class="table-wrap" tabindex="0" role="region" aria-label="UltraCode 成本驗證指標"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>指標</th><th>看什麼</th></tr></thead><tbody><tr><td data-label="指標">首次通過率</td><td data-label="看什麼">首次驗收是否成功</td></tr><tr><td data-label="指標">重工次數</td><td data-label="看什麼">修改與修正的輪數</td></tr><tr><td data-label="指標">端到端耗時</td><td data-label="看什麼">含排隊、編排與審查</td></tr><tr><td data-label="指標">總額度消耗</td><td data-label="看什麼">含全部代理及重試</td></tr></tbody></table></div><p>第一次試用可選同一批小任務，分別使用 Luna × UltraCode 與 Sol Medium。比較驗收結果、重做次數、總時間及額度；品質沒有下降且總成本較低，才擴大使用。</p></Accordion>
++<p>GPT-6 Luna 是小型、快速的模型，推理程度最高到 Max、不支援 Ultra；適合範圍清楚、可獨立驗收的任務，複雜架構判斷交給 Sol 或 Astra。UltraCode 是工作方式的稱呼，不是 Luna 的新模型版本，也不是第五種模型。</p><div class="flow"><div><strong>模型｜GPT-6 Luna</strong><p>負責執行任務，擅長範圍明確的小型工作。</p></div><div><strong>協作｜UltraCode</strong><p>由編排工具拆分任務、指派 AI 同時處理，再整合結果；實際行為依工具而異。</p></div><div><strong>成果｜批次處理能力</strong><p>有機會在相同時間內完成更多獨立工作，但不保證每個模型的判斷更準確。</p></div></div><div class="note"><strong>別混淆：</strong>Codex 官方的 Ultra mode 包含子代理協作；本文的 UltraCode 泛指外部編排工作方式，並不表示 Luna 原生支援 Ultra，或等同 Astra 的能力。</div>
 +</template>
 diff --git a/src/pages/codex-models/models-after-frame.vue b/src/pages/codex-models/models-after-frame.vue
-deleted file mode 100644
-index f833a7b..0000000
+index f833a7b..08eeda1 100644
 --- a/src/pages/codex-models/models-after-frame.vue
-+++ /dev/null
-@@ -1,4 +0,0 @@
--<template>
--
++++ b/src/pages/codex-models/models-after-frame.vue
+@@ -1,4 +1,4 @@
+ <template>
+ 
 -<blockquote class="lab-quote pilot-code">一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra。</blockquote><p class="note">第一次選模型：一般功能先用 Sol；畫面問題可試 Terra；文件或重複小任務可試 Luna；複雜架構再考慮 Astra。以下比較表可用來核對選擇。</p><div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型</th><th>主要優勢</th><th>建議工作</th><th>推理起步</th></tr></thead><tbody><tr><td><strong>GPT-6.2 Astra</strong></td><td>高難度工程</td><td>架構、跨系統除錯、重大重構</td><td>Low–Medium，再依難度升級</td></tr><tr><td><strong>GPT-6.2 Sol</strong></td><td>日常主力</td><td>功能開發、除錯、整合、程式碼審查（Code Review）</td><td>Medium</td></tr><tr><td><strong>GPT-6.1 Terra</strong></td><td>視覺理解、局部修改</td><td>畫面、介面操作、局部修正</td><td>Low 起步，必要時 Medium</td></tr><tr><td><strong>GPT-6 Luna</strong></td><td>高頻、小型任務</td><td>分類、資料擷取、文件整理、規則比對</td><td>Low–High 依任務調整</td></tr></tbody></table></div><p>官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。以上推理起步為教材的使用策略，非宣稱每個客戶端的預設值。GPT-6.2 需 Codex CLI 0.166.0 或更新；可用模型依方案、工作區及客戶端而異。</p><div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
--</template>
-diff --git a/src/pages/codex-models/models.vue b/src/pages/codex-models/models.vue
-new file mode 100644
-index 0000000..76245d6
---- /dev/null
-+++ b/src/pages/codex-models/models.vue
-@@ -0,0 +1,12 @@
-+<script setup>
-+import ModelReasoningTable from '../../components/ModelReasoningTable.vue';
-+import Accordion from '../../components/Accordion.vue';
-+</script>
-+<template>
-+<p>第一次選模型：看手上的工作屬於哪一列。</p>
-+<div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><table><thead><tr><th>我要做什麼</th><th>模型 · 推理起步</th></tr></thead><tbody><tr><td data-label="我要做什麼">功能開發、除錯、整合、程式碼審查（Code Review）</td><td data-label="模型 · 推理起步"><strong>GPT-6.2 Sol</strong> · Medium</td></tr><tr><td data-label="我要做什麼">切版、畫面、介面操作、局部修正</td><td data-label="模型 · 推理起步"><strong>GPT-6.1 Terra</strong> · Low 起步，必要時 Medium</td></tr><tr><td data-label="我要做什麼">分類、資料擷取、文件整理、規則比對</td><td data-label="模型 · 推理起步"><strong>GPT-6 Luna</strong> · Low–High 依任務調整</td></tr><tr><td data-label="我要做什麼">架構、跨系統除錯、重大重構</td><td data-label="模型 · 推理起步"><strong>GPT-6.3 Astra（選單有才選得到）</strong> · Low–Medium，再依難度升級</td></tr></tbody></table></div>
-+<div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
-+<p>以上是團隊派工建議，不代表官方固定用量，推理程度也不是客戶端預設值。可選模型依方案而異，用 /model 查看。</p>
-+<Accordion title="新對話預設 Astra：CLI 版本與 12-23 起舊對話改版"><p>CLI 請更新到最新版（0.179.0）。0.178.0 起，未設定模型的符合資格帳號，新對話預設 Astra；要省用量可自選 Sol（教材建議）。GPT-5.6 Sol／Terra 的舊對話 12-23 起改用 6.2 Sol／6.1 Terra（<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener noreferrer">更新紀錄</a>）。</p></Accordion>
-+<ModelReasoningTable model="官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。" reasoning="推理程度（Effort）是模型在一次任務中投入的思考程度。模型本身的能力也很重要，較強模型的 Low 可能比較弱模型的 High 更合適。" collaboration="如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。" />
-+</template>
++<blockquote class="lab-quote pilot-code">第一次選模型：一般功能先用 Sol；畫面問題可試 Terra（切版也是）；文件或重複小任務可試 Luna；複雜架構再考慮 Astra（選單有 GPT-6.3 Astra 才選得到）。</blockquote><div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型</th><th>主要優勢</th><th>建議工作</th><th>推理起步</th></tr></thead><tbody><tr><td data-label="模型"><strong>GPT-6.3 Astra</strong></td><td data-label="主要優勢">高難度工程</td><td data-label="建議工作">架構、跨系統除錯、重大重構</td><td data-label="推理起步">Low–Medium，再依難度升級</td></tr><tr><td data-label="模型"><strong>GPT-6.2 Sol</strong></td><td data-label="主要優勢">日常主力</td><td data-label="建議工作">功能開發、除錯、整合、程式碼審查（Code Review）</td><td data-label="推理起步">Medium</td></tr><tr><td data-label="模型"><strong>GPT-6.1 Terra</strong></td><td data-label="主要優勢">視覺理解、局部修改</td><td data-label="建議工作">切版、畫面、介面操作、局部修正</td><td data-label="推理起步">Low 起步，必要時 Medium</td></tr><tr><td data-label="模型"><strong>GPT-6 Luna</strong></td><td data-label="主要優勢">高頻、小型任務</td><td data-label="建議工作">分類、資料擷取、文件整理、規則比對</td><td data-label="推理起步">Low–High 依任務調整</td></tr></tbody></table></div><p>官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。推理起步是教材建議，不是客戶端預設值。CLI 請更新到最新版（0.179.0）。0.178.0 起，未設定模型的符合資格帳號，新對話預設 Astra；要省用量可自選 Sol（教材建議）。GPT-5.6 Sol／Terra 的舊對話 12-23 起改用 6.2 Sol／6.1 Terra（<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener noreferrer">更新紀錄</a>）。可選模型依方案而異，用 /model 查看。</p><div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
+ </template>
 diff --git a/src/pages/codex-models/page.css b/src/pages/codex-models/page.css
-index 6287dc3..de7f9a4 100644
+index 6287dc3..751065d 100644
 --- a/src/pages/codex-models/page.css
 +++ b/src/pages/codex-models/page.css
-@@ -5,35 +5,37 @@ html[data-page="codex-models.html"] .shell {width:min(var(--lab-width),calc(100%
+@@ -5,19 +5,19 @@ html[data-page="codex-models.html"] .shell {width:min(var(--lab-width),calc(100%
  html[data-page="codex-models.html"] :is(.site-nav,.page-bar) {background:#e4e4e2;border-bottom:1px solid #111;min-height:44px;height:44px;padding-block:0;padding-inline:max(var(--lab-gutter),calc((100% - 1200px)/2))}
  html[data-page="codex-models.html"] .site-nav {gap:0}html[data-page="codex-models.html"] .site-nav a {color:#111;background:transparent;border-radius:0;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .site-nav a[aria-current=page] {border-bottom:2px solid #111}
  html[data-page="codex-models.html"] .page-bar .page-mark {display:none}html[data-page="codex-models.html"] .page-bar .page-brand {color:#111;font:600 14px/1.2 var(--lab-cjk)}html[data-page="codex-models.html"] .page-bar .page-brand small {color:#111;font:400 12px/1.2 var(--lab-cjk)}
@@ -3298,7 +3214,7 @@ index 6287dc3..de7f9a4 100644
  html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 8;grid-row:1;color:#111;border:0;border-radius:0;padding:0;font:600 12px/1.2 var(--lab-cjk);letter-spacing:.12em}
  html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 8;grid-row:2 / 4;align-self:center}html[data-page="codex-models.html"] .hero .pilot-title h1 {color:#111;font:700 var(--lab-hero-title)/1.15 var(--lab-cjk);letter-spacing:-.01em;margin:0}html[data-page="codex-models.html"] .hero .pilot-title h1 span {color:#111}html[data-page="codex-models.html"] .pilot-title h1 span,html[data-page="codex-models.html"] .pilot-subtitle span {display:inline-block;white-space:nowrap}html[data-page="codex-models.html"] .hero .pilot-title .pilot-subtitle {max-width:none;margin:16px 0 0;color:#4a4a48;font:500 var(--lab-hero-subtitle)/1.3 var(--lab-cjk)}
 -html[data-page="codex-models.html"] .hero>p:nth-of-type(1),html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-row:1 / 3;max-width:28ch;margin:0;color:#111;font:400 12px/1.8 var(--lab-cjk)}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:8 / 10}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:10 / 12}
-+html[data-page="codex-models.html"] .hero>p {grid-column:1 / 4;grid-row:4;max-width:none;margin:0;color:#111;font:400 var(--lab-text-body)/1.8 var(--lab-cjk)}
++html[data-page="codex-models.html"] .hero>p:nth-of-type(1),html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-row:4;max-width:none;margin:0;color:#111;font:400 var(--lab-text-body)/1.8 var(--lab-cjk)}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:1 / 4}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:4 / 8}
  html[data-page="codex-models.html"] .hero::after {content:'CODEX / LEARN 2026';grid-column:12;grid-row:1 / 4;align-self:start;height:80px;white-space:nowrap;writing-mode:vertical-rl;border-left:1px solid #111;font-size:12px;letter-spacing:.12em}
 -html[data-page="codex-models.html"] .hero::before {content:'001';display:block;grid-column:1 / 4;grid-row:4;align-self:end;background:transparent;width:max-content;min-height:0;color:#111;font:800 64px/.9 var(--font-display);writing-mode:vertical-rl}
 -html[data-page="codex-models.html"] .pilot-band {position:relative;display:flex;align-items:end;grid-column:4 / 13;grid-row:4;min-height:160px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));margin:32px 0 0;background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
@@ -3306,41 +3222,32 @@ index 6287dc3..de7f9a4 100644
 +html[data-page="codex-models.html"] .pilot-band {position:relative;display:flex;align-items:end;grid-column:4 / 13;grid-row:5;min-height:160px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));margin:32px 0 0;background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
  html[data-page="codex-models.html"] .pilot-arrow {position:relative;z-index:1;display:grid;place-items:center;flex:none;width:56px;height:56px;background:#111;color:white;font-size:28px;text-decoration:none;transition:transform .2s}html[data-page="codex-models.html"] .pilot-arrow:hover {transform:translateX(4px)}
  html[data-page="codex-models.html"] .pilot-words {right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0}
--html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:96px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
-+html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:80px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
-+html[data-page="codex-models.html"] .shell>div+.panel {margin-top:48px}
+ html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:96px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
  html[data-page="codex-models.html"] .panel:hover {border-left:0;transform:none;box-shadow:none}html[data-page="codex-models.html"] :is(.panel,.next-topic)::after,html[data-page="codex-models.html"] .panel>h2::before {content:none}
 -html[data-page="codex-models.html"] .panel>*,html[data-page="codex-models.html"] .panel>.lesson-body>*,html[data-page="codex-models.html"] .panel .lesson-html>* {grid-column:4 / 13;min-width:0;margin:0}html[data-page="codex-models.html"] .panel>:is(p,.note,.pilot-code),html[data-page="codex-models.html"] .panel>.lesson-body>:is(p,.note,.pilot-code),html[data-page="codex-models.html"] .panel .lesson-html>:is(p,.note,.pilot-code) {grid-column:4 / 11;max-width:none}
-+html[data-page="codex-models.html"] .panel>*,html[data-page="codex-models.html"] .panel>.lesson-body>*,html[data-page="codex-models.html"] .panel .lesson-html>* {grid-column:4 / 13;min-width:0;margin:0}html[data-page="codex-models.html"] .panel>:is(p,.note),html[data-page="codex-models.html"] .panel>.lesson-body>:is(p,.note),html[data-page="codex-models.html"] .panel .lesson-html>:is(p,.note) {grid-column:4 / 11;max-width:var(--lab-measure)}
++html[data-page="codex-models.html"] .panel>*,html[data-page="codex-models.html"] .panel>.lesson-body>*,html[data-page="codex-models.html"] .panel .lesson-html>* {grid-column:4 / 13;min-width:0;margin:0}html[data-page="codex-models.html"] .panel>:is(p,.note,.pilot-code),html[data-page="codex-models.html"] .panel>.lesson-body>:is(p,.note,.pilot-code),html[data-page="codex-models.html"] .panel .lesson-html>:is(p,.note,.pilot-code) {grid-column:4 / 11;max-width:var(--lab-measure)}
  html[data-page="codex-models.html"] .panel>.lab-section-meta {grid-column:1 / 4;grid-row:1;display:flex;align-items:baseline;gap:16px;font:600 14px/1.2 var(--lab-cjk)}html[data-page="codex-models.html"] .lab-section-meta small {color:#4a4a48;font:600 12px/1.2 var(--lab-cjk);letter-spacing:.12em}
  html[data-page="codex-models.html"] .panel>h2 {grid-column:4 / 13;grid-row:1;min-height:0;margin:0;font:700 28px/1.2 var(--lab-cjk);letter-spacing:-.01em}
--html[data-page="codex-models.html"] .pilot-code {white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;color:#111;border:0;padding:0;margin:32px 0;font:700 20px/1.8 var(--lab-cjk)}
- html[data-page="codex-models.html"] :is(.panel p,.note,.flow p) {color:#4a4a48;font:400 16px/1.8 var(--lab-cjk)}html[data-page="codex-models.html"] .panel a {color:#111;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}html[data-page="codex-models.html"] .panel a:hover {text-decoration-color:#a82c0c}
--html[data-page="codex-models.html"] .note {background:transparent;border:0;border-left:2px solid #111;padding:0 0 0 16px;color:#111}html[data-page="codex-models.html"] .note.warning {border-left-color:#ff4a1c}
-+html[data-page="codex-models.html"] .note {background:transparent;border:0;border-radius:0;border-left:2px solid #111;padding:0 0 0 16px;color:#111}html[data-page="codex-models.html"] .note.warning {border-left-color:#ff4a1c}
+ html[data-page="codex-models.html"] .pilot-code {white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;color:#111;border:0;padding:0;margin:32px 0;font:700 20px/1.8 var(--lab-cjk)}
+@@ -25,14 +25,14 @@ html[data-page="codex-models.html"] :is(.panel p,.note,.flow p) {color:#4a4a48;f
+ html[data-page="codex-models.html"] .note {background:transparent;border:0;border-left:2px solid #111;padding:0 0 0 16px;color:#111}html[data-page="codex-models.html"] .note.warning {border-left-color:#ff4a1c}
  html[data-page="codex-models.html"] .flow>div {padding:20px 0 0;border:0;border-top:1px solid #c4c4c1;border-radius:0;background:transparent}
  html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) {max-width:100%;overflow-x:auto;border:0;border-radius:0}html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) table {min-width:36rem;border-collapse:collapse;table-layout:auto}html[data-page="codex-models.html"] :is(.table-wrap,.frame-table) thead {border-top:1px solid #111}
 -html[data-page="codex-models.html"] :is(th,td,.frame-table th,.frame-table td) {border:0;border-bottom:1px solid #c4c4c1;background:transparent;padding:15px 12px;color:#111;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}html[data-page="codex-models.html"] :is(th,.frame-table th) {color:#4a4a48;font-size:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}html[data-page="codex-models.html"] :is(.frame-table td,.table-wrap td):first-child {font-weight:600}html[data-page="codex-models.html"] #cost :is(td,th):nth-child(n+2) {text-align:right}
--html[data-page="codex-models.html"] .next-topic {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:128px auto 0;border:0;border-top:1px solid #c4c4c1;border-radius:0;background:transparent;box-shadow:none;padding:32px 0}html[data-page="codex-models.html"] .next-topic h2 {font-size:0;margin:0 0 16px}html[data-page="codex-models.html"] .next-topic h2::after {content:'NEXT';color:#4a4a48;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .next-topic a {position:relative;border:0;border-radius:0;padding:0 64px 0 0;background:transparent;color:#111}html[data-page="codex-models.html"] .next-topic a:hover {border:0;transform:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}html[data-page="codex-models.html"] .next-topic strong {color:#111;font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}html[data-page="codex-models.html"] .next-topic a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:#fff;background:#111;transition:transform .2s}html[data-page="codex-models.html"] .next-topic a:hover::after {transform:translateX(4px)}html[data-page="codex-models.html"] .next-topic span {display:block;margin-top:12px;color:#4a4a48;font-size:16px;line-height:1.7}
-+html[data-page="codex-models.html"] :is(th,td,.frame-table th,.frame-table td) {border:0;border-bottom:1px solid #c4c4c1;background:transparent;padding:15px 12px;color:#111;font-size:var(--lab-text-body);line-height:var(--lab-leading);font-variant-numeric:tabular-nums}html[data-page="codex-models.html"] :is(th,.frame-table th) {color:#4a4a48;font-size:var(--lab-text-min);letter-spacing:.04em;font-weight:600;text-transform:uppercase}html[data-page="codex-models.html"] :is(.frame-table td,.table-wrap td):first-child {font-weight:600}html[data-page="codex-models.html"] .panel :is(th,td).num {text-align:right}
-+html[data-page="codex-models.html"] .next-topic {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:96px auto 0;border:0;border-top:1px solid #c4c4c1;border-radius:0;background:transparent;box-shadow:none;padding:32px 0}html[data-page="codex-models.html"] .next-topic h2 {font-size:0;margin:0 0 16px}html[data-page="codex-models.html"] .next-topic h2::after {content:'NEXT';color:#4a4a48;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .next-topic a {position:relative;border:0;border-radius:0;padding:0 64px 0 0;background:transparent;color:#111}html[data-page="codex-models.html"] .next-topic a:hover {border:0;transform:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}html[data-page="codex-models.html"] .next-topic strong {color:#111;font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}html[data-page="codex-models.html"] .next-topic a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:#fff;background:#111;transition:transform .2s}html[data-page="codex-models.html"] .next-topic a:hover::after {transform:translateX(4px)}html[data-page="codex-models.html"] .next-topic span {display:block;margin-top:12px;color:#4a4a48;font-size:16px;line-height:1.7}
++html[data-page="codex-models.html"] :is(th,td,.frame-table th,.frame-table td) {border:0;border-bottom:1px solid #c4c4c1;background:transparent;padding:15px 12px;color:#111;font-size:var(--lab-text-body);line-height:var(--lab-leading);font-variant-numeric:tabular-nums}html[data-page="codex-models.html"] :is(th,.frame-table th) {color:#4a4a48;font-size:var(--lab-text-min);letter-spacing:.04em;font-weight:600;text-transform:uppercase}html[data-page="codex-models.html"] :is(.frame-table td,.table-wrap td):first-child {font-weight:600}html[data-page="codex-models.html"] #cost :is(td,th):nth-child(n+2) {text-align:right}
+ html[data-page="codex-models.html"] .next-topic {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:128px auto 0;border:0;border-top:1px solid #c4c4c1;border-radius:0;background:transparent;box-shadow:none;padding:32px 0}html[data-page="codex-models.html"] .next-topic h2 {font-size:0;margin:0 0 16px}html[data-page="codex-models.html"] .next-topic h2::after {content:'NEXT';color:#4a4a48;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .next-topic a {position:relative;border:0;border-radius:0;padding:0 64px 0 0;background:transparent;color:#111}html[data-page="codex-models.html"] .next-topic a:hover {border:0;transform:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}html[data-page="codex-models.html"] .next-topic strong {color:#111;font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}html[data-page="codex-models.html"] .next-topic a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:#fff;background:#111;transition:transform .2s}html[data-page="codex-models.html"] .next-topic a:hover::after {transform:translateX(4px)}html[data-page="codex-models.html"] .next-topic span {display:block;margin-top:12px;color:#4a4a48;font-size:16px;line-height:1.7}
  html[data-page="codex-models.html"] footer {border-top:1px solid #111;background:#111;color:white;padding:32px}html[data-page="codex-models.html"] footer a {color:white}html[data-page="codex-models.html"] footer::before {content:'learn.';display:block;flex-basis:100%;font:800 clamp(3rem,6vw,6rem)/.9 var(--font-display);letter-spacing:-.04em}
  html[data-page="codex-models.html"] :is(a,button):focus-visible {outline:2px solid #111;outline-offset:3px}
  @media (max-width:767px) {
-- .pilot-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
+  .pilot-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
 - html[data-page="codex-models.html"] .page-bar {flex-direction:row;align-items:center;gap:8px}html[data-page="codex-models.html"] .page-bar .page-brand small {display:none}html[data-page="codex-models.html"] .page-bar .page-menu {width:auto}
 - html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:48px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:1 / 3;grid-row:3}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:3 / 5;grid-row:3}html[data-page="codex-models.html"] .hero::after {grid-column:1 / 5;grid-row:4;height:auto;writing-mode:horizontal-tb;border:0}html[data-page="codex-models.html"] .hero::before {grid-column:1;grid-row:5;font-size:48px;writing-mode:horizontal-tb}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:6;width:calc(100% + 2 * var(--lab-gutter));margin:64px calc(-1 * var(--lab-gutter)) 0;min-height:128px}html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:64px}
-- html[data-page="codex-models.html"] .panel {display:block;margin-top:72px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
-+ html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:18px;flex-direction:row;column-gap:12px;font-size:28px;line-height:.85}
 + html[data-page="codex-models.html"] .page-bar {flex-direction:column;align-items:stretch;gap:0;height:auto}html[data-page="codex-models.html"] .page-bar .page-brand small {display:none}html[data-page="codex-models.html"] .page-bar .page-menu {width:100%}
-+ html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:20px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero .pilot-title .pilot-subtitle {margin-top:8px}html[data-page="codex-models.html"] .hero>p {grid-column:1 / 5;grid-row:3}html[data-page="codex-models.html"] .hero .checked-date {margin-top:0}html[data-page="codex-models.html"] .hero::before,html[data-page="codex-models.html"] .hero::after {content:none}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:4;width:calc(100% + 2 * var(--lab-gutter));margin:0 calc(-1 * var(--lab-gutter));min-height:64px;align-items:center}
-+ html[data-page="codex-models.html"] .shell>div+.panel {margin-top:32px}
-+ html[data-page="codex-models.html"] .next-topic {margin-top:64px}
-+ html[data-page="codex-models.html"] .panel {display:block;margin-top:48px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
++ html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:48px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero>p:nth-of-type(1) {grid-column:1 / 5;grid-row:3}html[data-page="codex-models.html"] .hero>p:nth-of-type(2) {grid-column:1 / 5;grid-row:4}html[data-page="codex-models.html"] .hero::after {grid-column:1 / 5;grid-row:5;height:auto;writing-mode:horizontal-tb;border:0}html[data-page="codex-models.html"] .hero::before {grid-column:1;grid-row:6;font-size:48px;writing-mode:horizontal-tb}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:7;width:calc(100% + 2 * var(--lab-gutter));margin:64px calc(-1 * var(--lab-gutter)) 0;min-height:128px}html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:64px}
+  html[data-page="codex-models.html"] .panel {display:block;margin-top:72px;padding-top:24px}html[data-page="codex-models.html"] .panel>.lab-section-meta {margin-bottom:16px}html[data-page="codex-models.html"] .panel>h2 {font-size:24px;margin-bottom:24px}html[data-page="codex-models.html"] .panel>*+* {margin-top:16px}}
  html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.html"] .lesson-html {display:contents}
  @media(max-width:767px){html[data-page="codex-models.html"] .lesson-body>* {margin-top:16px}}
- 
-@@ -50,3 +52,13 @@ html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.ht
+@@ -50,3 +50,8 @@ html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.ht
  .next-topic strong{display:block}
  @media print{.page-bar{display:none}}
  .panel,.next-topic{position:relative}
@@ -3348,12 +3255,7 @@ index 6287dc3..de7f9a4 100644
 +@media (min-width:768px){html[data-page="codex-models.html"] .flow:has(>:nth-child(3)) {grid-template-columns:repeat(3,minmax(0,1fr))}}
 +
 +/* Hero 的資料核對日（HUB-03） */
-+html[data-page="codex-models.html"] .hero .checked-date {display:block;white-space:nowrap;margin-top:8px;color:#4a4a48}
-+
-+/* 手機的 panel 是區塊排版，子元素間距要自己給（桌機靠 grid row-gap） */
-+@media (max-width:767px) {
-+ html[data-page="codex-models.html"] .panel .lesson-html>*+* {margin-top:16px}
-+}
++html[data-page="codex-models.html"] .hero .checked-date {display:block;margin-top:8px;color:#4a4a48}
 diff --git a/src/pages/codex-models/sources.vue b/src/pages/codex-models/sources.vue
 index da5117d..f090fe5 100644
 --- a/src/pages/codex-models/sources.vue
@@ -3364,23 +3266,24 @@ index da5117d..f090fe5 100644
 +<ul class="source-list"><li><a href="https://developers.openai.com/codex/models" target="_blank" rel="noopener noreferrer">Codex 模型與 CLI 版本</a></li><li><a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener noreferrer">Codex 更新紀錄</a></li><li><a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI Model selection</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist" target="_blank" rel="noopener noreferrer">API reasoning effort 支援範圍</a></li><li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener noreferrer">Work and Codex 模型可用性</a></li><li><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer">GPT-5.6 發布：Max 與 Ultra</a></li><li><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family" target="_blank" rel="noopener noreferrer">過時實驗稽核成本實測</a></li><li><a href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener noreferrer">ChatGPT Learn — Models</a></li><li><a href="https://openai.com/index/practical-guide-building-gpt-6/" target="_blank" rel="noopener noreferrer">GPT-6 model guide</a></li></ul><p class="muted">2026-12-22 依官方文件與 CLI 更新紀錄核對。模型陣容變動快，請以你帳號的模型選單為準；這不是帳號即時用量或性能保證。</p><p class="muted">Luna × UltraCode 的派工建議以 Codex／AI 艦隊派工為情境，不是官方 benchmark，也沒有實測效能或節省額度數據。UltraCode 的具體實作及 Luna 支援設定需依實際工具版本確認。</p>
  </template>
 diff --git a/src/pages/codex-models/ultra.vue b/src/pages/codex-models/ultra.vue
-deleted file mode 100644
-index 99c9cb5..0000000
+index 99c9cb5..b3505a7 100644
 --- a/src/pages/codex-models/ultra.vue
-+++ /dev/null
-@@ -1,3 +0,0 @@
--<template>
++++ b/src/pages/codex-models/ultra.vue
+@@ -1,3 +1,3 @@
+ <template>
 -<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
--</template>
++<div class="flow"><div><strong>Max｜更深入的推理</strong><p>問題很難、需要反覆找原因時，主代理可以投入更多推理，探索不同解法、驗證與修正。Max 也可搭配子代理。</p></div><div><strong>Ultra｜最高推理＋主動協作</strong><p>如果問題能拆成互不干擾的調查工作，可交給多個子代理分頭調查，再整合結果。GPT-5.6 公布時的預設為四個代理，並非所有版本固定數量。GPT-6.3 Astra 另有 Persistent 模式，可分階段做完長任務，但可能明顯增加用量；CLI 用 /persistent 開關（<a href="https://learn.chatgpt.com/docs/long-running-work" target="_blank" rel="noopener noreferrer">官方說明</a>）。</p></div></div><div class="note">Ultra 不等於 Ultrafast；前者重點是推理與多代理協作，後者是速度／服務層級。不要在簡單單一修改上無條件啟用 Ultra。</div>
+ </template>
 diff --git a/src/pages/guide/Content.vue b/src/pages/guide/Content.vue
-index 931adc6..cd2ae05 100644
+index 931adc6..6460b81 100644
 --- a/src/pages/guide/Content.vue
 +++ b/src/pages/guide/Content.vue
 @@ -1,11 +1,12 @@
  <script setup>
  import {onMounted,onUnmounted} from 'vue';
- import PageHeader from '../../components/PageHeader.vue';import Hero from '../../components/Hero.vue';import nav from './navigation.html?raw';
+-import PageHeader from '../../components/PageHeader.vue';import Hero from '../../components/Hero.vue';import nav from './navigation.html?raw';
 -import S00 from './sections/00-hero.vue';import S01 from './sections/01-why.vue';import S02 from './sections/02-journey.vue';import S03 from './sections/03-crossroles.vue';import S04 from './sections/04-teamwork.vue';import S05 from './sections/05-quickstart.vue';import S06 from './sections/06-planning.vue';import S07 from './sections/07-openspec.vue';import S08 from './sections/08-designer.vue';import S09 from './sections/09-frontend.vue';import S10 from './sections/10-problems.vue';import S11 from './sections/11-orchestration.vue';import S12 from './sections/12-watchdog.vue';import S13 from './sections/13-safety.vue';import S14 from './sections/14-mobile.vue';import S15 from './sections/15-reference.vue';import S16 from './sections/16-closing.vue';
++import PageHeader from '../../components/PageHeader.vue';import Hero from '../../components/Hero.vue';
 +import S00 from './sections/00-hero.vue';import S01 from './sections/01-why.vue';import S02 from './sections/02-quickstart.vue';import S03 from './sections/03-journey.vue';import S04 from './sections/04-crossroles.vue';import S05 from './sections/05-planning.vue';import S06 from './sections/06-openspec.vue';import S07 from './sections/07-designer.vue';import S08 from './sections/08-frontend.vue';import S09 from './sections/09-mobile.vue';import S10 from './sections/10-teamwork.vue';import S11 from './sections/11-orchestration.vue';import S12 from './sections/12-safety.vue';import S13 from './sections/13-problems.vue';import S14 from './sections/14-watchdog.vue';import S15 from './sections/15-reference.vue';import S16 from './sections/16-closing.vue';
  let media, sync;
 -function updateNav(){let target;try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{target=null}for(let detail=target?.closest('details');detail;detail=detail.parentElement?.closest('details'))detail.open=true;document.querySelectorAll('.topnav a').forEach(a=>{if(location.hash&&a.getAttribute('href')===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
@@ -3392,7 +3295,7 @@ index 931adc6..cd2ae05 100644
  onUnmounted(()=>{media?.removeEventListener('change',sync);window.removeEventListener('hashchange',updateNav);document.removeEventListener('click',jump)});
  </script>
 -<template><PageHeader class="page-bar" title="Orca 完整手冊" subtitle="依工作情境查步驟、技術細節與 Prompt" href="guide.html" :links="[{href:'./',label:'← 返回 Orca 入門頁'},{href:'learning.html',label:'AI 學習中心'}]"/><main class="wrap"><div v-html="nav"></div><Hero eyebrow="ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL" title="從一件你想完成的工作開始" description="先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。" description-secondary="每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。" marker="ORCA GUIDE / 2026" :hero-words="['Spec','Agent']" href="#journey" cta="先看 Orca 能完成什麼"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
-+<template><PageHeader class="page-bar" title="Orca × OpenSpec 完整手冊" subtitle="依工作情境查步驟、技術細節與 Prompt" href="guide.html" :links="[{href:'./',label:'Orca 入門頁'},{href:'#quickstart',label:'第一次開始'},{href:'#problems',label:'遇到問題'},{href:'#reference',label:'速查'}]"/><main class="wrap"><div v-html="nav"></div><Hero eyebrow="ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL" title="從一件你想完成的工作開始" description="先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。" description-secondary="每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。" marker="ORCA GUIDE / 2026.12" :hero-words="['Spec','Agent']" href="#quickstart" cta="從第一個任務開始"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
++<template><PageHeader class="page-bar" title="Orca × OpenSpec 完整手冊" subtitle="依工作情境查步驟、技術細節與 Prompt" href="guide.html" :links="[{href:'./',label:'Orca 入門頁'},{href:'#quickstart',label:'第一次開始'},{href:'#problems',label:'遇到問題'},{href:'#reference',label:'速查'}]"/><main class="wrap"><Hero eyebrow="ORCA GUIDE · START WITH YOUR WORK, NOT THE TOOL" title="從一件你想完成的工作開始" description="先選需求整理、畫面修改、功能開發或多 AI 協作，再照著對應案例操作。" description-secondary="每次完成一個步驟，確認結果後再繼續，保留工作紀錄以便追蹤。" marker="ORCA GUIDE / 2026.12" :hero-words="['Spec','Agent']" href="#quickstart" cta="從第一個任務開始"/><S00/><S01/><S02/><S03/><S04/><S05/><S06/><S07/><S08/><S09/><S10/><S11/><S12/><S13/><S14/><S15/><S16/></main></template>
 diff --git a/src/pages/guide/CopyPrompt.vue b/src/pages/guide/CopyPrompt.vue
 new file mode 100644
 index 0000000..ef0c3c7
@@ -3420,7 +3323,7 @@ index 0000000..ef0c3c7
 +  </div>
 +</template>
 diff --git a/src/pages/guide/Problems.vue b/src/pages/guide/Problems.vue
-index b2fcb83..0b8baf5 100644
+index b2fcb83..1a2a974 100644
 --- a/src/pages/guide/Problems.vue
 +++ b/src/pages/guide/Problems.vue
 @@ -1,4 +1,4 @@
@@ -3429,7 +3332,7 @@ index b2fcb83..0b8baf5 100644
 +import {ref,computed} from 'vue';import cases from './problems.json';const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\"','&quot;');const noscriptHtml=cases.map(p=>`<article><h3>${esc(p.title)}</h3><p>${esc(p.feature)} ${esc(p.plain)} ${esc(p.engineer)} ${esc(p.location)} ${esc(p.openspec)}</p><ol>${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${p.commands?`<p><a href="${esc(p.commands)}">看檢查指令 →</a></p>`:''}<pre>${esc(p.prompt)}</pre><p>${esc(p.verify)}</p>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.imageLabel)}">`:''}</article>`).join('');const imageFailed=ref(false);const active=ref(0), item=computed(()=>cases[active.value]);function select(i){active.value=i;imageFailed.value=false;if(matchMedia('(max-width: 920px)').matches)document.getElementById('problemPanel')?.scrollIntoView({block:'start',behavior:'auto'})}
  </script>
 -<template><div class="problem-layout"><nav id="problemNav" class="problem-nav" aria-label="常見問題"><button v-for="(p,i) in cases" :key="p.title" type="button" class="problem-btn" aria-controls="problemPanel" :aria-current="i===active?'true':'false'" @click="select(i)">{{p.title}}<small>{{p.feature}}</small></button></nav><article id="problemPanel" class="problem-main"><div><p id="problemKicker" class="eyebrow">痛點 {{active+1}}</p><h3 id="problemTitle" aria-live="polite">{{item.title}}</h3><span id="problemFeature" class="badge">{{item.feature}}</span></div><div class="plain-tech"><div class="box"><div class="label">白話</div><div id="problemPlain">{{item.plain}}</div></div><div class="box tech"><div class="label">前端工程師要知道</div><div id="problemEngineer">{{item.engineer}}</div></div></div><div id="problemLocation" class="location"><b>📍 功能位置：</b> {{item.location}}</div><div id="problemMedia" class="problem-media"><div class="shot"><div class="shot-head">{{item.image?'Orca 介面 · '+item.imageLabel:'白話示意'}}</div><img v-if="item.image && !imageFailed" :src="item.image" :alt="item.title+' 的 Orca 介面'" @error="imageFailed=true"><div v-else-if="item.image" class="shot-fallback">圖片目前無法載入。功能位置請看右側說明。</div><div v-else class="shot-fallback">Checkpoint 是進度快照，不是另一個功能空間。它應該讓下一個人知道：現在在哪、什麼已驗證、下一步是什麼。</div></div><div class="mini"><div class="label">你現在只要記這句</div><p>{{item.plain}}</p></div></div><div class="grid two"><div><div class="label">實際操作</div><div id="problemSteps" class="steps"><div v-for="(s,i) in item.steps" :key="s" class="step"><b>{{i+1}}</b><span>{{s}}</span></div></div></div><div><div class="label">這一步 OpenSpec 幫什麼？</div><div id="problemOpenSpec" class="box tech">{{item.openspec}}</div><div class="prompt"><div class="label">可以直接給 AI 的 Prompt</div><pre id="problemPrompt">{{item.prompt}}</pre></div></div></div><div id="problemVerify" class="verify"><b>怎麼知道真的完成？</b> {{item.verify}}</div></article><noscript v-html="noscriptHtml"></noscript></div></template>
-+<template><div class="problem-layout"><nav id="problemNav" class="problem-nav" aria-label="常見問題"><button v-for="(p,i) in cases" :key="p.title" type="button" class="problem-btn" aria-controls="problemPanel" :aria-current="i===active?'true':'false'" @click="select(i)">{{p.title}}<small>{{p.feature}}</small></button></nav><article id="problemPanel" class="problem-main"><div><p id="problemKicker" class="eyebrow">痛點 {{active+1}}</p><h3 id="problemTitle" aria-live="polite">{{item.title}}</h3><span id="problemFeature" class="badge">{{item.feature}}</span></div><div class="plain-tech"><div class="box"><div class="label">白話</div><div id="problemPlain">{{item.plain}}</div></div><div class="box tech"><div class="label">前端工程師要知道</div><div id="problemEngineer">{{item.engineer}}</div></div></div><div id="problemLocation" class="location"><b>📍 功能位置：</b> {{item.location}}</div><div id="problemMedia" class="problem-media"><div class="shot"><div class="shot-head">{{item.image?'Orca 介面 · '+item.imageLabel:'白話示意'}}</div><img v-if="item.image && !imageFailed" :src="item.image" :alt="item.title+' 的 Orca 介面'" @error="imageFailed=true"><div v-else-if="item.image" class="shot-fallback">圖片目前無法載入。功能位置請看右側說明。</div><div v-else class="shot-fallback">Checkpoint 是進度快照，不是另一個功能空間。它應該讓下一個人知道：現在在哪、什麼已驗證、下一步是什麼。</div></div><div class="mini"><div class="label">你現在只要記這句</div><p>{{item.plain}}</p></div></div><div class="grid two"><div><div class="label">實際操作</div><div id="problemSteps" class="steps"><div v-for="(s,i) in item.steps" :key="s" class="step"><b>{{i+1}}</b><span>{{s}}</span></div></div><p v-if="item.commands" class="problem-commands"><a class="role-jump" :href="item.commands">看檢查指令 →</a></p></div><div><div class="label">這一步 OpenSpec 幫什麼？</div><div id="problemOpenSpec" class="box tech">{{item.openspec}}</div><div class="prompt"><div class="label">可以直接給 AI 的 Prompt</div><pre id="problemPrompt">{{item.prompt}}</pre></div></div></div><div id="problemVerify" class="verify"><b>怎麼知道真的完成？</b> {{item.verify}}</div></article><noscript v-html="noscriptHtml"></noscript></div></template>
++<template><div class="problem-layout"><nav id="problemNav" class="problem-nav" aria-label="常見問題"><button v-for="(p,i) in cases" :key="p.title" type="button" class="problem-btn" aria-controls="problemPanel" :aria-current="i===active?'true':'false'" @click="select(i)">{{p.title}}<small>{{p.feature}}</small></button></nav><article id="problemPanel" class="problem-main"><div><p id="problemKicker" class="eyebrow">痛點 {{active+1}}</p><h3 id="problemTitle" aria-live="polite">{{item.title}}</h3><span id="problemFeature" class="badge">{{item.feature}}</span></div><div class="plain-tech"><div class="box"><div class="label">白話</div><div id="problemPlain">{{item.plain}}</div></div></div><div id="problemLocation" class="location"><b>📍 功能位置：</b> {{item.location}}</div><div class="grid two"><div><div class="label">實際操作</div><div id="problemSteps" class="steps"><div v-for="(s,i) in item.steps" :key="s" class="step"><b>{{i+1}}</b><span>{{s}}</span></div></div><p v-if="item.commands" class="problem-commands"><a class="role-jump" :href="item.commands">看檢查指令 →</a></p></div><div><div class="prompt"><div class="label">可以直接給 AI 的 Prompt</div><pre id="problemPrompt">{{item.prompt}}</pre></div></div></div><div id="problemVerify" class="verify"><b>怎麼知道真的完成？</b> {{item.verify}}</div><details class="lab-accordion"><summary>介面圖、工程重點與 OpenSpec</summary><div class="detail-body"><div class="box tech"><div class="label">前端工程師要知道</div><div id="problemEngineer">{{item.engineer}}</div></div><div id="problemMedia" class="problem-media"><div class="shot"><div class="shot-head">{{item.image?'Orca 介面 · '+item.imageLabel:'白話示意'}}</div><img v-if="item.image && !imageFailed" :src="item.image" :alt="item.title+' 的 Orca 介面'" @error="imageFailed=true"><div v-else-if="item.image" class="shot-fallback">圖片目前無法載入。功能位置請看右側說明。</div><div v-else class="shot-fallback">Checkpoint 是進度快照，不是另一個功能空間。它應該讓下一個人知道：現在在哪、什麼已驗證、下一步是什麼。</div></div></div><div class="label">這一步 OpenSpec 幫什麼？</div><div id="problemOpenSpec" class="box tech">{{item.openspec}}</div></div></details></article><noscript v-html="noscriptHtml"></noscript></div></template>
 diff --git a/src/pages/guide/Tutorial.vue b/src/pages/guide/Tutorial.vue
 index a85dffd..c14a6e5 100644
 --- a/src/pages/guide/Tutorial.vue
@@ -3488,12 +3391,13 @@ index f2c6914..ea938e6 100644
    <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 \ No newline at end of file
 diff --git a/src/pages/guide/navigation.html b/src/pages/guide/navigation.html
-index 69a0eee..b4917e9 100644
+deleted file mode 100644
+index 69a0eee..0000000
 --- a/src/pages/guide/navigation.html
-+++ b/src/pages/guide/navigation.html
-@@ -1,15 +1,2 @@
- 
-     <p class="note" style="margin:0 0 14px;">這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。</p>
++++ /dev/null
+@@ -1,15 +0,0 @@
+-
+-    <p class="note" style="margin:0 0 14px;">這是完整操作手冊，可依工作情境查閱步驟、技術細節與提示詞（Prompt）。</p>
 -<nav class="topnav" aria-label="快速導覽">
 -    <a href="#why">Orca 能幫什麼</a>
 -    <a href="#journey">看一個任務如何完成</a>
@@ -3508,28 +3412,31 @@ index 69a0eee..b4917e9 100644
 -  </nav>
 -
 diff --git a/src/pages/guide/page.css b/src/pages/guide/page.css
-index d36d00b..f236f20 100644
+index d36d00b..3e7a4f0 100644
 --- a/src/pages/guide/page.css
 +++ b/src/pages/guide/page.css
-@@ -1,7 +1,8 @@
+@@ -1,8 +1,9 @@
  .guide-page {background:#e4e4e2;color:#111;line-height:1.8;overflow-wrap:anywhere}
  .guide-page .wrap {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:auto;padding:0}
  .guide-page .topnav,.guide-page .tutorial-tabs,.guide-page .cta-row {display:flex;flex-wrap:wrap;gap:16px}
 -.guide-page .topnav a,.guide-page a {color:inherit;text-decoration:underline;text-underline-offset:4px}
+-.guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:128px}
 +/* 正文連結用 :where 壓低權重，讓全站導覽、頁首與 Hero 箭頭沿用共用樣式 */
 +.guide-page .topnav a,:where(.guide-page) a {color:inherit;text-decoration:underline;text-underline-offset:4px}
- .guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:128px}
++.guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:96px}
  .guide-page .section-card,.guide-page .card,.guide-page .panel,.guide-page .box {border:0;background:transparent;border-radius:0;box-shadow:none}
  .guide-page .section-head {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
-@@ -10,9 +11,77 @@
+ .guide-page .section-head>div {display:contents}.guide-page .section-head .lab-section-meta{grid-column:1 / 4}.guide-page .section-head .lab-section-title,.guide-page .section-head .chapter-subtitle,.guide-page .section-head>p{grid-column:4 / 13}
+@@ -10,9 +11,76 @@
  .guide-page .section-card> :not(.section-head),.guide-page .guide-intro,.guide-page .chapter-toc,.guide-page .chapter-quick-links {margin-top:24px}
  .guide-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page .grid.three,.guide-page .grid.four{grid-template-columns:repeat(3,minmax(0,1fr))}
  .guide-page .card,.guide-page details,.guide-page .problem-btn {border-top:1px solid #c4c4c1;padding:16px 0}
 -.guide-page .card p,.guide-page p {max-width:68ch}.guide-page summary,.guide-page button{cursor:pointer}.guide-page button{font:inherit;border:1px solid #111;background:transparent;color:#111;padding:8px 16px;border-radius:0}.guide-page button[aria-selected=true],.guide-page button[aria-current=true]{background:#111;color:white}.guide-page button:disabled{opacity:.45}
 -.guide-page .problem-layout{display:grid;grid-template-columns:1fr 2fr;gap:32px}.guide-page .problem-nav{display:flex;flex-direction:column}.guide-page .problem-btn{text-align:left}.guide-page .problem-btn small{display:block}.guide-page .plain-tech,.guide-page .tutorial-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page pre,.guide-page textarea{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;background:#111;color:#fff;padding:16px;border:0;font:inherit}.guide-page img{max-width:100%;height:auto}.guide-page .step{display:flex;gap:16px}.guide-page table{min-width:36rem;width:100%;border-collapse:collapse}.guide-page th,.guide-page td{padding:14px 16px;text-align:left;border-bottom:1px solid #c4c4c1;vertical-align:top}.guide-page .chapter-toc-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.guide-page .sources{margin:96px 0}
+-@media(max-width:767px){.guide-page .section{margin-top:72px}.guide-page .section-head,.guide-page .grid,.guide-page .grid.three,.guide-page .grid.four,.guide-page .problem-layout,.guide-page .plain-tech,.guide-page .tutorial-fields,.guide-page .chapter-toc-groups{display:block}.guide-page .section-head .lab-section-title{font-size:24px}.guide-page .card,.guide-page .box{margin:16px 0}}
 +.guide-page .card p,.guide-page p {max-width: var(--lab-measure)}.guide-page summary,.guide-page button{cursor:pointer}.guide-page button{font:inherit;border:1px solid #111;background:transparent;color:#111;padding:8px 16px;border-radius:0}.guide-page button[aria-selected=true],.guide-page button[aria-current=true]{background:#111;color:white}.guide-page button:disabled{opacity:.45}
 +.guide-page .problem-layout{display:grid;grid-template-columns:1fr 2fr;gap:32px}.guide-page .problem-nav{display:flex;flex-direction:column}.guide-page .problem-btn{text-align:left}.guide-page .problem-btn small{display:block}.guide-page .plain-tech,.guide-page .tutorial-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page pre,.guide-page textarea{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;background:#111;color:#fff;padding:16px;border:0;font:inherit}.guide-page img{max-width:100%;height:auto}.guide-page .step{display:flex;gap:16px}.guide-page table{min-width:36rem;width:100%;border-collapse:collapse}.guide-page th,.guide-page td{padding:14px 16px;text-align:left;border-bottom:1px solid #c4c4c1;vertical-align:top}.guide-page .chapter-toc-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.guide-page .sources{margin:96px 0}
- @media(max-width:767px){.guide-page .section{margin-top:72px}.guide-page .section-head,.guide-page .grid,.guide-page .grid.three,.guide-page .grid.four,.guide-page .problem-layout,.guide-page .plain-tech,.guide-page .tutorial-fields,.guide-page .chapter-toc-groups{display:block}.guide-page .section-head .lab-section-title{font-size:24px}.guide-page .card,.guide-page .box{margin:16px 0}}
++@media(max-width:767px){.guide-page .section{margin-top:64px;padding-top:24px}.guide-page .section-head,.guide-page .grid,.guide-page .grid.three,.guide-page .grid.four,.guide-page .problem-layout,.guide-page .plain-tech,.guide-page .tutorial-fields,.guide-page .chapter-toc-groups{display:block}.guide-page .section-head .lab-section-title{font-size:24px}.guide-page .card,.guide-page .box{margin:16px 0}}
  .guide-page a.card.entry{display:block}
  @media(min-width:768px){.guide-page .section-card> :not(.section-head){margin-left:calc(25% + 6px)}}
  .guide-page pre,.guide-page code,.guide-page textarea{font-family:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,monospace}
@@ -3579,7 +3486,6 @@ index d36d00b..f236f20 100644
 +.guide-page .problem-main{min-width:0}
 +.guide-page .problem-main>*+*{margin-top:24px}
 +.guide-page .problem-main .plain-tech>.box{margin:0;border-top:1px solid #c4c4c1;padding-top:12px}
-+.guide-page .problem-media .mini{margin-top:16px}
 +.guide-page .problem-main .step{gap:12px}
 +.guide-page .problem-main .step+.step{margin-top:8px}
 +.guide-page .problem-main .step>b{flex:none;min-width:1.25em}
@@ -3679,27 +3585,39 @@ index 811c87e..77c8681 100644
          </div>
          <div class="chapter-toc-group">
 diff --git a/src/pages/guide/sections/01-why.vue b/src/pages/guide/sections/01-why.vue
-index 15c384e..0ebea45 100644
+index 15c384e..73cb6e7 100644
 --- a/src/pages/guide/sections/01-why.vue
 +++ b/src/pages/guide/sections/01-why.vue
-@@ -11,7 +11,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
-       <div class="grid three">
+@@ -8,20 +8,26 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+         <div><SectionHeading number="01" eyebrow="WHY / 為什麼值得用" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
+         <p>如果你只偶爾問 AI 一個問題，普通聊天視窗可能就夠了。當你要同時跑多個 coding agents、管理多個功能、檢查程式差異，Orca 才能減少切換與失控。</p>
+       </div>
+-      <div class="grid three">
++      <div class="callout"><b>適合：</b>已經使用 Claude Code、Codex 等 coding agent，且需要多工、隔離、Review、驗收或遠端工作的人。<b>不適合：</b>只想做甘特圖、純 no-code 原型，或期待 Orca 自動替你核准需求、保證程式品質與恢復所有 Worker。</div>
++      <details class="lab-accordion">
++        <summary>Orca 解決哪三件事與官方文件</summary>
++        <div class="detail-body">
++        <div class="grid three">
          <div class="card accent"><strong>多個功能，不再互相踩檔案</strong><p>每個可獨立驗收的功能使用自己的 Git Worktree。Agent 有自己的工作目錄、終端機與瀏覽器上下文。</p></div>
          <div class="card"><strong>AI 做完，不必只相信它說 Done</strong><p>在同一個地方看 Diff、跑測試、操作 Browser，再決定哪些變更可以提交。</p></div>
 -        <div class="card"><strong>多個 Agent，不再只靠記憶追蹤</strong><p>用 Orchestration 管 Run、Task、Dispatch；用 Agent Dashboard 看誰在工作、等待、完成或受阻。</p></div>
 +        <div class="card"><strong>多個 Agent，不再只靠記憶追蹤</strong><p>用 Orchestration 管 Run、Task、Dispatch；用 worker-show 或 Agent Dashboard（實驗功能，你的版本不一定有）看誰在工作、等待、完成或受阻。</p></div>
        </div>
-       <div class="grid two" style="margin-top:14px;">
+-      <div class="grid two" style="margin-top:14px;">
++        <div class="grid two" style="margin-top:14px;">
          <div class="card"><strong>Orca 是什麼？</strong><p>一個 AI coding-agent 開發環境，把 Worktree、Agent Terminal、Browser、Diff、Git 與 CLI 放在一起。你仍使用自己已經有的 Claude Code、Codex 等 Agent。</p></div>
-@@ -19,9 +19,10 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+         <div class="card"><strong>OpenSpec 是什麼？</strong><p>與 Orca 搭配使用的規格方法／工具，不是 Orca 內建的 PM 功能。用來記錄需求意圖、驗收條件與已驗證行為，避免每次換 Agent 都重新解釋。</p></div>
        </div>
-       <div class="callout"><b>適合：</b>已經使用 Claude Code、Codex 等 coding agent，且需要多工、隔離、Review、驗收或遠端工作的人。<b>不適合：</b>只想做甘特圖、純 no-code 原型，或期待 Orca 自動替你核准需求、保證程式品質與恢復所有 Worker。</div>
-       <div class="cta-row">
+-      <div class="callout"><b>適合：</b>已經使用 Claude Code、Codex 等 coding agent，且需要多工、隔離、Review、驗收或遠端工作的人。<b>不適合：</b>只想做甘特圖、純 no-code 原型，或期待 Orca 自動替你核准需求、保證程式品質與恢復所有 Worker。</div>
+-      <div class="cta-row">
 -        <a class="btn" href="https://www.onorca.dev/docs" target="_blank" rel="noopener noreferrer">看 Orca 官方定位 ↗</a>
 -        <a class="btn" href="https://www.onorca.dev/docs/first-session" target="_blank" rel="noopener noreferrer">看官方第一個多 Agent 任務 ↗</a>
++        <div class="cta-row">
 +        <a class="btn" href="https://orca.dev/docs" target="_blank" rel="noopener noreferrer">看 Orca 官方定位 ↗</a>
 +        <a class="btn" href="https://orca.dev/docs/first-session" target="_blank" rel="noopener noreferrer">看官方第一個多 Agent 任務 ↗</a>
        </div>
++        </div>
++      </details>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
      </div>
    </section>
@@ -3782,10 +3700,10 @@ index f1034d6..0000000
 -</template>
 diff --git a/src/pages/guide/sections/02-quickstart.vue b/src/pages/guide/sections/02-quickstart.vue
 new file mode 100644
-index 0000000..a240081
+index 0000000..c718e09
 --- /dev/null
 +++ b/src/pages/guide/sections/02-quickstart.vue
-@@ -0,0 +1,74 @@
+@@ -0,0 +1,79 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -3849,11 +3767,16 @@ index 0000000..a240081
 +        </div>
 +      </div>
 +
-+      <div class="card soft" style="margin-top:14px;">
-+        <strong>什麼時候才需要進階？</strong>
++      <details class="lab-accordion">
++        <summary>什麼時候才需要進階？</summary>
++        <div class="detail-body">
++        <div class="card soft" style="margin-top:14px;">
++        
 +        <p>當你有多個獨立任務、長時間 Worker 或需要協調多個 Agent，才開始學 Orchestration、Heartbeat、Watchdog。不要為了使用 Orca 而刻意把簡單工作複雜化。</p>
 +        <div class="cta-row"><a class="btn" href="#orchestration">學多 Agent 協作 →</a><a class="btn" href="#watchdog">學心跳與故障恢復 →</a></div>
 +      </div>
++        </div>
++      </details>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -4091,10 +4014,10 @@ index 18e7bac..0000000
 -</template>
 diff --git a/src/pages/guide/sections/03-journey.vue b/src/pages/guide/sections/03-journey.vue
 new file mode 100644
-index 0000000..4f36600
+index 0000000..d6abdb7
 --- /dev/null
 +++ b/src/pages/guide/sections/03-journey.vue
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,77 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +import Tutorial from "../Tutorial.vue";
@@ -4106,7 +4029,6 @@ index 0000000..4f36600
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="03" eyebrow="SEE THE RESULT / 看實際案例" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
-+        <p>先看你熟悉的工作，再理解背後用了哪些 Orca 功能。每個案例都標出 Agent 能做的事，以及仍需由人決定的部分。</p>
 +      </div>
 +
 +      <div class="grid three">
@@ -4150,16 +4072,23 @@ index 0000000..4f36600
 +        </article>
 +      </div>
 +
-+      <Tutorial /><div v-html="tutorialDataScript"></div>
++<div v-html="tutorialDataScript"></div>
 +
-+      <h3 style="margin-block:24px 12px;">依你的熟悉程度，逐步學習</h3>
-+      <div class="grid four">
++      <details class="lab-accordion" id="tutorial-practice">
++        <summary>互動實作與四階學習路線</summary>
++        <div class="detail-body">
++        <p>先看你熟悉的工作，再理解背後用了哪些 Orca 功能。每個案例都標出 Agent 能做的事，以及仍需由人決定的部分。</p>
++        <Tutorial />
++        <h3 style="margin-block:24px 12px;">依你的熟悉程度，逐步學習</h3>
++        <div class="grid four">
 +        <a class="card entry" href="#quickstart"><strong><span class="badge">LEVEL 1</span> 先完成一件事</strong><p>一個 Agent、一個任務。先學會開始、看成果與驗收。</p></a>
 +        <a class="card entry" href="#designer"><strong><span class="badge">LEVEL 2</span> 日常工作流</strong><p>Browser、Design Mode、Worktree、Diff 與測試。</p></a>
 +        <a class="card entry" href="#orchestration"><strong><span class="badge">LEVEL 3</span> 多 Agent 協作</strong><p>Coordinator、Worker、Task、Heartbeat 與訊息處理。</p></a>
 +        <a class="card entry" href="#watchdog"><strong><span class="badge">LEVEL 4</span> 團隊治理</strong><p>Watchdog、Recovery、資安權限、規格同步與交付 Gate。</p></a>
 +      </div>
-+      <p class="note">不需要從 Level 1 一路讀到 Level 4。依工作需求進入即可；只有在多任務、長時間或多人協作時，才需要進階監督能力。</p>
++        <p class="note">不需要從 Level 1 一路讀到 Level 4。依工作需求進入即可；只有在多任務、長時間或多人協作時，才需要進階監督能力。</p>
++        </div>
++      </details>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -4168,10 +4097,10 @@ index 0000000..4f36600
 +</template>
 diff --git a/src/pages/guide/sections/04-crossroles.vue b/src/pages/guide/sections/04-crossroles.vue
 new file mode 100644
-index 0000000..4738f7c
+index 0000000..85b7377
 --- /dev/null
 +++ b/src/pages/guide/sections/04-crossroles.vue
-@@ -0,0 +1,301 @@
+@@ -0,0 +1,306 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +import CopyPrompt from "../CopyPrompt.vue";
@@ -4184,20 +4113,6 @@ index 0000000..4738f7c
 +        <p>每個職能只需要先學與自己工作相關的部分。以下是 Orca + Agent 的建議工作法，不代表 Orca 內建 PM／SA 專屬管理功能；PM／SA 仍使用公司既有的 Issue、專案與核准流程。</p>
 +      </div>
 +      <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
-+      <div class="grid three">
-+        <div class="card accent"><strong>PM｜專案經理</strong><p>需求變更、WBS、里程碑與風險；確認交付、時程及責任，不能讓 AI 自行承諾。</p><a class="role-jump" href="#role-pm">查看情境與 Prompt</a></div>
-+        <div class="card accent"><strong>PO｜業務負責人</strong><p>釐清業務價值、優先順序、接受條件；負責需求與規則的核准。</p><a class="role-jump" href="#role-po">查看情境與 Prompt</a></div>
-+        <div class="card accent"><strong>SA｜系統分析師</strong><p>服務流程、角色權限、狀態轉換、API 契約；區分批准需求與原型假設。</p><a class="role-jump" href="#role-sa">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>UX/UI｜設計師</strong><p>資訊架構、原型可用性、RWD、無障礙、例外狀態的體驗驗收。</p><a class="role-jump" href="#role-ux">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>前端設計師</strong><p>將互動原型落成可測的 Vue 頁面，治理元件與版面品質。</p><a class="role-jump" href="#role-frontdesign">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>Frontend｜前端工程師</strong><p>功能 Worktree、共用元件、Mock／API 整合、工程品質與 Diff。</p><a class="role-jump" href="#role-frontend">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>Backend｜後端工程師</strong><p>API 契約、權限、狀態交易與資料完整性，配合前端整合測試。</p><a class="role-jump" href="#role-backend">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>QA｜測試人員</strong><p>從已核准 Scenario 建立正常、邊界、失敗、權限案例與證據。</p><a class="role-jump" href="#role-qa">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>資安／個資負責人</strong><p>資料最小化、風險評估、權限與供應商資料處理界線。</p><a class="role-jump" href="#role-security">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>DevOps｜維運</strong><p>部署計畫、環境、回復策略、監控及上線變更管制。</p><a class="role-jump" href="#role-devops">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>系統管理／客服</strong><p>操作回饋、障礙重現、知識庫與維運交接。</p><a class="role-jump" href="#role-support">查看情境與 Prompt</a></div>
-+        <div class="card"><strong>Lead｜主管／協調者</strong><p>多專案優先順序、AI 寫入邊界、審查 Gate 與交付決策。</p><a class="role-jump" href="#role-lead">查看情境與 Prompt</a></div>
-+      </div>
 +
 +      <h3 style="margin-block:22px 12px;">各職能可複製的 Prompt｜點選情境展開</h3>
 +
@@ -4466,6 +4381,25 @@ index 0000000..4738f7c
 +        </div>
 +      </details>
 +
++      <details class="lab-accordion">
++        <summary>12 種職能各負責什麼</summary>
++        <div class="detail-body">
++        <div class="grid three">
++        <div class="card accent"><strong>PM｜專案經理</strong><p>需求變更、WBS、里程碑與風險；確認交付、時程及責任，不能讓 AI 自行承諾。</p><a class="role-jump" href="#role-pm">查看情境與 Prompt</a></div>
++        <div class="card accent"><strong>PO｜業務負責人</strong><p>釐清業務價值、優先順序、接受條件；負責需求與規則的核准。</p><a class="role-jump" href="#role-po">查看情境與 Prompt</a></div>
++        <div class="card accent"><strong>SA｜系統分析師</strong><p>服務流程、角色權限、狀態轉換、API 契約；區分批准需求與原型假設。</p><a class="role-jump" href="#role-sa">查看情境與 Prompt</a></div>
++        <div class="card"><strong>UX/UI｜設計師</strong><p>資訊架構、原型可用性、RWD、無障礙、例外狀態的體驗驗收。</p><a class="role-jump" href="#role-ux">查看情境與 Prompt</a></div>
++        <div class="card"><strong>前端設計師</strong><p>將互動原型落成可測的 Vue 頁面，治理元件與版面品質。</p><a class="role-jump" href="#role-frontdesign">查看情境與 Prompt</a></div>
++        <div class="card"><strong>Frontend｜前端工程師</strong><p>功能 Worktree、共用元件、Mock／API 整合、工程品質與 Diff。</p><a class="role-jump" href="#role-frontend">查看情境與 Prompt</a></div>
++        <div class="card"><strong>Backend｜後端工程師</strong><p>API 契約、權限、狀態交易與資料完整性，配合前端整合測試。</p><a class="role-jump" href="#role-backend">查看情境與 Prompt</a></div>
++        <div class="card"><strong>QA｜測試人員</strong><p>從已核准 Scenario 建立正常、邊界、失敗、權限案例與證據。</p><a class="role-jump" href="#role-qa">查看情境與 Prompt</a></div>
++        <div class="card"><strong>資安／個資負責人</strong><p>資料最小化、風險評估、權限與供應商資料處理界線。</p><a class="role-jump" href="#role-security">查看情境與 Prompt</a></div>
++        <div class="card"><strong>DevOps｜維運</strong><p>部署計畫、環境、回復策略、監控及上線變更管制。</p><a class="role-jump" href="#role-devops">查看情境與 Prompt</a></div>
++        <div class="card"><strong>系統管理／客服</strong><p>操作回饋、障礙重現、知識庫與維運交接。</p><a class="role-jump" href="#role-support">查看情境與 Prompt</a></div>
++        <div class="card"><strong>Lead｜主管／協調者</strong><p>多專案優先順序、AI 寫入邊界、審查 Gate 與交付決策。</p><a class="role-jump" href="#role-lead">查看情境與 Prompt</a></div>
++      </div>
++        </div>
++      </details>
 +      <div class="callout"><b>把各職能串起來：</b>PM 整理計畫 → PO 核准業務 → SA 建立契約 → UX/UI／前端設計師定義體驗 → 前後端實作 → QA／資安驗收 → 維運與支援交接 → 主管依權責決定交付。Orca 負責協作與可追溯工作；人負責業務決策和品質責任。</div>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
@@ -4538,10 +4472,10 @@ index f04ad82..0000000
 -</template>
 diff --git a/src/pages/guide/sections/05-planning.vue b/src/pages/guide/sections/05-planning.vue
 new file mode 100644
-index 0000000..c868cc3
+index 0000000..b8a5ebe
 --- /dev/null
 +++ b/src/pages/guide/sections/05-planning.vue
-@@ -0,0 +1,45 @@
+@@ -0,0 +1,50 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -4550,7 +4484,6 @@ index 0000000..c868cc3
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="05" eyebrow="PLAN / 計畫與規格" title="計畫與規格" /><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
-+        <p>Planning 是一種工作方法，不是 Orca 內建的專案管理模組。PM／SA、設計師與工程師都可用 Agent 整理證據、範圍、依賴、風險與驗收；計畫仍須由有權責的人核准。</p>
 +      </div>
 +      <div class="sop" aria-label="AI 計畫審查流程">
 +        <span class="node">需求與來源</span><span class="arrow">→</span>
@@ -4560,12 +4493,17 @@ index 0000000..c868cc3
 +        <span class="node">分工執行</span><span class="arrow">→</span>
 +        <span class="node">驗收與交接</span>
 +      </div>
-+      <div class="grid three" style="margin-top:14px;">
++      <div class="callout"><b>重要界線：</b>文件分析不必預設建立 Git Worktree。只有要修改版本控管內容、開發或測試時才依實際權限使用。Orchestration 的 Worker 也不能取代 PM、SA 或業務負責人的核准。</div>
++      <details class="lab-accordion">
++        <summary>三種分工與 Planning 提示詞</summary>
++        <div class="detail-body">
++        <p>Planning 是一種工作方法，不是 Orca 內建的專案管理模組。PM／SA、設計師與工程師都可用 Agent 整理證據、範圍、依賴、風險與驗收；計畫仍須由有權責的人核准。</p>
++        <div class="grid three" style="margin-top:14px;">
 +        <div class="card"><strong>簡單任務｜Solo</strong><p>單一 Agent 調查與列出修改方案。適合小幅文件修訂、單一 UI 缺陷；不為了形式而開多個 Worker。</p></div>
 +        <div class="card"><strong>複雜分析｜Recon Fleet</strong><p>多個唯讀角色從需求、流程、技術、測試角度交叉檢視；由一個協調者整合證據，先不修改檔案。</p></div>
 +        <div class="card"><strong>獨立功能｜Worktree Fleet</strong><p>只有可獨立驗收、檔案邊界清楚的多功能實作，才各開一個 Worktree。相同功能的 UI、Mock、互動通常同一個 Worktree。</p></div>
 +      </div>
-+      <div class="prompt">
++        <div class="prompt">
 +        <div class="label">通用 Planning 提示詞｜先貼給 Agent，確認後才開工</div>
 +        <pre>你是這次工作的計畫協調者，現在只做唯讀分析，不能修改程式、文件或 Git。
 +先檢查我提供的需求來源、現況、既有規格及可取得的專案證據。
@@ -4580,7 +4518,8 @@ index 0000000..c868cc3
 +把「已確認」「推論」「待確認」分開，不得把 AI 猜測寫成正式規格。
 +最後標示：計畫完成，尚未執行。等待人工核准。</pre>
 +      </div>
-+      <div class="callout"><b>重要界線：</b>文件分析不必預設建立 Git Worktree。只有要修改版本控管內容、開發或測試時才依實際權限使用。Orchestration 的 Worker 也不能取代 PM、SA 或業務負責人的核准。</div>
++        </div>
++      </details>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -4667,10 +4606,10 @@ index bebf500..0000000
 -</template>
 diff --git a/src/pages/guide/sections/06-openspec.vue b/src/pages/guide/sections/06-openspec.vue
 new file mode 100644
-index 0000000..03d3168
+index 0000000..b95092b
 --- /dev/null
 +++ b/src/pages/guide/sections/06-openspec.vue
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,35 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -4679,7 +4618,6 @@ index 0000000..03d3168
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="06" eyebrow="SPEC / Orca × OpenSpec" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 管工作上下文，OpenSpec 管規格與驗證同步</p></div>
-+        <p>OpenSpec 是與 Orca 搭配的規格工作流，不是 Orca 內建功能。它應出現在開工、AI 接手、UI 修改、Diff Review 與完成驗收。</p>
 +      </div>
 +
 +      <div class="grid three">
@@ -4691,9 +4629,16 @@ index 0000000..03d3168
 +      <div class="callout"><b>請區分兩種規格：</b><code>openspec/changes/</code> 用來描述待核准／待實作的意圖；<code>openspec/specs/</code> 僅代表已確認、已實作、已驗證的現行行為。若批准需求與實作不同，先標 SPEC_DRIFT 並指定 Owner，不可自動改寫任何一邊。<b>修改程式時必須在同一變更內評估並同步修改受影響規格與測試。</b></div>
 +
 +      <div class="grid two" style="margin-top:14px;">
-+        <div class="card"><strong>每個 Orca 功能旁邊都問一句</strong><p>這一步 OpenSpec 要幫我定範圍、接手、確認 UI 行為，還是驗收？</p></div>
++        
 +        <div class="card"><strong>未知就保持未知</strong><p>SA / prototype / Mock 沒證據的業務規則，不要讓 AI 自己補成「既定規格」。標成待確認。</p></div>
 +      </div>
++      <details class="lab-accordion">
++        <summary>OpenSpec 是什麼、該問哪一句</summary>
++        <div class="detail-body">
++        <p>OpenSpec 是與 Orca 搭配的規格工作流，不是 Orca 內建功能。它應出現在開工、AI 接手、UI 修改、Diff Review 與完成驗收。</p>
++        <div class="card"><strong>每個 Orca 功能旁邊都問一句</strong><p>這一步 OpenSpec 要幫我定範圍、接手、確認 UI 行為，還是驗收？</p></div>
++        </div>
++      </details>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -4752,10 +4697,10 @@ index d68a977..0000000
 -</template>
 diff --git a/src/pages/guide/sections/07-designer.vue b/src/pages/guide/sections/07-designer.vue
 new file mode 100644
-index 0000000..70e3096
+index 0000000..f31f74f
 --- /dev/null
 +++ b/src/pages/guide/sections/07-designer.vue
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,48 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -4764,7 +4709,6 @@ index 0000000..70e3096
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="07" eyebrow="DESIGN / 設計師實作" title="設計師工作法" /><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
-+        <p>設計師最有感的是 Browser、Design Mode、Diff Review、手機 QA。你負責判斷結果，AI 負責動程式。</p>
 +      </div>
 +
 +      <div class="roles">
@@ -4780,8 +4724,16 @@ index 0000000..70e3096
 +            <li>手機尺寸再驗一次。</li>
 +          </ol>
 +        </div>
++      </div>
++
++      <div class="callout"><b>設計師的工作不是「相信 AI」。</b> 你的價值是定義需求、看畫面、找出不對的地方、決定哪些修改可以收。</div>
++      <div class="cta-row"><a class="btn" href="#mobile">手機與裝置測試指南 →</a></div>
++      <details class="lab-accordion">
++        <summary>設計師最常用的 4 個功能</summary>
++        <div class="detail-body">
++        <p>設計師最有感的是 Browser、Design Mode、Diff Review、手機 QA。你負責判斷結果，AI 負責動程式。</p>
 +        <div class="role">
-+          <h3>設計師最常用的 4 個功能</h3>
++          
 +          <ol>
 +            <li><b>Worktree：</b>功能不要互相踩。</li>
 +            <li><b>Design Mode：</b>看到哪裡怪，就點哪裡。</li>
@@ -4789,10 +4741,8 @@ index 0000000..70e3096
 +            <li><b>Device Emulation：</b>快速檢查 RWD / 手機版。</li>
 +          </ol>
 +        </div>
-+      </div>
-+
-+      <div class="callout"><b>設計師的工作不是「相信 AI」。</b> 你的價值是定義需求、看畫面、找出不對的地方、決定哪些修改可以收。</div>
-+      <div class="cta-row"><a class="btn" href="#mobile">手機與裝置測試指南 →</a></div>
++        </div>
++      </details>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -4883,10 +4833,10 @@ index de8c8b9..0000000
 -</template>
 diff --git a/src/pages/guide/sections/08-frontend.vue b/src/pages/guide/sections/08-frontend.vue
 new file mode 100644
-index 0000000..4a2512c
+index 0000000..4790bc5
 --- /dev/null
 +++ b/src/pages/guide/sections/08-frontend.vue
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,46 @@
 +<script setup>
 +import CodeBlock from "../../../components/CodeBlock.vue";
 +import SectionHeading from "../../../components/SectionHeading.vue";
@@ -4897,7 +4847,6 @@ index 0000000..4a2512c
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="08" eyebrow="BUILD / 前端工程" title="前端工程流程" /><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
-+        <p>工程師不需要另外一套教學。白話層往下一層，就是 branch、worktree、dev server、test、diff、commit。</p>
 +      </div>
 +
 +      <div class="sop">
@@ -4918,10 +4867,16 @@ index 0000000..4a2512c
 +        <div class="card"><strong>什麼叫完成？</strong><p>不是 Agent 說 Done。至少要有：OpenSpec 對齊、相關 typecheck / test / build、Browser 驗證、Diff Review。</p></div>
 +      </div>
 +
-+      <div class="prompt">
++      <details class="lab-accordion">
++        <summary>開新功能的第一段話（可複製）</summary>
++        <div class="detail-body">
++        <p>工程師不需要另外一套教學。白話層往下一層，就是 branch、worktree、dev server、test、diff、commit。</p>
++        <div class="prompt">
 +        <div class="label">開新功能時，先這樣跟 AI 說</div>
 +        <CodeBlock :code="promptText" />
 +      </div>
++        </div>
++      </details>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -4976,10 +4931,10 @@ index 4351104..0000000
 -</template>
 diff --git a/src/pages/guide/sections/09-mobile.vue b/src/pages/guide/sections/09-mobile.vue
 new file mode 100644
-index 0000000..2135404
+index 0000000..9fc4156
 --- /dev/null
 +++ b/src/pages/guide/sections/09-mobile.vue
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,79 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -4988,7 +4943,6 @@ index 0000000..2135404
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="09" eyebrow="MOBILE / 手機與裝置測試" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
-+        <p>這章是進階驗證。只是看 RWD，先用 Browser Device Emulation；真的要測 App / WebView / 手勢，再進 Emulator。</p>
 +      </div>
 +
 +      <div class="grid three" style="margin-bottom:14px;">
@@ -4997,22 +4951,23 @@ index 0000000..2135404
 +        <div class="card"><strong>人在外面看 AI？</strong><p>Mobile Companion。它是遙控器，不是測試模擬器。</p></div>
 +      </div>
 +
-+      <details open>
-+        <summary>A｜Browser Device Emulation：RWD 最常用</summary>
++
++
++
++
++      <details class="lab-accordion">
++        <summary>操作步驟與手機 QA Prompt</summary>
 +        <div class="detail-body">
-+          同一個 localhost，只把 viewport 切成手機尺寸。適合檢查：horizontal overflow、CTA、中文字換行、表格 / Modal、sticky / fixed、touch target、spacing。
++        <p>這章是進階驗證。只是看 RWD，先用 Browser Device Emulation；真的要測 App / WebView / 手勢，再進 Emulator。</p>
++        <h3>A｜Browser Device Emulation：RWD 最常用</h3>
++        同一個 localhost，只把 viewport 切成手機尺寸。適合檢查：horizontal overflow、CTA、中文字換行、表格 / Modal、sticky / fixed、touch target、spacing。
 +          <pre class="code">orca status --json
 +orca set device --name "iPhone 12" --worktree active --json
 +orca screenshot --worktree active --json
 +orca full-screenshot --worktree active --json</pre>
 +          <p><b>注意：</b>Browser 模擬正常，不代表 iPhone Safari / Android WebView 一定正常。它主要驗 responsive CSS 與 viewport 行為。</p>
-+        </div>
-+      </details>
-+
-+      <details class="lab-accordion">
-+        <summary>B｜iOS Simulator：真的讓 AI 點手機</summary>
-+        <div class="detail-body">
-+          需要 Apple Simulator 環境的 Mac host。適合 App / WebView、鍵盤遮擋、旋轉、手勢、系統按鍵。
++        <h3>B｜iOS Simulator：真的讓 AI 點手機</h3>
++        需要 Apple Simulator 環境的 Mac host。適合 App / WebView、鍵盤遮擋、旋轉、手勢、系統按鍵。
 +          <pre class="code">npx skills add https://github.com/stablyai/orca --skill orca-emulator --global
 +orca skills get orca-emulator
 +orca emulator list --worktree active --json
@@ -5023,32 +4978,19 @@ index 0000000..2135404
 +orca emulator button home --worktree active --json
 +orca emulator shutdown --worktree active --json</pre>
 +          <p>座標使用 0～1 的相對值：<code>0,0</code> 左上、<code>0.5,0.5</code> 中央、<code>1,1</code> 右下。</p>
-+        </div>
-+      </details>
-+
-+      <details class="lab-accordion">
-+        <summary>C｜Android Emulator / 實機：adb skill</summary>
-+        <div class="detail-body">
-+          <pre class="code">npx skills add https://github.com/stablyai/orca --skill orca-emulator-android --global
++        <h3>C｜Android Emulator / 實機：adb skill</h3>
++        <pre class="code">npx skills add https://github.com/stablyai/orca --skill orca-emulator-android --global
 +orca skills get orca-emulator-android</pre>
 +          可用於 AVD / adb-connected device 的啟動、tap、swipe、type、hardware button、安裝 / 啟動 App、permissions、accessibility tree、logcat。建議先讀 live guide，不要從記憶猜 flags。
-+        </div>
-+      </details>
-+
-+      <details class="lab-accordion">
-+        <summary>D｜OpenSpec 手機驗收要怎麼寫？</summary>
-+        <div class="detail-body">
-+          不要只寫「支援 RWD」。改成可驗收條件：
++        <h3>D｜OpenSpec 手機驗收要怎麼寫？</h3>
++        不要只寫「支援 RWD」。改成可驗收條件：
 +          <pre class="code">- 390px viewport 不得出現非預期水平捲軸
 +- 手機版主要 CTA 必須滿寬
 +- CTA 不得被 fixed footer 或 virtual keyboard 遮住
 +- 中文標題可以換行，但不得截字
 +- 表格使用既定 mobile pattern，不由 AI 自行發明
 +- WebView 與一般 Browser 不一致時先標記待確認</pre>
-+        </div>
-+      </details>
-+
-+      <div class="prompt">
++        <div class="prompt">
 +        <div class="label">手機 QA Prompt</div>
 +        <pre>先不要修改程式。
 +
@@ -5064,6 +5006,8 @@ index 0000000..2135404
 +先回報「問題 → 證據 → 最小修改建議」。
 +我確認後再實作。</pre>
 +      </div>
++        </div>
++      </details>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -5096,10 +5040,10 @@ index bbeee66..0000000
 -</template>
 diff --git a/src/pages/guide/sections/10-teamwork.vue b/src/pages/guide/sections/10-teamwork.vue
 new file mode 100644
-index 0000000..6ca9189
+index 0000000..2c16684
 --- /dev/null
 +++ b/src/pages/guide/sections/10-teamwork.vue
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,64 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -5131,14 +5075,8 @@ index 0000000..6ca9189
 +          </tbody>
 +        </table></div>
 +      </div>
-+      <div class="grid two" style="margin-top:14px;">
-+        <div class="card accent">
-+          <strong>PM 實務：從 Issue 走到可驗收交付</strong>
-+          <p>1. 在公司既有 GitHub Projects／GitHub Issues、GitLab、Linear 或 Jira 建立工作項目。<br>
-+          2. 由 SA 附上可驗收 Scenario、已批准決策與待確認事項。<br>
-+          3. 在實際連接任務來源的 Orca 中，將 Issue 關聯到正確 Repo 的功能 Worktree。<br>
-+          4. 追蹤 PR、CI、驗收、風險及上線 Gate；由 PM 關閉已完成的交付項目。</p>
-+        </div>
++      <div>
++        
 +        <div class="card">
 +          <strong>狀態不能混為一談</strong>
 +          <p><b>Issue／Projects 狀態：</b>代表工作是否完成與誰負責。<br><b>Worktree／PR／CI：</b>代表程式版本、審查與測試證據。<br>
@@ -5146,11 +5084,23 @@ index 0000000..6ca9189
 +        </div>
 +      </div>
 +      <h3 style="margin-block:20px 12px;">進階功能：何時使用？</h3>
-+      <div class="grid three">
++      <div class="grid two">
 +        <div class="card"><strong>Skills／MCP</strong><p>把公司重複的規格稽核、品牌檢查、前端資安與 API 對照流程標準化。檢查來源和權限，避免跨專案讀取不該看的資料。</p></div>
-+        <div class="card"><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目；仍須以 Issue、Git 與驗收證據作為實際交付依據。</p></div>
 +        <div class="card"><strong>Automations／SSH</strong><p>有固定節奏或遠端開發需求時才啟用；先確認觸發時間、執行主機、授權和是否可能修改正式環境。</p></div>
 +      </div>
++      <details class="lab-accordion">
++        <summary>PM 實務與 Checkpoint 用法</summary>
++        <div class="detail-body">
++        <div class="card accent">
++          <strong>PM 實務：從 Issue 走到可驗收交付</strong>
++          <p>1. 在公司既有 GitHub Projects／GitHub Issues、GitLab、Linear 或 Jira 建立工作項目。<br>
++          2. 由 SA 附上可驗收 Scenario、已批准決策與待確認事項。<br>
++          3. 在實際連接任務來源的 Orca 中，將 Issue 關聯到正確 Repo 的功能 Worktree。<br>
++          4. 追蹤 PR、CI、驗收、風險及上線 Gate；由 PM 關閉已完成的交付項目。</p>
++        </div>
++        <div class="card"><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目；仍須以 Issue、Git 與驗收證據作為實際交付依據。</p></div>
++        </div>
++      </details>
 +      <div class="callout"><b>版本與連線注意：</b>此流程是整合工作法，不代表所有提供者在你的 Orca 都已登入或已取得寫入權限。官方參考：<a href="https://orca.dev/docs/review/github" target="_blank" rel="noopener noreferrer">GitHub Tasks／PR／Actions</a>、<a href="https://orca.dev/docs/review/jira" target="_blank" rel="noopener noreferrer">Jira</a>、<a href="https://orca.dev/docs/model/worktrees" target="_blank" rel="noopener noreferrer">Worktree 與 Issue 關聯</a>。</div>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
@@ -5159,26 +5109,43 @@ index 0000000..6ca9189
 +
 +</template>
 diff --git a/src/pages/guide/sections/11-orchestration.vue b/src/pages/guide/sections/11-orchestration.vue
-index b7935d1..fd8a034 100644
+index b7935d1..82e67ee 100644
 --- a/src/pages/guide/sections/11-orchestration.vue
 +++ b/src/pages/guide/sections/11-orchestration.vue
-@@ -9,8 +9,8 @@ import SectionHeading from "../../../components/SectionHeading.vue";
-         <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
+@@ -6,14 +6,111 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+     <div class="section-card">
+       <div class="section-head">
+         <div><SectionHeading number="11" eyebrow="FLEET / 多 Agent 協作" title="多 Agent 協作" /><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
+-        <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
        </div>
-       <div class="grid three">
+-      <div class="grid three">
 -        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、接收提問與完成回報、檢查結果。必須持續處理收件匣，不是派工後就離開。</p></div>
 -        <div class="card"><strong>Worker</strong><p>只負責明確 Task。只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId；阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
-+        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、處理提問與完成回報、檢查結果。採事件喚醒；收到 Orca 通知後再 check，不需永久輪詢。</p></div>
-+        <div class="card"><strong>Worker</strong><p>只負責明確 Task。進度用 task-update --note 留註記；只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId。阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
-         <div class="card"><strong>Run / Task / Dispatch</strong><p>Run 是協調空間與收件匣；Task 是工作項目；Dispatch 是一次實際執行。Worker 回報必須帶 taskId 與 dispatchId。</p></div>
-       </div>
-       <div class="sop" style="margin:16px 0 12px;" aria-label="Orchestration 執行流程">
-@@ -23,28 +23,125 @@ import SectionHeading from "../../../components/SectionHeading.vue";
-       </div>
-       <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
- 
++      <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
++
++      <div class="callout"><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</div>
++      <div class="callout"><b>禁止雙重派工：</b>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher；不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</div>
++      <details open class="lab-accordion" id="orca-ui-first-loop">
++        <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
++        <div class="detail-body">
++          <p>多數日常工作不需要先打 Orchestration CLI。先用 Orca 桌面介面建立工作區、啟動 Agent、追蹤進度與審查 Diff；只有需要明確 Coordinator／Worker 任務生命週期、跨 Agent 派工或自動化時，才進一步使用下方 CLI 與原生 Orchestration。</p>
++          <ol>
++            <li><b>加入專案：</b>在左側 Sidebar 選 <code>Add Repo</code>，指定本機 Git checkout。Orca 讀取 Git 狀態，並以預設 branch 作為新 Worktree 的 base。</li>
++            <li><b>建立工作區：</b>在 Repo 名稱旁按 <code>+</code>，輸入清楚的任務名稱；選擇起始 ref（通常是 <code>origin/dev</code> 或團隊指定基線），Orca 會建立真正的 Git Worktree 與 branch。</li>
++            <li><b>啟動 Agent：</b>在 Workspace Launcher 選 Claude Code、Codex 等 Agent，並選 Chat 或 CLI。Chat 適合閱讀對話、追蹤工具步驟與排隊追加指令；CLI 適合需要完整終端控制的情境。新舊工作階段不會因切換偏好而自動轉換介面。</li>
++            <li><b>查看進度：</b>從 Sidebar 的 Agent 狀態、Agents Feed 或通知鈴鐺回到對應 Worktree。Agents Feed 可跨 Worktree 查看完成、阻塞問題、回覆摘要與新 Worktree 事件；選取事件會直接跳到對應工作區與 Pane。</li>
++            <li><b>審查結果：</b>開啟 Worktree 的 Diff，逐檔檢查變更；可用 Annotate AI Diff 在行內留言，再送回 Agent 修正。不要只看 Agent 說完成。</li>
++            <li><b>交付：</b>確認測試與 Git 狀態後，再由 Orca Commit／Push 或回到既有 GitHub PR 流程。未採用的實驗分支／Worktree，確認無未提交成果後才清理。</li>
++          </ol>
++          <div class="callout"><b>三個介面位置先記住：</b>Sidebar 管專案與 Worktree；中央 Tabs／Panes 管 Chat、Terminal、Editor、Browser 與 Diff；Agents Feed／通知鈴鐺管跨工作區的待處理事件。先學會這三個區域，就能完成大部分日常操作。</div>
++        </div>
++      </details>
++
++
++
++
 +      <details class="lab-accordion" id="orca-ui-visual-guide">
-+        <summary>新版介面圖解：跟著畫面操作（官方圖片與版本說明）</summary>
++        <summary>新版介面圖解與改版功能</summary>
 +        <div class="detail-body">
 +          <p><b>最新穩定版：v1.4.319（2026-12-22）；圖片版本：v1.4.316。</b>下列 4 張 Repo 圖片固定於 v1.4.316 的官方 Git commit <code>2c4d6387ff75d332e5c5189f6b1e575cd877dfef</code>；Workspace Launcher 圖片則直接取自官方 First Session 文件。它們是官方產品展示／操作參考，不是本機逐像素擷取，也不代表每個平台的入口完全一致。新版介面以官方 Changelog 為準。</p>
 +
@@ -5232,27 +5199,8 @@ index b7935d1..fd8a034 100644
 +            <li><b>第 18–20 分鐘｜完成交付：</b>執行 Repo 已有的 Markdown／基本測試（若有），確認 Git Diff 與狀態，再自行決定 Commit。第一次練習不需要 Push、開 PR 或部署。</li>
 +          </ol>
 +          <div class="callout"><b>完成標準：</b>建立了獨立 Worktree；Agent 只修改指定 README；你能從 Feed 找回工作；你親自檢查 Diff；Git working tree 的最終狀態符合預期。Agent 說 Done 不等於練習完成。</div>
-+        </div>
-+      </details>
-+      <details open class="lab-accordion" id="orca-ui-first-loop">
-+        <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
-+        <div class="detail-body">
-+          <p>多數日常工作不需要先打 Orchestration CLI。先用 Orca 桌面介面建立工作區、啟動 Agent、追蹤進度與審查 Diff；只有需要明確 Coordinator／Worker 任務生命週期、跨 Agent 派工或自動化時，才進一步使用下方 CLI 與原生 Orchestration。</p>
-+          <ol>
-+            <li><b>加入專案：</b>在左側 Sidebar 選 <code>Add Repo</code>，指定本機 Git checkout。Orca 讀取 Git 狀態，並以預設 branch 作為新 Worktree 的 base。</li>
-+            <li><b>建立工作區：</b>在 Repo 名稱旁按 <code>+</code>，輸入清楚的任務名稱；選擇起始 ref（通常是 <code>origin/dev</code> 或團隊指定基線），Orca 會建立真正的 Git Worktree 與 branch。</li>
-+            <li><b>啟動 Agent：</b>在 Workspace Launcher 選 Claude Code、Codex 等 Agent，並選 Chat 或 CLI。Chat 適合閱讀對話、追蹤工具步驟與排隊追加指令；CLI 適合需要完整終端控制的情境。新舊工作階段不會因切換偏好而自動轉換介面。</li>
-+            <li><b>查看進度：</b>從 Sidebar 的 Agent 狀態、Agents Feed 或通知鈴鐺回到對應 Worktree。Agents Feed 可跨 Worktree 查看完成、阻塞問題、回覆摘要與新 Worktree 事件；選取事件會直接跳到對應工作區與 Pane。</li>
-+            <li><b>審查結果：</b>開啟 Worktree 的 Diff，逐檔檢查變更；可用 Annotate AI Diff 在行內留言，再送回 Agent 修正。不要只看 Agent 說完成。</li>
-+            <li><b>交付：</b>確認測試與 Git 狀態後，再由 Orca Commit／Push 或回到既有 GitHub PR 流程。未採用的實驗分支／Worktree，確認無未提交成果後才清理。</li>
-+          </ol>
-+          <div class="callout"><b>三個介面位置先記住：</b>Sidebar 管專案與 Worktree；中央 Tabs／Panes 管 Chat、Terminal、Editor、Browser 與 Diff；Agents Feed／通知鈴鐺管跨工作區的待處理事件。先學會這三個區域，就能完成大部分日常操作。</div>
-+        </div>
-+      </details>
-+      <details class="lab-accordion">
-+        <summary>新介面改版：哪些功能值得先認識？</summary>
-+        <div class="detail-body">
-+          <ul>
++          <h3>新介面改版：哪些功能值得先認識？</h3>
++        <ul>
 +            <li><b>App rail：</b>新版導覽列可切換主要區域；v1.4.312 起提供導覽體驗，新使用者預設開啟，既有使用者可依導覽選擇保留或關閉。</li>
 +            <li><b>Agents Feed：</b>左側 Agents 入口集中查看各 Worktree 的完成、阻塞、回覆預覽與新工作區事件；這是日常回顧的主要入口。</li>
 +            <li><b>Activity Center：</b>另一個實驗性收件匣，需同時啟用 Settings → Experimental 的 App rail 與 Activity Center。它整理完成回合、Needs you、Bot 權限請求；不包含仍在執行中的工作與已派發子 Worker，不可當作完整執行看板。</li>
@@ -5267,12 +5215,32 @@ index b7935d1..fd8a034 100644
 +          <p class="note">Activity Center 收件匣需要 App rail 與 Activity Center 兩項實驗設定同時開啟；Agents Feed 預設開啟且不會被取代。找不到入口時，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找。官方未提供可確認版本的 Agents Feed／Activity Center 完整截圖，本節不以插件畫面或生成圖代替。</p>
 +        </div>
 +      </details>
-+
-       <details open>
-         <summary>A｜建立 Run、Task，再啟動 Worker（目前官方流程）</summary>
-         <div class="detail-body">
++      <details class="lab-accordion">
++        <summary>CLI 派工、監督與安全檢查</summary>
++        <div class="detail-body">
++        <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
++        <div class="grid three">
++        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、處理提問與完成回報、檢查結果。採事件喚醒；收到 Orca 通知後再 check，不需永久輪詢。</p></div>
++        <div class="card"><strong>Worker</strong><p>只負責明確 Task。進度用 task-update --note 留註記；只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId。阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
+         <div class="card"><strong>Run / Task / Dispatch</strong><p>Run 是協調空間與收件匣；Task 是工作項目；Dispatch 是一次實際執行。Worker 回報必須帶 taskId 與 dispatchId。</p></div>
+       </div>
+-      <div class="sop" style="margin:16px 0 12px;" aria-label="Orchestration 執行流程">
++        <div class="sop" style="margin:16px 0 12px;" aria-label="Orchestration 執行流程">
+         <span class="node">Run</span><span class="arrow">→</span>
+         <span class="node">Task</span><span class="arrow">→</span>
+         <span class="node spec">Dispatch / Worker</span><span class="arrow">→</span>
+@@ -21,30 +118,25 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+         <span class="node">Worker Done</span><span class="arrow">→</span>
+         <span class="node">Review / Gate</span>
+       </div>
+-      <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
+-
+-      <details open>
+-        <summary>A｜建立 Run、Task，再啟動 Worker（目前官方流程）</summary>
+-        <div class="detail-body">
 -          <pre class="code">orca status --json
-+          <pre class="code"># 先確認目前安裝版本、實際能力與可用 Worktree
++        <h3>A｜建立 Run、Task，再啟動 Worker（目前官方流程）</h3>
++        <pre class="code"># 先確認目前安裝版本、實際能力與可用 Worktree
 +orca status --json
  orca skills get orchestration --full
 +orca worktree list --json
@@ -5288,23 +5256,22 @@ index b7935d1..fd8a034 100644
  orca orchestration worker-start \
 -  --task &lt;taskId&gt; --worktree current --agent codex --json</pre>
 -          <p>若要讓 Worker 在獨立功能工作區執行，可使用 <code>--worktree new-child --name ... --setup run</code>。同一個功能的 UI、Mock、互動與測試通常留在同一個 Worktree；不要讓多個 Writer 同時修改相同檔案。</p>
+-        </div>
+-      </details>
+-
+-      <details class="lab-accordion">
+-        <summary>B｜Worker 怎麼提問、回報心跳與完成？</summary>
+-        <div class="detail-body">
+-          <p>Orchestration 的訊息類型包含 <code>question</code>、<code>escalation</code>、<code>worker_done</code> 與 <code>heartbeat</code>。Worker 只有在目前 preamble 明確要求時才送 heartbeat；心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
 +  --task &lt;taskId&gt; --worktree "id:&lt;repo-id&gt;::&lt;worktree-path&gt;" \
 +  --agent &lt;verified-agent-id&gt; --json</pre>
 +          <p>不要把 <code>current</code> 當成安全預設：先以 <code>orca worktree list --json</code> 取得完整 Worktree ID，並用 Git 核對實際路徑、branch、base 與 dirty 狀態。若要建立新工作區，依目前安裝版本的 Skill／wrapper 操作，建立後再次核對 branch 與 registry。多個 Worker 可以接手同一個功能 Worktree，但同一檔案只能有一位主要 Writer；Orca Task 不等於 Git Task，一個可獨立驗收的功能才對應一個功能 Worktree。</p>
-+          <div class="callout"><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</div>
-+          <div class="callout"><b>禁止雙重派工：</b>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher；不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</div>
-         </div>
-       </details>
- 
-       <details class="lab-accordion">
-         <summary>B｜Worker 怎麼提問、回報心跳與完成？</summary>
-         <div class="detail-body">
--          <p>Orchestration 的訊息類型包含 <code>question</code>、<code>escalation</code>、<code>worker_done</code> 與 <code>heartbeat</code>。Worker 只有在目前 preamble 明確要求時才送 heartbeat；心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
-+          <p><code>orca orchestration send --type</code> 目前列出的訊息類型有 <code>status</code>、<code>question</code>、<code>escalation</code>、<code>worker_done</code>、<code>merge_ready</code>、<code>handoff</code>、<code>decision_gate</code> 與 <code>dispatch</code>。heartbeat 只屬於某次 Dispatch，Worker 只有在目前 preamble 明確要求時才送；平常回報進度，用 <code>task-update --note</code> 就好。心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
++        <h3>B｜Worker 怎麼提問、回報心跳與完成？</h3>
++        <p><code>orca orchestration send --type</code> 目前列出的訊息類型有 <code>status</code>、<code>question</code>、<code>escalation</code>、<code>worker_done</code>、<code>merge_ready</code>、<code>handoff</code>、<code>decision_gate</code> 與 <code>dispatch</code>。heartbeat 只屬於某次 Dispatch，Worker 只有在目前 preamble 明確要求時才送；平常回報進度，用 <code>task-update --note</code> 就好。心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
            <pre class="code"># Worker 阻塞時，依 preamble 將問題送給所屬 Run
  orca orchestration ask \
    --question "API 尚未完成，這個頁面可以先用 Mock 嗎？" \
-@@ -53,23 +150,24 @@ orca orchestration ask \
+@@ -53,23 +145,19 @@ orca orchestration ask \
  # 需要等待答案時，才加 --wait；也可用 --resume &lt;message_id&gt;
  orca orchestration ask --resume &lt;message_id&gt; --wait --json
  
@@ -5322,19 +5289,20 @@ index b7935d1..fd8a034 100644
    --task-id &lt;taskId&gt; --dispatch-id &lt;dispatchId&gt; \
    --outcome succeeded --files-modified "src/pages/registration"</pre>
 -          <p><code>ask</code> 預設立即建立問題並回傳 pending；可加 <code>--wait</code> 或稍後以 <code>--resume</code> 等待答案。Worker 的 <code>worker_done</code> 必須帶 <code>--outcome succeeded|failed</code>、taskId 與 dispatchId。不要把 Worker 的 Done 當成整個需求已驗收。</p>
-+          <p>Worker 用 <code>ask</code> 提問後會立刻回傳，這時結束本輪，Orca 會在 Coordinator 回答後喚醒 Worker。若一定要停在原地等，可加 <code>--wait</code> 或稍後用 <code>--resume</code>（單次最長 30 分鐘，逾時問題仍保持待回答）。Coordinator 用 <code>orchestration reply --id &lt;message_id&gt;</code> 回答。Worker 的 <code>worker_done</code> 必須帶 <code>--outcome succeeded|failed</code>、taskId 與 dispatchId。不要把 Worker 的 Done 當成整個需求已驗收。</p>
-         </div>
-       </details>
- 
-       <details class="lab-accordion">
-         <summary>C｜Coordinator 如何監督與驗收？</summary>
-         <div class="detail-body">
+-        </div>
+-      </details>
+-
+-      <details class="lab-accordion">
+-        <summary>C｜Coordinator 如何監督與驗收？</summary>
+-        <div class="detail-body">
 -          <p>目前官方建議採用事件喚醒式協作：Worker 回報、提問或停止時，Orca 會喚醒 Coordinator。派工後先結束本輪，不必讓 Coordinator 永遠輪詢；收到喚醒後再執行 <code>check --run</code>，逐則處理回傳訊息。新版預設 check 會取出最舊未讀郵件並標記已處理；舊版若回傳 deliveryId，依該版本要求再 ack。</p>
-+          <p>目前官方建議採用事件喚醒式協作：Worker 回報、提問或停止時，Orca 會喚醒 Coordinator。派工後先結束本輪，不必讓 Coordinator 永遠輪詢；收到喚醒後再執行 <code>check --run</code>，逐則處理回傳訊息。目前版本的 check 會取出最舊一批未讀郵件並標記已處理，不必再 ack；舊版若回傳 deliveryId，才依該版本要求 ack。</p>
++          <p>Worker 用 <code>ask</code> 提問後會立刻回傳，這時結束本輪，Orca 會在 Coordinator 回答後喚醒 Worker。若一定要停在原地等，可加 <code>--wait</code> 或稍後用 <code>--resume</code>（單次最長 30 分鐘，逾時問題仍保持待回答）。Coordinator 用 <code>orchestration reply --id &lt;message_id&gt;</code> 回答。Worker 的 <code>worker_done</code> 必須帶 <code>--outcome succeeded|failed</code>、taskId 與 dispatchId。不要把 Worker 的 Done 當成整個需求已驗收。</p>
++        <h3>C｜Coordinator 如何監督與驗收？</h3>
++        <p>目前官方建議採用事件喚醒式協作：Worker 回報、提問或停止時，Orca 會喚醒 Coordinator。派工後先結束本輪，不必讓 Coordinator 永遠輪詢；收到喚醒後再執行 <code>check --run</code>，逐則處理回傳訊息。目前版本的 check 會取出最舊一批未讀郵件並標記已處理，不必再 ack；舊版若回傳 deliveryId，才依該版本要求 ack。</p>
            <pre class="code"># Coordinator 被 Orca 喚醒後
  orca orchestration check --run &lt;runId&gt; --json
  
-@@ -77,13 +175,34 @@ orca orchestration check --run &lt;runId&gt; --json
+@@ -77,14 +165,24 @@ orca orchestration check --run &lt;runId&gt; --json
  orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
  orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50 --json
  
@@ -5343,36 +5311,30 @@ index b7935d1..fd8a034 100644
  orca orchestration worker-release --dispatch &lt;dispatchId&gt;
 -orca orchestration worker-retain --dispatch &lt;dispatchId&gt;</pre>
 -          <p>檢查 Diff、測試與規格後，再決定是否完成。只有需要長時間等待收件匣時才使用 wait 模式；不要把 check 命令自己的等待心跳誤認為 Worker heartbeat。</p>
+-        </div>
+-      </details>
+-
+-      <div class="prompt">
 +# 想留著終端除錯，就改成保持開啟
 +orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;</pre>
 +          <p>檢查 Diff、測試與規格後，再決定是否完成。只有需要長時間等待收件匣時才使用 wait 模式；不要把 check 命令自己的等待訊號（<code>_keepalive</code>）誤認為 Worker heartbeat。</p>
-         </div>
-       </details>
- 
-+      <details class="lab-accordion">
-+        <summary>D｜Codex Worker 的啟動前安全檢查</summary>
-+        <div class="detail-body">
-+          <p>透過 Orca 新啟動 Codex Worker 時，不能直接呼叫裸的 <code>worker-start --agent codex</code>。現行 Ai-agent 工作流以 <code>scripts/orca/orca-worker-start-verified.sh</code> 作為唯一啟動入口；它會先確認 Worktree registry 與 Codex Hook Trust Preflight，再執行原生派工。</p>
++        <h3>D｜Codex Worker 的啟動前安全檢查</h3>
++        <p>透過 Orca 新啟動 Codex Worker 時，不能直接呼叫裸的 <code>worker-start --agent codex</code>。現行 Ai-agent 工作流以 <code>scripts/orca/orca-worker-start-verified.sh</code> 作為唯一啟動入口；它會先確認 Worktree registry 與 Codex Hook Trust Preflight，再執行原生派工。</p>
 +          <pre class="code">bash scripts/orca/orca-worker-start-verified.sh \
 +  --agent codex --task &lt;taskId&gt; \
 +  --worktree "id:&lt;repo-id&gt;::&lt;absolute-worktree-path&gt;" --json</pre>
 +          <p>Hook Trust 自動恢復只適用於能證明來源屬於目前 active Codex home 的 plugin cache，或符合登記／追蹤／整合線比對條件的 repo-local hook。來源混合、未知、狀態不符、畫面或回執無法驗證，一律停止；不可寫入 trusted hash、略過 hooks 或改走裸派工。這是本專案目前的安全入口，不代表所有 Orca 安裝都內建相同 wrapper；其他環境須先確認是否具備等效驗證。</p>
-+        </div>
-+      </details>
-+      <details class="lab-accordion">
-+        <summary>E｜額度與多帳號：派工前先確認，不要假設已自動整合</summary>
-+        <div class="detail-body">
-+          <p>Ai-agent 的 weekly quota pacer 目前由 Coordinator 在每次 <code>worker-start</code> 前手動執行唯讀檢查；它不是 Orca 原生 pre-dispatch hook。證據需指定帳號，並可能因 usage 狀態過期、沒有活躍 session 或來源屬 proxy 而回報 unknown。<code>hold</code>／<code>unknown</code> 代表暫停新增派工，不代表停止已執行中的 Worker。</p>
++        <h3>E｜額度與多帳號：派工前先確認，不要假設已自動整合</h3>
++        <p>Ai-agent 的 weekly quota pacer 目前由 Coordinator 在每次 <code>worker-start</code> 前手動執行唯讀檢查；它不是 Orca 原生 pre-dispatch hook。證據需指定帳號，並可能因 usage 狀態過期、沒有活躍 session 或來源屬 proxy 而回報 unknown。<code>hold</code>／<code>unknown</code> 代表暫停新增派工，不代表停止已執行中的 Worker。</p>
 +          <pre class="code">python3 scripts/orca/quota-pacer-check.py \
 +  --account &lt;verified-account-id&gt; \
 +  --pending &lt;pending-task-count&gt; --from-orca --run &lt;run_id&gt;</pre>
 +          <p>目前共享額度池、API Credits 與訂閱升級治理仍由 Ai-agent #1516／PR #1539 追蹤，需等待人工核准及實機證據；不得把提案寫成已整合功能。公司與個人帳號、不同計費來源及不同重置窗口不可混算；付費重置、API 超額與方案升級均須人工核准。</p>
-+        </div>
-+      </details>
-       <div class="prompt">
++        <div class="prompt">
          <div class="label">Coordinator 監督規則（可複製）</div>
          <pre>請使用 Orca 官方 Orchestration，不要用文字模擬 Worker。
-@@ -94,9 +213,10 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
+ 先確認 Runtime、Run、Task、Dispatch 與 Worktree 狀態。
+@@ -94,9 +192,12 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
  派工後不要無意義地永久輪詢；只有明確需要 wait 模式時才使用等待命令。
  遇到需求不明、重大範圍變更、個資或不可逆操作，回來向我確認。
  不要因為沒有新訊息就認定 Worker 已死亡；先檢查 Dispatch、Worker 輸出與實際程序。
@@ -5380,6 +5342,8 @@ index b7935d1..fd8a034 100644
 +Worker 完成後檢查 Diff、測試與規格，再決定 release、keep-open 或明確 retry。</pre>
        </div>
 -      <p class="note">官方操作文件：<a href="https://www.onorca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://www.onorca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
++        </div>
++      </details>
 +      <p class="note">官方操作文件：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
      </div>
@@ -5387,10 +5351,10 @@ index b7935d1..fd8a034 100644
  
 diff --git a/src/pages/guide/sections/12-safety.vue b/src/pages/guide/sections/12-safety.vue
 new file mode 100644
-index 0000000..2bc4597
+index 0000000..cb417b8
 --- /dev/null
 +++ b/src/pages/guide/sections/12-safety.vue
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,47 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -5410,14 +5374,17 @@ index 0000000..2bc4597
 +        <div class="card"><strong>Skills／MCP 與模型供應商</strong><p>先檢查套件來源、安裝指令、授權範圍、資料外傳路徑和供應商政策；產品遙測設定不等於模型服務資料保證。未經批准不要新增具有客戶資料寫入權的連接器。</p></div>
 +        <div class="card"><strong>前端資安與個資遮罩</strong><p>姓名遮罩、身分證部分隱碼、404／405／403 畫面及表單檢核是體驗與防護的一部分；真正的存取控制與敏感資料保護必須在後端可信任邊界落實。</p></div>
 +      </div>
-+      <h3 style="margin-block:20px 12px;">規格與文件要同步修改，不能只修改 AI Prompt</h3>
-+      <div class="steps">
++      <details class="lab-accordion">
++        <summary>不能只改 AI Prompt，規格要同步</summary>
++        <div class="detail-body">
++        <h3>規格與文件要同步修改，不能只修改 AI Prompt</h3>
++        <div class="steps">
 +        <div class="step"><b>1</b><span><strong>先確認來源：</strong>業務意圖看核准需求，現行行為看 API、程式與實測。不同時標成 SPEC_DRIFT，交 SA／業務負責人判斷。</span></div>
 +        <div class="step"><b>2</b><span><strong>同一變更同步：</strong>需求或功能改變時，更新 Change／Scenario、受影響設計與 API／Mock 契約，以及測試案例；未實作／未確認規則留在 Change。</span></div>
 +        <div class="step"><b>3</b><span><strong>經驗證才成現行規格：</strong>只把確認且實作驗證的行為整理到 openspec/specs/，別讓 Mock 或 AI 推論變成系統真實規則。</span></div>
 +        <div class="step"><b>4</b><span><strong>本站也要同步：</strong>變更教學章節或職能時，同一個 PR 更新 <a href="https://github.com/sodahsu/notes/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>、兩份 HTML、README 與相關 tests，通過驗證後才整合。</span></div>
 +      </div>
-+      <div class="prompt">
++        <div class="prompt">
 +        <div class="label">規格漂移檢查 Prompt（預設唯讀）</div>
 +        <pre>請以唯讀稽核角度比較已批准需求、OpenSpec、SA 原型、Mock、OpenAPI、前後端實作與測試。
 +區分：已確認業務意圖／可重現現況／推測／衝突。
@@ -5426,6 +5393,8 @@ index 0000000..2bc4597
 +沒有批准和驗證的規則不得寫入 openspec/specs/。
 +只回報差異；經批准後才更新 Change、程式、文件與驗收測試。</pre>
 +      </div>
++        </div>
++      </details>
 +      <p class="note">官方權限參考：<a href="https://orca.dev/docs/agents/supported" target="_blank" rel="noopener noreferrer">Supported agents &amp; permission defaults</a>、<a href="https://orca.dev/docs/settings" target="_blank" rel="noopener noreferrer">Settings</a>。請依實際 Orca 版本確認設定名稱。</p>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
@@ -5688,10 +5657,10 @@ index a380dde..0000000
 -</template>
 diff --git a/src/pages/guide/sections/14-watchdog.vue b/src/pages/guide/sections/14-watchdog.vue
 new file mode 100644
-index 0000000..1901053
+index 0000000..46ed626
 --- /dev/null
 +++ b/src/pages/guide/sections/14-watchdog.vue
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,98 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -5700,7 +5669,6 @@ index 0000000..1901053
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="14" eyebrow="WATCH / 心跳與故障恢復" title="心跳與故障處理" /><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
-+        <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
 +      </div>
 +      <h3 id="watchdog-triage-title">先照症狀查</h3>
 +      <div class="lab-table watchdog-triage" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
@@ -5713,33 +5681,6 @@ index 0000000..1901053
 +        </tbody>
 +      </table></div>
 +      <p class="note">表中指令只查看狀態。Orca 沒有保證心跳逾時後會自動停止、重啟或重派；要停止或重試，先照 <a class="role-jump" href="#watchdog-check-commands">A｜先檢查再恢復</a> 查證。</p>
-+      <div class="grid two">
-+        <div class="card accent"><strong>Orca 原生已有的能力</strong><p>Orchestration heartbeat 訊息、Agent Dashboard（實驗功能，已不再提供給新使用者）、Mobile companion 狀態同步、Worker inspect／stop／明確 retry、Worker 程序結束時通知 Coordinator、Agent 結束後 Restart chip，以及 Runtime Supervisor（特定平台）。</p></div>
-+        <div class="card"><strong>Orca 沒有明確保證的能力</strong><p>官方文件沒有承諾一個通用 Worker Watchdog 會因心跳逾時而自動判定死亡、殺掉程序並重派。Orca 只在能證明 Worker 程序已結束時，才把該次 Dispatch 標為失敗並通知 Coordinator；連續失敗三次會停止重試。這一層應先採用「偵測 → 查證 → 人工／Coordinator 決策 → 明確恢復」的策略。</p></div>
-+      </div>
-+      <h3 style="margin-block:20px 12px;">先分清楚四種「心跳／狀態」</h3>
-+      <div class="grid two">
-+        <div class="card"><strong>1. Worker Heartbeat｜Orchestration 訊息</strong><p>Orchestration 支援 heartbeat 訊息；只有目前 Worker preamble 明確要求時才送出，且需關聯正確的 <code>taskId</code> 與 <code>dispatchId</code>。不代表固定秒數的程序存活探針。</p></div>
-+        <div class="card"><strong>2. Agent Dashboard｜執行狀態</strong><p>Agent Dashboard 是實驗功能，官方說明已不再提供給新使用者；先前已啟用的人，仍可在 Settings → Experimental 看到。看板顯示 Needs You、Working、Done、Idle（約 30 分鐘沒回報的安靜 Agent，預設隱藏）。它是狀態視圖，不是 Worker 程序存活保證。你的版本沒有這個看板時，用下方 hooks 指令與 worker-show 查狀態即可。</p><pre class="code">orca agent hooks status --json
-+orca agent hooks on --json</pre></div>
-+        <div class="card"><strong>3. Mobile Heartbeat｜手機狀態同步</strong><p>手機 companion 顯示桌面 Worktree／Agent 狀態、近期終端輸出與通知。桌面已 Idle 而手機仍顯示 Working 時，強制刷新 Worktree row；這是狀態同步，不是自動恢復 Worker。</p></div>
-+        <div class="card"><strong>4. Runtime Supervisor｜Orca Server 程序監督</strong><p><code>orca serve --supervise</code> 可在 Orca Server 異常退出後重新啟動。它監督的是 Server，不是個別 Worker；官方 per-user service 支援 macOS LaunchAgent／Linux systemd user unit，Windows 尚不支援。</p></div>
-+      </div>
-+      <h3 style="margin-block:20px 12px;">Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
-+      <div class="table-scroll">
-+        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
-+          <thead><tr><th scope="col">判斷狀態</th><th scope="col">要看什麼證據</th><th scope="col">建議處理</th></tr></thead>
-+          <tbody>
-+            <tr><td data-label="判斷狀態"><b>Healthy｜正常</b></td><td data-label="要看什麼證據">收到 preamble 要求的 heartbeat／checkpoint；Task、Dispatch、Process 狀態一致。</td><td data-label="建議處理">繼續執行；在完成重要工作切片時更新 Worktree checkpoint。</td></tr>
-+            <tr><td data-label="判斷狀態"><b>Slow｜進度偏慢</b></td><td data-label="要看什麼證據">有心跳但長時間沒有可驗證進展；Terminal 仍有輸出或正在跑長指令。</td><td data-label="建議處理">先要求 Worker 回報目前步驟、阻塞與下一個 checkpoint；不要直接殺程序。</td></tr>
-+            <tr><td data-label="判斷狀態"><b>Stale｜疑似失聯</b></td><td data-label="要看什麼證據">超過團隊自行設定的觀察門檻沒有 heartbeat；Dashboard、Dispatch 與 Terminal 狀態可能不一致。<code>worker-show</code> 的存活判斷可能是 <code>unverifiable</code>（無法確認）。</td><td data-label="建議處理">先查 Worker／Dispatch 與 terminal output，再決定通知、等待或停止。不要把沒有心跳直接等同死亡；無法確認存活時，不要再啟動第二個 Agent。</td></tr>
-+            <tr><td data-label="判斷狀態"><b>Unknown／Fenced｜狀態未知或收件匣被隔離</b></td><td data-label="要看什麼證據"><code>outcome_unknown</code>、遠端失聯、<code>consumer_fenced</code> 或 Worker liveness 無法驗證。</td><td data-label="建議處理">先查明收件匣競爭、Worker liveness、Dispatch 與程序；這些狀態不代表 Dispatch 已撤銷或 Worker 已停止。不得直接 release、stop 或 retry。</td></tr>
-+            <tr><td data-label="判斷狀態"><b>Failed｜執行失敗</b></td><td data-label="要看什麼證據">Worker 明確回報 failed、Agent process 已退出（Orca 會寄 escalation 給 Coordinator）或出現可重現錯誤。</td><td data-label="建議處理">保存輸出與 Diff，定位原因；原因排除後，才明確建立 retry Dispatch。同一個 retry 鏈連續失敗三次，Orca 會停止重試並把 Task 標為失敗。</td></tr>
-+            <tr><td data-label="判斷狀態"><b>Blocked｜等待決策</b></td><td data-label="要看什麼證據">Worker ask、question、escalation 或 Task blocked。</td><td data-label="建議處理">交給 Coordinator／有權責的人回答；未解決前不要重複派工。</td></tr>
-+          </tbody>
-+        </table></div>
-+      </div>
-+      <p class="note">Orca 沒有在上述官方文件承諾通用的 Worker heartbeat 固定秒數。Watchdog 門檻應由團隊依任務型態、模型延遲與長指令時間設定，不要把 15 秒誤當 Worker 心跳週期。</p>
 +      <details open id="watchdog-check-commands">
 +        <summary>A｜Worker 疑似卡住時，先檢查再恢復</summary>
 +        <div class="detail-body">
@@ -5759,20 +5700,52 @@ index 0000000..1901053
 +          <p>Orca 1.4.316 的 <code>worker-start --help</code> 說明：同一台機器重試時，若未給 <code>--worktree</code> 或 <code>--terminal</code>，會沿用原 Dispatch 的工作區；該工作區已不存在或沒有紀錄時，指令會失敗。本手冊建議重試時仍明確指定完整 Worktree ID 與 host，避免落在錯的工作區。<code>--retry-of</code> 指向最新一次已證實失敗的嘗試。<code>outcome_unknown</code>、遠端失聯或 <code>consumer_fenced</code> 都不是失敗證據；先查 Worker liveness、收件匣競爭、Dispatch 與終端輸出。若原 Worker 仍可能寫入相同檔案或資料，不得啟動第二個 Writer。</p>
 +        </div>
 +      </details>
++      <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談。只有積極證明前一個 Dispatch 已 failed／stopped，才可考慮明確 retry；<code>consumer_fenced</code>、<code>outcome_unknown</code>、遠端失聯或單純沒有新訊息，都不能單獨授權重派、release 或停止 Worker。</div>
 +      <details class="lab-accordion">
-+        <summary>B｜長時間等待、手機轉圈或 Agent 已結束，怎麼判斷？</summary>
++        <summary>四種心跳與監督表的差別</summary>
 +        <div class="detail-body">
-+          <ul>
++        <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
++        <div class="grid two">
++        <div class="card accent"><strong>Orca 原生已有的能力</strong><p>Orchestration heartbeat 訊息、Agent Dashboard（實驗功能，已不再提供給新使用者）、Mobile companion 狀態同步、Worker inspect／stop／明確 retry、Worker 程序結束時通知 Coordinator、Agent 結束後 Restart chip，以及 Runtime Supervisor（特定平台）。</p></div>
++        <div class="card"><strong>Orca 沒有明確保證的能力</strong><p>官方文件沒有承諾一個通用 Worker Watchdog 會因心跳逾時而自動判定死亡、殺掉程序並重派。Orca 只在能證明 Worker 程序已結束時，才把該次 Dispatch 標為失敗並通知 Coordinator；連續失敗三次會停止重試。這一層應先採用「偵測 → 查證 → 人工／Coordinator 決策 → 明確恢復」的策略。</p></div>
++      </div>
++        <h3 style="margin-block:20px 12px;">先分清楚四種「心跳／狀態」</h3>
++        <div class="grid two">
++        <div class="card"><strong>1. Worker Heartbeat｜Orchestration 訊息</strong><p>Orchestration 支援 heartbeat 訊息；只有目前 Worker preamble 明確要求時才送出，且需關聯正確的 <code>taskId</code> 與 <code>dispatchId</code>。不代表固定秒數的程序存活探針。</p></div>
++        <div class="card"><strong>2. Agent Dashboard｜執行狀態</strong><p>Agent Dashboard 是實驗功能，官方說明已不再提供給新使用者；先前已啟用的人，仍可在 Settings → Experimental 看到。看板顯示 Needs You、Working、Done、Idle（約 30 分鐘沒回報的安靜 Agent，預設隱藏）。它是狀態視圖，不是 Worker 程序存活保證。你的版本沒有這個看板時，用下方 hooks 指令與 worker-show 查狀態即可。</p><pre class="code">orca agent hooks status --json
++orca agent hooks on --json</pre></div>
++        <div class="card"><strong>3. Mobile Heartbeat｜手機狀態同步</strong><p>手機 companion 顯示桌面 Worktree／Agent 狀態、近期終端輸出與通知。桌面已 Idle 而手機仍顯示 Working 時，強制刷新 Worktree row；這是狀態同步，不是自動恢復 Worker。</p></div>
++        <div class="card"><strong>4. Runtime Supervisor｜Orca Server 程序監督</strong><p><code>orca serve --supervise</code> 可在 Orca Server 異常退出後重新啟動。它監督的是 Server，不是個別 Worker；官方 per-user service 支援 macOS LaunchAgent／Linux systemd user unit，Windows 尚不支援。</p></div>
++      </div>
++        <h3 style="margin-block:20px 12px;">Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
++        <div class="table-scroll">
++        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
++          <thead><tr><th scope="col">判斷狀態</th><th scope="col">要看什麼證據</th><th scope="col">建議處理</th></tr></thead>
++          <tbody>
++            <tr><td data-label="判斷狀態"><b>Healthy｜正常</b></td><td data-label="要看什麼證據">收到 preamble 要求的 heartbeat／checkpoint；Task、Dispatch、Process 狀態一致。</td><td data-label="建議處理">繼續執行；在完成重要工作切片時更新 Worktree checkpoint。</td></tr>
++            <tr><td data-label="判斷狀態"><b>Slow｜進度偏慢</b></td><td data-label="要看什麼證據">有心跳但長時間沒有可驗證進展；Terminal 仍有輸出或正在跑長指令。</td><td data-label="建議處理">先要求 Worker 回報目前步驟、阻塞與下一個 checkpoint；不要直接殺程序。</td></tr>
++            <tr><td data-label="判斷狀態"><b>Stale｜疑似失聯</b></td><td data-label="要看什麼證據">超過團隊自行設定的觀察門檻沒有 heartbeat；Dashboard、Dispatch 與 Terminal 狀態可能不一致。<code>worker-show</code> 的存活判斷可能是 <code>unverifiable</code>（無法確認）。</td><td data-label="建議處理">先查 Worker／Dispatch 與 terminal output，再決定通知、等待或停止。不要把沒有心跳直接等同死亡；無法確認存活時，不要再啟動第二個 Agent。</td></tr>
++            <tr><td data-label="判斷狀態"><b>Unknown／Fenced｜狀態未知或收件匣被隔離</b></td><td data-label="要看什麼證據"><code>outcome_unknown</code>、遠端失聯、<code>consumer_fenced</code> 或 Worker liveness 無法驗證。</td><td data-label="建議處理">先查明收件匣競爭、Worker liveness、Dispatch 與程序；這些狀態不代表 Dispatch 已撤銷或 Worker 已停止。不得直接 release、stop 或 retry。</td></tr>
++            <tr><td data-label="判斷狀態"><b>Failed｜執行失敗</b></td><td data-label="要看什麼證據">Worker 明確回報 failed、Agent process 已退出（Orca 會寄 escalation 給 Coordinator）或出現可重現錯誤。</td><td data-label="建議處理">保存輸出與 Diff，定位原因；原因排除後，才明確建立 retry Dispatch。同一個 retry 鏈連續失敗三次，Orca 會停止重試並把 Task 標為失敗。</td></tr>
++            <tr><td data-label="判斷狀態"><b>Blocked｜等待決策</b></td><td data-label="要看什麼證據">Worker ask、question、escalation 或 Task blocked。</td><td data-label="建議處理">交給 Coordinator／有權責的人回答；未解決前不要重複派工。</td></tr>
++          </tbody>
++        </table></div>
++      </div>
++        <p class="note">Orca 沒有在上述官方文件承諾通用的 Worker heartbeat 固定秒數。Watchdog 門檻應由團隊依任務型態、模型延遲與長指令時間設定，不要把 15 秒誤當 Worker 心跳週期。</p>
++        <p class="note">官方參考：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration / Worker heartbeat / explicit retry</a>、<a href="https://orca.dev/docs/model/agents-sessions" target="_blank" rel="noopener noreferrer">Agent Dashboard / Restart chip</a>、<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile heartbeat troubleshooting</a>、<a href="https://orca.dev/docs/remote-servers" target="_blank" rel="noopener noreferrer">Remote Server Supervisor</a>。</p>
++        </div>
++      </details>
++      <details class="lab-accordion">
++        <summary>長時間等待與 Server 穩定運作</summary>
++        <div class="detail-body">
++        <h3>B｜長時間等待、手機轉圈或 Agent 已結束，怎麼判斷？</h3>
++        <ul>
 +            <li><b>Orchestration check 等待：</b>CLI 在等待期間會每 15 秒把小型 JSON keepalive 行（<code>_keepalive</code>）寫到 stderr；這是 check 命令仍在等待的訊號，不是 Worker 自己的 heartbeat。舊名 <code>_heartbeat</code> 暫時保留相容。</li>
 +            <li><b>Mobile stuck spinner：</b>先比對桌面狀態；桌面已 Idle 而手機仍顯示 Working，強制刷新 Worktree row。</li>
 +            <li><b>Agent process 結束：</b>Orca 顯示 Restart chip，可在同一工作目錄重新啟動 Agent；重新啟動前仍要先看目前 Diff 與程序是否真的已退出。</li>
 +          </ul>
-+        </div>
-+      </details>
-+      <details class="lab-accordion">
-+        <summary>C｜需要讓 Orca Server 長時間穩定運作？</summary>
-+        <div class="detail-body">
-+          <p>這是 Runtime Supervisor，不是 Worker Watchdog。適合自架 Remote Orca Server 或 headless Linux host。</p>
++        <h3>C｜需要讓 Orca Server 長時間穩定運作？</h3>
++        <p>這是 Runtime Supervisor，不是 Worker Watchdog。適合自架 Remote Orca Server 或 headless Linux host。</p>
 +          <pre class="code">orca serve --supervise --json
 +orca serve service install --port 6768
 +orca serve service status --json
@@ -5780,8 +5753,6 @@ index 0000000..1901053
 +          <p>官方 per-user service 使用 macOS LaunchAgent 或 Linux systemd user unit；Windows 的 service 指令官方標示「尚未提供」。service 啟動時不會印出配對連結，要配對請另外執行 <code>orca pair</code>。若已有外部 service manager 或 container 管理程序，才直接使用 <code>orca serve --supervise</code>。</p>
 +        </div>
 +      </details>
-+      <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談。只有積極證明前一個 Dispatch 已 failed／stopped，才可考慮明確 retry；<code>consumer_fenced</code>、<code>outcome_unknown</code>、遠端失聯或單純沒有新訊息，都不能單獨授權重派、release 或停止 Worker。</div>
-+      <p class="note">官方參考：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration / Worker heartbeat / explicit retry</a>、<a href="https://orca.dev/docs/model/agents-sessions" target="_blank" rel="noopener noreferrer">Agent Dashboard / Restart chip</a>、<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile heartbeat troubleshooting</a>、<a href="https://orca.dev/docs/remote-servers" target="_blank" rel="noopener noreferrer">Remote Server Supervisor</a>。</p>
 +      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
 +    </div>
 +  </section>
@@ -5789,16 +5760,33 @@ index 0000000..1901053
 +
 +</template>
 diff --git a/src/pages/guide/sections/15-reference.vue b/src/pages/guide/sections/15-reference.vue
-index c90a0b1..abf6b24 100644
+index c90a0b1..40c5cf8 100644
 --- a/src/pages/guide/sections/15-reference.vue
 +++ b/src/pages/guide/sections/15-reference.vue
-@@ -15,8 +15,14 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+@@ -6,7 +6,6 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+     <div class="section-card">
+       <div class="section-head">
+         <div><SectionHeading number="15" eyebrow="REFERENCE / 名詞與指令速查" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
+-        <p>正式技術名稱保留，旁邊補白話。這樣設計師看得懂，工程師也不會失去精確度。</p>
+       </div>
+ 
+       <div class="glossary">
+@@ -15,17 +14,33 @@ import SectionHeading from "../../../components/SectionHeading.vue";
          <div class="term"><b>Agent</b><span>幫你執行工作的 AI，例如 Claude Code、Codex。</span></div>
          <div class="term"><b>Commander</b><span>協調者：派工、回答 Worker 問題、驗收與整合。</span></div>
          <div class="term"><b>Worker</b><span>接下 Task 的執行者，透過 ask 提問、worker_done 回報。</span></div>
 -        <div class="term"><b>Run / Task / Dispatch</b><span>協調收件匣／工作內容／一次實際派工。</span></div>
 -        <div class="term"><b>Diff</b><span>這次到底改了哪些程式。AI 說 Done 之後先看它。</span></div>
+-        <div class="term"><b>OpenSpec</b><span>專案需求與現行可觀察行為的可追溯規格，待變更與已驗證版本需分開。</span></div><div class="term"><b>Issue／Task</b><span>工作追蹤項目，不等於 Agent 的工作狀態。</span></div><div class="term"><b>Approval Gate</b><span>由具權責的人確認範圍、業務、資安或部署是否可以繼續。</span></div><div class="term"><b>SPEC_DRIFT</b><span>經批准的需求與實際程式行為不同，需回報並決定修正方向。</span></div>
 +        <div class="term"><b>Run / Task / Dispatch</b><span>協調空間與收件匣／工作項目／一次實際執行；每次回報都要關聯正確的 Task 與 Dispatch。</span></div>
++      </div>
++
++
++      <details class="lab-accordion">
++        <summary>其餘 16 個名詞與常用指令</summary>
++        <div class="detail-body">
++        <p>正式技術名稱保留，旁邊補白話。這樣設計師看得懂，工程師也不會失去精確度。</p>
++        <div class="glossary">
 +        <div class="term"><b>Coordinator</b><span>模型中立的 Orca 主 Agent，負責拆解、派工、監督、處理訊息與驗收；編排模式不親自實作。</span></div>
 +        <div class="term"><b>worker_done</b><span>Worker 對本次 Dispatch 的結果回報，不代表 Git Diff、測試、PR 或整體需求已驗收。</span></div>
 +        <div class="term"><b>Verified startup</b><span>Codex 新啟動前先檢查 Worktree registry 與 Hook Trust Preflight 的受控入口；未知來源即停止。</span></div>
@@ -5806,12 +5794,29 @@ index c90a0b1..abf6b24 100644
 +        <div class="term"><b>consumer_fenced / outcome_unknown</b><span>收件匣消費者被隔離／執行結果未知；不是 Worker 已停止或 Dispatch 已撤銷的證據。</span></div>
 +        <div class="term"><b>Quota pacer</b><span>依可信額度證據提供派工前唯讀建議；目前不是 Orca 原生 pre-dispatch hook。</span></div>
 +        <div class="term"><b>Diff</b><span>這次到底改了哪些程式。AI 說 Done 之後先看它；Git／PR 才是程式交付狀態的事實來源。</span></div>
-         <div class="term"><b>OpenSpec</b><span>專案需求與現行可觀察行為的可追溯規格，待變更與已驗證版本需分開。</span></div><div class="term"><b>Issue／Task</b><span>工作追蹤項目，不等於 Agent 的工作狀態。</span></div><div class="term"><b>Approval Gate</b><span>由具權責的人確認範圍、業務、資安或部署是否可以繼續。</span></div><div class="term"><b>SPEC_DRIFT</b><span>經批准的需求與實際程式行為不同，需回報並決定修正方向。</span></div>
++        <div class="term"><b>OpenSpec</b><span>專案需求與現行可觀察行為的可追溯規格，待變更與已驗證版本需分開。</span></div>
++        <div class="term"><b>Issue／Task</b><span>工作追蹤項目，不等於 Agent 的工作狀態。</span></div>
++        <div class="term"><b>Approval Gate</b><span>由具權責的人確認範圍、業務、資安或部署是否可以繼續。</span></div>
++        <div class="term"><b>SPEC_DRIFT</b><span>經批准的需求與實際程式行為不同，需回報並決定修正方向。</span></div>
          <div class="term"><b>Checkpoint</b><span>留給自己或下一個 AI 的進度記錄：完成、未完成、下一步、限制。</span></div>
          <div class="term"><b>Heartbeat</b><span>Worker 在長時間工作時回報的訊號；需帶 Task 與 Dispatch 身分。</span></div>
-@@ -42,9 +48,10 @@ orca screenshot --worktree active --json</pre>
+         <div class="term"><b>Watchdog</b><span>團隊用來判斷是否停滯、失聯與何時介入的監督政策；不等於 Orca 原生自動重啟。</span></div>
+         <div class="term"><b>Runtime Supervisor</b><span>監督 Orca Server 程序並在異常退出後重啟，不是個別 Worker 的看門狗。</span></div>
+         <div class="term"><b>Recovery</b><span>查證狀態後停止、保留或明確重試 Worker 的處置流程。</span></div>
        </div>
- 
+-
+-      <div class="grid two" style="margin-top:14px;">
++        <div class="grid two" style="margin-top:14px;">
+         <div class="card">
+           <strong>Browser / 手機常用</strong>
+           <pre class="code">orca status --json
+@@ -40,11 +55,13 @@ orca screenshot --worktree active --json</pre>
+ 不要重寫已完成部分。</pre>
+         </div>
+       </div>
+-
++        </div>
++      </details>
        <div class="cta-row">
 -        <a class="btn primary" href="https://www.onorca.dev/download" target="_blank" rel="noopener noreferrer">下載 Orca ↗</a>
 -        <a class="btn" href="https://www.onorca.dev/docs" target="_blank" rel="noopener noreferrer">Orca 官方文件 ↗</a>
@@ -5822,6 +5827,29 @@ index c90a0b1..abf6b24 100644
      </div>
    </section>
  
+diff --git a/src/pages/guide/sections/16-closing.vue b/src/pages/guide/sections/16-closing.vue
+index a74928f..8eab08a 100644
+--- a/src/pages/guide/sections/16-closing.vue
++++ b/src/pages/guide/sections/16-closing.vue
+@@ -5,12 +5,16 @@ import NextTopic from "../../../components/NextTopic.vue";
+ <template>
+ <section class="section">
+     <div class="section-card">
+-      <p class="eyebrow">最後記住三種責任</p>
+-      <div class="grid three">
++      <details class="lab-accordion">
++        <summary>最後記住三種責任</summary>
++        <div class="detail-body">
++        <div class="grid three">
+         <div class="card"><strong>PM／PO／SA</strong><p>來源 → 計畫 → 核准規則 → Scenario → 變更可追溯</p></div>
+         <div class="card"><strong>設計／工程／QA</strong><p>規格 → 原型／實作 → 測試證據 → Diff → 人工驗收</p></div>
+         <div class="card"><strong>資安／維運／主管</strong><p>權限與風險 → 上線 Gate → 回復方案 → 維運交接</p></div>
+       </div>
++        </div>
++      </details>
+       <p class="note"><b>一句話：</b>Orca 管工作上下文與 Agent 協作；OpenSpec 管規格；Heartbeat 與 Watchdog 幫你及早發現停滯。</p>
+       <p class="note"><a href="#reference">需要查 CLI 或術語？前往名詞與指令速查 →</a></p>
+     </div>
 diff --git a/src/pages/guide/tutorials.json b/src/pages/guide/tutorials.json
 index 60d0913..28e2a35 100644
 --- a/src/pages/guide/tutorials.json
@@ -6263,7 +6291,7 @@ index 084cb09..9703a14 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI Learning Hub｜AI 實務學習中心"><meta property="og:description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI Learning Hub｜AI 實務學習中心</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude App、Orca × OpenSpec 或 Codex 模型與派工的繁體中文實務教學。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI 實務學習中心｜AI Learning Hub"><meta property="og:description" content="依工作情境選擇 Claude App、Orca × OpenSpec 或 Codex 模型與派工的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI 實務學習中心｜AI Learning Hub</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/learning/page.css b/src/pages/learning/page.css
-index c84c172..4cac735 100644
+index c84c172..9ed34b1 100644
 --- a/src/pages/learning/page.css
 +++ b/src/pages/learning/page.css
 @@ -4,27 +4,26 @@ body:has(.learning-main) .lab-nav,
@@ -6288,8 +6316,7 @@ index c84c172..4cac735 100644
 +.learning-main .lab-hero-descriptions { display:block; max-width:44ch; margin-top:16px; }
  .learning-main .lab-hero-descriptions p { margin:0; color:#111; font-size:16px; line-height:1.8; text-wrap:pretty; line-break:strict; }
  .learning-main .lab-hero-marker { grid-column:12; color:#4a4a48; border-color:#111; }
--.learning-main .lab-hero-marker { align-self:start; min-height:0; height:144px; }
-+.learning-main .lab-hero-marker { align-self:start; min-height:0; white-space:nowrap; }
+ .learning-main .lab-hero-marker { align-self:start; min-height:0; height:144px; }
  .learning-main .lab-hero-number { display:none; }
 -.learning-main .lab-hero-band { grid-column:4/13; min-height:112px; margin-top:32px; width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2)); }
 -.learning-main .lab-hero-band > span { position:absolute; z-index:1; left:68px; bottom:12px; font-size:12px; }
@@ -6302,7 +6329,7 @@ index c84c172..4cac735 100644
  .learning-intro > * { grid-column:4/11; margin:0; }
  .learning-intro p { font-size:20px; font-weight:700; }
  .learning-intro ol { padding-left:1.5em; }
-@@ -34,47 +33,56 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
+@@ -34,47 +33,55 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
  .learning-section .lab-section-meta small { color:#4a4a48; font-size:12px; letter-spacing:.12em; }
  .learning-section > .lab-section-title { grid-column:4/13; grid-row:1; margin:0; color:#111; font:700 32px/1.2 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
  .learning-content { grid-column:4/13; min-width:0; }
@@ -6347,8 +6374,6 @@ index c84c172..4cac735 100644
  body:has(.learning-main) .lab-footer { margin-top:0; }
  body:has(.learning-main) .lab-footer > div { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
  body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px; }
-+/* 平板寬度的橘帶較窄，原字級的 Codex 會蓋到「瀏覽學習專題」 */
-+@media(min-width:768px) and (max-width:899px) { .learning-main .lab-hero-words { font-size:40px; } }
  @media(max-width:767px) {
    .learning-main { width:calc(100% - 40px); }
 -  .learning-main .lab-hero { padding-top:48px; }
@@ -6358,13 +6383,13 @@ index c84c172..4cac735 100644
 +  #topics > .lab-section-meta { margin-bottom:4px; }
 +  #topics > .lab-section-title { margin-bottom:8px; }
    .learning-main .lab-hero-copy { grid-column:1/13; }
--  .learning-main .lab-hero-marker { display:none; }
+   .learning-main .lab-hero-marker { display:none; }
 -  .learning-main .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; min-height:112px; }
 -  .learning-main .lab-hero-words { bottom:0; display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; max-width:calc(100% - 76px); column-gap:8px; font-size:48px; }
 -  .learning-main .lab-hero-band > span { display:none; }
 -  .learning-intro { display:block; margin:64px 0 72px; padding-top:16px; }
-+  .learning-main .lab-hero .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; min-height:72px; align-items:flex-end; }
-+  .learning-main .lab-hero .lab-hero-words { bottom:40px; display:flex; flex-direction:row; justify-content:flex-end; column-gap:10px; font-size:28px; }
++  .learning-main .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; min-height:80px; margin-top:0; }
++  .learning-main .lab-hero-words { bottom:40px; display:flex; flex-direction:row; justify-content:flex-end; column-gap:10px; font-size:32px; }
 +  .learning-main .lab-hero-band > span { font-weight:600; }
 +  .learning-intro { display:block; margin:0 0 72px; padding-top:16px; }
    .learning-intro > * { margin:0; }
@@ -6564,7 +6589,7 @@ index 4e601cc..45d92e1 100644
  /* 章節編號與眉標同列：桌機在左側欄，手機在標題上方（與 codex-models 一致）。 */
  .lab-section-head>.lab-section-no,.lab-section-head>.lab-section-eyebrow{grid-column:1/4;grid-row:1;margin:0;align-self:start}
 diff --git a/src/styles/main.css b/src/styles/main.css
-index a717dbf..b6d7870 100644
+index a717dbf..73ff041 100644
 --- a/src/styles/main.css
 +++ b/src/styles/main.css
 @@ -13,10 +13,15 @@
@@ -6627,7 +6652,7 @@ index a717dbf..b6d7870 100644
  .table-scroll-hint {display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
  .lab-quote {background:transparent;border:0;padding:0;margin:40px 0;font:700 20px/1.8 var(--lab-cjk);color:#111}
  .lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px}
-@@ -65,10 +77,29 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
+@@ -65,10 +77,24 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  @media(max-width:767px) {
   .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
   .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
@@ -6635,11 +6660,6 @@ index a717dbf..b6d7870 100644
 + .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr}
   .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
 - .table-scroll-hint {display:block;position:sticky;left:0;width:max-content;margin:8px 0}
-+ /* HUB-15 手機 Hero：不放裝飾用的 001 與直排標記，橘帶縮成一列，首屏留給正文與主要行動。
-+    html body 與 .lab-hero 用來壓過各頁以 .xxx-page 前綴寫死的桌機尺寸 */
-+ html body .lab-hero :is(.lab-hero-number,.lab-hero-marker) {display:none}
-+ html body .lab-hero .lab-hero-band {min-height:64px;margin-top:0;align-items:center}
-+ html body .lab-hero .lab-hero-words {bottom:18px;column-gap:10px;font-size:28px}
 + :root {--lab-text-min:15px}
 + /* 手機表格一律不橫向捲動：2 欄改為 100% 寬自然換行（第一欄保留 6em 避免被擠成 2 字寬）；3 欄以上手機寬度下每欄不到 6 字，堆疊成卡片，欄名取自 td 的 data-label。[role=region] 重複是為了壓過各頁（含 Nuxt 的 html[data-page] 前綴）寫死的 36rem 最小寬度 */
 + html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) {overflow-x:visible}

@@ -117,6 +117,7 @@ for (const device of viewports) {
       const levels = journey.locator('.grid.four a.entry');
       assert.equal(await levels.count(), 4, 'four progressive learning levels');
 
+      await page.locator('#tutorial-practice > summary').click();
       const tutorial = page.locator('#tutorialLab');
       const tabs = tutorial.locator('[role="tab"]');
       const expectedTutorialIds = ["tutorial-pm-sa", "tutorial-design", "tutorial-engineering"];
@@ -196,6 +197,7 @@ for (const device of viewports) {
         assert.ok((await page.locator('#problemPrompt').innerText()).length > 10);
       }
 
+      await page.locator('#crossroles summary', {hasText: '12 種職能各負責什麼'}).click();
       const roleLinks = page.locator('#crossroles a.role-jump[href^="#role-"]');
       assert.equal(await roleLinks.count(), roles.length, 'all contracted role cards');
       for (let i = 0; i < roles.length; i++) {
@@ -240,6 +242,7 @@ for (const device of viewports) {
         device.name + ' orchestration horizontal overflow ' + JSON.stringify(orchestrationSize));
 
       const watchdog = page.locator('#watchdog');
+      await watchdog.locator('details').evaluateAll(all => all.forEach(d => { d.open = true; }));
       for (const term of ['Worker Heartbeat', 'Agent Dashboard', 'Mobile Heartbeat',
         'Runtime Supervisor', 'Healthy', 'Stale', 'Unknown／Fenced', 'consumer_fenced',
         'outcome_unknown', 'worker-stop', '--retry-of']) {
@@ -567,6 +570,7 @@ for (const device of viewports) {
       });
       await page.goto(pageUrl, {waitUntil: 'networkidle'});
       assert.equal(await page.evaluate(() => scrollY), 0, 'first load does not scroll');
+      await page.locator('#tutorial-practice').evaluate(el => { el.open = true; });
       const next = page.locator('#tutorialNext');
       // 連續 10 個畫格 scrollY 不變才算靜止，上一輪平滑捲動的尾段不會干擾下一次
       const settled = () => page.evaluate(() => new Promise(done => {
@@ -735,6 +739,52 @@ for (const device of viewports) {
 }
 
 
+// Orca 手冊收合（HUB-22）：長度上限、錨點展開、無 JavaScript 可讀
+const maxScreens = {desktop: 24, mobile: 32};
+
+for (const device of viewports) {
+  test('HUB-22 ' + device.name + ': guide stays within the length budget', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    assert.ok(screens <= maxScreens[device.name], device.name + ' guide is ' + screens.toFixed(2) + ' screens');
+  }));
+
+  test('HUB-22 ' + device.name + ': folded anchors open from deep links, reload and repeated clicks', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    const revealed = async id => {
+      assert.equal(await page.evaluate(id => {
+        for (let d = document.getElementById(id).closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
+        return true;
+      }, id), true, '#' + id + ' must be expanded');
+      await inView(page, '#' + id);
+    };
+    for (const id of ['role-sa', 'tutorialLab', 'orca-ui-visual-guide']) {
+      await page.goto(pageUrl + '#' + id, {waitUntil: 'networkidle'});
+      await revealed(id);
+      await page.reload({waitUntil: 'networkidle'});
+      await revealed(id);
+      await page.goto('about:blank');
+    }
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const link = page.locator('#journey a[href="#role-sa"]');
+    for (let round = 0; round < 2; round++) {
+      await page.locator('#role-sa').evaluate(el => { el.open = false; });
+      await link.click();
+      await revealed('role-sa');
+    }
+  }));
+
+  test('HUB-22 ' + device.name + ' without JavaScript: every folded block opens natively', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    assert.equal(await page.locator('main details details').count(), 0, 'one level of folding only');
+    for (const details of await page.locator('main section details').all()) {
+      const summary = details.locator(':scope > summary');
+      assert.equal(await summary.isVisible(), true);
+      if (!(await isOpen(details))) await summary.click();
+      assert.equal(await details.locator(':scope > :not(summary)').first().isVisible(), true, await summary.innerText());
+    }
+  }));
+}
+
 // 拿到 Prompt 之後怎麼換成自己的（ROLE-05、LANDING-04、LANDING-10、TUTORIAL-12、HUB-27）
 const stubClipboard = (page, mode) => page.evaluate(mode => {
   window.__copied = null;
@@ -819,6 +869,7 @@ for (const device of viewports) {
   test('TUTORIAL-12 ' + device.name + ': replacement hint follows the selected case', () => onGuide(device, {}, async page => {
     await page.goto(pageUrl, {waitUntil: 'networkidle'});
     const data = JSON.parse(await page.locator('#tutorialData').textContent());
+    await page.locator('#tutorial-practice > summary').click();
     const tabs = page.locator('#tutorialLab [role="tab"]');
     for (let i = 0; i < data.length; i++) {
       await tabs.nth(i).click();

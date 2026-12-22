@@ -61,11 +61,16 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         </div>
       </div>
 
-      <div class="card soft" style="margin-top:14px;">
-        <strong>什麼時候才需要進階？</strong>
+      <details class="lab-accordion">
+        <summary>什麼時候才需要進階？</summary>
+        <div class="detail-body">
+        <div class="card soft" style="margin-top:14px;">
+        
         <p>當你有多個獨立任務、長時間 Worker 或需要協調多個 Agent，才開始學 Orchestration、Heartbeat、Watchdog。不要為了使用 Orca 而刻意把簡單工作複雜化。</p>
         <div class="cta-row"><a class="btn" href="#orchestration">學多 Agent 協作 →</a><a class="btn" href="#watchdog">學心跳與故障恢復 →</a></div>
       </div>
+        </div>
+      </details>
       <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
