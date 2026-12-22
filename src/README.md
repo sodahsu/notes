@@ -1,6 +1,6 @@
 # 頁面開發約定
 
-每頁使用獨立的 `src/pages/<page-key>/`，頁面互不交叉 import；共用 Vue 元件放 `src/components/`，Tailwind 入口及設計 token 放 `src/styles/`。在 `src/pages.js` 每頁新增一行 `[輸出檔名, Vue 元件路徑, head 模板路徑]`，保留現有網址及 metadata。`Page.vue` 可包覆原有 HTML，但舊腳本不會因 `v-html` 自動執行：互動應以 Vue 元件實作，並確認無 JS 的內容完整。使用 Vue server renderer 預渲染，再由同源 Vite bundle hydrate；`npm run dev` 支援已登記頁面，其他頁面暫由根目錄提供。`npm run build` 在 `dist/` 產生靜態站並複製未遷移頁；首頁鏡像以 build 結果複製確保 byte-identical。從 dist 讀入的資源請使用相對路徑以支援 GitHub Pages 子目錄。
+每頁使用獨立的 `src/pages/<page-key>/`，頁面互不交叉 import；共用 Vue 元件放 `src/components/`，Tailwind 入口及設計 token 放 `src/styles/`。在 `src/pages.js` 每頁新增一行 `[輸出檔名, Vue 元件路徑, head 模板路徑]`，保留現有網址及 metadata。`Page.vue` 可包覆原有 HTML，但舊腳本不會因 `v-html` 自動執行：互動應以 Vue 元件實作，並確認無 JS 的內容完整。使用 Vue server renderer 預渲染，再由同源 Vite bundle hydrate；`npm run dev` 支援已登記頁面。`npm run build` 在 `dist/` 產生靜態站；首頁鏡像以 build 結果複製確保 byte-identical。從 dist 讀入的資源請使用相對路徑以支援 GitHub Pages 子目錄。
 
 共用 `Hero` 的 `art` 指定主視覺插畫（`learning`／`orca`／`guide`／`claude`／`codex`，見 `components/HeroArt.vue` 與 SPEC HUB-32）；插畫純裝飾，未提供時只呈現橘帶與箭頭。
 
@@ -20,5 +20,5 @@
 
 遷移時優先把導覽、Hero、章節標題、三欄模型表和互動轉為共用 Vue 元件；長篇靜態教材可依章拆成受版本控制的 HTML 片段，以 `v-html` 放進章節容器，並保留原有 ID、連結與無 JavaScript 可讀性。`v-html` 僅接受本 repo 自有可信教材，不會執行片段中的 script，也不提供 Vue 互動；含動態控制的內容必須改寫為 Vue 元件或保留經明確驗證的同源互動。樣式放頁面自己的 `page.css`，不得混入共用 token 檔。
 
-## Nuxt 過渡共用來源（#33）
-Learning 與 Luna 的 `Content.vue` 是教材唯一來源；Vite 的 `Page.vue` 保留頁面專屬 CSS、導覽與頁尾，Nuxt 則直接 import Content 並用共用 Layout。`SiteLink` 預設輸出原生 anchor，只有 Nuxt app 提供路由轉接時才轉成 NuxtLink。禁止以字串重寫、複製 Vue 模板作為第二份教材來源。此階段仍保留 metadata/CSS 轉換及舊站建置，未切換正式部署。
+## 建置與換頁
+`scripts/build.mjs` 產出的 `dist/` 就是正式站：預渲染頁面、sitemap、robots、`.nojekyll` 與 `public/` 資產。每頁只連結全站樣式與自己的 `page.css`。`src/` 保留的橘帶進場動畫（`lab-band`／`lab-rise`）在輸出時移除（HUB-15）。跨頁換頁靠 `scripts/navigation-head.mjs` 注入的 speculation rules 與跨文件 view transition，不使用 client router。
