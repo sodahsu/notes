@@ -4,8 +4,6 @@
 @source "../pages/learning";
 /* 只掃 Claude 教材的外框元件：章節內文、data.js 與素材編碼裡的英文字會被當成類別產出 */
 @source "../pages/claude-guide/*.vue";
-@source "../pages/claude-guide/chapters/Chapter.vue";
-@source "../pages/claude-guide/chapters/ScreenGuide.vue";
 /* 其他頁沿用同名類別，原本靠自動掃描產出，拿掉會改變它們的版面 */
 @source inline("grid sr-only filter");
 @theme {
