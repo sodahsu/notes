@@ -14,7 +14,7 @@ onUnmounted(()=>{media?.removeEventListener('change',sync);window.removeEventLis
   <main class="wrap">
     <Hero art="guide" href="#quickstart" cta="從第一個任務開始">
       <template #title>從一件<wbr>你想完成的<wbr>工作開始</template>
-      <template #subtitle>給 PM、設計師、工程師與主管的<wbr> Orca × OpenSpec 使用手冊。</template>
+      <template #subtitle>給 PM、設計師、工程師與主管的<wbr> <span>Orca × OpenSpec</span> 使用手冊。</template>
       <b>先說清楚：</b>Orca 讓多個 AI 助手分頭做事，再由你檢查。它不是 AI 模型，也不是專案管理工具。
     </Hero>
     <Container><S00/></Container>

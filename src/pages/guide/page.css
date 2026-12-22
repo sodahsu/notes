@@ -4,8 +4,9 @@
 body:has(.guide-page) {background:var(--color-bg)}
 .guide-page main {color:var(--color-ink);font-size:var(--lab-text-body);line-height:1.8;overflow-wrap:anywhere}
 .guide-page main h1 {max-width:8em;font-size:clamp(2.125rem,10.5vw,2.75rem)}
-/* 副標只在標點與 <wbr> 換行，不把詞切開 */
+/* 副標只在標點與 <wbr> 換行，不把詞與產品名切開 */
 .guide-page main h1+p {word-break:keep-all}
+.guide-page main h1+p span {white-space:nowrap}
 .guide-page .lab-arrow+span {text-wrap:balance}
 
 /* 章節與章首（間距依 HUB-22） */
