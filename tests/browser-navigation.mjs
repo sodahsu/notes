@@ -146,7 +146,7 @@ function sampleFirstFrames() {
     return r.width > 0 && r.height > 0 && style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0;
   };
   const tick = () => {
-    const band = document.querySelector('.lab-hero-band');
+    const band = document.querySelector('.lab-hero-band,[data-hero-band]');
     frames.push({
       t: performance.now(), path: location.pathname,
       nav: visible(document.querySelector('.lab-nav')), title: visible(document.querySelector('h1')),

@@ -50,11 +50,13 @@ test('each page loads the shared stylesheet and only its own page styles', () =>
   const sets = names.map(name => [name, stylesheets(read(name))]);
   const common = sets[0][1][0];
   for (const [name, css] of sets) assert.equal(css[0], common, name + ' must load shared styles first');
+  assert.ok(sets.some(([, css]) => css.length > 1), 'no page styles to compare');
   for (const [name, css] of sets) {
     for (const [other, otherCss] of sets) {
       if (name === other) continue;
+      // 全用 Tailwind 工具類別的頁面沒有自己的樣式檔，沒有東西可外漏。
       const own = otherCss.slice(1);
-      assert.ok(own.length && !own.every(file => css.includes(file)), `${name} also loads ${other} styles`);
+      if (own.length) assert.ok(!own.every(file => css.includes(file)), `${name} also loads ${other} styles`);
     }
   }
 });

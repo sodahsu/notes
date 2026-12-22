@@ -43,7 +43,7 @@ function sampleFirstFrames() {
   const visible = e => { if (!e) return false; const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility === 'visible' && s.display !== 'none' && Number(s.opacity) > 0; };
   const tick = () => {
     const h1 = document.querySelector('h1'), main = document.querySelector('main'), nav = document.querySelector('nav[aria-label="全站導覽"]');
-    const band = document.querySelector('.lab-hero-band,.pilot-band');
+    const band = document.querySelector('.lab-hero-band,.pilot-band,[data-hero-band]');
     frames.push({
       url: location.pathname, html: document.documentElement.dataset.page, heading: norm(h1?.textContent),
       h1: document.querySelectorAll('h1').length, main: document.querySelectorAll('main').length,
