@@ -3,6 +3,7 @@ import { nextTick, onMounted, onUnmounted, reactive, ref } from 'vue';
 import PageHeader from '../../components/PageHeader.vue';
 import Hero from '../../components/Hero.vue';
 import NextTopic from '../../components/NextTopic.vue';
+import FlowMap from '../../components/FlowMap.vue';
 import OfficeSafety from './OfficeSafety.vue';
 import ModeCompare from './ModeCompare.vue';
 import GuideFlow from './GuideFlow.vue';
@@ -159,7 +160,7 @@ onUnmounted(() => {
           title="Claude App"
           subtitle="辦公應用入門"
           description="給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。"
-          description-secondary="依需求自由閱讀與練習，不必依序完成。五個學習階段，初階約 50 分鐘，進階依需求選學。"
+          description-secondary="不必依序完成；初階約 50 分鐘，進階依需求選學。"
           :hero-words="['Claude']"
           marker="CLAUDE / LEARNING HUB"
           href="#guide"
@@ -170,6 +171,16 @@ onUnmounted(() => {
           </div>
           <div class="legacy-art" aria-hidden="true" v-html="heroArt" />
         </Hero>
+      </div>
+
+      <div class="page-flow">
+        <FlowMap
+          label="你準備核准的資料，交給 Claude 整理，最後由你核對結果"
+          from="你|準備核准資料"
+          :items="['Claude|整理']"
+          to="你|核對結果"
+          people
+        />
       </div>
 
       <OfficeSafety @notify="notify" />

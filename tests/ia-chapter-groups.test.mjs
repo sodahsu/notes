@@ -153,8 +153,12 @@ test("Claude compare table starts collapsed below the visible selection rule (HU
   const table = section.match(/<details\b[^>]*\sid="compare-table"[^>]*>/)?.[0];
   assert.ok(table, "#compare-table exists inside #compare");
   assert.doesNotMatch(table, /\sopen\b/, "#compare-table is collapsed by default");
-  const rule = section.indexOf('class="callout"');
-  assert.ok(rule > -1 && rule < section.indexOf(table), "selection rule stays visible above the table");
+  const rule = section.indexOf('class="flow-map"');
+  assert.ok(rule > -1 && rule < section.indexOf(table), "selection diagram stays visible above the table");
+  for (const phrase of ["一問一答", "先用 Chat", "檔案多、步驟多", "再考慮 Cowork", "要寫程式", "交給 IT 評估 Claude Code"]) {
+    assert.ok(section.slice(rule, section.indexOf(table)).includes(phrase), phrase);
+  }
+  assert.ok(section.indexOf('class="callout"') < section.indexOf(table), "Cowork lesson link stays above the table");
   assert.ok(section.indexOf("compare-grid") > section.indexOf(table), "both cards stay inside the collapsed table");
 });
 

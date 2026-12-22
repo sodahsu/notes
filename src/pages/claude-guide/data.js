@@ -27,7 +27,7 @@ export const FIRST_PROMPTS = {
 };
 
 export const GUIDE_STEPS = [
-  { title: '先選擇你的職務', desc: '選一個職務，接下來的示範和實作會跟著調整。', help: '選錯也沒關係，回到這一步就能切換。共同教材可自由查閱。', ref: 'ch1' },
+  { title: '先選擇你的職務', desc: '選一個職務，接下來的示範和實作會跟著調整。', help: '選錯也沒關係，回到這一步就能切換。共同教材可自由查閱。', ref: 'ch1', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖', title: '第一次對話畫面', caption: '第一次對話的畫面｜重繪示意，非實機截圖；點圖放大。' } },
   { title: '開啟 Claude 桌面版', desc: '先完成安裝與登入，讓 Claude 準備好接收你的指令。', image: { src: './claude-guide-assets/screen-01.png', alt: '切換繁體中文介面：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到中文選項時，先更新官方版本；不要安裝第三方漢化工具。若登入或安裝失敗，請公司 IT 協助。', ref: 'ch1' },
   { title: '先確認哪些資料可以使用', desc: '第一次練習不需要任何公司真實資料。', help: '不確定文件能否上傳，就不要先貼給 AI 判斷；請詢問資料權責人員或 IT。', ref: 'ch14' },
   { title: '送出你的第一個提示詞', desc: '提示詞就是你交代 Claude 的工作需求，不用學程式語法。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '如果畫面出現工具或權限要求，這次練習不需要額外工具。先取消，回到一般對話。若無法送出，查看網路、登入及用量。', ref: 'ch4' },
