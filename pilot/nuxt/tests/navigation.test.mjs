@@ -295,6 +295,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
         const first=await page.locator('#tutorialPrompt').inputValue();
         await page.locator('#tutorialNext').click();assert.notEqual(await page.locator('#tutorialPrompt').inputValue(),first);
         await page.locator('#tutorialPrev').click();assert.equal(await page.locator('#tutorialPrompt').inputValue(),first);
+        await page.locator('#crossroles summary',{hasText:'12 種職能各負責什麼'}).click();
         await page.locator('#crossroles a.role-jump[href="#role-sa"]').click();
         assert.equal(await page.locator('#role-sa').evaluate(el=>el.open),true);
         assert.equal(await nav.getAttribute('data-identity'),'nav');assert.equal(await footer.getAttribute('data-identity'),'footer');
