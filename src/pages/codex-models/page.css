@@ -52,3 +52,6 @@ html[data-page="codex-models.html"] .lesson-body,html[data-page="codex-models.ht
 .panel,.next-topic{position:relative}
 /* Luna 併入後有三項並列的 .flow（定義、任務、派工階段、開啟條件）；沿用原區塊樣式，只讓三項在桌機同列。 */
 @media (min-width:768px){html[data-page="codex-models.html"] .flow:has(>:nth-child(3)) {grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Hero 的資料核對日（HUB-03） */
+html[data-page="codex-models.html"] .hero .checked-date {display:block;margin-top:8px;color:#4a4a48}

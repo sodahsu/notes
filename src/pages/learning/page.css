@@ -81,3 +81,28 @@ body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px;
   .how-section .lab-accordion { margin-top:0; }
   body:has(.learning-main) .lab-footer { padding:32px 20px; }
 }
+
+/* 首屏要看得到第一張專題卡的標題：壓低 Hero 與到專題卡之間的留白，字級與視覺語彙不變（HUB-30） */
+.learning-main .lab-hero { padding-top:32px; }
+.learning-main .lab-hero .lab-eyebrow { margin-bottom:8px; }
+.learning-main .lab-hero-title .lab-hero-subtitle { margin-top:8px; }
+.learning-main .lab-hero-descriptions { margin-top:16px; }
+.learning-main .lab-hero-band { min-height:96px; margin-top:16px; }
+#topics { margin:16px 0 64px; padding-top:20px; }
+#topics .section-desc { margin-bottom:16px; }
+#topics .topic-group > h3 { margin-bottom:8px; }
+#topics .learning-grid .lab-card { padding-top:12px; }
+#topics .learning-grid h4 { margin:8px 0 12px; }
+.learning-intro { margin:0 0 128px; }
+@media(max-width:767px) {
+  .learning-main .lab-hero { row-gap:12px; padding-top:12px; }
+  .learning-main .lab-hero-descriptions { margin-top:8px; }
+  .learning-main .lab-hero-band { min-height:80px; margin-top:0; }
+  .learning-main .lab-hero-band > span { display:block; color:#111; font-weight:600; }
+  .learning-main .lab-hero-words { bottom:40px; flex-wrap:nowrap; max-width:none; column-gap:10px; font-size:32px; }
+  #topics { margin-top:12px; margin-bottom:48px; padding-top:12px; }
+  #topics > .lab-section-meta { margin-bottom:4px; }
+  #topics > .lab-section-title { margin-bottom:8px; }
+  #topics .section-desc { margin-bottom:12px; }
+  .learning-intro { margin:0 0 72px; }
+}

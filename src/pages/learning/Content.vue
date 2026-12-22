@@ -43,7 +43,6 @@ const keywords = [
     <Hero id="hub-title" eyebrow="AI LEARNING HUB" title="AI 實務學習中心" subtitle="從手上的工作，選一套教材開始。" description="想用 AI 整理文件、改善畫面、開發功能，或讓多個 AI 分工？從你手上的工作選一套教材，照著範例練習。" marker="LEARNING HUB / 2026" href="#topics" cta="瀏覽學習專題" :hero-words="['Claude','Orca','Codex']">
       <template #description-end> 不確定怎麼用這些教材？先看<SiteLink class="learning-hero-link" href="#how">學習方式</SiteLink>。</template>
     </Hero>
-    <div class="learning-intro" aria-label="建議學習方式"><p><strong>第一次來，這樣開始</strong></p><ol><li>選一件你想完成的工作。</li><li>跟著畫面或範例練習一次。</li><li>檢查結果，有需要再學進階功能。</li></ol></div>
 
     <section id="topics" class="learning-section" aria-label="學習專題">
       <SectionHeading number="01" eyebrow="LEARNING TOPICS" title="學習專題" />
@@ -59,6 +58,8 @@ const keywords = [
         </section>
       </div>
     </section>
+
+    <div class="learning-intro" aria-label="建議學習方式"><p><strong>第一次來，這樣開始</strong></p><ol><li>選一件你想完成的工作。</li><li>跟著畫面或範例練習一次。</li><li>檢查結果，有需要再學進階功能。</li></ol></div>
 
     <section id="keywords" class="learning-section" aria-label="依關鍵字找">
       <SectionHeading number="02" eyebrow="FIND BY KEYWORD" title="依關鍵字找" />

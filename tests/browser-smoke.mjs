@@ -957,3 +957,28 @@ for (const device of viewports) {
     }));
   }
 }
+
+for (const device of viewports) {
+  test('HUB-30 ' + device.name + ': first screen shows the first topic card and the first scenario', () => onGuide(device, {}, async page => {
+    const bottom = locator => locator.evaluate(el => el.getBoundingClientRect().bottom);
+    for (const [path, selector] of [['learning.html', '.topic-card h4'], ['index.html', '.mission-tab strong']]) {
+      await page.goto(getPageUrl(path), {waitUntil: 'networkidle'});
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => scrollY), 0);
+      assert.ok(await bottom(page.locator(selector).first()) <= device.viewport.height, path + ' first title below the fold');
+    }
+    if (device.viewport.width < 768) {
+      await page.goto(getPageUrl('learning.html'), {waitUntil: 'networkidle'});
+      const cta = page.locator('.lab-hero-band > span');
+      assert.ok(await cta.isVisible());
+      assert.equal(await cta.innerText(), '瀏覽學習專題');
+      const overlap = await page.evaluate(() => {
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        const words = [...document.querySelectorAll('.lab-hero-words span')].map(el => el.getBoundingClientRect());
+        return words.some(word => hit(word, box('.lab-hero-band > span')) || hit(word, box('.lab-hero-band .lab-arrow')));
+      });
+      assert.equal(overlap, false, 'keywords overlap the call to action');
+    }
+  }));
+}
