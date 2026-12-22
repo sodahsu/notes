@@ -514,3 +514,222 @@ for (const device of viewports) {
     } finally {await browser.close();}
   });
 }
+
+
+// 回查與接續動線：以下各項改壞時必須失敗（TUTORIAL-08、WEB-02）
+async function onGuide(device, contextOptions, run) {
+  const browser = await chromium.launch(browserOptions({headless: true}));
+  try {
+    const context = await browser.newContext({viewport: device.viewport, isMobile: Boolean(device.isMobile), hasTouch: Boolean(device.isMobile), ...contextOptions});
+    await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+    const page = await context.newPage();
+    const exceptions = [];
+    page.on('pageerror', error => exceptions.push(error.message));
+    await run(page);
+    assert.deepEqual(exceptions, [], 'no page JavaScript exceptions');
+  } finally { await browser.close(); }
+}
+const typeOf = locator => locator.evaluate(el => {
+  const style = getComputedStyle(el);
+  return {size: parseFloat(style.fontSize), weight: Number(style.fontWeight), color: style.color, pad: parseFloat(style.paddingLeft)};
+});
+const titleUncovered = page => page.evaluate(() => {
+  const title = document.getElementById('tutorialStepTitle');
+  const box = title.getBoundingClientRect();
+  return box.top >= 0 && box.bottom <= innerHeight && document.elementFromPoint(box.left + 4, box.top + box.height / 2) === title;
+});
+
+for (const device of viewports) {
+  test('TUTORIAL-08 WEB-02 ' + device.name + ': tutorial and problem hierarchy', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const body = await typeOf(page.locator('#tutorialInput'));
+    const title = await typeOf(page.locator('#tutorialStepTitle'));
+    assert.ok(title.size >= body.size + 4 && title.weight >= 700, 'step title must outrank body text');
+    const label = await typeOf(page.locator('.tutorial-field .label').first());
+    assert.ok(label.weight >= 700 && label.color !== body.color, 'field name must differ from body text');
+    assert.ok((await typeOf(page.locator('.tutorial-heading h3'))).size > body.size, 'tutorial heading');
+    for (const button of await page.locator('#problemNav button').all()) {
+      assert.ok((await typeOf(button)).pad >= 12, 'problem button text must not touch the edge');
+    }
+    assert.ok((await typeOf(page.locator('#problemTitle'))).size > (await typeOf(page.locator('#problemPlain'))).size, 'problem title');
+    assert.ok((await typeOf(page.locator('#problemPanel .label').first())).weight >= 700, 'problem field name');
+  }));
+
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    test('TUTORIAL-08 ' + device.name + ' ' + reducedMotion + ': step switch brings the title into view and keeps focus', () => onGuide(device, {reducedMotion}, async page => {
+      await page.addInitScript(() => {
+        const original = Element.prototype.scrollIntoView;
+        window.__scrolls = [];
+        Element.prototype.scrollIntoView = function (options) {
+          if (this.id === 'tutorialStepTitle') window.__scrolls.push(options?.behavior);
+          return original.call(this, options);
+        };
+      });
+      await page.goto(pageUrl, {waitUntil: 'networkidle'});
+      assert.equal(await page.evaluate(() => scrollY), 0, 'first load does not scroll');
+      const next = page.locator('#tutorialNext');
+      // 連續 10 個畫格 scrollY 不變才算靜止，上一輪平滑捲動的尾段不會干擾下一次
+      const settled = () => page.evaluate(() => new Promise(done => {
+        let last = -1, still = 0;
+        const tick = () => { still = scrollY === last ? still + 1 : 0; last = scrollY; still >= 10 ? done() : requestAnimationFrame(tick); };
+        tick();
+      }));
+      const pressOffscreen = async button => {
+        await button.evaluate(el => { el.scrollIntoView({block: 'start', behavior: 'instant'}); el.focus({preventScroll: true}); });
+        await settled();
+        assert.equal(await titleUncovered(page), false, 'precondition: step title out of view');
+        await page.keyboard.press('Enter');
+        // 停在 scroll-margin 的位置才算捲完；平滑捲動途中就按下一次會互相干擾
+        await page.waitForFunction(() => Math.abs(document.getElementById('tutorialStepTitle').getBoundingClientRect().top - 64) < 2);
+        assert.equal(await titleUncovered(page), true, 'step title must not be covered');
+      };
+      const focused = () => page.evaluate(() => document.activeElement.id);
+      await pressOffscreen(next);
+      assert.equal(await focused(), 'tutorialNext', 'focus stays on the pressed button');
+      assert.deepEqual(await page.evaluate(() => window.__scrolls), [reducedMotion === 'reduce' ? 'auto' : 'smooth']);
+
+      // 標題已在畫面內時不捲動
+      await page.locator('#tutorialStepTitle').evaluate(el => el.scrollIntoView({block: 'start', behavior: 'instant'}));
+      await page.evaluate(() => { window.__scrolls = []; });
+      await next.evaluate(el => el.click());
+      await page.waitForFunction(() => document.getElementById('tutorialStepIndex').textContent.includes('3 / 4'));
+      assert.deepEqual(await page.evaluate(() => window.__scrolls), []);
+
+      // 到首末步時按鈕停用，焦點改到步驟標題
+      await pressOffscreen(next);
+      assert.equal(await next.isDisabled(), true);
+      assert.equal(await focused(), 'tutorialStepTitle');
+      const prev = page.locator('#tutorialPrev');
+      await pressOffscreen(prev);
+      assert.equal(await focused(), 'tutorialPrev');
+      await pressOffscreen(prev);
+      await pressOffscreen(prev);
+      assert.equal(await prev.isDisabled(), true);
+      assert.equal(await focused(), 'tutorialStepTitle');
+    }));
+  }
+
+  test('TUTORIAL-08 ' + device.name + ': ?case= deep link keeps its original position', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    await page.goto(pageUrl + '?case=tutorial-design#tutorialLab', {waitUntil: 'networkidle'});
+    await page.waitForFunction(() => document.querySelector('#tutorial-design')?.getAttribute('aria-selected') === 'true');
+    assert.ok(Math.abs((await page.locator('#tutorialLab').boundingBox()).y) < 4, 'deep link still lands on the tutorial');
+    assert.notEqual(await page.evaluate(() => document.activeElement.id), 'tutorialStepTitle');
+  }));
+}
+
+// 停用 JavaScript 時頁面的 rAF 不會跑，waitForFunction 不會重新輪詢，改由 Node 端輪詢
+const inView = async (page, selector) => {
+  for (const deadline = Date.now() + 15000; ; await new Promise(done => setTimeout(done, 100))) {
+    const {top, height} = await page.evaluate(s => ({top: document.querySelector(s).getBoundingClientRect().top, height: innerHeight}), selector);
+    if (top >= -1 && top < height) return;
+    assert.ok(Date.now() < deadline, selector + ' never came into view, top=' + top);
+  }
+};
+const isOpen = locator => locator.evaluate(el => el.open);
+
+for (const device of viewports) {
+  test('PLAN-09 WATCH-05 ' + device.name + ': direct links reach the first task and the check commands', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const follow = async (link, target) => {
+      const details = page.locator(target);
+      // 第二輪 hash 沒變、不會有 hashchange，仍須展開
+      for (let round = 0; round < 2; round++) {
+        await details.evaluate(el => { el.open = false; });
+        await link.click();
+        assert.equal(await isOpen(details), true, target + ' must open (round ' + round + ')');
+        await inView(page, target + ' > summary');
+      }
+    };
+    await follow(page.locator('#quickstart a[href="#orca-ui-first-loop"]'), '#orca-ui-first-loop');
+    assert.match(await page.locator('#orca-ui-first-loop > summary').innerText(), /先用介面完成一輪/);
+
+    const commandLink = page.locator('#problemPanel a[href="#watchdog-check-commands"]');
+    const buttons = page.locator('#problemNav button');
+    for (let i = 0; i < problemCases.length; i++) {
+      await buttons.nth(i).click();
+      assert.equal(await commandLink.count(), problemCases[i] === 'worker-watch' ? 1 : 0, 'command link only on the worker case: ' + problemCases[i]);
+    }
+    await buttons.nth(problemCases.indexOf('worker-watch')).click();
+    assert.equal((await commandLink.innerText()).trim(), '看檢查指令 →');
+    await follow(commandLink, '#watchdog-check-commands');
+    assert.match(await page.locator('#watchdog-check-commands pre').innerText(), /worker-show[\s\S]*worker-read/);
+  }));
+
+  test('WATCH-05 ' + device.name + ': symptom table opens the watchdog chapter and only repeats inspect commands', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const table = page.locator('#watchdog .watchdog-triage table');
+    assert.deepEqual((await table.locator('thead th').allTextContents()).map(text => text.trim()), ['症狀', '先查什麼', '指令']);
+    assert.equal(await page.evaluate(() => Boolean(document.querySelector('#watchdog .watchdog-triage')
+      .compareDocumentPosition(document.querySelector('#watchdog .grid')) & Node.DOCUMENT_POSITION_FOLLOWING)), true, 'table sits at the chapter head');
+    const chapter = (await page.locator('#watchdog pre').allTextContents()).join('\n');
+    const commands = (await table.locator('code').allTextContents()).filter(text => text.startsWith('orca '));
+    assert.ok(commands.length >= 3);
+    for (const command of commands) assert.ok(chapter.includes(command), 'command must already exist in this chapter: ' + command);
+    assert.doesNotMatch(await table.innerText(), /worker-stop|worker-start|retry-of|hooks on/);
+    assert.match(await page.locator('#watchdog .watchdog-triage + .note').innerText(), /沒有保證[^。]*自動停止、重啟或重派/);
+    const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
+    assert.ok(size.scroll <= size.view + 2, 'table must not overflow ' + JSON.stringify(size));
+  }));
+
+  test('PLAN-09 WATCH-05 ' + device.name + ': direct links work without JavaScript', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    for (const [from, target] of [['#quickstart', '#orca-ui-first-loop'], ['#problems', '#watchdog-check-commands']]) {
+      assert.equal(await isOpen(page.locator(target)), true, target + ' is open in static HTML');
+      await page.locator(from).locator('a[href="' + target + '"]').first().click();
+      await page.waitForURL(url => url.hash === target);
+      await inView(page, target + ' > summary');
+    }
+  }));
+}
+
+const guideChapters = sections.filter(id => id !== 'closing');
+const claudeChapters = contractIds('claude-chapter-group-contract', /^ch\d+$/);
+const backLinks = (page, selector) => page.evaluate(s => [...document.querySelectorAll(s)].map(box => {
+  const last = box.lastElementChild;
+  return {href: last?.matches('.chapter-back') ? last.querySelector('a')?.getAttribute('href') : null, text: last?.textContent.trim()};
+}), selector);
+const height = async locator => (await locator.boundingBox()).height;
+
+for (const device of viewports) {
+  for (const javaScriptEnabled of [true, false]) {
+    const mode = javaScriptEnabled ? 'with JavaScript' : 'without JavaScript';
+    test('HUB-12 ' + device.name + ' ' + mode + ': every guide chapter returns to the page index', () => onGuide(device, {javaScriptEnabled}, async page => {
+      await page.goto(pageUrl, {waitUntil: javaScriptEnabled ? 'networkidle' : 'domcontentloaded'});
+      assert.equal(guideChapters.length, 15);
+      assert.deepEqual(await backLinks(page, guideChapters.map(id => '#' + id + ' > .section-card').join()),
+        guideChapters.map(() => ({href: '#chapter-toc', text: '回本頁目錄'})));
+      const toc = page.locator('#chapter-toc > details');
+      const link = page.locator('#watchdog .chapter-back a');
+      assert.ok(await height(link) >= 44, 'touch target');
+      assert.equal(await link.evaluate(el => getComputedStyle(el.closest('p')).position), 'static', 'not a floating button');
+      // 手機有 JavaScript 時目錄預設收合
+      assert.equal(await isOpen(toc), !javaScriptEnabled || device.name === 'desktop');
+      for (let round = 0; round < 2; round++) {
+        if (javaScriptEnabled) await toc.evaluate(el => { el.open = false; });
+        await link.click();
+        assert.equal(await isOpen(toc), true, 'index must be open (round ' + round + ')');
+        await inView(page, '#chapter-toc summary');
+      }
+    }));
+
+    test('HUB-12 ' + device.name + ' ' + mode + ': every Claude chapter returns to the chapter index', () => onGuide(device, {javaScriptEnabled}, async page => {
+      await page.goto(getPageUrl('claude-guide.html'), {waitUntil: javaScriptEnabled ? 'networkidle' : 'domcontentloaded'});
+      assert.equal(claudeChapters.length, 16);
+      assert.deepEqual(await backLinks(page, claudeChapters.map(id => '#' + id + ' > .lesson-body').join()),
+        claudeChapters.map(() => ({href: '#chapter-index', text: '回章節索引'})));
+      await page.locator('#library > summary').click();
+      await page.locator('#ch16 > summary').click();
+      const link = page.locator('#ch16 .chapter-back a');
+      assert.ok(await height(link) >= 44, 'touch target');
+      await link.click();
+      await page.waitForURL(/#chapter-index$/);
+      await inView(page, '#chapter-index');
+      await inView(page, '.reader-nav h3');
+      if (javaScriptEnabled) {
+        await page.locator('#search').fill('回章節索引');
+        await page.waitForFunction(() => !document.querySelector('#empty').hidden);
+        assert.equal(await page.locator('.lesson:visible').count(), 0, 'back link text must not match the chapter search');
+      }
+    }));
+  }
+}

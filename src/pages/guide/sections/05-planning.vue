@@ -37,6 +37,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 最後標示：計畫完成，尚未執行。等待人工核准。</pre>
       </div>
       <div class="callout"><b>重要界線：</b>文件分析不必預設建立 Git Worktree。只有要修改版本控管內容、開發或測試時才依實際權限使用。Orchestration 的 Worker 也不能取代 PM、SA 或業務負責人的核准。</div>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

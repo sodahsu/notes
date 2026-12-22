@@ -23,7 +23,7 @@
 - **接著學**：專題頁結尾提供相關教材或章節連結。
 - **模型、推理、協作**：Claude、Codex 頁在相關章節開頭，用同一張三欄表區分這三件事。
 
-長教材另有章節分組：Orca × OpenSpec 完整手冊在開頭提供「本頁目錄」（入門／每天怎麼用／團隊協作／遇到問題查這裡，頁面章節依此順序排列），這是手冊唯一的章節導覽，章節改用短標題並保留原標題為副標，頁尾有「遇到問題查這裡」快速連結；Claude 教材的章節導覽依難度分成初階、進階、參考三組，章節依編號排列。
+長教材另有章節分組：Orca × OpenSpec 完整手冊在開頭提供「本頁目錄」（入門／每天怎麼用／團隊協作／遇到問題查這裡，頁面章節依此順序排列），這是手冊唯一的章節導覽，章節改用短標題並保留原標題為副標，頁尾有「遇到問題查這裡」快速連結；Claude 教材的章節導覽依難度分成初階、進階、參考三組，章節依編號排列。兩份長教材每章末尾可返回目錄（「回本頁目錄」「回章節索引」），只是返回連結，不另成一套導覽。
 
 ## 學習方式
 
@@ -101,7 +101,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 進階操作請參閱 [完整操作手冊 (`guide.html`)](https://sodahsu.github.io/notes/guide.html)：
 - **[12 種跨職能 Prompt 範本 (`#crossroles`)](https://sodahsu.github.io/notes/guide.html#crossroles)**：涵蓋 PM、PO、SA、UX/UI 設計師、前端設計師、前端工程師、後端工程師、QA、資安／個資、DevOps／維運、系統管理／客服、主管／協調者，點開即複製。
 - **[三套共 13 步互動實戰教學 (`#tutorialLab`)](https://sodahsu.github.io/notes/guide.html#tutorialLab)**：從 PM／SA 需求收斂（4 步）、UX／Design 畫面修正（4 步）到 Engineering 多 Agent 交付（5 步），每步都有前置條件、Prompt、預期輸出與人工檢查點。
-- **[心跳監控與 Watchdog 監督流程 (`#watchdog`)](https://sodahsu.github.io/notes/guide.html#watchdog)**：分清楚 Worker Heartbeat、Agent Dashboard、Mobile Heartbeat 與 Runtime Supervisor 的真實能力與界線，避免誤以為 AI 卡住就會自動重啟。
+- **[心跳監控與 Watchdog 監督流程 (`#watchdog`)](https://sodahsu.github.io/notes/guide.html#watchdog)**：章首短表依症狀列出先查什麼與查看指令；分清楚 Worker Heartbeat、Agent Dashboard、Mobile Heartbeat 與 Runtime Supervisor 的真實能力與界線，避免誤以為 AI 卡住就會自動重啟。
 - **[Git Worktree 分支隔離開發 (`#orchestration`)](https://sodahsu.github.io/notes/guide.html#orchestration)**：讓不同功能在各自獨立的 Worktree 中開發，避免平行寫入衝突。
 - **職能分流原則**：PM／SA 需求整理採唯讀分析，**不要求建立 Worktree**；需要修改程式或介面時，才開功能 Worktree。
 

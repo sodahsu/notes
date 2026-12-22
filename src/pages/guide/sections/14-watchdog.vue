@@ -8,6 +8,17 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div><SectionHeading number="14" eyebrow="WATCH / 心跳與故障恢復" title="心跳與故障處理" /><p class="chapter-subtitle">不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復</p></div>
         <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
       </div>
+      <h3 id="watchdog-triage-title">先照症狀查</h3>
+      <div class="lab-table watchdog-triage" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
+        <thead><tr><th scope="col">症狀</th><th scope="col">先查什麼</th><th scope="col">指令</th></tr></thead>
+        <tbody>
+          <tr><td data-label="症狀">Worker 沒回應，超過團隊自訂的觀察門檻沒有 heartbeat</td><td data-label="先查什麼">Worker／Dispatch 狀態與 Terminal 最近輸出。沒有心跳不等於已停止。</td><td data-label="指令"><code class="cmd">orca orchestration worker-show <span>--dispatch &lt;dispatchId&gt;</span> <span>--json</span></code><code class="cmd">orca orchestration worker-read <span>--dispatch &lt;dispatchId&gt;</span> <span>--limit 50</span> <span>--json</span></code></td></tr>
+          <tr><td data-label="症狀"><code>outcome_unknown</code>、遠端失聯或 <code>consumer_fenced</code></td><td data-label="先查什麼">Worker liveness、收件匣競爭、Dispatch 與終端輸出。不得直接 release、stop 或 retry。</td><td data-label="指令">同上列的 <code>worker-show</code>、<code>worker-read</code></td></tr>
+          <tr><td data-label="症狀">看不到 Agent 狀態或看板</td><td data-label="先查什麼">Agent Dashboard 是實驗功能，你的版本不一定有；檢查 Agent status hooks，再用 <code>worker-show</code> 查狀態。</td><td data-label="指令"><code class="cmd">orca agent hooks status <span>--json</span></code></td></tr>
+          <tr><td data-label="症狀">桌面已 Idle，手機仍顯示 Working</td><td data-label="先查什麼">先比對桌面狀態。</td><td data-label="指令">沒有指令：強制刷新 Worktree row</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">表中指令只查看狀態。Orca 沒有保證心跳逾時後會自動停止、重啟或重派；要停止或重試，先照 <a class="role-jump" href="#watchdog-check-commands">A｜先檢查再恢復</a> 查證。</p>
       <div class="grid two">
         <div class="card accent"><strong>Orca 原生已有的能力</strong><p>Orchestration heartbeat 訊息、Agent Dashboard（實驗功能，已不再提供給新使用者）、Mobile companion 狀態同步、Worker inspect／stop／明確 retry、Worker 程序結束時通知 Coordinator、Agent 結束後 Restart chip，以及 Runtime Supervisor（特定平台）。</p></div>
         <div class="card"><strong>Orca 沒有明確保證的能力</strong><p>官方文件沒有承諾一個通用 Worker Watchdog 會因心跳逾時而自動判定死亡、殺掉程序並重派。Orca 只在能證明 Worker 程序已結束時，才把該次 Dispatch 標為失敗並通知 Coordinator；連續失敗三次會停止重試。這一層應先採用「偵測 → 查證 → 人工／Coordinator 決策 → 明確恢復」的策略。</p></div>
@@ -35,7 +46,7 @@ orca agent hooks on --json</pre></div>
         </table></div>
       </div>
       <p class="note">Orca 沒有在上述官方文件承諾通用的 Worker heartbeat 固定秒數。Watchdog 門檻應由團隊依任務型態、模型延遲與長指令時間設定，不要把 15 秒誤當 Worker 心跳週期。</p>
-      <details open>
+      <details open id="watchdog-check-commands">
         <summary>A｜Worker 疑似卡住時，先檢查再恢復</summary>
         <div class="detail-body">
           <pre class="code">orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
@@ -74,6 +85,7 @@ orca serve service uninstall --json</pre>
       </details>
       <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談。只有積極證明前一個 Dispatch 已 failed／stopped，才可考慮明確 retry；<code>consumer_fenced</code>、<code>outcome_unknown</code>、遠端失聯或單純沒有新訊息，都不能單獨授權重派、release 或停止 Worker。</div>
       <p class="note">官方參考：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration / Worker heartbeat / explicit retry</a>、<a href="https://orca.dev/docs/model/agents-sessions" target="_blank" rel="noopener noreferrer">Agent Dashboard / Restart chip</a>、<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile heartbeat troubleshooting</a>、<a href="https://orca.dev/docs/remote-servers" target="_blank" rel="noopener noreferrer">Remote Server Supervisor</a>。</p>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

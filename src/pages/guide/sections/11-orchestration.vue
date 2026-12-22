@@ -80,7 +80,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
           <div class="callout"><b>完成標準：</b>建立了獨立 Worktree；Agent 只修改指定 README；你能從 Feed 找回工作；你親自檢查 Diff；Git working tree 的最終狀態符合預期。Agent 說 Done 不等於練習完成。</div>
         </div>
       </details>
-      <details open class="lab-accordion">
+      <details open class="lab-accordion" id="orca-ui-first-loop">
         <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
         <div class="detail-body">
           <p>多數日常工作不需要先打 Orchestration CLI。先用 Orca 桌面介面建立工作區、啟動 Agent、追蹤進度與審查 Diff；只有需要明確 Coordinator／Worker 任務生命週期、跨 Agent 派工或自動化時，才進一步使用下方 CLI 與原生 Orchestration。</p>
@@ -215,6 +215,7 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
 Worker 完成後檢查 Diff、測試與規格，再決定 release、keep-open 或明確 retry。</pre>
       </div>
       <p class="note">官方操作文件：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

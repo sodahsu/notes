@@ -54,6 +54,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <div class="step"><b>5</b><span>人工 Review 後再 Commit、Push、開 PR。</span></div>
           </div>
           <div class="callout"><b>一個完整功能一張工作桌。</b> UI、Mock、互動與驗收通常留在同一個 Worktree。</div>
+          <p class="first-loop"><a class="role-jump" href="#orca-ui-first-loop">先用介面完成一輪（實作步驟）→</a></p>
           <a class="role-jump" href="#frontend">前端開發 SOP →</a>
           <span> · </span>
           <a class="role-jump" href="#designer">設計師操作 →</a>
@@ -65,6 +66,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <p>當你有多個獨立任務、長時間 Worker 或需要協調多個 Agent，才開始學 Orchestration、Heartbeat、Watchdog。不要為了使用 Orca 而刻意把簡單工作複雜化。</p>
         <div class="cta-row"><a class="btn" href="#orchestration">學多 Agent 協作 →</a><a class="btn" href="#watchdog">學心跳與故障恢復 →</a></div>
       </div>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

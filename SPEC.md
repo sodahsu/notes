@@ -83,13 +83,13 @@
 ### WEB requirements
 
 - **WEB-01**：所有站內 `href="#..."` 必須指向真實且唯一的 HTML ID。
-- **WEB-02**：常見痛點保留六個互動案例；切換內容不得重建按鈕或遺失焦點。
+- **WEB-02**：常見痛點保留六個互動案例；切換內容不得重建按鈕或遺失焦點。案例按鈕文字與按鈕左右邊緣至少相距 12px；案例標題、欄位名與內文在字級或字重上可分辨。
 - **WEB-03**：桌面與窄螢幕可閱讀；`details/summary` 支援滑鼠與鍵盤；職能捷徑會自動展開對應 Prompt。
 - **WEB-04**：`index.html` 與鏡像 HTML 必須逐字一致；`guide.html` 保存完整手冊，不得破壞原有 JavaScript。
 - **WEB-05**：完整手冊的本頁目錄、頁面章節、職能數量以本檔契約為準；首頁三個情境以 landing-mission-contract 為準，測試不可寫死互相矛盾的數字。
 - **WEB-06**：PR 須在本機執行 Node 測試與真實 Chromium Browser Smoke Test、readability，附 commit SHA、指令及結果；未執行標 NOT_RUN／BLOCKED，不等於通過。自動 CI 僅 main push 啟動，正式部署前所有必要閘門必須成功。
 - **WEB-07**：Browser Smoke Test 至少覆蓋契約中的導覽、所有職能捷徑、所有痛點案例、鍵盤展開、無 JS 例外與非預期橫向溢出；桌面 1280×800、手機 390×844。
-- **WEB-08**：完整手冊的主導覽是依 chapter-group-contract 分組的本頁目錄，列出全部 page-section-contract 章節；點選或以網址錨點進入章節時，目錄中對應連結以 `aria-current="location"` 標示。不得另設與本頁目錄重複的章節導覽。
+- **WEB-08**：完整手冊的主導覽是依 chapter-group-contract 分組的本頁目錄，列出全部 page-section-contract 章節；點選或以網址錨點進入章節時，目錄中對應連結以 `aria-current="location"` 標示。不得另設與本頁目錄重複的章節導覽；章末返回本頁目錄的單一連結不列章節，不屬重複導覽。
 - **WEB-09**：首頁只提供三種生活化的工作成果示意，先吸引探索再連至完整操作手冊；不可將技術名詞與長篇操作文字放在第一層。
 - **WEB-10**：第一次使用需分流「文件／需求工作」與「程式／介面工作」。PM／SA 不得被要求為唯讀需求分析建立 Worktree；只有要修改 Repo 或開發程式時才進入 Worktree 路徑。
 - **WEB-11**：提供分階學習路徑：第一次完成單一任務、日常工作流、多 Agent 協作、團隊治理；每階段說明適用時機與下一步，不要求新手先學完進階術語。
@@ -117,7 +117,7 @@
 - **TUTORIAL-05**：明確標示 Orca／Agent 執行動作與人工核准責任。PM／SA 的唯讀分析不要求 Worktree；工程案例才使用 Worktree／Orchestration。
 - **TUTORIAL-06**：工程案例必須包含 Task／Dispatch 身分、Worker heartbeat、Coordinator review、QA 測試及人工整合 Gate；不宣稱自動 Watchdog 可保證恢復。
 - **TUTORIAL-07**：教學只使用虛構示範內容；不得要求貼入政府客戶個資、正式 Token、機敏檔案或生產資料。
-- **TUTORIAL-08**：桌面及手機均可操作；鍵盤可切換案例與步驟；切換後焦點與 aria-selected／aria-current 等可及性狀態正確。
+- **TUTORIAL-08**：桌面及手機均可操作；鍵盤可切換案例與步驟；切換後焦點與 aria-selected／aria-current 等可及性狀態正確。案例標題、步驟標題、欄位名與內文在字級或字重上可分辨。使用者以「上一步／下一步」換步後，步驟標題不在畫面內時捲動到標題且不被遮住，系統開啟「減少動態」時不做平滑捲動；標題已在畫面內時不捲動。首次載入與 `?case=` 深層連結不因此改變捲動位置。鍵盤換步後焦點留在原按鈕，按鈕因到達首末步而停用時移到步驟標題。
 - **TUTORIAL-09**：Node 測試須將 tutorial-contract 與實際面板、步驟、Prompt 數量及必要欄位對照；Chromium E2E 驗證切換、前後步、複製回退、無完成勾選、手機版及無 JS 例外。
 - **TUTORIAL-10**：修改教學步驟、案例或 Prompt 時，同一 PR 同步更新 SPEC、兩份 HTML、README（若影響入口）、Node 與 Chromium 測試。
 - **TUTORIAL-11**：切換教學案例重置該案例目前步驟至第一步；不得記錄完成勾選，不得儲存或傳送學習進度。
@@ -158,7 +158,7 @@
 - **PLAN-06**：驗收狀態使用 PASS、FAIL、NOT_RUN、BLOCKED。Git 破壞性操作、正式部署、資料異動與個資揭露保留人工 Gate。
 - **PLAN-07**：Orca 原生編排是 Run／Task／Dispatch／Worker／訊息的唯一狀態管理來源；同一 Task 不得同時交由 Orca 與外部 dispatcher 執行，不建立第二套 dispatcher。
 - **PLAN-08**：Coordinator 模型中立，負責拆解、選路由、派工、監督與最終驗收；編排模式不親自實作。Worker 在授權範圍內修改、測試與回報。Provider／Model／Effort 逐 Worker 依任務、風險與當前 host 能力確認，不繼承 Coordinator 設定。
-- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。
+- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。「第一次開始」的程式／介面路徑提供直達 `#orca-ui-first-loop`（多 Agent 協作章的「先用介面完成一輪」實作步驟）的連結；目標折疊區收合時點擊即展開，重複點擊同一連結也一樣；無 JavaScript 時折疊區預設展開、連結可到達。
 - **PLAN-10**：教材需區分 Sidebar、App rail、Agents Feed、實驗性 Activity Center、Structured Chat、Terminal 與 Mobile Home 的責任；標註版本／平台／Experimental 限制，不以舊截圖或舊選單路徑當作通用介面。
 
 ## 5. 任務管理與端到端交付
@@ -187,7 +187,7 @@
 - **WATCH-02**：Worker heartbeat、Agent Dashboard 狀態、Mobile heartbeat、Runtime Supervisor 必須分別說明，不可混稱同一種心跳。
 - **WATCH-03**：Orchestration `check --wait` 等待期間每 15 秒寫到 stderr 的 JSON keepalive（`_keepalive`；舊名 `_heartbeat` 暫留相容），是等待命令本身的訊號，不是 Worker heartbeat interval。
 - **WATCH-04**：Worker 只有在目前 preamble 明確要求時才送 heartbeat，且需帶 taskId／dispatchId；官方沒有承諾固定 Worker heartbeat 秒數。Watchdog timeout 由團隊依任務類型與長指令設定，不得把 15 秒當成 Worker 週期。
-- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。
+- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。`#watchdog` 章首提供「症狀、先查什麼、指令」短表，指令欄只列本章既有的查看指令，不列停止或重試指令，並註明不保證自動停止、重啟或重派。痛點案例「Worker 沒回應」提供「看檢查指令」連結到本章檢查指令所在的 `#watchdog-check-commands`；該折疊區收合時點擊即展開，無 JavaScript 時預設展開、案例的靜態內容也保有同一連結。
 - **WATCH-06**：Runtime Supervisor 只監督 Orca Server，不可描述為個別 Worker 的看門狗。
 - **WATCH-07**：Agent Dashboard 的 Needs You／Working／Done／Idle 是看板欄位；紅點代表 blocked／interrupted／failed。它是 Agent 狀態，不是業務交付狀態。
 - **WATCH-08**：目前官方建議事件喚醒式 Coordinator 流程：Worker 回報、提問或停止時 Orca 喚醒 Coordinator，Coordinator 再執行 `check --run <runId>`；不可要求永遠輪詢作為唯一監督方式。
@@ -321,7 +321,7 @@
 | ch16 | 參考 |
 <!-- claude-chapter-group-contract:end -->
 
-- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；既有錨點依原契約保留，章節順序與編號依 HUB-22。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引：組別與各章自己標示的難度（初階／進階／參考）一致，章節依編號 01–16 排列，不跳號；搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。
+- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；既有錨點依原契約保留，章節順序與編號依 HUB-22。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引：組別與各章自己標示的難度（初階／進階／參考）一致，章節依編號 01–16 排列，不跳號；搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。長章節可返回索引：手冊 01–15 章每章末尾提供「回本頁目錄」連到 `#chapter-toc`，目錄收合時點擊即展開；Claude 教材 16 章每章末尾提供「回章節索引」連到 `#chapter-index`。兩者是一般錨點連結，無 JavaScript 可用（手冊目錄在靜態 HTML 預設展開），點擊高度至少 44px，不做浮動按鈕；返回連結的文字不列入 Claude 章節搜尋比對。
 
 ## 10. SEO P0 契約
 
@@ -340,7 +340,7 @@
 
 ### 資訊架構收斂：導覽層級（#91 A 階段）
 
-- **HUB-21**：每頁只保留三層導覽，各有分工：全站導覽（切換專題、返回學習中心）、頁首本頁選單（本頁重點章節或同專題頁面）、頁內章節目錄（僅長篇手冊）。本頁選單不得重複全站導覽已有的學習中心或其他專題連結；學習中心的 GitHub、Orca 入門頁的完整手冊與官方網站、手冊的入門頁屬同專題或外部參考，可保留。各頁本頁選單：Orca 入門頁為「看案例、完整操作手冊、Orca 官方」；完整手冊為「Orca 入門頁、第一次開始、遇到問題、速查」；Claude 為「安全入門、Chat 或 Cowork、跟著學、進階選學、完整教材」；Codex 為「選模型、推理程度、Max／Ultra、派工建議、Luna 分工、官方來源」。Claude 的「對話（Chat）與 Cowork 怎麼選？」（`#compare`）為獨立章節，位於安全入門之後、引導式操作之前，讓讀者先選工作方式再開始練習；內容與 `#ch8` 連結不變。該章節只直接顯示一句說明與「選用原則」，兩欄比較表收在 `#compare-table` 摺疊區且預設收合，避免把引導式操作往下推；從本頁選單或 `#compare` 錨點進入時自動展開比較表。同一頁的標題不得同名；Codex 頁的 Luna 派工配置以「拆解／執行／審查」區分兩個 Sol High 階段。不刪除教材內容、錨點或互動。
+- **HUB-21**：每頁只保留三層導覽，各有分工：全站導覽（切換專題、返回學習中心）、頁首本頁選單（本頁重點章節或同專題頁面）、頁內章節目錄（僅長篇手冊）。章末的「回本頁目錄」「回章節索引」（HUB-12）只是返回同一份章節目錄，不算另一套或第四層導覽。本頁選單不得重複全站導覽已有的學習中心或其他專題連結；學習中心的 GitHub、Orca 入門頁的完整手冊與官方網站、手冊的入門頁屬同專題或外部參考，可保留。各頁本頁選單：Orca 入門頁為「看案例、完整操作手冊、Orca 官方」；完整手冊為「Orca 入門頁、第一次開始、遇到問題、速查」；Claude 為「安全入門、Chat 或 Cowork、跟著學、進階選學、完整教材」；Codex 為「選模型、推理程度、Max／Ultra、派工建議、Luna 分工、官方來源」。Claude 的「對話（Chat）與 Cowork 怎麼選？」（`#compare`）為獨立章節，位於安全入門之後、引導式操作之前，讓讀者先選工作方式再開始練習；內容與 `#ch8` 連結不變。該章節只直接顯示一句說明與「選用原則」，兩欄比較表收在 `#compare-table` 摺疊區且預設收合，避免把引導式操作往下推；從本頁選單或 `#compare` 錨點進入時自動展開比較表。同一頁的標題不得同名；Codex 頁的 Luna 派工配置以「拆解／執行／審查」區分兩個 Sol High 階段。不刪除教材內容、錨點或互動。
 
 ### 資訊架構收斂：Orca 手冊章節順序（#91 B 階段）
 
