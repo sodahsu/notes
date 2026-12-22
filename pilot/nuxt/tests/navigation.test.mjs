@@ -476,15 +476,32 @@ async function assertJourneyReflow(page,label){
     }
     const cards=[...section.querySelectorAll('.mission-tab')].map(e=>rect(e.getBoundingClientRect()));
     const root=section.closest('.index-page');
-    return {innerWidth,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,dpr:devicePixelRatio,cssZoom:getComputedStyle(document.documentElement).zoom,visual:{width:vv.width,scale:vv.scale,left:vv.offsetLeft},section:sectionRect,root:rect(root.getBoundingClientRect()),meta:rect(section.querySelector('.lab-section-meta').getBoundingClientRect()),title:rect(section.querySelector('.lab-section-title').getBoundingClientRect()),cards,texts};
+    const container=section.closest('.lab-container');
+    const box=selector=>rect(section.querySelector(selector).getBoundingClientRect());
+    return {wide:matchMedia('(min-width: 768px)').matches,columnGap:parseFloat(getComputedStyle(section).columnGap)||0,container:rect(container.getBoundingClientRect()),missions:box('.missions'),panel:box('.try-panel'),desc:box('.section-desc'),innerWidth,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,dpr:devicePixelRatio,cssZoom:getComputedStyle(document.documentElement).zoom,visual:{width:vv.width,scale:vv.scale,left:vv.offsetLeft},section:sectionRect,root:rect(root.getBoundingClientRect()),meta:rect(section.querySelector('.lab-section-meta').getBoundingClientRect()),title:rect(section.querySelector('.lab-section-title').getBoundingClientRect()),cards,texts};
   });
   await writeFile(resolve(out,label+'.json'),JSON.stringify(metrics,null,2));
   const m=metrics;
   assert.ok(m.scrollWidth<=m.clientWidth+2,'document overflow');
   assert.ok(m.section.left>=8&&m.section.right<=m.clientWidth-8,'missing reading gutter '+JSON.stringify(m.section));
-  assert.ok(m.section.width<=1041,'reading area exceeds max width');
+  assert.ok(Math.abs(m.section.left-m.container.left)<=1&&Math.abs(m.section.right-m.container.right)<=1,'reading area does not match outer container '+JSON.stringify({section:m.section,container:m.container}));
+  assert.ok(m.section.width<=1201,'reading area exceeds max width');
   assert.ok(Math.abs(m.section.left-(m.clientWidth-m.section.right))<=2,'reading area not centered');
-  assert.ok(m.meta.bottom<=m.title.top+1,'chapter label should be above title');
+  const blocks={title:m.title,desc:m.desc,missions:m.missions,panel:m.panel};
+  let contentLeft=m.section.left;
+  if(m.wide){
+    assert.ok(m.meta.right<=m.title.left+1,'chapter label should be left of title');
+    assert.ok(Math.abs(m.meta.top-m.title.top)<=2,'chapter label and title should share a row');
+    assert.ok(Math.abs(m.meta.left-m.section.left)<=1,'chapter label should start at section edge');
+    // 第 4 欄左緣＝三個欄寬加三個欄距。
+    contentLeft=m.section.left+3*((m.section.width-11*m.columnGap)/12+m.columnGap);
+  }else{
+    assert.ok(m.meta.bottom<=m.title.top+1,'chapter label should be above title');
+    for(const [name,b] of Object.entries(blocks))if(name!=='desc')assert.ok(Math.abs(b.right-m.section.right)<=1,name+' should fill single column');
+  }
+  for(const [name,b] of Object.entries(blocks))assert.ok(Math.abs(b.left-contentLeft)<=2,name+' left edge misaligned '+JSON.stringify({expected:contentLeft,actual:b.left}));
+  if(m.wide)for(const name of ['title','missions','panel'])assert.ok(Math.abs(blocks[name].right-m.section.right)<=1,name+' should end at section edge');
+  else assert.ok(m.cards.every((c,i)=>Math.abs(c.left-m.cards[0].left)<=1&&(i===0||c.top>=m.cards[i-1].bottom-1)),'mission cards not single column');
   for(const x of [...m.cards,...m.texts])assert.ok(x.left>=m.section.left-1&&x.right<=m.section.right+1,'clipped text or control '+JSON.stringify(x));
   return m;
 }
