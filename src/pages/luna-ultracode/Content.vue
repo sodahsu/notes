@@ -1,26 +1,46 @@
 <script setup>
+import { onMounted } from 'vue';
 import SiteLink from "../../components/SiteLink.vue";
-import content from './content.html?raw';
 import PageHeader from '../../components/PageHeader.vue';
-import Hero from '../../components/Hero.vue';
-import NextTopic from '../../components/NextTopic.vue';
 
-const next = [{
-  href: 'guide.html#orchestration',
-  title: '多 Agent 協作',
-  description: '要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。',
-}];
+// 本頁已併入 codex-models.html；舊錨點對到新章節，外部書籤與分享連結才不會失效。
+const moved = {
+  'definition-title': 'luna',
+  'models-title': 'models',
+  'effort-title': 'effort',
+  'tasks-title': 'luna-tasks',
+  'fleet-title': 'luna-fleet',
+  'rules-title': 'luna-rules',
+  'metrics-title': 'luna-rules',
+};
+const links = [
+  { href: 'codex-models.html#luna', label: 'Luna × UltraCode 是什麼' },
+  { href: 'codex-models.html#effort', label: 'Luna 的推理程度' },
+  { href: 'codex-models.html#luna-tasks', label: '哪些任務適合先交給 Luna' },
+  { href: 'codex-models.html#luna-fleet', label: '派工配置：Sol 拆解、Luna 執行、Sol 審查' },
+  { href: 'codex-models.html#luna-rules', label: '何時值得開 UltraCode，怎麼證明划算' },
+];
+onMounted(() => {
+  const id = moved[decodeURIComponent(location.hash.slice(1))] || 'luna';
+  location.replace('codex-models.html#' + id);
+});
 </script>
 
 <template>
-  
-  <PageHeader title="Luna × UltraCode" subtitle="AI 開發派工參考 · 2026.12" href="luna-ultracode-guide.html" :links="[{ href: 'learning.html', label: '返回學習中心' }]" />
-  <Hero eyebrow="MODEL × ORCHESTRATION" title="Luna × UltraCode" description="有多個獨立的小任務，例如切版、整理 Mock 資料、測試或文件時，可以考慮讓 Luna 分工處理。先確認每個任務的範圍及驗收方式，高難度決策仍交給更強的模型。" marker="LUNA × ULTRACODE / 2026" :hero-words="['Luna', 'Ultra']" href="#definition-title" cta="查看派工指南">
-    <span id="main-title" class="sr-only">Luna × UltraCode</span>
-    <div class="luna-grade"><div class="lab-eyebrow">實務派工定位</div><strong>輕量執行</strong><b>執行任務的 Worker</b><p>Luna 是小型、快速的模型，推理強度最高到 Max、不支援 Ultra；適合範圍清楚、可獨立驗收的任務，複雜架構判斷交給 Sol 或 Astra。</p></div>
-    <div class="luna-advantages"><div><b>優勢：高效率</b><span>適合頻繁、邊界明確的工作</span></div><div><b>增益：平行執行</b><span>可拆分任務更有機會受益</span></div><div><b>限制：複雜決策</b><span>不宜獨立承擔高風險工作</span></div></div>
-  </Hero>
-  <main class="luna-main lab-container" v-html="content"></main>
-  <NextTopic :links="next" />
-  
+  <PageHeader title="Luna × UltraCode" subtitle="已併入 Codex 模型與派工" href="codex-models.html#luna" />
+  <main class="luna-main lab-container">
+    <section class="lab-section" aria-labelledby="main-title">
+      <div class="lab-section-head">
+        <span class="lab-section-no">→</span>
+        <small class="lab-section-eyebrow">MOVED</small>
+        <div>
+          <h1 id="main-title">Luna × UltraCode 已併入「Codex 模型與派工」</h1>
+          <p class="sub">Luna 是 Codex 的四個模型之一，模型怎麼選、推理程度怎麼開與怎麼分工，現在都在同一頁。頁面會自動前往新位置；沒有跳轉時，請點下方連結。</p>
+        </div>
+      </div>
+      <ul>
+        <li v-for="link in links" :key="link.href"><SiteLink :href="link.href">{{ link.label }} →</SiteLink></li>
+      </ul>
+    </section>
+  </main>
 </template>

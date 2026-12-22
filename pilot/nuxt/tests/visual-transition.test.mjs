@@ -7,7 +7,8 @@ import {chromium,webkit} from 'playwright';
 import {pilotRoutes} from '../route-registry.mjs';
 
 const root=resolve('site'),out=resolve('artifacts/transitions');
-const routes=pilotRoutes.map(r=>r.filename);
+const routes=pilotRoutes.filter(r=>!r.redirect).map(r=>r.filename);
+const pairCount=routes.length*(routes.length-1);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
 const settle=page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 async function serve(delay){
@@ -46,7 +47,7 @@ function circuit(nodes){
 const walk=circuit(routes);
 test('transition matrix covers every directed cross-page pair',()=>{
   const edges=walk.slice(1).map((b,i)=>walk[i]+' -> '+b);
-  assert.equal(edges.length,30);assert.equal(new Set(edges).size,30);
+  assert.equal(edges.length,pairCount);assert.equal(new Set(edges).size,pairCount);
 });
 async function installSampler(page,expected){
   await page.evaluate(expected=>{
@@ -78,7 +79,7 @@ async function navigate(page,dest){
       const u=new URL(a.href);return u.origin===expected.origin&&u.pathname===expected.pathname&&!u.search&&!u.hash;
     });
     if(a){const label=a.textContent.trim();const href=a.href;a.click();return {method:'anchor',label,href}}
-    // Not all 30 direct page pairs are exposed in the UI. Test the same router
+    // Not all direct page pairs are exposed in the UI. Test the same router
     // programmatically for these pairs, without adding artificial visible links.
     const router=document.querySelector('#__nuxt')?.__vue_app__?.config.globalProperties.$router;
     if(!router)throw Error('Nuxt router unavailable');
@@ -158,7 +159,7 @@ async function run(launcher,viewport,delay,label){
       // Identify mixed old/new styles or blank content on each sampled rAF.
       const bad=frames.filter(f=>!f.title||!f.content||!f.nav||!f.sameNav||f.h1!==1||f.main!==1||!f.key||f.key!==f.html||f.canvas!=='rgb(228, 228, 226)'||(f.bandAnimation&&f.bandAnimation!=='none'));
       const invalidPairs=moves.filter(m=>!frames.some(f=>f.phase===m.phase&&f.key===m.dest)||frames.some(f=>f.phase===m.phase&&f.key!==m.from&&f.key!==m.dest));
-      if(moves.length!==30)failures.push('Incomplete pair matrix: '+moves.length);
+      if(moves.length!==pairCount)failures.push('Incomplete pair matrix: '+moves.length);
       if(!frames.length||bad.length)failures.push('Blank/mixed/style/animation frame count: '+bad.length+' of '+frames.length);
       if(invalidPairs.length)failures.push('Unexpected old or third page in pair: '+JSON.stringify(invalidPairs));
       if(documents.length!==1)failures.push('Unexpected HTML documents: '+documents.length);

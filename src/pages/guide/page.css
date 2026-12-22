@@ -1,8 +1,9 @@
 .guide-page {background:#e4e4e2;color:#111;line-height:1.8;overflow-wrap:anywhere}
 .guide-page .wrap {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:auto;padding:0}
 .guide-page .topnav,.guide-page .tutorial-tabs,.guide-page .cta-row {display:flex;flex-wrap:wrap;gap:16px}
-.guide-page .topnav a,.guide-page a {color:inherit;text-decoration:underline;text-underline-offset:4px}
-.guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:128px}
+/* 正文連結用 :where 壓低權重，讓全站導覽、頁首與 Hero 箭頭沿用共用樣式 */
+.guide-page .topnav a,:where(.guide-page) a {color:inherit;text-decoration:underline;text-underline-offset:4px}
+.guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:96px}
 .guide-page .section-card,.guide-page .card,.guide-page .panel,.guide-page .box {border:0;background:transparent;border-radius:0;box-shadow:none}
 .guide-page .section-head {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 .guide-page .section-head>div {display:contents}.guide-page .section-head .lab-section-meta{grid-column:1 / 4}.guide-page .section-head .lab-section-title,.guide-page .section-head .chapter-subtitle,.guide-page .section-head>p{grid-column:4 / 13}
@@ -10,16 +11,76 @@
 .guide-page .section-card> :not(.section-head),.guide-page .guide-intro,.guide-page .chapter-toc,.guide-page .chapter-quick-links {margin-top:24px}
 .guide-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page .grid.three,.guide-page .grid.four{grid-template-columns:repeat(3,minmax(0,1fr))}
 .guide-page .card,.guide-page details,.guide-page .problem-btn {border-top:1px solid #c4c4c1;padding:16px 0}
-.guide-page .card p,.guide-page p {max-width:68ch}.guide-page summary,.guide-page button{cursor:pointer}.guide-page button{font:inherit;border:1px solid #111;background:transparent;color:#111;padding:8px 16px;border-radius:0}.guide-page button[aria-selected=true],.guide-page button[aria-current=true]{background:#111;color:white}.guide-page button:disabled{opacity:.45}
-.guide-page .problem-layout{display:grid;grid-template-columns:1fr 2fr;gap:32px}.guide-page .problem-nav{display:flex;flex-direction:column}.guide-page .problem-btn{text-align:left}.guide-page .problem-btn small{display:block}.guide-page .plain-tech,.guide-page .tutorial-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page pre,.guide-page textarea{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;background:#111;color:#fff;padding:16px;border:0;font:inherit}.guide-page img{max-width:100%;height:auto}.guide-page .step{display:flex;gap:16px}.guide-page table{min-width:36rem;width:100%;border-collapse:collapse}.guide-page th,.guide-page td{padding:14px 16px;text-align:left;border-bottom:1px solid #c4c4c1;vertical-align:top}.guide-page .chapter-toc-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.guide-page .sources{margin:96px 0}
-@media(max-width:767px){.guide-page .section{margin-top:72px}.guide-page .section-head,.guide-page .grid,.guide-page .grid.three,.guide-page .grid.four,.guide-page .problem-layout,.guide-page .plain-tech,.guide-page .tutorial-fields,.guide-page .chapter-toc-groups{display:block}.guide-page .section-head .lab-section-title{font-size:24px}.guide-page .card,.guide-page .box{margin:16px 0}}
+.guide-page .card p,.guide-page p {max-width: var(--lab-measure)}.guide-page summary,.guide-page button{cursor:pointer}.guide-page button{font:inherit;border:1px solid #111;background:transparent;color:#111;padding:8px 16px;border-radius:0}.guide-page button[aria-selected=true],.guide-page button[aria-current=true]{background:#111;color:white}.guide-page button:disabled{opacity:.45}
+.guide-page .problem-layout{display:grid;grid-template-columns:1fr 2fr;gap:32px}.guide-page .problem-nav{display:flex;flex-direction:column}.guide-page .problem-btn{text-align:left}.guide-page .problem-btn small{display:block}.guide-page .plain-tech,.guide-page .tutorial-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page pre,.guide-page textarea{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;background:#111;color:#fff;padding:16px;border:0;font:inherit}.guide-page img{max-width:100%;height:auto}.guide-page .step{display:flex;gap:16px}.guide-page table{min-width:36rem;width:100%;border-collapse:collapse}.guide-page th,.guide-page td{padding:14px 16px;text-align:left;border-bottom:1px solid #c4c4c1;vertical-align:top}.guide-page .chapter-toc-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.guide-page .sources{margin:96px 0}
+@media(max-width:767px){.guide-page .section{margin-top:64px;padding-top:24px}.guide-page .section-head,.guide-page .grid,.guide-page .grid.three,.guide-page .grid.four,.guide-page .problem-layout,.guide-page .plain-tech,.guide-page .tutorial-fields,.guide-page .chapter-toc-groups{display:block}.guide-page .section-head .lab-section-title{font-size:24px}.guide-page .card,.guide-page .box{margin:16px 0}}
 .guide-page a.card.entry{display:block}
 @media(min-width:768px){.guide-page .section-card> :not(.section-head){margin-left:calc(25% + 6px)}}
 .guide-page pre,.guide-page code,.guide-page textarea{font-family:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,monospace}
 .guide-page :is(.card,.problem-btn) small {font-size:var(--lab-text-min);line-height:var(--lab-leading)}
 .guide-page .step>span {max-width:var(--lab-measure)}
 .guide-page .wrap {padding-top:24px}
+.guide-page .lab-hero-band>span {display:inline-flex;align-items:center;min-height:52px}
 .guide-page .lab-hero .lab-eyebrow {margin:0 0 16px}.guide-page .lab-hero-descriptions {margin-top:16px}
 .guide-page .section-card>h3 {font-weight:700}
 /* hero 大字（Spec／Agent）往上凸出色帶，高度約 1.7 倍字級；把色帶下推這段超出量，001 與直排標記才不會被 Spec 蓋到。只在桌面生效，手機版 hero 是直向堆疊 */
 @media(min-width:768px){.guide-page .lab-hero-band{margin-top:max(0px,calc(clamp(72px,8vw,116px)*1.7 - 128px))}}
+.guide-page .chapter-toc a[aria-current=location] {font-weight:700;text-decoration-thickness:2px;text-decoration-color:#a82c0c}
+
+/* 內文層級：h3 原本是 16px／字重 400／邊距 0，清單無編號，步驟標題與內文分不出來。
+   間距用 8 的倍數；框與連結列和上一段之間留固定距離。 */
+.guide-page h3{font-weight:700;margin-bottom:8px}
+.guide-page .role h3{font-size:17px;line-height:1.5}
+.guide-page .role ol{margin:0;padding-left:1.5em;list-style:decimal}
+.guide-page .role ol li{margin-bottom:4px;padding-left:4px}
+.guide-page #designer .role+.role{margin-top:32px}
+.guide-page .hero .cta-row{margin-top:24px}
+.guide-page .hero .callout{margin-top:24px}
+
+/* 互動教學與痛點區：區塊標題、步驟／痛點標題、欄位名、內文分層（TUTORIAL-08、WEB-02） */
+.guide-page .tutorial-lab>*+*{margin-top:24px}
+.guide-page .tutorial-heading .eyebrow,.guide-page .problem-main .eyebrow{margin:0 0 8px;color:#4a4a48;font-size:12px;font-weight:600;letter-spacing:.12em}
+.guide-page .tutorial-heading h3,.guide-page .problem-main h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+.guide-page .tutorial-tabs{gap:8px}
+.guide-page .tutorial-tab{min-height:44px}
+.guide-page .tutorial-panel>*+*{margin-top:16px}
+.guide-page .tutorial-case-label{font-weight:700}
+.guide-page .tutorial-panel>.tutorial-summary{margin-top:4px}
+.guide-page .tutorial-panel>.tutorial-step-position{margin-top:32px;border-top:1px solid #111;padding-top:16px}
+/* scroll-margin 讓換步定位後，上方的「步驟 N / M」一併可見 */
+.guide-page .tutorial-step-title{margin-top:8px;font-size:22px;font-weight:700;line-height:1.5;scroll-margin-top:64px}
+.guide-page :is(.tutorial-panel,.problem-main) .label,.guide-page .problem-media .shot-head{margin-bottom:4px;color:#4a4a48;font-size:var(--lab-text-min);font-weight:700;letter-spacing:.04em}
+.guide-page :is(.tutorial-panel,.problem-main) .badge{display:inline-block;border:1px solid #111;padding:2px 8px;font-size:var(--lab-text-min);font-weight:600}
+.guide-page .tutorial-field{border-top:1px solid #c4c4c1;padding-top:12px}
+.guide-page .tutorial-review{border-top:2px solid #111}
+.guide-page .tutorial-panel>.tutorial-prompt,.guide-page .tutorial-panel>.tutorial-controls{margin-top:24px}
+.guide-page .tutorial-prompt textarea{display:block}
+.guide-page .tutorial-copy-line,.guide-page .tutorial-controls{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:12px}
+.guide-page .tutorial-panel .btn{min-height:44px}
+.guide-page .problem-nav{gap:8px}
+.guide-page .problem-nav .problem-btn{padding:12px 16px}
+.guide-page .problem-btn small{margin-top:4px}
+.guide-page .problem-main{min-width:0}
+.guide-page .problem-main>*+*{margin-top:24px}
+.guide-page .problem-main .plain-tech>.box{margin:0;border-top:1px solid #c4c4c1;padding-top:12px}
+.guide-page .problem-main .step{gap:12px}
+.guide-page .problem-main .step+.step{margin-top:8px}
+.guide-page .problem-main .step>b{flex:none;min-width:1.25em}
+.guide-page .problem-main .prompt{margin-top:16px}
+.guide-page .problem-main .verify{border-left:2px solid #111;padding-left:16px}
+@media(max-width:767px){.guide-page .tutorial-field+.tutorial-field,.guide-page .problem-main .plain-tech>.box+.box,.guide-page .problem-main .grid.two>div+div{margin-top:24px}.guide-page .problem-main{margin-top:32px}}
+
+/* 接續下一步的直達連結與心跳章首短表（PLAN-09、WATCH-05） */
+.guide-page :is(.first-loop,.problem-commands) a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.guide-page .problem-commands{margin-top:8px}
+.guide-page .watchdog-triage td code{font-size:var(--lab-text-min)}
+.guide-page .watchdog-triage td code.cmd{display:block}
+.guide-page .watchdog-triage td code.cmd+code.cmd{margin-top:8px}
+.guide-page .watchdog-triage td code span{white-space:nowrap}
+
+/* 章末返回本頁目錄（HUB-12） */
+.guide-page .chapter-back a{display:inline-flex;align-items:center;min-height:44px}
+
+/* 職能 Prompt 複製列（ROLE-05） */
+.guide-page .prompt-copy{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
+.guide-page .prompt-copy button{min-height:44px}

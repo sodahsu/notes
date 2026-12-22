@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, pagePath } from "./helpers.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { dirname, resolve, extname } from "node:path";
+import { dirname, resolve, extname, sep } from "node:path";
 import { chromium } from "playwright";
 import { after } from "node:test";
 import { test } from "node:test";
@@ -20,7 +20,7 @@ import { Script } from "node:vm";
 
 const pages = ["guide.html"];
 const root = dirname(pagePath('guide.html'));
-const server = createServer(async (req,res)=>{const p=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+'/'))return res.writeHead(403).end();try{const data=await readFile(p);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'}[extname(p)]||'application/octet-stream')}).end(data)}catch{res.writeHead(404).end()}});
+const server = createServer(async (req,res)=>{const p=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+sep))return res.writeHead(403).end();try{const data=await readFile(p);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'}[extname(p)]||'application/octet-stream')}).end(data)}catch{res.writeHead(404).end()}});
 await new Promise(done=>server.listen(0,'127.0.0.1',done));after(()=>server.close());
 async function withPage(mobile,fn){let browser;try{browser=await chromium.launch(process.env.PW_CHANNEL?{headless:true,channel:process.env.PW_CHANNEL}:{headless:true})}catch(error){if(process.env.PW_CHANNEL)throw error;browser=await chromium.launch({headless:true,channel:'chrome'})}try{const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800}});await page.route('https://fontsapi.zeoseven.com/**',route=>route.abort());await page.goto(`http://127.0.0.1:${server.address().port}/guide.html`,{waitUntil:'networkidle'});await fn(page)}finally{await browser.close()}}
 
@@ -156,8 +156,8 @@ for (const page of pages) {
 
 test("All internal navigation links resolve and navigation stays stable", () => {
   const html = readFileSync(pages[0], "utf8");
-  const navigation = html.match(/<nav class="topnav"[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
-  assert.ok(navigation, "missing site navigation");
+  const navigation = html.match(/<nav class="chapter-toc[^"]*"[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
+  assert.ok(navigation, "missing chapter navigation");
   const sectionIds = new Set([...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]));
   const allIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   const linkedSections = [...navigation.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
@@ -194,6 +194,6 @@ test("External and button-styled links have valid destinations", () => {
 });
 
 for (const page of pages) {
- test(page + ": each section link highlights when selected", async () => withPage(false,async p=>{const links=p.locator('.topnav a');for(let i=0;i<await links.count();i++){const href=await links.nth(i).getAttribute('href');await links.nth(i).click();await p.waitForFunction(hash=>location.hash===hash&&document.querySelector(`.topnav a[href="${hash}"]`)?.getAttribute('aria-current')==='location',href);for(let j=0;j<await links.count();j++)assert.equal(await links.nth(j).getAttribute('aria-current'),i===j?'location':null)}}));
- test(page + ": role links expand the matching prompt on desktop and mobile", async () => {for(const mobile of [false,true])await withPage(mobile,async p=>{const links=p.locator('#crossroles a.role-jump[href^="#role-"]');assert.equal(await links.count(),roleCount);for(let i=0;i<roleCount;i++){const link=links.nth(i),href=await link.getAttribute('href');await link.click();assert.equal(await p.locator(href).evaluate(el=>el.open),true)}})});
+ test(page + ": each section link highlights when selected", async () => withPage(false,async p=>{const links=p.locator('.chapter-toc a');for(let i=0;i<await links.count();i++){const href=await links.nth(i).getAttribute('href');await links.nth(i).click();await p.waitForFunction(hash=>location.hash===hash&&document.querySelector(`.chapter-toc a[href="${hash}"]`)?.getAttribute('aria-current')==='location',href);for(let j=0;j<await links.count();j++)assert.equal(await links.nth(j).getAttribute('aria-current'),i===j?'location':null)}}));
+ test(page + ": role links expand the matching prompt on desktop and mobile", async () => {for(const mobile of [false,true])await withPage(mobile,async p=>{await p.locator('#crossroles summary',{hasText:'12 種職能各負責什麼'}).click();const links=p.locator('#crossroles a.role-jump[href^="#role-"]');assert.equal(await links.count(),roleCount);for(let i=0;i<roleCount;i++){const link=links.nth(i),href=await link.getAttribute('href');await link.click();assert.equal(await p.locator(href).evaluate(el=>el.open),true)}})});
 }

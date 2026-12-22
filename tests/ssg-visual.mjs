@@ -8,7 +8,8 @@ const { chromium,webkit } = createRequire(resolve(process.env.SSG_PARITY_PACKAGE
 const [baseline,candidate,original]=process.argv.slice(2);
 if(!baseline||!candidate)throw Error('Usage: node tests/ssg-visual.mjs <baseline> <candidate>');
 const out=resolve(process.env.SSG_VISUAL_OUTPUT||'artifacts/visual');
-const names=['index.html','learning.html','guide.html','claude-guide.html','codex-models.html','luna-ultracode-guide.html'];
+// luna-ultracode-guide.html 是轉址頁（HUB-23），載入即離開，不做截圖比對；內容由 codex-models.html 涵蓋。
+const names=['index.html','learning.html','guide.html','claude-guide.html','codex-models.html'];
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.json':'application/json','.woff2':'font/woff2'};
 async function serve(dir){
   const root=resolve(dir);

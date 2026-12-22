@@ -4,16 +4,23 @@ import PageHeader from '../../components/PageHeader.vue';
 import Hero from '../../components/Hero.vue';
 import NextTopic from '../../components/NextTopic.vue';
 import OfficeSafety from './OfficeSafety.vue';
+import ModeCompare from './ModeCompare.vue';
 import GuideFlow from './GuideFlow.vue';
 import AdvancedPanel from './AdvancedPanel.vue';
 import LibrarySection from './LibrarySection.vue';
 import QuizPanel from './QuizPanel.vue';
 import { CASES } from './data.js';
 import fallback from './fallback.html?raw';
+import { caseSwapLine } from './case-swap.js';
 import heroArt from './hero-art.html?raw';
+// 無 JavaScript 版的 18 個案例在提示詞下方補同一句替換說明，不在 fallback.html 重寫 18 次。
+const fallbackHtml = Object.values(CASES).reduce(
+  (html, c) => html.replace(`<pre>${c.cowork}</pre></div>`, match => `${match}<p class="case-swap">${caseSwapLine(c)}</p>`),
+  fallback,
+);
 const menu = [
-  { href: 'learning.html', label: '學習中心' },
   { href: '#office-safety', label: '安全入門' },
+  { href: '#compare', label: 'Chat 或 Cowork' },
   { href: '#guide', label: '跟著學' },
   { href: '#advanced', label: '進階選學' },
   { href: '#library', label: '完整教材' },
@@ -21,7 +28,7 @@ const menu = [
 const next = [
   {
     href: 'codex-models.html',
-    title: 'Codex 模型與推理程度',
+    title: 'Codex 模型與派工',
     description: '工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。',
   },
 ];
@@ -61,6 +68,12 @@ function reveal(id) {
     return;
   }
   if (id === 'guide') return;
+  // 比較表預設收合；從本頁選單進入代表讀者就是要比較，直接展開。
+  if (id === 'compare') {
+    const table = document.getElementById('compare-table');
+    if (table) table.open = true;
+    return;
+  }
   const target = document.getElementById(id);
   if (target) {
     let parent = target.parentElement;
@@ -161,6 +174,8 @@ onUnmounted(() => {
 
       <OfficeSafety @notify="notify" />
 
+      <ModeCompare @reveal="reveal" />
+
       <GuideFlow
         ref="guideRef"
         :state="state"
@@ -170,7 +185,7 @@ onUnmounted(() => {
         @open-advanced="openAdvanced"
       />
 
-      <noscript v-html="fallback" />
+      <noscript v-html="fallbackHtml" />
 
       <AdvancedPanel @reveal="reveal" />
 

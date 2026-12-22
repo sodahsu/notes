@@ -84,7 +84,8 @@ const sectionIds = contract("page-section-contract").map(([id]) => id);
 test("Orca chapter index covers the section contract in DOM order within each group", () => {
   const toc = nav(orca, "chapter-toc");
   assert.match(toc, /aria-label="本頁目錄"/);
-  assert.match(toc, /<details class="lab-accordion">\s*<summary>本頁目錄<\/summary>/);
+  // 預設展開：本頁目錄是唯一章節導覽，無 JavaScript 時桌機也要看得到；窄螢幕由腳本收合（HUB-12）
+  assert.match(toc, /<details class="lab-accordion" open(?:="")?>\s*<summary>本頁目錄<\/summary>/);
   const heroStart = orca.indexOf('<section class="lab-hero">');
   assert.ok(heroStart >= 0, "missing Orca hero");
   const heroEnd = orca.indexOf("</section>", heroStart);
@@ -117,14 +118,12 @@ test("Orca headings and quick links use contract labels and preserve the origina
   assert.ok(orca.indexOf(quickLinks) > orca.lastIndexOf("</section>"), "quick links belong below the chapters");
 });
 
-test("Orca quick navigation labels match the chapter headings", () => {
-  const shortLabels = new Map(orcaContract.map(([id, , label]) => [id, label]));
-  const topnav = links(nav(orca, "topnav"));
-  const navigationContract = contract("navigation-contract");
-  assert.deepEqual(topnav.map(([id]) => id), navigationContract.map(([id]) => id));
-  for (const [id, label] of topnav) {
-    assert.equal(label, shortLabels.get(id), `#${id} quick navigation label`);
-  }
+test("Orca chapter index is the only chapter navigation (HUB-21)", () => {
+  assert.doesNotMatch(orca, /<nav[^>]*class="(?:[^"]* )?topnav[ "]/, "duplicate quick navigation must stay removed");
+  const sectionNavs = [...orca.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)].map(([html]) => html)
+    .filter(html => links(html).filter(([id]) => sectionIds.includes(id)).length >= 5);
+  assert.equal(sectionNavs.length, 1, "one navigation lists the chapters");
+  assert.match(sectionNavs[0], /class="chapter-toc/);
 });
 
 test("Claude index groups exactly the reference lessons and retains their anchor targets", () => {
@@ -147,4 +146,22 @@ test("Both pages preserve existing IDs and the Orca section order", () => {
     }
   }
   assert.deepEqual([...orca.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id), sectionIds);
+});
+
+test("Claude compare table starts collapsed below the visible selection rule (HUB-21)", () => {
+  const section = claude.match(/<section id="compare"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const table = section.match(/<details\b[^>]*\sid="compare-table"[^>]*>/)?.[0];
+  assert.ok(table, "#compare-table exists inside #compare");
+  assert.doesNotMatch(table, /\sopen\b/, "#compare-table is collapsed by default");
+  const rule = section.indexOf('class="callout"');
+  assert.ok(rule > -1 && rule < section.indexOf(table), "selection rule stays visible above the table");
+  assert.ok(section.indexOf("compare-grid") > section.indexOf(table), "both cards stay inside the collapsed table");
+});
+
+test("Claude chapter index runs 01–16 in order and its groups match each chapter's difficulty (HUB-12)", () => {
+  const ids = [...nav(claude, "chapter-nav").matchAll(/data-chapter="(ch\d+)"/g)].map(([, id]) => id);
+  assert.deepEqual(ids, Array.from({ length: 16 }, (_, i) => `ch${i + 1}`));
+  for (const [id, group] of claudeContract) {
+    assert.match(claude, new RegExp(`data-stage="${group}" id="${id}"`), `#${id} group must equal its stage label`);
+  }
 });

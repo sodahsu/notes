@@ -4,7 +4,7 @@
 
 ## 真相來源
 
-- `learning.html`：Claude、Orca、Codex、Luna × UltraCode 四專題入口；見 SPEC 的 hub-topic-contract。各補充教材單獨 HTML，不改動 Orca 原有教學契約。
+- `learning.html`：Claude、Orca × OpenSpec、Codex 模型與派工（含 Luna × UltraCode）三專題入口；見 SPEC 的 hub-topic-contract。各補充教材單獨 HTML，不改動 Orca 原有教學契約。
 
 - `SPEC.md`：landing-mission-contract、完整手冊各種契約及安全規範。
 - `index.html`：極短的 3 情境入門頁；`orca-openspec-designer-guide-with-ui.html`：相同的相容入口鏡像。
@@ -33,11 +33,11 @@
 - 修改首頁情境時，更新 `SPEC.md` 的 LANDING-01～08、landing-mission-contract、首頁鏡像及 Browser Smoke Test；每個入口都必須展示具體成果和對應的詳細教學，不能只做裝飾卡片。
 - 修改完整手冊時，優先維持 `guide.html` 的契約及 15 章節；不要把首頁和完整手冊混為一談。
 
-- 新增／刪除／更名導覽或頁面章節：同一 PR 更新 `SPEC.md` 的 navigation-contract／page-section-contract、HTML、README（若適用）與測試。
+- 新增／刪除／更名導覽或頁面章節：同一 PR 更新 `SPEC.md` 的 page-section-contract／chapter-group-contract、HTML、README（若適用）與測試。
 - 新增／修改職能：更新 role-contract、角色卡、Prompt、交付物與人工驗收責任。
 - 新增／修改痛點案例：更新 problem-case-contract、互動按鈕與 Browser Smoke Test。
 - 新增／修改互動教學：更新 tutorial-contract、TUTORIAL 條文、靜態示例資料、首頁教學互動、README、Node 與 Chromium 測試。複製失敗須可選取原文，不提供學習完成勾選或進度紀錄，不可宣稱 Orca 已執行。
-- 維護 AI Learning Hub 時，Claude、Orca × OpenSpec、Codex、Luna × UltraCode 四專題皆採自由閱讀；成果以文字／參考答案核對，不設完成追蹤、學習儲存、評分或解鎖。工程人工核准與資安教材須保留，逐頁測試追蹤控制項與自由跳轉。
+- 維護 AI Learning Hub 時，Claude、Orca × OpenSpec、Codex 模型與派工三專題皆採自由閱讀；成果以文字／參考答案核對，不設完成追蹤、學習儲存、評分或解鎖。工程人工核准與資安教材須保留，逐頁測試追蹤控制項與自由跳轉。
 - 修改 Heartbeat／Watchdog／Recovery：更新 watchdog-contract 及 WATCH 條文，標清楚 Orca 原生能力、官方未承諾能力、團隊建議。
 - `index.html` 與相容入口 HTML 必須 byte-identical；`guide.html` 是完整手冊，不與首頁同步覆寫。
 - 不得把 AI 推測、SA 原型或 Mock 假設寫成已批准的業務規則。

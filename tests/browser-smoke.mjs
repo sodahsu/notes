@@ -1,7 +1,7 @@
 import { browserOptions } from './helpers.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, join, sep } from 'node:path';
 import { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,14 +20,14 @@ function contractIds(name, pattern) {
   return spec.slice(start + startTag.length, end).split('\n')
     .map(line => line.split('|')[1]?.trim()).filter(value => value && pattern.test(value));
 }
-const navigation = contractIds('navigation-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
+const navigation = contractIds('chapter-group-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const sections = contractIds('page-section-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const roles = contractIds('role-contract', /^role-[a-z0-9-]+$/);
 const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
 const server = createServer(async (req,res) => {
   const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
-  if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
+  if (!path.startsWith(root + sep)) { res.writeHead(403).end(); return; }
   try { const data=await readFile(path); const type={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png'}[extname(path)] || 'application/octet-stream'; res.writeHead(200,{'Content-Type':type}).end(data); } catch { res.writeHead(404).end(); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -40,7 +40,7 @@ async function serveDist() {
   const server = createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const file = resolve(root, '.' + pathname);
-    if (!file.startsWith(root + '/') && file !== root) {
+    if (!file.startsWith(root + sep) && file !== root) {
       response.writeHead(403).end();
       return;
     }
@@ -79,34 +79,27 @@ for (const device of viewports) {
       page.on('pageerror', error => exceptions.push(error.message));
       await page.goto(pageUrl, { waitUntil: 'networkidle' });
 
-      const nav = page.locator('.topnav a[href^="#"]');
+      const nav = page.locator('.chapter-toc a[href^="#"]');
       assert.equal(await nav.count(), navigation.length);
       for (let i = 0; i < navigation.length; i++) {
+        // 窄螢幕的本頁目錄預設收合；每次跳轉後回到目錄重新展開
+        const toc = page.locator('.chapter-toc details');
+        if (!(await toc.evaluate(el => el.open))) await toc.locator('summary').click();
         const link = nav.nth(i);
         const fragment = await link.getAttribute('href');
         assert.equal(fragment, '#' + navigation[i]);
         assert.ok(await page.locator(fragment).count(), 'missing destination ' + fragment);
         await link.click();
         await page.waitForFunction(hash => {
-          const current = document.querySelector('.topnav a[href="' + hash + '"]');
+          const current = document.querySelector('.chapter-toc a[href="' + hash + '"]');
           return location.hash === hash && current?.getAttribute('aria-current') === 'location';
         }, fragment);
         assert.equal(await link.getAttribute('aria-current'), 'location', 'active nav ' + fragment);
       }
 
-      const heroEntries = page.locator('.hero a.entry');
-      assert.equal(await heroEntries.count(), 4);
-      const expectedEntryTargets = ['#role-pm', '#role-ux', '#role-frontend', '#watchdog'];
-      for (let i = 0; i < expectedEntryTargets.length; i++) {
-        const entry = heroEntries.nth(i);
-        assert.equal(await entry.getAttribute('href'), expectedEntryTargets[i]);
-        await entry.click();
-        await page.waitForFunction(hash => location.hash === hash, expectedEntryTargets[i]);
-        if (expectedEntryTargets[i].startsWith('#role-')) {
-          assert.equal(await page.locator(expectedEntryTargets[i]).evaluate(el => el.open), true);
-        }
-      }
-      for (const target of ['#journey', '#quickstart']) {
+      // HUB-22：hero 不再列角色卡，依角色進入由「依職能找用法」帶到 #crossroles
+      assert.equal(await page.locator('.hero a.entry').count(), 0);
+      for (const target of ['#crossroles', '#journey', '#problems', '#quickstart']) {
         const cta = page.locator('.hero .cta-row a[href="' + target + '"]');
         assert.equal(await cta.count(), 1, 'hero CTA to ' + target);
         await cta.click();
@@ -124,6 +117,7 @@ for (const device of viewports) {
       const levels = journey.locator('.grid.four a.entry');
       assert.equal(await levels.count(), 4, 'four progressive learning levels');
 
+      await page.locator('#tutorial-practice > summary').click();
       const tutorial = page.locator('#tutorialLab');
       const tabs = tutorial.locator('[role="tab"]');
       const expectedTutorialIds = ["tutorial-pm-sa", "tutorial-design", "tutorial-engineering"];
@@ -203,6 +197,7 @@ for (const device of viewports) {
         assert.ok((await page.locator('#problemPrompt').innerText()).length > 10);
       }
 
+      await page.locator('#crossroles summary', {hasText: '12 種職能各負責什麼'}).click();
       const roleLinks = page.locator('#crossroles a.role-jump[href^="#role-"]');
       assert.equal(await roleLinks.count(), roles.length, 'all contracted role cards');
       for (let i = 0; i < roles.length; i++) {
@@ -213,9 +208,44 @@ for (const device of viewports) {
         assert.ok((await page.locator('#' + roles[i] + ' pre.code').innerText()).length > 20);
       }
 
+      const uiGuide = page.locator('#orchestration');
+      const uiGuideText = await uiGuide.textContent();
+      for (const term of ['先用介面完成一輪', 'Add Repo', 'Workspace Launcher',
+        'Agents Feed', 'Annotate AI Diff', 'Activity Center', 'Structured Chat']) {
+        assert.ok(uiGuideText.includes(term), 'current Orca UI guide missing ' + term);
+      }
+      const visualGuide = page.locator('#orca-ui-visual-guide');
+      await visualGuide.locator('summary').click();
+      assert.equal(await visualGuide.locator('img').count(), 5, 'five official UI reference images should render');
+      for (const img of await visualGuide.locator('img').all()) {
+        assert.ok(await img.getAttribute('alt'), 'Orca screenshot must have alt text');
+        const imgSrc = (await img.getAttribute('src')) || '';
+        assert.ok(['https://media.orca.dev/', 'https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/']
+          .some(prefix => imgSrc.startsWith(prefix)),
+          'Orca screenshots must use official, version-pinned media sources');
+      }
+      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select']) {
+        assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
+      }
+      for (const term of ['Threads view', 'Agent Launcher', 'App rail 與 Activity Center 兩項實驗設定同時開啟', 'New folder']) {
+        assert.ok(uiGuideText.includes(term), 'orchestration chapter missing ' + term);
+      }
+      const orchestration = page.locator('#orchestration');
+      for (const term of ['模型中立的協調者', '禁止雙重派工', 'Orca Task 不等於 Git Task',
+        'verified.sh', 'Hook Trust Preflight', '不是 Orca 原生 pre-dispatch hook']) {
+        assert.ok(uiGuideText.includes(term), 'orchestration missing ' + term);
+      }
+      const orchestrationSize = await orchestration.evaluate(el => ({
+        scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
+      }));
+      assert.ok(orchestrationSize.scrollWidth <= orchestrationSize.clientWidth + 2,
+        device.name + ' orchestration horizontal overflow ' + JSON.stringify(orchestrationSize));
+
       const watchdog = page.locator('#watchdog');
+      await watchdog.locator('details').evaluateAll(all => all.forEach(d => { d.open = true; }));
       for (const term of ['Worker Heartbeat', 'Agent Dashboard', 'Mobile Heartbeat',
-        'Runtime Supervisor', 'Healthy', 'Stale', 'worker-stop', '--retry-of']) {
+        'Runtime Supervisor', 'Healthy', 'Stale', 'Unknown／Fenced', 'consumer_fenced',
+        'outcome_unknown', 'worker-stop', '--retry-of']) {
         assert.ok((await watchdog.innerText()).includes(term), 'watchdog missing ' + term);
       }
 
@@ -369,9 +399,10 @@ for (const device of viewports) {
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       const local=getPageUrl('learning.html');
       await page.goto(local,{waitUntil:'domcontentloaded'});
-      const paths=['claude-guide.html','index.html','codex-models.html','luna-ultracode-guide.html'];
+      const paths=['claude-guide.html','index.html','codex-models.html'];
       assert.equal(await page.locator('.topic-link').count(),paths.length);
-      assert.equal(await page.locator('.task-card').count(),4);
+      assert.equal(await page.locator('.task-card').count(),0);
+      assert.deepEqual(await page.locator('.topic-group > h3').allInnerTexts(),['辦公應用','AI 開發']);
       assert.equal(await page.locator('.lab-nav a[aria-current="page"]').count(),1);
       const useAccordion=page.locator('#how .lab-accordion');
       const accordionSummary=useAccordion.locator('summary');
@@ -397,6 +428,12 @@ for (const device of viewports) {
         await assertReadableTypography(page,path);
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){
+          const compareTable=page.locator('#compare-table');
+          assert.equal(await compareTable.evaluate(el=>el.open),false,'compare table collapsed by default');
+          assert.equal(await page.locator('#compare .callout').isVisible(),true,'selection rule visible while collapsed');
+          await page.locator('.lab-page-header nav a[href="#compare"]').click();
+          await page.waitForURL(/#compare$/);
+          assert.equal(await compareTable.evaluate(el=>el.open),true,'page menu opens compare table');
           await page.locator('.lab-page-header nav a[href="#office-safety"]').click();
           await page.waitForURL(/#office-safety$/);
           assert.equal(await page.locator('#office-safety .lab-section-title').isVisible(),true);
@@ -467,7 +504,687 @@ for (const device of viewports) {
         await page.goto(getPageUrl(path),{waitUntil:'domcontentloaded'});
         await assertReadableTypography(page,path);
       }
+      // HUB-23：舊 Luna 網址帶著舊錨點進來，要落在 Codex 頁的對應章節，且不留在瀏覽紀錄裡
+      for(const [from,to] of [['','luna'],['#tasks-title','luna-tasks'],['#metrics-title','luna-rules'],['#models-title','models']]){
+        await page.goto(local,{waitUntil:'domcontentloaded'});
+        await page.goto(getPageUrl('luna-ultracode-guide.html')+from);
+        await page.waitForURL(url=>url.pathname.endsWith('/codex-models.html')&&url.hash==='#'+to);
+        await page.locator('#'+to).waitFor({state:'attached'});
+        await page.goBack({waitUntil:'domcontentloaded'});
+        assert.ok(page.url().endsWith('/learning.html'),'redirect replaces the old URL in history: '+page.url());
+      }
       assert.deepEqual(errors,[]);await context.close();
     } finally {await browser.close();}
   });
+}
+
+
+// 回查與接續動線：以下各項改壞時必須失敗（TUTORIAL-08、WEB-02）
+async function onGuide(device, contextOptions, run) {
+  const browser = await chromium.launch(browserOptions({headless: true}));
+  try {
+    const context = await browser.newContext({viewport: device.viewport, isMobile: Boolean(device.isMobile), hasTouch: Boolean(device.isMobile), ...contextOptions});
+    await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+    const page = await context.newPage();
+    const exceptions = [];
+    page.on('pageerror', error => exceptions.push(error.message));
+    await run(page);
+    assert.deepEqual(exceptions, [], 'no page JavaScript exceptions');
+  } finally { await browser.close(); }
+}
+const typeOf = locator => locator.evaluate(el => {
+  const style = getComputedStyle(el);
+  return {size: parseFloat(style.fontSize), weight: Number(style.fontWeight), color: style.color, pad: parseFloat(style.paddingLeft)};
+});
+const titleUncovered = page => page.evaluate(() => {
+  const title = document.getElementById('tutorialStepTitle');
+  const box = title.getBoundingClientRect();
+  return box.top >= 0 && box.bottom <= innerHeight && document.elementFromPoint(box.left + 4, box.top + box.height / 2) === title;
+});
+
+for (const device of viewports) {
+  test('TUTORIAL-08 WEB-02 ' + device.name + ': tutorial and problem hierarchy', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const body = await typeOf(page.locator('#tutorialInput'));
+    const title = await typeOf(page.locator('#tutorialStepTitle'));
+    assert.ok(title.size >= body.size + 4 && title.weight >= 700, 'step title must outrank body text');
+    const label = await typeOf(page.locator('.tutorial-field .label').first());
+    assert.ok(label.weight >= 700 && label.color !== body.color, 'field name must differ from body text');
+    assert.ok((await typeOf(page.locator('.tutorial-heading h3'))).size > body.size, 'tutorial heading');
+    for (const button of await page.locator('#problemNav button').all()) {
+      assert.ok((await typeOf(button)).pad >= 12, 'problem button text must not touch the edge');
+    }
+    assert.ok((await typeOf(page.locator('#problemTitle'))).size > (await typeOf(page.locator('#problemPlain'))).size, 'problem title');
+    assert.ok((await typeOf(page.locator('#problemPanel .label').first())).weight >= 700, 'problem field name');
+  }));
+
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    test('TUTORIAL-08 ' + device.name + ' ' + reducedMotion + ': step switch brings the title into view and keeps focus', () => onGuide(device, {reducedMotion}, async page => {
+      await page.addInitScript(() => {
+        const original = Element.prototype.scrollIntoView;
+        window.__scrolls = [];
+        Element.prototype.scrollIntoView = function (options) {
+          if (this.id === 'tutorialStepTitle') window.__scrolls.push(options?.behavior);
+          return original.call(this, options);
+        };
+      });
+      await page.goto(pageUrl, {waitUntil: 'networkidle'});
+      assert.equal(await page.evaluate(() => scrollY), 0, 'first load does not scroll');
+      await page.locator('#tutorial-practice').evaluate(el => { el.open = true; });
+      const next = page.locator('#tutorialNext');
+      // 連續 10 個畫格 scrollY 不變才算靜止，上一輪平滑捲動的尾段不會干擾下一次
+      const settled = () => page.evaluate(() => new Promise(done => {
+        let last = -1, still = 0;
+        const tick = () => { still = scrollY === last ? still + 1 : 0; last = scrollY; still >= 10 ? done() : requestAnimationFrame(tick); };
+        tick();
+      }));
+      const pressOffscreen = async button => {
+        await button.evaluate(el => { el.scrollIntoView({block: 'start', behavior: 'instant'}); el.focus({preventScroll: true}); });
+        await settled();
+        assert.equal(await titleUncovered(page), false, 'precondition: step title out of view');
+        await page.keyboard.press('Enter');
+        // 停在 scroll-margin 的位置才算捲完；平滑捲動途中就按下一次會互相干擾
+        await page.waitForFunction(() => Math.abs(document.getElementById('tutorialStepTitle').getBoundingClientRect().top - 64) < 2);
+        assert.equal(await titleUncovered(page), true, 'step title must not be covered');
+      };
+      const focused = () => page.evaluate(() => document.activeElement.id);
+      await pressOffscreen(next);
+      assert.equal(await focused(), 'tutorialNext', 'focus stays on the pressed button');
+      assert.deepEqual(await page.evaluate(() => window.__scrolls), [reducedMotion === 'reduce' ? 'auto' : 'smooth']);
+
+      // 標題已在畫面內時不捲動
+      await page.locator('#tutorialStepTitle').evaluate(el => el.scrollIntoView({block: 'start', behavior: 'instant'}));
+      await page.evaluate(() => { window.__scrolls = []; });
+      await next.evaluate(el => el.click());
+      await page.waitForFunction(() => document.getElementById('tutorialStepIndex').textContent.includes('3 / 4'));
+      assert.deepEqual(await page.evaluate(() => window.__scrolls), []);
+
+      // 到首末步時按鈕停用，焦點改到步驟標題
+      await pressOffscreen(next);
+      assert.equal(await next.isDisabled(), true);
+      assert.equal(await focused(), 'tutorialStepTitle');
+      const prev = page.locator('#tutorialPrev');
+      await pressOffscreen(prev);
+      assert.equal(await focused(), 'tutorialPrev');
+      await pressOffscreen(prev);
+      await pressOffscreen(prev);
+      assert.equal(await prev.isDisabled(), true);
+      assert.equal(await focused(), 'tutorialStepTitle');
+    }));
+  }
+
+  test('TUTORIAL-08 ' + device.name + ': ?case= deep link keeps its original position', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    await page.goto(pageUrl + '?case=tutorial-design#tutorialLab', {waitUntil: 'networkidle'});
+    await page.waitForFunction(() => document.querySelector('#tutorial-design')?.getAttribute('aria-selected') === 'true');
+    assert.ok(Math.abs((await page.locator('#tutorialLab').boundingBox()).y) < 4, 'deep link still lands on the tutorial');
+    assert.notEqual(await page.evaluate(() => document.activeElement.id), 'tutorialStepTitle');
+  }));
+}
+
+// 停用 JavaScript 時頁面的 rAF 不會跑，waitForFunction 不會重新輪詢，改由 Node 端輪詢
+const inView = async (page, selector) => {
+  for (const deadline = Date.now() + 15000; ; await new Promise(done => setTimeout(done, 100))) {
+    const {top, height} = await page.evaluate(s => ({top: document.querySelector(s).getBoundingClientRect().top, height: innerHeight}), selector);
+    if (top >= -1 && top < height) return;
+    assert.ok(Date.now() < deadline, selector + ' never came into view, top=' + top);
+  }
+};
+const isOpen = locator => locator.evaluate(el => el.open);
+
+for (const device of viewports) {
+  test('PLAN-09 WATCH-05 ' + device.name + ': direct links reach the first task and the check commands', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const follow = async (link, target) => {
+      const details = page.locator(target);
+      // 第二輪 hash 沒變、不會有 hashchange，仍須展開
+      for (let round = 0; round < 2; round++) {
+        await details.evaluate(el => { el.open = false; });
+        await link.click();
+        assert.equal(await isOpen(details), true, target + ' must open (round ' + round + ')');
+        await inView(page, target + ' > summary');
+      }
+    };
+    await follow(page.locator('#quickstart a[href="#orca-ui-first-loop"]'), '#orca-ui-first-loop');
+    assert.match(await page.locator('#orca-ui-first-loop > summary').innerText(), /先用介面完成一輪/);
+
+    const commandLink = page.locator('#problemPanel a[href="#watchdog-check-commands"]');
+    const buttons = page.locator('#problemNav button');
+    for (let i = 0; i < problemCases.length; i++) {
+      await buttons.nth(i).click();
+      assert.equal(await commandLink.count(), problemCases[i] === 'worker-watch' ? 1 : 0, 'command link only on the worker case: ' + problemCases[i]);
+    }
+    await buttons.nth(problemCases.indexOf('worker-watch')).click();
+    assert.equal((await commandLink.innerText()).trim(), '看檢查指令 →');
+    await follow(commandLink, '#watchdog-check-commands');
+    assert.match(await page.locator('#watchdog-check-commands pre').innerText(), /worker-show[\s\S]*worker-read/);
+  }));
+
+  test('WATCH-05 ' + device.name + ': symptom table opens the watchdog chapter and only repeats inspect commands', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const table = page.locator('#watchdog .watchdog-triage table');
+    assert.deepEqual((await table.locator('thead th').allTextContents()).map(text => text.trim()), ['症狀', '先查什麼', '指令']);
+    assert.equal(await page.evaluate(() => Boolean(document.querySelector('#watchdog .watchdog-triage')
+      .compareDocumentPosition(document.querySelector('#watchdog .grid')) & Node.DOCUMENT_POSITION_FOLLOWING)), true, 'table sits at the chapter head');
+    const chapter = (await page.locator('#watchdog pre').allTextContents()).join('\n');
+    const commands = (await table.locator('code').allTextContents()).filter(text => text.startsWith('orca '));
+    assert.ok(commands.length >= 3);
+    for (const command of commands) assert.ok(chapter.includes(command), 'command must already exist in this chapter: ' + command);
+    assert.doesNotMatch(await table.innerText(), /worker-stop|worker-start|retry-of|hooks on/);
+    assert.match(await page.locator('#watchdog .watchdog-triage + .note').innerText(), /沒有保證[^。]*自動停止、重啟或重派/);
+    const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
+    assert.ok(size.scroll <= size.view + 2, 'table must not overflow ' + JSON.stringify(size));
+  }));
+
+  test('PLAN-09 WATCH-05 ' + device.name + ': direct links work without JavaScript', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    for (const [from, target] of [['#quickstart', '#orca-ui-first-loop'], ['#problems', '#watchdog-check-commands']]) {
+      assert.equal(await isOpen(page.locator(target)), true, target + ' is open in static HTML');
+      await page.locator(from).locator('a[href="' + target + '"]').first().click();
+      await page.waitForURL(url => url.hash === target);
+      await inView(page, target + ' > summary');
+    }
+  }));
+}
+
+const guideChapters = sections.filter(id => id !== 'closing');
+const claudeChapters = contractIds('claude-chapter-group-contract', /^ch\d+$/);
+const backLinks = (page, selector) => page.evaluate(s => [...document.querySelectorAll(s)].map(box => {
+  const last = box.lastElementChild;
+  return {href: last?.matches('.chapter-back') ? last.querySelector('a')?.getAttribute('href') : null, text: last?.textContent.trim()};
+}), selector);
+const height = async locator => (await locator.boundingBox()).height;
+
+for (const device of viewports) {
+  for (const javaScriptEnabled of [true, false]) {
+    const mode = javaScriptEnabled ? 'with JavaScript' : 'without JavaScript';
+    test('HUB-12 ' + device.name + ' ' + mode + ': every guide chapter returns to the page index', () => onGuide(device, {javaScriptEnabled}, async page => {
+      await page.goto(pageUrl, {waitUntil: javaScriptEnabled ? 'networkidle' : 'domcontentloaded'});
+      assert.equal(guideChapters.length, 15);
+      assert.deepEqual(await backLinks(page, guideChapters.map(id => '#' + id + ' > .section-card').join()),
+        guideChapters.map(() => ({href: '#chapter-toc', text: '回本頁目錄'})));
+      const toc = page.locator('#chapter-toc > details');
+      const link = page.locator('#watchdog .chapter-back a');
+      assert.ok(await height(link) >= 44, 'touch target');
+      assert.equal(await link.evaluate(el => getComputedStyle(el.closest('p')).position), 'static', 'not a floating button');
+      // 手機有 JavaScript 時目錄預設收合
+      assert.equal(await isOpen(toc), !javaScriptEnabled || device.name === 'desktop');
+      for (let round = 0; round < 2; round++) {
+        if (javaScriptEnabled) await toc.evaluate(el => { el.open = false; });
+        await link.click();
+        assert.equal(await isOpen(toc), true, 'index must be open (round ' + round + ')');
+        await inView(page, '#chapter-toc summary');
+      }
+    }));
+
+    test('HUB-12 ' + device.name + ' ' + mode + ': every Claude chapter returns to the chapter index', () => onGuide(device, {javaScriptEnabled}, async page => {
+      await page.goto(getPageUrl('claude-guide.html'), {waitUntil: javaScriptEnabled ? 'networkidle' : 'domcontentloaded'});
+      assert.equal(claudeChapters.length, 16);
+      assert.deepEqual(await backLinks(page, claudeChapters.map(id => '#' + id + ' > .lesson-body').join()),
+        claudeChapters.map(() => ({href: '#chapter-index', text: '回章節索引'})));
+      await page.locator('#library > summary').click();
+      await page.locator('#ch16 > summary').click();
+      const link = page.locator('#ch16 .chapter-back a');
+      assert.ok(await height(link) >= 44, 'touch target');
+      await link.click();
+      await page.waitForURL(/#chapter-index$/);
+      await inView(page, '#chapter-index');
+      await inView(page, '.reader-nav h3');
+      if (javaScriptEnabled) {
+        await page.locator('#search').fill('回章節索引');
+        await page.waitForFunction(() => !document.querySelector('#empty').hidden);
+        assert.equal(await page.locator('.lesson:visible').count(), 0, 'back link text must not match the chapter search');
+      }
+    }));
+  }
+}
+
+
+// Orca 手冊收合（HUB-22）：長度上限、錨點展開、無 JavaScript 可讀
+const maxScreens = {desktop: 24, mobile: 32};
+
+for (const device of viewports) {
+  test('HUB-22 ' + device.name + ': guide stays within the length budget', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    assert.ok(screens <= maxScreens[device.name], device.name + ' guide is ' + screens.toFixed(2) + ' screens');
+  }));
+
+  test('HUB-22 ' + device.name + ': folded anchors open from deep links, reload and repeated clicks', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    const revealed = async id => {
+      assert.equal(await page.evaluate(id => {
+        for (let d = document.getElementById(id).closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
+        return true;
+      }, id), true, '#' + id + ' must be expanded');
+      await inView(page, '#' + id);
+    };
+    for (const id of ['role-sa', 'tutorialLab', 'orca-ui-visual-guide']) {
+      await page.goto(pageUrl + '#' + id, {waitUntil: 'networkidle'});
+      await revealed(id);
+      await page.reload({waitUntil: 'networkidle'});
+      await revealed(id);
+      await page.goto('about:blank');
+    }
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const link = page.locator('#journey a[href="#role-sa"]');
+    for (let round = 0; round < 2; round++) {
+      await page.locator('#role-sa').evaluate(el => { el.open = false; });
+      await link.click();
+      await revealed('role-sa');
+    }
+  }));
+
+  test('HUB-22 ' + device.name + ' without JavaScript: every folded block opens natively', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    assert.equal(await page.locator('main details details').count(), 0, 'one level of folding only');
+    for (const details of await page.locator('main section details').all()) {
+      const summary = details.locator(':scope > summary');
+      assert.equal(await summary.isVisible(), true);
+      if (!(await isOpen(details))) await summary.click();
+      assert.equal(await details.locator(':scope > :not(summary)').first().isVisible(), true, await summary.innerText());
+    }
+  }));
+}
+
+// 拿到 Prompt 之後怎麼換成自己的（ROLE-05、LANDING-04、LANDING-10、TUTORIAL-12、HUB-27）
+const stubClipboard = (page, mode) => page.evaluate(mode => {
+  window.__copied = null;
+  const value = mode === 'missing' ? undefined : {writeText: async text => {
+    if (mode === 'reject') throw new Error('denied');
+    window.__copied = text;
+  }};
+  Object.defineProperty(navigator, 'clipboard', {configurable: true, value});
+  if (mode !== 'ok') document.execCommand = () => false;
+}, mode);
+const selection = page => page.evaluate(() => window.getSelection().toString());
+
+for (const device of viewports) {
+  test('ROLE-05 ' + device.name + ': role prompts copy whole text and never fake success', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    assert.match(await page.locator('#crossroles').innerText(), /先把【】換成自己的內容；機敏資料先去識別化。/);
+    for (const id of roles) {
+      await page.locator('#' + id).evaluate(el => { el.open = true; });
+      const button = page.locator('#' + id + ' .role-prompt button');
+      const pre = page.locator('#' + id + ' .role-prompt pre');
+      const status = page.locator('#' + id + ' .role-prompt [role="status"]');
+      const text = await pre.textContent();
+      assert.match(text, /^[^\n：]+：【[^】]+】\n/, id + ' starts with a fill-in field');
+      assert.ok(await height(button) >= 44, id + ' touch target');
+      await stubClipboard(page, 'ok');
+      await button.click();
+      assert.equal(await page.evaluate(() => window.__copied), text, id + ' copies fields and body');
+      assert.equal(await status.innerText(), '已複製提示詞');
+    }
+    const id = roles[0];
+    const text = await page.locator('#' + id + ' pre').textContent();
+    for (const mode of ['missing', 'reject']) {
+      await page.evaluate(() => window.getSelection().removeAllRanges());
+      await stubClipboard(page, mode);
+      await page.locator('#' + id + ' .role-prompt button').click();
+      assert.equal(await page.locator('#' + id + ' .role-prompt [role="status"]').innerText(), '已選取文字，請手動複製', mode);
+      assert.equal((await selection(page)).replaceAll('\r', ''), text, mode + ': whole prompt selected');
+    }
+    const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
+    assert.ok(size.scroll <= size.view + 2, JSON.stringify(size));
+  }));
+
+  test('ROLE-05 ' + device.name + ' without JavaScript: no dead button, prompts stay readable', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    assert.equal(await page.locator('#crossroles .role-prompt button').count(), 0);
+    await page.locator('#role-qa > summary').click();
+    assert.ok(await page.locator('#role-qa .role-prompt pre').isVisible());
+  }));
+
+  test('LANDING-04 LANDING-10 ' + device.name + ': edited prompt is what gets copied and resets per scenario', () => onGuide(device, {}, async page => {
+    await page.goto(getPageUrl('index.html'), {waitUntil: 'networkidle'});
+    const missions = JSON.parse(await page.locator('#missionData').textContent());
+    const tabs = page.locator('.mission-tab');
+    const field = page.locator('#missionPrompt');
+    const open = () => page.locator('#missionPromptDetails').evaluate(el => { el.open = true; });
+    await open();
+    assert.equal((await page.locator('#missionSwap').innerText()).startsWith(missions[0].swap), true);
+    await field.fill('請整理【我的專案】的需求');
+    await tabs.nth(0).click();
+    await open();
+    assert.equal(await field.inputValue(), '請整理【我的專案】的需求', 'reselecting the same scenario keeps the edit');
+    await stubClipboard(page, 'ok');
+    await page.locator('#copyMission').click();
+    assert.equal(await page.evaluate(() => window.__copied), '請整理【我的專案】的需求');
+    await stubClipboard(page, 'missing');
+    await page.locator('#copyMission').click();
+    assert.match(await page.locator('#missionCopyStatus').innerText(), /無法自動複製/);
+    assert.equal(await field.evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd)), '請整理【我的專案】的需求');
+    await tabs.nth(1).click();
+    await open();
+    assert.equal(await field.inputValue(), missions[1].prompt);
+    assert.ok((await page.locator('#missionSwap').innerText()).startsWith(missions[1].swap));
+    await tabs.nth(0).click();
+    await open();
+    assert.equal(await field.inputValue(), missions[0].prompt, 'switching back restores the original');
+    await field.fill('暫時的內容');
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
+    await page.reload({waitUntil: 'networkidle'});
+    assert.equal(await field.inputValue(), missions[0].prompt, 'nothing is kept across reloads');
+  }));
+
+  test('TUTORIAL-12 ' + device.name + ': replacement hint follows the selected case', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const data = JSON.parse(await page.locator('#tutorialData').textContent());
+    await page.locator('#tutorial-practice > summary').click();
+    const tabs = page.locator('#tutorialLab [role="tab"]');
+    for (let i = 0; i < data.length; i++) {
+      await tabs.nth(i).click();
+      assert.equal(await page.locator('#tutorialSwap').innerText(), data[i].swap);
+      assert.equal(await page.locator('#tutorialPrompt').inputValue(), data[i].steps[0].prompt);
+      assert.equal(await page.locator('#tutorialPrompt').getAttribute('readonly'), '');
+    }
+  }));
+
+  test('HUB-27 ' + device.name + ': guided flow shows the files to replace for every case', () => onGuide(device, {}, async page => {
+    await page.goto(getPageUrl('claude-guide.html'), {waitUntil: 'networkidle'});
+    let seen = 0;
+    for (const role of ['admin', 'finance', 'hr']) {
+      await page.locator('[data-guide-stage="0"]').click();
+      await page.locator('[data-role="' + role + '"]').click();
+      await page.locator('[data-guide-stage="3"]').click();
+      await page.locator('#practice .guide-options').evaluate(el => { el.open = true; });
+      for (const value of await page.locator('#case-select option').evaluateAll(options => options.map(o => o.value))) {
+        await page.locator('#case-select').selectOption(value);
+        const files = await page.locator('#case-downloads button').evaluateAll(buttons => buttons.map(b => b.textContent.replace('下載', '').trim()));
+        const line = await page.locator('#role-swap').textContent();
+        assert.match(line, /^改用自己的資料時要換：檔名 /);
+        for (const file of files) assert.ok(line.includes(file), value + ' ' + file);
+        seen++;
+      }
+    }
+    assert.equal(seen, 18);
+    await page.locator('#guide-next').click();
+    assert.ok(await page.locator('#role-swap').isVisible());
+  }));
+
+  test('HUB-27 ' + device.name + ' without JavaScript: all 18 cases carry the hint', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(getPageUrl('claude-guide.html'), {waitUntil: 'domcontentloaded'});
+    assert.equal(await page.locator('.nojs-case .case-swap').count(), 18);
+  }));
+}
+
+for (const device of viewports) {
+  test('HUB-28 ' + device.name + ': library search lists chapters, subsections and cases', () => onGuide(device, {}, async page => {
+    const requests = [];
+    await page.goto(getPageUrl('claude-guide.html'), {waitUntil: 'networkidle'});
+    page.on('request', request => requests.push(request.url()));
+    await page.locator('#library > summary').click();
+    const search = page.locator('#search');
+    const status = page.locator('#search-status');
+    const chapters = () => page.locator('.lesson:not([hidden])').evaluateAll(items => items.map(item => item.id));
+    const sections = () => page.locator('.section-link').evaluateAll(links => links.map(a => a.getAttribute('href').slice(1)));
+    assert.equal(await status.textContent(), '');
+
+    for (const query of ['額度用完', '配額', '用量']) {
+      await search.fill(query);
+      assert.ok((await chapters()).includes('ch3'), query);
+    }
+    await search.fill('附件上傳失敗');
+    assert.deepEqual(await chapters(), ['ch5']);
+    assert.deepEqual(await sections(), [], 'synonym-only match lists the chapter itself');
+    assert.equal(await status.textContent(), '找到 1 章、0 個職務案例');
+
+    // 每章都插入的職務練習文字不算內容
+    await search.fill('下載素材、操作、比對解答');
+    assert.deepEqual(await chapters(), []);
+
+    await search.fill('附件 失敗');
+    assert.ok((await sections()).includes('ch5-s4'));
+    const link = page.locator('.section-link[href="#ch5-s4"]');
+    assert.ok(await height(link) >= 44, 'touch target');
+    await link.click();
+    await page.waitForURL(/#ch5-s4$/);
+    assert.equal(await page.locator('#ch5').evaluate(el => el.open), true);
+    await inView(page, '#ch5-s4');
+    assert.equal(await search.inputValue(), '附件 失敗', 'opening a subsection keeps the query');
+
+    await search.fill('附件');
+    const count = await page.locator('.case-result').count();
+    assert.ok(count > 0);
+    assert.equal(await status.textContent(), '找到 ' + (await chapters()).length + ' 章、' + count + ' 個職務案例');
+    const above = await page.evaluate(() => document.querySelector('#case-search-results').getBoundingClientRect().top
+      < document.querySelector('.chapter-nav').getBoundingClientRect().top);
+    assert.ok(above, 'case results come before the chapter list');
+
+    await search.fill('zzz-no-such-word');
+    assert.ok(await page.locator('#empty').isVisible());
+    const suggestions = page.locator('#empty .suggest button');
+    for (let i = 0; i < await suggestions.count(); i++) {
+      await search.fill('zzz-no-such-word');
+      const term = (await suggestions.nth(i).textContent()).trim();
+      assert.ok(await height(suggestions.nth(i)) >= 44, term);
+      await suggestions.nth(i).click();
+      assert.equal(await search.inputValue(), term);
+      assert.ok((await chapters()).length > 0, term);
+    }
+    const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
+    assert.ok(size.scroll <= size.view + 2, JSON.stringify(size));
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
+    assert.ok(requests.every(url => !/[?&](q|query|search)=/.test(url)), requests.join());
+    assert.equal(new URL(page.url()).search, '');
+  }));
+}
+
+const keywordTargets = readFileSync(new URL('../SPEC.md', import.meta.url), 'utf8')
+  .split('<!-- hub-keyword-contract:start -->')[1].split('<!-- hub-keyword-contract:end -->')[0]
+  .trim().split('\n').slice(2).map(line => line.split('|')[2].trim());
+
+for (const device of viewports) {
+  for (const javaScriptEnabled of [true, false]) {
+    const mode = javaScriptEnabled ? 'with JavaScript' : 'without JavaScript';
+    test('HUB-29 ' + device.name + ' ' + mode + ': every keyword lands on visible content', () => onGuide(device, {javaScriptEnabled}, async page => {
+      // 只驗連結與定位，不等外部字體。
+      await page.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+      for (const href of keywordTargets) {
+        // 停用 JavaScript 時 domcontentloaded 不等樣式檔，太早量高度會量到無樣式的連結。
+        await page.goto(getPageUrl('learning.html'), {waitUntil: 'load'});
+        const link = page.locator('#keywords a[href="' + href + '"]');
+        assert.ok(await height(link) >= 44, href);
+        await link.click();
+        const [path, id] = href.split('#');
+        await page.waitForURL(url => url.pathname.endsWith('/' + path) && url.hash === '#' + id);
+        await page.waitForLoadState(javaScriptEnabled ? 'networkidle' : 'load');
+        const target = page.locator('#' + id);
+        // 無 JavaScript 時，收合章節本身維持原生行為：標題列要看得到、點一下可展開。
+        await target.waitFor({state: 'visible'});
+        // 停用 JavaScript 時 waitForFunction 不會執行，改由測試端輪詢；部分頁面是平滑捲動。
+        let inWindow = false;
+        for (let tries = 0; tries < 80 && !inWindow; tries++) {
+          inWindow = await target.evaluate(el => {
+            const box = el.getBoundingClientRect();
+            return box.top < innerHeight - 40 && box.bottom > 40 && box.top > -innerHeight / 2;
+          });
+          if (!inWindow) await page.waitForTimeout(100);
+        }
+        assert.ok(inWindow, href + ' is not scrolled into view');
+        if (javaScriptEnabled) {
+          assert.ok(await target.evaluate(el => {
+            for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
+            return true;
+          }), href + ' stays collapsed');
+        }
+      }
+    }));
+  }
+}
+
+for (const device of viewports) {
+  test('HUB-30 ' + device.name + ': first screen shows the first topic card and the first scenario', () => onGuide(device, {}, async page => {
+    const bottom = locator => locator.evaluate(el => el.getBoundingClientRect().bottom);
+    for (const [path, selector] of [['learning.html', '.topic-card h4'], ['index.html', '.mission-tab strong']]) {
+      await page.goto(getPageUrl(path), {waitUntil: 'networkidle'});
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => scrollY), 0);
+      assert.ok(await bottom(page.locator(selector).first()) <= device.viewport.height, path + ' first title below the fold');
+    }
+    if (device.viewport.width < 768) {
+      await page.goto(getPageUrl('learning.html'), {waitUntil: 'networkidle'});
+      const cta = page.locator('.lab-hero-band > span');
+      assert.ok(await cta.isVisible());
+      assert.equal(await cta.innerText(), '瀏覽學習專題');
+      const overlap = await page.evaluate(() => {
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        const words = [...document.querySelectorAll('.lab-hero-words span')].map(el => el.getBoundingClientRect());
+        return words.some(word => hit(word, box('.lab-hero-band > span')) || hit(word, box('.lab-hero-band .lab-arrow')));
+      });
+      assert.equal(overlap, false, 'keywords overlap the call to action');
+    }
+  }));
+}
+
+// HUB-23：Codex 頁的長度上限、錨點展開與無 JavaScript 可讀。
+const codexAnchors = ['models', 'effort', 'ultra', 'cost', 'dispatch', 'luna', 'luna-tasks', 'luna-fleet', 'luna-rules', 'sources'];
+const landed = async (page, id) => {
+  await page.waitForFunction(id => {
+    const el = document.getElementById(id);
+    for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
+    const top = el.getBoundingClientRect().top;
+    return top > -2 && top < innerHeight - 40;
+  }, id, {timeout: 5000});
+};
+for (const device of viewports) {
+  const limit = device.viewport.width < 768 ? 9 : 7;
+  test('HUB-23 ' + device.name + ': Codex page stays within ' + limit + ' screens', () => onGuide(device, {}, async page => {
+    await page.goto(getPageUrl('codex-models.html'), {waitUntil: 'networkidle'});
+    await page.evaluate(() => document.fonts.ready);
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    assert.ok(screens <= limit, 'too long: ' + screens);
+  }));
+
+  test('HUB-23 ' + device.name + ': anchors open collapsed lessons on load, reload, menu and repeat clicks', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    const url = getPageUrl('codex-models.html');
+    for (const id of codexAnchors) {
+      await page.goto('about:blank');
+      await page.goto(url + '#' + id, {waitUntil: 'networkidle'});
+      await landed(page, id);
+    }
+    await page.goto('about:blank');
+    await page.goto(url + '#cost', {waitUntil: 'networkidle'});
+    await page.reload({waitUntil: 'networkidle'});
+    await landed(page, 'cost');
+    // 頁內沒有指向收合區的現成連結，用暫時連結驗證「同一個連結再點一次」。
+    await page.evaluate(() => document.querySelector('#models h2').insertAdjacentHTML('afterend', '<a id="again" href="#cost">cost</a>'));
+    await page.evaluate(() => { document.getElementById('cost').closest('details').open = false; });
+    await page.locator('#again').click();
+    await landed(page, 'cost');
+    for (const link of await page.locator('nav[aria-label="本頁選單"] a').all()) {
+      await link.click();
+      await landed(page, (await link.getAttribute('href')).slice(1));
+    }
+  }));
+
+  test('HUB-23 ' + device.name + ' without JavaScript: collapsed lessons stay readable', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(getPageUrl('codex-models.html'), {waitUntil: 'load'});
+    for (const id of codexAnchors) assert.equal(await page.locator('#' + id).count(), 1, id);
+    for (const section of await page.locator('main details').all()) {
+      const body = section.locator(':scope > :not(summary)').first();
+      assert.equal(await body.isVisible(), false, 'collapsed in the static page');
+      await section.locator('summary').click();
+      assert.equal(await body.isVisible(), true);
+    }
+  }));
+}
+
+// HUB-30：768px 的橘帶上，裝飾關鍵字不可蓋住行動文字。
+test('HUB-30 768: learning keywords stay clear of the call to action', () => onGuide({viewport: {width: 768, height: 900}}, {}, async page => {
+  await page.goto(getPageUrl('learning.html'), {waitUntil: 'networkidle'});
+  await page.evaluate(() => document.fonts.ready);
+  await page.addStyleTag({content: '*,*::before,*::after{animation:none!important}'});
+  const overlap = await page.evaluate(() => {
+    const box = el => el.getBoundingClientRect();
+    const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const targets = [...document.querySelectorAll('.lab-hero-band > span, .lab-hero-band .lab-arrow')].map(box);
+    return [...document.querySelectorAll('.lab-hero-words span')]
+      .filter(word => targets.some(target => hit(box(word), target))).map(word => word.textContent);
+  });
+  assert.deepEqual(overlap, []);
+}));
+
+// HUB-06：樣式在 <head> 載入。延遲本站 CSS，逐影格記錄外觀，換頁時不得先畫出無樣式內容。
+for (const device of viewports) {
+  test('HUB-06 ' + device.name + ': content is styled from the first painted frame', () => onGuide(device, {}, async page => {
+    await page.route('https://fontsapi.zeoseven.com/**', route => route.abort());
+    await page.route(url => url.hostname === '127.0.0.1' && url.pathname.endsWith('.css'), async route => {
+      await new Promise(done => setTimeout(done, 400));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      window.__frames = [];
+      const tick = () => {
+        if (document.querySelector('h1')) {
+          const style = getComputedStyle(document.body);
+          const nav = document.querySelector('nav');
+          window.__frames.push([style.backgroundColor, style.fontFamily, nav ? getComputedStyle(nav).display : 'none'].join(' | '));
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const flashes = [];
+    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html']) {
+      await page.goto(getPageUrl(path), {waitUntil: 'load'});
+      // 沒記到影格代表沒有觀察到任何事，不能當成通過。
+      await page.waitForFunction(() => window.__frames.length >= 5);
+      const looks = await page.evaluate(() => [...new Set(window.__frames)]);
+      if (looks.length !== 1) flashes.push({path, looks});
+    }
+    assert.deepEqual(flashes, []);
+  }));
+}
+
+// 介面一致性（HUB-11、HUB-15、HUB-21）：以下各項改壞時必須失敗
+const consistencyPages = ['learning.html', 'claude-guide.html', 'index.html', 'guide.html', 'codex-models.html'];
+for (const width of [1280, 768, 390]) {
+  const device = {viewport: {width, height: width < 768 ? 844 : 900}};
+  test('HUB-21 HUB-11 ' + width + ': only off-site menu links show an arrow and the current topic looks the same', () => onGuide(device, {}, async page => {
+    const current = [];
+    for (const path of consistencyPages) {
+      await page.goto(getPageUrl(path), {waitUntil: 'load'});
+      const menu = await page.locator('nav[aria-label="本頁選單"] a').evaluateAll(links => links.map(a => ({
+        href: a.getAttribute('href'), arrow: getComputedStyle(a, '::after').content.includes('↗'),
+      })));
+      assert.ok(menu.length, path + ' page menu');
+      for (const link of menu) assert.equal(link.arrow, /^https?:/.test(link.href), path + ' ' + link.href);
+      current.push(await page.locator('nav[aria-label="全站導覽"] a[aria-current="page"]').evaluate(a => {
+        const style = getComputedStyle(a);
+        return [style.color, style.textDecorationLine, style.borderBottomWidth, style.borderBottomStyle].join(' | ');
+      }));
+      const underlined = await page.locator('nav[aria-label="全站導覽"] a, .lab-page-header a, .lab-arrow').evaluateAll(
+        links => links.filter(a => getComputedStyle(a).textDecorationLine !== 'none').map(a => a.textContent.trim()));
+      assert.deepEqual(underlined, [], path + ' chrome links must not be text-underlined');
+    }
+    assert.deepEqual(current, consistencyPages.map(() => 'rgb(17, 17, 17) | none | 2px | solid'));
+  }));
+
+  test('HUB-15 ' + width + ': guide band reaches the viewport edge with a legible arrow and inset words', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'load'});
+    const band = page.locator('.lab-hero-band');
+    await band.scrollIntoViewIfNeeded();
+    const hero = await band.evaluate(el => {
+      const box = node => node.getBoundingClientRect();
+      const edge = document.documentElement.clientWidth;
+      const arrow = el.querySelector('.lab-arrow');
+      const hit = document.elementFromPoint(edge - 1, box(el).top + box(el).height / 2);
+      const label = el.querySelector(':scope > span');
+      return {
+        reachesEdge: el.contains(hit) && Math.abs(box(el).right - edge) <= 1,
+        inset: Math.min(...[...el.querySelectorAll('.lab-hero-words span')].map(word => edge - box(word).right)),
+        gap: box(label).left - box(arrow).right,
+        offCentre: Math.abs((box(label).top + box(label).bottom) / 2 - (box(arrow).top + box(arrow).bottom) / 2),
+        arrowColor: getComputedStyle(arrow).color,
+        overflow: document.documentElement.scrollWidth - edge,
+      };
+    });
+    assert.ok(hero.reachesEdge, 'band is clipped before the viewport edge');
+    assert.ok(hero.inset >= 20, 'hero words too close to the edge: ' + hero.inset);
+    assert.ok(hero.gap >= 8, 'arrow and label need space: ' + hero.gap);
+    assert.ok(hero.offCentre <= 2, 'label not centred on arrow: ' + hero.offCentre);
+    assert.equal(hero.arrowColor, 'rgb(255, 255, 255)');
+    assert.ok(hero.overflow <= 1, 'horizontal overflow: ' + hero.overflow);
+  }));
 }

@@ -12,6 +12,7 @@ import {
   STAGE_LABELS,
 } from './data.js';
 import { copyPromptFromButton, downloadAsset } from './actions.js';
+import { caseSwapLine } from './case-swap.js';
 
 const props = defineProps({
   state: { type: Object, required: true },
@@ -119,7 +120,7 @@ defineExpose({ setStep });
 <template>
   <section id="guide" class="lab-section guide-shell" aria-labelledby="guide-title">
     <span id="guide-title" class="sr-only">從第一次操作開始</span>
-    <SectionHeading number="01" eyebrow="GUIDED LEARNING" title="從第一次操作開始" />
+    <SectionHeading number="02" eyebrow="GUIDED LEARNING" title="從第一次操作開始" />
 
     <div class="guide-column">
       <div class="callout warning">
@@ -270,6 +271,7 @@ defineExpose({ setStep });
                     </div>
                     <pre id="role-prompt">{{ currentCase[state.mode] }}</pre>
                   </div>
+                  <p class="case-swap" id="role-swap">{{ caseSwapLine(currentCase) }}</p>
                 </div>
 
                 <div class="practice-substep" id="practice-check" :hidden="state.guideStep !== 9">
@@ -342,7 +344,7 @@ defineExpose({ setStep });
                 <div><strong>Opus</strong><span>複雜比對、深度分析</span></div>
                 <div><strong>Fable</strong><span>特別複雜的長程工作（如可用）</span></div>
               </div>
-              <p class="guide-margin">在對話輸入框附近的模型選單，若可選擇，先選 Sonnet；「努力程度（Effort）」先使用預設值。不是每個方案都有所有模型或程度。</p>
+              <p class="guide-margin">在對話輸入框附近的模型選單，若可選擇，先選 Sonnet；「推理程度（Effort）」先使用預設值（介面上標示為「努力程度」）。不是每個方案都有所有模型或程度。</p>
             </template>
 
             <template v-else-if="state.guideStep === 6">

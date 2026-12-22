@@ -21,7 +21,7 @@ function contractIds(name, pattern) {
   assert.equal(new Set(ids).size, ids.length, name + " IDs duplicated in SPEC.md");
   return ids;
 }
-const navigation = contractIds("navigation-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
+const navigation = contractIds("chapter-group-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
 const sections = contractIds("page-section-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
 const roles = contractIds("role-contract", /^role-[a-z0-9-]+$/);
 const problemCases = contractIds("problem-case-contract", /^(?!id$)[a-z][a-z0-9-]*$/);
@@ -42,12 +42,12 @@ test("SPEC defines a user-first journey and all supported entry paths", () => {
 for (const page of pages) {
   test(page + ": primary navigation and all page sections match SPEC.md", () => {
     const html = readFileSync(page, "utf8");
-    const navStart = html.indexOf('<nav class="topnav"');
+    const navStart = html.indexOf('<nav class="chapter-toc');
     const navEnd = html.indexOf("</nav>", navStart);
-    assert.ok(navStart >= 0 && navEnd > navStart, "top navigation missing");
+    assert.ok(navStart >= 0 && navEnd > navStart, "chapter navigation missing");
     const topNav = html.slice(navStart, navEnd);
     const navLinks = [...topNav.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(navLinks, navigation, "primary nav does not match SPEC.md");
+    assert.deepEqual(navLinks, navigation, "chapter index does not match SPEC.md");
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(ids).size, ids.length, "duplicate IDs on page");
     const allAnchors = [...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
@@ -65,12 +65,16 @@ for (const page of pages) {
     const headings = [...hero.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
     assert.equal(headings.length, 1, "hero needs one main heading");
     assert.ok(headings[0][1].replace(/<[^>]*>/g, "").trim(), "hero heading must be readable text");
-    for (const target of ["role-pm", "role-ux", "role-frontend", "watchdog", "journey", "quickstart"]) {
+    for (const target of ["quickstart", "crossroles", "journey", "problems"]) {
       assert.ok(hero.includes('href="#' + target + '"'), "hero missing first action: #" + target);
     }
+    // HUB-22：依角色進入改由「依職能找用法」一個按鈕帶到 12 種職能，不在 hero 另列 4 張角色卡
+    assert.doesNotMatch(hero, /href="#role-/, "hero must not duplicate the role chapter");
+    // HUB-22：手冊 hero 不重複價值說明卡（同樣三個成果在 #journey 以完整案例呈現），主要行動是第一個任務
     for (const label of ["把需求變清楚", "把畫面做出來", "讓 AI 工作可管理"]) {
-      assert.ok(hero.includes(label), "hero missing value proposition: " + label);
+      assert.ok(!hero.includes(label), "hero must not repeat the value cards: " + label);
     }
+    assert.match(hero, /<a class="btn primary" href="#quickstart">/, "primary hero action starts the first task");
     const journeyStart = html.indexOf('<section id="journey"');
     const journeyEnd = html.indexOf('<section id="crossroles"', journeyStart);
     const journey = html.slice(journeyStart, journeyEnd);
@@ -105,6 +109,71 @@ for (const page of pages) {
       assert.match(content, /<pre class="code">[\s\S]*?<\/pre>/, id + " missing reusable prompt");
       assert.ok(html.includes('href="#' + id + '"'), id + " missing role jump link");
     }
+  });
+
+  test(page + ": current Orca orchestration and safe dispatch boundaries remain visible", () => {
+    const html = readFileSync(page, "utf8");
+    for (const label of ["模型中立的協調者", "禁止雙重派工", "Orca Task 不等於 Git Task",
+      "verified.sh", "Hook Trust Preflight", "quota pacer",
+      "不是 Orca 原生 pre-dispatch hook", "consumer_fenced", "outcome_unknown",
+      "不得直接 release、stop 或 retry"]) {
+      assert.ok(html.includes(label), page + " missing current Orca guidance: " + label);
+    }
+    assert.match(spec, /PLAN-07[\s\S]*?外部 dispatcher/);
+    assert.match(spec, /FLOW-05[\s\S]*?Git branch/);
+    assert.match(spec, /FLOW-06[\s\S]*?Hook Trust Preflight/);
+    assert.match(spec, /WATCH-10[\s\S]*?consumer_fenced/);
+    assert.match(spec, /WATCH-11[\s\S]*?outcome_unknown/);
+    assert.match(spec, /SAFE-06[\s\S]*?fail closed/);
+  });
+
+  test(page + ": watchdog retry example never bare-launches Codex or defaults to the current worktree", () => {
+    const html = readFileSync(page, "utf8");
+    const retry = [...html.matchAll(/<pre class="code">([\s\S]*?)<\/pre>/g)]
+      .map(m => m[1].replaceAll("&quot;", '"')).filter(code => code.includes("--retry-of"));
+    assert.equal(retry.length, 1, "expected exactly one retry example");
+    assert.doesNotMatch(retry[0], /--worktree\s+current\b/);
+    assert.doesNotMatch(retry[0], /--agent[\s=]+codex\b/);
+    assert.match(retry[0], /--task &lt;taskId&gt; --retry-of &lt;dispatchId&gt;/);
+    assert.match(retry[0], /--worktree "id:&lt;repo-id&gt;::&lt;worktree-path&gt;"/);
+  });
+
+  test(page + ": UI-first Orca onboarding reflects current desktop workflow", () => {
+    const html = readFileSync(page, "utf8");
+    for (const label of ["先用介面完成一輪", "Add Repo", "Workspace Launcher",
+      "Agents Feed", "Annotate AI Diff", "Activity Center", "Structured Chat",
+      "手機新 Home"]) {
+      assert.ok(html.includes(label), page + " missing current UI workflow: " + label);
+    }
+    assert.match(spec, /PLAN-09[\s\S]*?UI-first/);
+    assert.match(spec, /PLAN-10[\s\S]*?Activity Center/);
+  });
+
+  test(page + ": Orca visual guide includes sourced screenshots and a safe beginner exercise", () => {
+    const html = readFileSync(page, "utf8");
+    const start = html.indexOf('id="orca-ui-visual-guide"');
+    const end = html.indexOf("</details>", start);
+    const section = html.slice(start, end);
+    for (const src of [
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-hero.jpg",
+      "https://media.orca.dev/docs/posters/default-agent-opening.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/chat-or-terminal.poster.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/readme-features/annotate-ai-diffs.poster.jpg",
+      "https://raw.githubusercontent.com/stablyai/orca/2c4d6387ff75d332e5c5189f6b1e575cd877dfef/docs/assets/feature-wall/mobile-companion-app-showcase.jpg"
+    ]) assert.ok(section.includes(src), "missing official Orca screenshot: " + src);
+    assert.equal((section.match(/<img\b/g) || []).length, 5, "five sourced official images expected");
+    assert.equal((section.match(/alt="/g) || []).length, 5, "every image needs alt text");
+    assert.equal((section.match(/<figcaption>/g) || []).length, 5, "every image needs a caption");
+    assert.equal((section.match(/<\/figcaption>/g) || []).length, 5, "every image caption must close");
+    for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "15–20 分鐘新手練習",
+      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "v1.4.316", "Cmd+F", "Unreads", "Select", "popover"]) {
+      assert.ok(section.includes(label), "visual guide missing: " + label);
+    }
+    // 下列說明寫在同一章相鄰的「Activity／Bots」折疊區，不在圖解區塊內。
+    for (const label of ["Threads view", "Agent Launcher", "App rail 與 Activity Center 兩項實驗設定同時開啟", "New folder"]) {
+      assert.ok(html.includes(label), "chapter missing: " + label);
+    }
+    assert.match(spec, /HUB-26[\s\S]*?官方介面圖/);
   });
 
   test(page + ": watchdog product boundaries remain visible", () => {

@@ -30,6 +30,7 @@ for (const [page, owner] of owners) {
     assert.equal(navs.length, 1);
     const [nav, classes, links] = navs[0];
     assert.ok(!classes.split(/\s+/).includes('topnav'));
+    assert.ok(classes.split(/\s+/).includes('lab-nav'), 'every page uses the same lab-nav with the learn. wordmark (HUB-23)');
     const topicLinks = classes.split(/\s+/).includes('lab-nav') ? links.match(/<div>([\s\S]*?)<\/div>/)?.[1] ?? '' : links;
     assert.deepEqual(
       [...topicLinks.matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)]
@@ -52,7 +53,8 @@ for (const [page, owner] of owners) {
     const asides = [...html.matchAll(/<aside class="(?:lab-next|next-topic)(?: next-topic)?" aria-labelledby="next-topic-title">([\s\S]*?)<\/aside>/g)];
     const expected = next.filter(([source]) => source === (page === mirror ? 'index.html' : page))
       .map(([, href, title, description]) => [href, title, description]);
-    if (page === 'learning.html') {
+    // 學習中心與轉址頁沒有「接著學」（HUB-11）。
+    if (page === 'learning.html' || page === 'luna-ultracode-guide.html') {
       assert.equal(asides.length, 0);
     } else {
       assert.equal(asides.length, 1);

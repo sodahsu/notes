@@ -5,8 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="openspec" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="07" eyebrow="SPEC / Orca × OpenSpec" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 管工作上下文，OpenSpec 管規格與驗證同步</p></div>
-        <p>OpenSpec 是與 Orca 搭配的規格工作流，不是 Orca 內建功能。它應出現在開工、AI 接手、UI 修改、Diff Review 與完成驗收。</p>
+        <div><SectionHeading number="06" eyebrow="SPEC / Orca × OpenSpec" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 管工作上下文，OpenSpec 管規格與驗證同步</p></div>
       </div>
 
       <div class="grid three">
@@ -18,9 +17,17 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       <div class="callout"><b>請區分兩種規格：</b><code>openspec/changes/</code> 用來描述待核准／待實作的意圖；<code>openspec/specs/</code> 僅代表已確認、已實作、已驗證的現行行為。若批准需求與實作不同，先標 SPEC_DRIFT 並指定 Owner，不可自動改寫任何一邊。<b>修改程式時必須在同一變更內評估並同步修改受影響規格與測試。</b></div>
 
       <div class="grid two" style="margin-top:14px;">
-        <div class="card"><strong>每個 Orca 功能旁邊都問一句</strong><p>這一步 OpenSpec 要幫我定範圍、接手、確認 UI 行為，還是驗收？</p></div>
+        
         <div class="card"><strong>未知就保持未知</strong><p>SA / prototype / Mock 沒證據的業務規則，不要讓 AI 自己補成「既定規格」。標成待確認。</p></div>
       </div>
+      <details class="lab-accordion">
+        <summary>OpenSpec 是什麼、該問哪一句</summary>
+        <div class="detail-body">
+        <p>OpenSpec 是與 Orca 搭配的規格工作流，不是 Orca 內建功能。它應出現在開工、AI 接手、UI 修改、Diff Review 與完成驗收。</p>
+        <div class="card"><strong>每個 Orca 功能旁邊都問一句</strong><p>這一步 OpenSpec 要幫我定範圍、接手、確認 UI 行為，還是驗收？</p></div>
+        </div>
+      </details>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

@@ -1,38 +1,41 @@
 # AI Learning Hub｜AI 實務學習中心
 
-想用 AI 整理文件、核對資料、改善畫面、開發功能，或讓多個 AI 分工？本學習中心提供四套繁體中文教材，從行政、財務、人資到軟體開發，可依工作需求選擇，不必依序讀完。
+想用 AI 整理文件、核對資料、改善畫面、開發功能，或讓多個 AI 分工？本學習中心提供三套繁體中文教材，從行政、財務、人資到軟體開發，可依工作需求選擇，不必依序讀完。
 
 **[進入 AI 學習中心](https://sodahsu.github.io/notes/learning.html)**
 
 ## 學習專題
 
+三個專題分兩組：辦公應用（Claude App）與 AI 開發（Orca × OpenSpec、Codex 模型與派工）。
+
 | 專題 | 適用對象 | 學習內容與成果 |
 | --- | --- | --- |
 | [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資及 AI 新手 | 從第一次對話、模型與額度設定開始，選職務練習文件整理及資料核對；熟悉後再選學 Cowork、Projects、Skills、代理人、排程、MCP、Claude Code |
 | [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計、工程 | 先選需求、畫面或多 AI 協作的問題，查看示範成果，再依完整手冊操作並驗收；學習規格對齊與 Worktree |
-| [Codex 模型與推理程度](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者 | 從切版、功能開發及除錯選模型與推理等級，再比較 Max／Ultra 與成本 |
-| [Luna × UltraCode](https://sodahsu.github.io/notes/luna-ultracode-guide.html) | 多代理開發者、團隊主管 | 判斷哪些獨立小任務適合 Luna，如何分工並驗收，再比較成本；適用範圍依官方事實說明，非 benchmark |
+| [Codex 模型與派工](https://sodahsu.github.io/notes/codex-models.html) | AI 開發使用者、團隊主管 | 從切版、功能開發及除錯選模型與推理程度，再比較 Max／Ultra 與成本；有多個獨立小任務時，看 Luna × UltraCode 怎麼分工並驗收（適用範圍依官方事實說明，非 benchmark） |
 
 原 Orca 入口仍保留。
+
+已經知道要查什麼時，學習中心專題卡下方的「依關鍵字找」可直接跳到額度、附件上傳失敗、Skill、MCP、Worktree、OpenSpec 等章節。Claude 完整教材另有搜尋，接受「額度用完」「上傳失敗」這類日常說法，並列出命中的小節。
 
 ### 每頁都長一樣的地方
 
 - **全站導覽**：最上方深褐色的一列，標示目前所在專題，可直接切換教材。
-- **頁首列**：全站導覽正下方，左側是頁面名稱，右側是本頁選單（返回入口與本頁章節）。六個頁面的位置、高度與樣式一致，手機上選單移到名稱下方並可橫向滑動。
+- **頁首列**：全站導覽正下方，左側是頁面名稱，右側是本頁選單（本頁重點章節；返回學習中心與切換專題交給全站導覽）。各頁的位置、高度與樣式一致，手機上選單移到名稱下方並可橫向滑動。
 - **接著學**：專題頁結尾提供相關教材或章節連結。
-- **模型、推理、協作**：Claude、Codex、Luna 頁在相關章節開頭，用同一張三欄表區分這三件事。
+- **模型、推理、協作**：Claude、Codex 頁在相關章節開頭，用同一張三欄表區分這三件事。
 
-長教材另有章節分組：Orca 完整手冊在開頭提供「本頁目錄」（入門／每天怎麼用／遇到問題查這裡），章節改用短標題並保留原標題為副標，頁尾有「遇到問題查這裡」快速連結；Claude 教材的章節導覽分成入門、日常工作、進階、資安、速查五組。
+長教材另有章節分組：Orca × OpenSpec 完整手冊在開頭提供「本頁目錄」（入門／每天怎麼用／團隊協作／遇到問題查這裡，頁面章節依此順序排列），這是手冊唯一的章節導覽，章節改用短標題並保留原標題為副標，頁尾有「遇到問題查這裡」快速連結；Claude 教材的章節導覽依難度分成初階、進階、參考三組，章節依編號排列。兩份長教材每章末尾可返回目錄（「回本頁目錄」「回章節索引」），只是返回連結，不另成一套導覽。
 
 ## 學習方式
 
-1. 在學習中心從「我想做什麼」直達對應章節，或從專題卡進入整套教材。
+1. 在學習中心依「辦公應用」「AI 開發」兩組專題卡，選與手上工作最相關的一套。
 2. 將教材與 AI 工具並排，跟著畫面、提示詞與練習素材做一次。
 3. 對照預期成果，核對資料來源、權限與安全限制，再決定是否採用結果。
 
-Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練習資料留在同頁。Orca 提供短情境體驗與完整手冊兩層；Codex 及 Luna 頁面可獨立查閱。教材不會直接操作 AI 帳號或公司系統，四個專題皆可自由閱讀，不設完成勾選、不記錄學習進度，模型、額度及權限依實際版本與公司規範。
+Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練習資料留在同頁。Orca 提供短情境體驗與完整手冊兩層；Codex 模型與派工頁可獨立查閱。教材不會直接操作 AI 帳號或公司系統，三個專題皆可自由閱讀，不設完成勾選、不記錄學習進度，模型、額度及權限依實際版本與公司規範。
 
-## Claude 模型與推理強度
+## Claude 模型與推理程度
 
 [選擇模型與推理程度](https://sodahsu.github.io/notes/claude-guide.html#ch2) 包含官方規格與費用、模型 × Effort 矩陣、App／Code／API 差異、Benchmark、Ultracode 與跨工具 Agent 派工；進階內容依需要查閱，不代表實測訂閱額度或固定效能排名。
 
@@ -46,7 +49,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 全站採 editorial「lab」研究室標籤風格：冷靜、銳利、高對比、大量留白。色票為淺灰紙面 `#E4E4E2`、卡片與表格底 `#F4F4F2`、主文字與細線 `#111111`、次要文字 `#4A4A48`、弱分隔線 `#C4C4C1`。橘紅 `#FF4A1C` 只用於大面積色塊與粗橫帶，不作小字顏色，色塊上的文字用 `#111111`；需要橘色的小字、連結與焦點提示用 `#A82C0C`。白色只用於黑底上的文字與圖示。
 
-版面採 12 欄網格：Hero 為左側標題與副標加右側直排標記，下方橘紅橫帶延伸到右緣，帶上以超大黑色關鍵字作主視覺；章節以 1px 細線分段，左側欄顯示小型章節編號與眉標（手機改為標題上方橫排眉標）。橘紅色塊只出現在 Hero 橫帶。全站直角、無陰影、無漸層；教學截圖保留原色並加細框。動態只有橘紅橫帶展開、內容淡入上移、箭頭與卡片 hover 回饋，系統開啟「減少動態」時全部停用。
+版面採 12 欄網格：Hero 為左側標題與副標加右側直排標記，下方橘紅橫帶延伸到右緣，帶上以超大黑色關鍵字作主視覺；章節以 1px 細線分段，左側欄顯示小型章節編號與眉標（手機改為標題上方橫排眉標）。橘紅色塊只出現在 Hero 橫帶。全站直角、無陰影、無漸層；教學截圖保留原色並加細框。載入與切頁時不播放橘紅橫帶展開或內容淡入上移，動態只有箭頭與卡片 hover 回饋，系統開啟「減少動態」時全部停用。
 
 標題、正文、表格及操作控制項採 Noto Sans TC、PingFang TC、Microsoft JhengHei 或系統無襯線字體，依裝置可用字體選擇，無須另行下載或安裝。程式碼、指令及 Prompt 文字區保留 [Maple Mono](https://font.subf.dev/en/) 的繁中版本 Maple Mono NF CN，授權 SIL OFL-1.1，來源為[原始專案推薦的 ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)。
 
@@ -66,7 +69,7 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 
 ### 延伸閱讀
 
-- **[Luna × UltraCode｜AI 開發派工指南](https://sodahsu.github.io/notes/luna-ultracode-guide.html)**：獨立補充教材，說明模型選擇、推理強度、Worker 分工與驗收；適用範圍依官方事實說明，非 benchmark。
+- **Luna × UltraCode**：已併入 [Codex 模型與派工](https://sodahsu.github.io/notes/codex-models.html#luna)；舊網址 https://sodahsu.github.io/notes/luna-ultracode-guide.html 會自動轉到對應章節。
 
 ---
 
@@ -91,16 +94,16 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 | **設計師：手機版介面修改** | 問題定位 → 鎖定最小修改範圍 → 驗收清單 | 使用 Browser／Design Mode 定位元件，限定表單 CTA 與必要樣式的修改範圍，驗收手機、桌機、鍵盤與 Diff | [UX／Design 4 步教學](https://sodahsu.github.io/notes/guide.html?case=tutorial-design#tutorialLab) |
 | **工程／主管：多 AI 難監督** | 任務分工 → 心跳與狀態查證 → 人工驗收把關 | 一個功能一個 Worktree、一位主要 Writer；先查證心跳、Dashboard 與 Terminal 再恢復，最後由**人類確認測試與 Diff** 才整合 | [Engineering 5 步教學](https://sodahsu.github.io/notes/guide.html?case=tutorial-engineering#tutorialLab) |
 
-> **體驗說明**：首頁與教學模擬都是靜態示範，**不會**連線執行 Orca 或改動你的專案；產出的 Prompt 只要把內容換成你自己的非機敏示範資料，就能直接貼到有權限的 AI 工具裡使用。
+> **體驗說明**：首頁與教學模擬都是靜態示範，**不會**連線執行 Orca 或改動你的專案；首頁的示範 Prompt 可直接在文字框裡改（不儲存），旁邊說明哪些是虛構內容、要換什麼；換成你自己的非機敏資料後，就能貼到有權限的 AI 工具裡使用。Claude 教材的 18 個案例提示詞下方同樣列出要換的檔名與欄位。
 
 ---
 
 ### 完整操作手冊
 
 進階操作請參閱 [完整操作手冊 (`guide.html`)](https://sodahsu.github.io/notes/guide.html)：
-- **[12 種跨職能 Prompt 範本 (`#crossroles`)](https://sodahsu.github.io/notes/guide.html#crossroles)**：涵蓋 PM、PO、SA、UX/UI 設計師、前端設計師、前端工程師、後端工程師、QA、資安／個資、DevOps／維運、系統管理／客服、主管／協調者，點開即複製。
+- **[12 種跨職能 Prompt 範本 (`#crossroles`)](https://sodahsu.github.io/notes/guide.html#crossroles)**：涵蓋 PM、PO、SA、UX/UI 設計師、前端設計師、前端工程師、後端工程師、QA、資安／個資、DevOps／維運、系統管理／客服、主管／協調者；每個 Prompt 開頭有 1～3 個【】欄位，換成自己的內容（機敏資料先去識別化）後按複製。
 - **[三套共 13 步互動實戰教學 (`#tutorialLab`)](https://sodahsu.github.io/notes/guide.html#tutorialLab)**：從 PM／SA 需求收斂（4 步）、UX／Design 畫面修正（4 步）到 Engineering 多 Agent 交付（5 步），每步都有前置條件、Prompt、預期輸出與人工檢查點。
-- **[心跳監控與 Watchdog 監督流程 (`#watchdog`)](https://sodahsu.github.io/notes/guide.html#watchdog)**：分清楚 Worker Heartbeat、Agent Dashboard、Mobile Heartbeat 與 Runtime Supervisor 的真實能力與界線，避免誤以為 AI 卡住就會自動重啟。
+- **[心跳監控與 Watchdog 監督流程 (`#watchdog`)](https://sodahsu.github.io/notes/guide.html#watchdog)**：章首短表依症狀列出先查什麼與查看指令；分清楚 Worker Heartbeat、Agent Dashboard、Mobile Heartbeat 與 Runtime Supervisor 的真實能力與界線，避免誤以為 AI 卡住就會自動重啟。
 - **[Git Worktree 分支隔離開發 (`#orchestration`)](https://sodahsu.github.io/notes/guide.html#orchestration)**：讓不同功能在各自獨立的 Worktree 中開發，避免平行寫入衝突。
 - **職能分流原則**：PM／SA 需求整理採唯讀分析，**不要求建立 Worktree**；需要修改程式或介面時，才開功能 Worktree。
 
@@ -139,12 +142,12 @@ PW_CHANNEL=chrome node --test tests/browser-readability.mjs
 
 頁面原始碼在 `src/`（Vue 元件、Tailwind token、頁面登記），build 產物在 `dist/`；以下根目錄 HTML 是舊版靜態檔，切換 Pages 來源前仍供線上站使用，之後由後續 PR 移除。
 
-- `learning.html`：四專題共同入口。
+- `learning.html`：三專題共同入口。
 - `claude-guide.html`：Claude 引導式單頁教材。
 - `index.html`、`orca-openspec-designer-guide-with-ui.html`：Orca 短情境首頁，逐字一致。
 - `guide.html`：Orca 完整操作手冊。
-- `codex-models.html`：模型與推理程度比較。
-- `luna-ultracode-guide.html`：Luna 與多代理派工。
+- `codex-models.html`：Codex 模型、推理程度與派工（含 Luna × UltraCode）。
+- `luna-ultracode-guide.html`：舊網址轉址頁，導向 `codex-models.html` 對應章節。
 - `SPEC.md`：網站資訊架構、內容與互動契約；`AGENTS.md`：維護規範；`tests/`：驗證。
 
 ## 維護與發布

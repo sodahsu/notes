@@ -4,7 +4,7 @@
 
 ## 1. 目的、定位與真相來源
 
-本 Repo 是 **AI 實務學習中心**，由 learning.html 進入四個專題。Orca 專題保留入門體驗與完整操作手冊，短首頁只讓訪客迅速理解「這和我的工作有何關係」，用 3 個輕量任務體驗引發探索意願；詳細角色、技術、規格、Heartbeat、Watchdog 與故障處理保留在第二層手冊，不在首頁堆成長文章。
+本 Repo 是 **AI 實務學習中心**，由 learning.html 進入三個專題，分「辦公應用」（Claude）與「AI 開發」（Orca × OpenSpec、Codex 模型與派工）兩組。Orca 專題保留入門體驗與完整操作手冊，短首頁只讓訪客迅速理解「這和我的工作有何關係」，用 3 個輕量任務體驗引發探索意願；詳細角色、技術、規格、Heartbeat、Watchdog 與故障處理保留在第二層手冊，不在首頁堆成長文章。
 
 - Orca 是面向 coding agents 的開發環境；不是模型、不是 Jira／專案管理平台、不是 no-code 工具，也不保證自動完成業務核准或所有 Worker 故障恢復。
 - PM／PO／SA 可在需要 Repo、規格、Mock 或開發上下文時使用 Agent 輔助 Planning；業務決策與正式專案追蹤仍由既有權責及工具負責。
@@ -19,14 +19,14 @@
 
 ### 獨立補充教材
 
-- `luna-ultracode-guide.html` 為額外的模型與多代理派工參考頁，由 README 提供獨立入口；不改動短首頁、相容鏡像、完整手冊的章節或導覽契約。
-- 內容需區分模型、原生推理強度與外部編排方式，字母評級等無實測依據的分級不得出現，適用範圍只能依官方事實（Luna 為小型快速模型、推理最高到 Max、不支援 Ultra）描述，未確認版本支援不得表述為官方 benchmark 或已實測結果。頁面提供來源及適用範圍，支援桌面與手機閱讀。
+- Luna × UltraCode 派工教材併入 `codex-models.html` 第 04 節（`#luna`、`#luna-tasks`、`#luna-fleet`、`#luna-rules`），Luna 的推理程度用法在 `#effort`；`luna-ultracode-guide.html` 只保留為舊網址轉址頁（見 HUB-23）。不改動短首頁、相容鏡像、完整手冊的章節或導覽契約。
+- 內容需區分模型、原生推理程度與外部編排方式，字母評級等無實測依據的分級不得出現，適用範圍只能依官方事實（Luna 為小型快速模型、推理最高到 Max、不支援 Ultra）描述，未確認版本支援不得表述為官方 benchmark 或已實測結果。來源及適用範圍併入 Codex 頁的官方來源，支援桌面與手機閱讀。
 
 ## 2. 入門首頁與完整手冊分層契約
 
-**短首頁 `index.html`** 不使用下列 10 個技術導覽，訪客只需看一句價值主張、三個生活化工作情境、輕量「原本 → 整理後」示意，再選擇複製第一句 Prompt 或前往完整操作。
+**短首頁 `index.html`** 不使用完整手冊的章節目錄，訪客只需看一句價值主張、三個生活化工作情境、輕量「原本 → 整理後」示意，再選擇複製第一句 Prompt 或前往完整操作。
 
-**完整手冊 `guide.html`** 繼續持有下列 navigation-contract、page-section-contract、role-contract、problem-case-contract、tutorial-contract。從首頁前往時可依情境開啟對應教學，既有 `/#watchdog`、`/#role-*` 等深層連結應轉送到 `guide.html` 的對應錨點。
+**完整手冊 `guide.html`** 繼續持有下列 page-section-contract、HUB-12 的 chapter-group-contract、role-contract、problem-case-contract、tutorial-contract。從首頁前往時可依情境開啟對應教學，既有 `/#watchdog`、`/#role-*` 等深層連結應轉送到 `guide.html` 的對應錨點。
 
 <!-- landing-mission-contract:start -->
 | id | 卡關情境 | 完整操作對應 |
@@ -36,50 +36,36 @@
 | mission-team | 多個 AI 同時開工難監督 | tutorial-engineering |
 <!-- landing-mission-contract:end -->
 
-- **LANDING-01**：首頁以一個主標、簡短副標、3 張情境選擇及 1 個動態成果預覽呈現短情境，另可提供全站共用的 `.site-nav` 與頁尾前的 `.next-topic`。兩區塊不增加 LANDING-03 的必要動作；不得再次把 15 個技術章節直接攤在首頁。桌面三張情境卡的角色眉標、標題、說明依列對齊，不因標題換行而垂直置中；未滿 768px 維持單欄自然高度。章節眉標及卡片不可超出可視寬度；首頁工作情境區獨立置中（最大 1040px），眉標放在標題上方，互動內容佔滿該區寬度，不使用左側空欄。
+- **LANDING-01**：首頁以一個主標、簡短副標、3 張情境選擇及 1 個動態成果預覽呈現短情境，另可提供全站共用的 `.site-nav` 與頁尾前的 `.next-topic`。兩區塊不增加 LANDING-03 的必要動作；不得再次把 15 個技術章節直接攤在首頁。桌面三張情境卡的角色眉標、標題、說明依列對齊，不因標題換行而垂直置中；未滿 768px 維持單欄自然高度。首頁工作情境區與其他區塊共用外層容器及 12 欄網格，整區與外層容器同寬、不超出。768px 以上章節編號與眉標位於左側欄（第 1～3 欄），與標題同一列；標題、說明、情境選項與示範面板從第 4 欄起、左緣對齊。未滿 768px 維持單欄，眉標在標題上方，互動內容佔滿該區寬度。任何寬度下，眉標、卡片、控制項與文字不得裁切、不得超出可視寬度。
 - **LANDING-02**：情境選擇會更新「原本問題、整理後示意、簡短 Prompt、完整操作連結」。選擇或切換情境時立即顯示對應成果，必須標示只是示範。
 - **LANDING-03**：首頁完成任務只需 3 個動作：選情境 → 看前後差異 → 複製第一句／進入詳細步驟；不得要求先懂 Git、Worker 或 OpenSpec。
-- **LANDING-04**：Prompt 複製成功才顯示成功；失敗時選取完整可編輯區供手動複製。無真正 Orca 執行、無登入、無個資、無教學資料儲存或傳輸；允許靜態網頁字體資源請求及使用者點擊官方連結。
+- **LANDING-04**：首頁示範 Prompt 的文字框可直接編輯，「複製這句話」複製文字框目前內容；切換到另一個情境時，文字框回到該情境原文。輸入內容不寫入任何儲存空間、不傳輸，重新載入即回到原文。複製成功才顯示成功；失敗時選取文字框全文供手動複製。無真正 Orca 執行、無登入、無個資、無教學資料儲存或傳輸；允許靜態網頁字體資源請求及使用者點擊官方連結。
 - **LANDING-05**：首頁與鏡像 HTML byte-identical；完整手冊獨立在 `guide.html`，原有 15 個章節、12 職能、6 個問題與 3 套完整互動教學全部保留。上線時驗證兩層連結，不得只測首頁。
 - **LANDING-06**：保留舊網址錨點相容性，從 `/#watchdog`、`/#role-*` 等既有技術章節入口自動導至 `guide.html#...`；`/#journey` 保留為短首頁的體驗入口，完整教學改由 `guide.html?case=...#tutorialLab` 開啟對應情境。
 - **LANDING-07**：桌面與手機的 tab 切換、鍵盤操作、成果即時顯示、Prompt 複製成功／失敗、舊錨點轉送與所有完整手冊舊功能必須通過 Node 與 Chromium 回歸測試。
 - **LANDING-08**：這是使用動機導向的資訊架構假設；CI 只可證明互動與技術規格，不可宣稱已用訪談或可用性測試證明「更容易學習」。
 - **LANDING-09**：首頁與逐字鏡像提供 canonical 及 Open Graph 的 title、description、url、type；標題與描述沿用頁面既有 `<title>` 與 meta description。不得要求圖像或 favicon 中繼資料。
+- **LANDING-10**：每個情境的示範 Prompt 附近以一行說明哪些內容是虛構示範、改用自己的工作時要換什麼，依該情境實際內容撰寫；無 JavaScript 版本同樣顯示。示範 Prompt 原文不因此改寫。
 
-<!-- navigation-contract:start -->
-| id | 導覽標籤 | 使用者問題 |
-| --- | --- | --- |
-| why | Orca 能幫什麼 | 什麼情況值得用 Orca？ |
-| journey | 看一個任務如何完成 | Orca 實際能幫我做到什麼？ |
-| crossroles | 依職能找用法 | 我的角色可以怎麼開始？ |
-| teamwork | 從需求到交付 | 團隊如何交接與驗收？ |
-| quickstart | 第一次開始 | 如何完成第一個小任務？ |
-| planning | 計畫與規格 | 怎麼先整理需求再派工？ |
-| orchestration | 多 Agent 協作 | 怎麼分派與監督 Worker？ |
-| watchdog | 心跳與故障處理 | Worker 是否還活著？卡住如何恢復？ |
-| openspec | OpenSpec 同步 | 怎麼讓規格與程式同步？ |
-| safety | 安全與權限 | 怎麼控制 Agent 權限與資料風險？ |
-<!-- navigation-contract:end -->
-
-`reference` 保留於完整手冊末端供查閱，不列入主要導覽；由頁尾及相關章節連結進入。
+完整手冊只有一個章節導覽：hero 後依 chapter-group-contract 分組的「本頁目錄」（HUB-12），列出全部 page-section-contract 章節。原本另列 10 個章節的「快速導覽」與目錄重複，已於 HUB-21 移除，各章錨點不變。
 
 <!-- page-section-contract:start -->
 | id | 章節目的 |
 | --- | --- |
 | why | Orca 定位、適用與不適用情境 |
+| quickstart | 第一次使用與第一個任務 |
 | journey | 以 PM／SA、設計、工程三個案例說明任務前後差異與可交付成果，並提供四階學習路徑 |
 | crossroles | 12 種職能入口與可複製 Prompt |
-| teamwork | 端到端交付流程、責任矩陣與任務來源 |
-| quickstart | 第一次使用與第一個任務 |
 | planning | 唯讀調查、計畫與人工核准 |
 | openspec | Change 與現行 Spec 的界線 |
 | designer | 設計師的 Browser／Design Mode 工作法 |
 | frontend | 前端工程流程 |
-| problems | 六種常見痛點的互動切換 |
-| orchestration | Run／Task／Dispatch／Worker／Coordinator |
-| watchdog | Heartbeat、狀態監控、Watchdog 與 Recovery |
-| safety | Agent 權限、資料與不可逆操作治理 |
 | mobile | 手機 companion、RWD、Emulator 與 WebView |
+| teamwork | 端到端交付流程、責任矩陣與任務來源 |
+| orchestration | Run／Task／Dispatch／Worker／Coordinator |
+| safety | Agent 權限、資料與不可逆操作治理 |
+| problems | 六種常見痛點的互動切換 |
+| watchdog | Heartbeat、狀態監控、Watchdog 與 Recovery |
 | reference | 名詞、CLI 與官方文件 |
 <!-- page-section-contract:end -->
 
@@ -98,13 +84,13 @@
 ### WEB requirements
 
 - **WEB-01**：所有站內 `href="#..."` 必須指向真實且唯一的 HTML ID。
-- **WEB-02**：常見痛點保留六個互動案例；切換內容不得重建按鈕或遺失焦點。
+- **WEB-02**：常見痛點保留六個互動案例；切換內容不得重建按鈕或遺失焦點。案例按鈕文字與按鈕左右邊緣至少相距 12px；案例標題、欄位名與內文在字級或字重上可分辨。
 - **WEB-03**：桌面與窄螢幕可閱讀；`details/summary` 支援滑鼠與鍵盤；職能捷徑會自動展開對應 Prompt。
 - **WEB-04**：`index.html` 與鏡像 HTML 必須逐字一致；`guide.html` 保存完整手冊，不得破壞原有 JavaScript。
-- **WEB-05**：完整手冊的頂部導覽、頁面章節、職能數量以本檔契約為準；首頁三個情境以 landing-mission-contract 為準，測試不可寫死互相矛盾的數字。
+- **WEB-05**：完整手冊的本頁目錄、頁面章節、職能數量以本檔契約為準；首頁三個情境以 landing-mission-contract 為準，測試不可寫死互相矛盾的數字。
 - **WEB-06**：PR 須在本機執行 Node 測試與真實 Chromium Browser Smoke Test、readability，附 commit SHA、指令及結果；未執行標 NOT_RUN／BLOCKED，不等於通過。自動 CI 僅 main push 啟動，正式部署前所有必要閘門必須成功。
 - **WEB-07**：Browser Smoke Test 至少覆蓋契約中的導覽、所有職能捷徑、所有痛點案例、鍵盤展開、無 JS 例外與非預期橫向溢出；桌面 1280×800、手機 390×844。
-- **WEB-08**：完整手冊主導覽只顯示 navigation-contract；所有 page-section-contract 章節仍需可由手冊主導覽、職能卡、CTA 或內容連結到達。
+- **WEB-08**：完整手冊的主導覽是依 chapter-group-contract 分組的本頁目錄，列出全部 page-section-contract 章節；點選或以網址錨點進入章節時，目錄中對應連結以 `aria-current="location"` 標示。不得另設與本頁目錄重複的章節導覽；章末返回本頁目錄的單一連結不列章節，不屬重複導覽。
 - **WEB-09**：首頁只提供三種生活化的工作成果示意，先吸引探索再連至完整操作手冊；不可將技術名詞與長篇操作文字放在第一層。
 - **WEB-10**：第一次使用需分流「文件／需求工作」與「程式／介面工作」。PM／SA 不得被要求為唯讀需求分析建立 Worktree；只有要修改 Repo 或開發程式時才進入 Worktree 路徑。
 - **WEB-11**：提供分階學習路徑：第一次完成單一任務、日常工作流、多 Agent 協作、團隊治理；每階段說明適用時機與下一步，不要求新手先學完進階術語。
@@ -125,17 +111,18 @@
 | tutorial-engineering | Engineering：多 Agent 交付 | 前端／後端、QA、主管 | Worktree／Task 分工、Worker 狀態、測試證據與整合 Gate |
 <!-- tutorial-contract:end -->
 
-- **TUTORIAL-01**：完整手冊 `guide.html#journey` 中，三個案例以可切換的教學面板呈現；一次聚焦一個案例，顯示目前案例名稱與步驟位置，不記錄完成進度。
+- **TUTORIAL-01**：完整手冊 `guide.html#journey` 中，三個案例以可切換的教學面板呈現，面板收在 `#tutorial-practice` 收合區，經錨點或 `?case=…#tutorialLab` 進入時展開；一次聚焦一個案例，顯示目前案例名稱與步驟位置，不記錄完成進度。
 - **TUTORIAL-02**：每個案例至少包含 4 個有順序的步驟；每步需提供「輸入資料／前置條件、在 Orca 中做什麼、可複製 Prompt、預期輸出、人工檢查點」。
 - **TUTORIAL-03**：每個步驟可獨立複製 Prompt；複製失敗或 Clipboard API 不可用時，畫面仍提供可選取的完整文字，不得假裝已複製。
 - **TUTORIAL-04**：可前進、返回步驟及切換案例；切換案例後步驟回到第一步；不需完成勾選即可前後切換，不可宣稱 AI 已執行。
 - **TUTORIAL-05**：明確標示 Orca／Agent 執行動作與人工核准責任。PM／SA 的唯讀分析不要求 Worktree；工程案例才使用 Worktree／Orchestration。
 - **TUTORIAL-06**：工程案例必須包含 Task／Dispatch 身分、Worker heartbeat、Coordinator review、QA 測試及人工整合 Gate；不宣稱自動 Watchdog 可保證恢復。
 - **TUTORIAL-07**：教學只使用虛構示範內容；不得要求貼入政府客戶個資、正式 Token、機敏檔案或生產資料。
-- **TUTORIAL-08**：桌面及手機均可操作；鍵盤可切換案例與步驟；切換後焦點與 aria-selected／aria-current 等可及性狀態正確。
+- **TUTORIAL-08**：桌面及手機均可操作；鍵盤可切換案例與步驟；切換後焦點與 aria-selected／aria-current 等可及性狀態正確。案例標題、步驟標題、欄位名與內文在字級或字重上可分辨。使用者以「上一步／下一步」換步後，步驟標題不在畫面內時捲動到標題且不被遮住，系統開啟「減少動態」時不做平滑捲動；標題已在畫面內時不捲動。首次載入與 `?case=` 深層連結不因此改變捲動位置。鍵盤換步後焦點留在原按鈕，按鈕因到達首末步而停用時移到步驟標題。
 - **TUTORIAL-09**：Node 測試須將 tutorial-contract 與實際面板、步驟、Prompt 數量及必要欄位對照；Chromium E2E 驗證切換、前後步、複製回退、無完成勾選、手機版及無 JS 例外。
 - **TUTORIAL-10**：修改教學步驟、案例或 Prompt 時，同一 PR 同步更新 SPEC、兩份 HTML、README（若影響入口）、Node 與 Chromium 測試。
 - **TUTORIAL-11**：切換教學案例重置該案例目前步驟至第一步；不得記錄完成勾選，不得儲存或傳送學習進度。
+- **TUTORIAL-12**：每個案例在 Prompt 上方以一行說明哪些內容是虛構示範、改用自己的工作時要換什麼，依該案例實際內容撰寫；Prompt 原文不改、文字區維持唯讀；無 JavaScript 版本同樣顯示。
 
 ## 3. 角色情境契約
 
@@ -162,6 +149,7 @@
 - **ROLE-02**：政府標案與多階段繳費案例僅示範，不代表未經確認的客戶業務規則。
 - **ROLE-03**：PM／SA 文件分析不必預設建立 Worktree；只有需要修改 Repo 或獨立開發功能時才考慮。
 - **ROLE-04**：Role Prompt 預設唯讀，區分已確認、推論、待確認；寫入、對外操作與業務核准由人決定。
+- **ROLE-05**：完整手冊 12 個職能 Prompt 可直接改用。每個 Prompt 開頭是 1～3 行「名稱：【要填的內容】」欄位（依該職能「輸入」段落決定），空一行後接原本的 Prompt 本文；`#crossroles` 章首提示「先把【】換成自己的內容；機敏資料先去識別化」。有 JavaScript 時每個 Prompt 下方有複製按鈕（高度至少 44px），複製整段（欄位加本文）；成功才顯示「已複製提示詞」，無法複製時選取該 Prompt 全文並顯示「已選取文字，請手動複製」，不得顯示成功。無 JavaScript 時不出現複製按鈕，Prompt 仍可展開閱讀與手動選取。
 
 ## 4. Planning、Orchestration 與規格同步
 
@@ -171,6 +159,10 @@
 - **PLAN-04**：單一完整功能原則上一個 Worktree／一位主要 Writer；可有多個唯讀調查與驗收代理，但禁止未授權的共檔案平行寫入。
 - **PLAN-05**：需求變更時，在同一 PR／變更中評估並同步更新 Change／Spec、文件、Mock／API 契約及驗收測試。
 - **PLAN-06**：驗收狀態使用 PASS、FAIL、NOT_RUN、BLOCKED。Git 破壞性操作、正式部署、資料異動與個資揭露保留人工 Gate。
+- **PLAN-07**：Orca 原生編排是 Run／Task／Dispatch／Worker／訊息的唯一狀態管理來源；同一 Task 不得同時交由 Orca 與外部 dispatcher 執行，不建立第二套 dispatcher。
+- **PLAN-08**：Coordinator 模型中立，負責拆解、選路由、派工、監督與最終驗收；編排模式不親自實作。Worker 在授權範圍內修改、測試與回報。Provider／Model／Effort 逐 Worker 依任務、風險與當前 host 能力確認，不繼承 Coordinator 設定。
+- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。「第一次開始」的程式／介面路徑提供直達 `#orca-ui-first-loop`（多 Agent 協作章的「先用介面完成一輪」實作步驟）的連結；目標折疊區收合時點擊即展開，重複點擊同一連結也一樣；無 JavaScript 時折疊區預設展開、連結可到達。
+- **PLAN-10**：教材需區分 Sidebar、App rail、Agents Feed、實驗性 Activity Center、Structured Chat、Terminal 與 Mobile Home 的責任；標註版本／平台／Experimental 限制，不以舊截圖或舊選單路徑當作通用介面。
 
 ## 5. 任務管理與端到端交付
 
@@ -178,6 +170,8 @@
 - **FLOW-02**：GitHub、GitLab、Jira、Linear 等任務來源須實際連線與授權；Issue 狀態、Worktree 狀態、Agent Dashboard 狀態與業務驗收不得混為一談。
 - **FLOW-03**：Issue、Worktree、PR、CI、測試與交付證據需可追溯。Agent 顯示 Done 不代表 PM／PO 已驗收。
 - **FLOW-04**：部署交付包含環境、上線核准、回復策略、監控與操作交接。
+- **FLOW-05**：Orca Task 是編排工作項目，不等於 Git Task；一個可獨立驗收的功能才對應一個功能 Worktree。Orca 的 Run／Task／Dispatch 狀態不得取代 Git branch、commit、Diff、PR、CI 與 merge 證據。
+- **FLOW-06**：Codex 新啟動需使用專案目前登記的 verified startup 入口完成 Worktree registry 與 Hook Trust Preflight；未知來源、混合來源或回執不符時 fail closed。此 wrapper 是專案工作流，不得描述成所有 Orca 安裝內建能力。
 
 ## 6. Heartbeat、Watchdog 與 Recovery 契約
 
@@ -196,11 +190,13 @@
 - **WATCH-02**：Worker heartbeat、Agent Dashboard 狀態、Mobile heartbeat、Runtime Supervisor 必須分別說明，不可混稱同一種心跳。
 - **WATCH-03**：Orchestration `check --wait` 等待期間每 15 秒寫到 stderr 的 JSON keepalive（`_keepalive`；舊名 `_heartbeat` 暫留相容），是等待命令本身的訊號，不是 Worker heartbeat interval。
 - **WATCH-04**：Worker 只有在目前 preamble 明確要求時才送 heartbeat，且需帶 taskId／dispatchId；官方沒有承諾固定 Worker heartbeat 秒數。Watchdog timeout 由團隊依任務類型與長指令設定，不得把 15 秒當成 Worker 週期。
-- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。
+- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。`#watchdog` 章首提供「症狀、先查什麼、指令」短表，指令欄只列本章既有的查看指令，不列停止或重試指令，並註明不保證自動停止、重啟或重派。痛點案例「Worker 沒回應」提供「看檢查指令」連結到本章檢查指令所在的 `#watchdog-check-commands`；該折疊區收合時點擊即展開，無 JavaScript 時預設展開、案例的靜態內容也保有同一連結。
 - **WATCH-06**：Runtime Supervisor 只監督 Orca Server，不可描述為個別 Worker 的看門狗。
 - **WATCH-07**：Agent Dashboard 的 Needs You／Working／Done／Idle 是看板欄位；紅點代表 blocked／interrupted／failed。它是 Agent 狀態，不是業務交付狀態。
 - **WATCH-08**：目前官方建議事件喚醒式 Coordinator 流程：Worker 回報、提問或停止時 Orca 喚醒 Coordinator，Coordinator 再執行 `check --run <runId>`；不可要求永遠輪詢作為唯一監督方式。
 - **WATCH-09**：Agent Dashboard 為實驗功能且官方已不再提供給新使用者，既有啟用者位於 Settings → Experimental；Agent status hooks 可用 `orca agent hooks status|on|off --json` 檢查與切換。沒有狀態指示時，先確認 Agent CLI 是從 Orca Agent picker 啟動且 hooks 已啟用。
+- **WATCH-10**：`consumer_fenced` 表示收件匣消費者競爭／隔離，不能推論 Dispatch 已撤銷；須查明 worker liveness 與收件匣狀態。不得僅憑此狀態 release 或 retry。
+- **WATCH-11**：`outcome_unknown`、遠端失聯、無 heartbeat 或無新訊息均不足以證明 Worker 已停止。只有積極證據確認 failed／stopped，且確認沒有仍在寫入的 Worker，才可明確 retry；重試需指定 Worktree／host placement。
 
 ## 7. 安全與權限治理
 
@@ -209,6 +205,7 @@
 - **SAFE-03**：正式憑證、客戶資料、個資、未授權檔案與具寫入權的連接器遵守最小權限與資料最小化。
 - **SAFE-04**：刪除、重設、強制推送、正式部署、改權限、正式資料異動等不可逆操作需獨立人工核准。
 - **SAFE-05**：Skills／MCP／外部 Agent 安裝前檢查來源、權限、資料流與供應商政策；前端遮罩不能取代後端授權。
+- **SAFE-06**：Codex Hook Trust Preflight 僅在可證明 Hook 來源屬於允許範圍時才可進入受控恢復；repo-local、混合或未知來源、狀態不符與讀取失敗一律 fail closed。不得寫入 trusted hash、略過 hooks 或改走未驗證的裸啟動入口。
 
 ## 8. 規格同步維護規則（所有後續 PR 必遵守）
 
@@ -233,43 +230,32 @@
 | --- | --- |
 | claude-guide.html | Claude App 行政、財務、人資引導式自學 |
 | index.html | Orca × OpenSpec |
-| codex-models.html | Codex 模型與推理程度 |
-| luna-ultracode-guide.html | Luna × UltraCode 派工 |
+| codex-models.html | Codex 模型與派工（含 Luna × UltraCode） |
 <!-- hub-topic-contract:end -->
 
-- **HUB-01**：四個獨立專題可從學習中心進入；不新增後端或會員，前端以 Vue 3 + Tailwind CSS 在建置時預先產生靜態 HTML（見 HUB-06）。共用 editorial「lab」風格（淺灰紙面底、近黑文字、橘紅色塊、直角無陰影）、繁中無襯線正文與 Maple Mono NF CN 技術文字字體及系統字體備援，並有返回入口；各頁仍可獨立使用。
-- **HUB-02**：Claude 保留原 v3.0 單頁內容、15 張內嵌操作示意、三職務、引導式流程、內嵌下載素材與測驗；允許改善視覺、站內導覽及教學提示的閱讀性，但不得刪除或改變原教材的事實、互動、素材、答案與核對契約。四專題皆自由閱讀，不記錄學習進度、不設完成勾選或解鎖；練習可直接查看參考答案，不評分。操作示意不是實機截圖，學員自行確認成果。
-- **HUB-03**：Codex 頁根據 2026-12-01 五頁教材整理，並於 2026-12-12 依官方文件與 CLI 更新紀錄核對（模型陣容以 GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna 為準，Luna 支援到 Max、不支援 Ultra）；模型、推理、Ultra、速度及編排分開，官方舊版稽核數據標為特定實測、非通用額度比例；預設/可用性依版本，派工設定是建議。Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準。
+- **HUB-01**：三個獨立專題可從學習中心進入；不新增後端或會員，前端以 Vue 3 + Tailwind CSS 在建置時預先產生靜態 HTML（見 HUB-06）。共用 editorial「lab」風格（淺灰紙面底、近黑文字、橘紅色塊、直角無陰影）、繁中無襯線正文與 Maple Mono NF CN 技術文字字體及系統字體備援，並有返回入口；各頁仍可獨立使用。
+- **HUB-02**：Claude 保留原 v3.0 單頁內容、15 張內嵌操作示意、三職務、引導式流程、內嵌下載素材與測驗；允許改善視覺、站內導覽及教學提示的閱讀性，但不得刪除或改變原教材的事實、互動、素材、答案與核對契約。三專題皆自由閱讀，不記錄學習進度、不設完成勾選或解鎖；練習可直接查看參考答案，不評分。操作示意不是實機截圖，學員自行確認成果。
+- **HUB-03**：Codex 頁根據 2026-12-01 五頁教材整理，並於 2026-12-22 依官方文件與 CLI 更新紀錄核對（模型陣容以 GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna 為準，Luna 支援到 Max、不支援 Ultra）；模型、推理、Ultra、速度及編排分開，官方舊版稽核數據標為特定實測、非通用額度比例；預設/可用性依版本，派工設定是建議。Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準，教材放在同頁第 04 節。Hero 顯示「資料核對日 2026-12-22」，重新核對後與 sources 的記載一起更新。第 01 節的「第一次選模型」對照表中 Terra 那一列含切版，和 `#effort`、`#dispatch` 的建議一致。UltraCode、派工表的 Commander 與推理程度表的 Worker 首次出現處各附一句白話說明。
 
 <!-- hub-frame-contract:start -->
 | 頁面 | 放置章節 id |
 | --- | --- |
 | claude-guide.html | ch2 |
 | codex-models.html | models |
-| luna-ultracode-guide.html | definition-title |
 <!-- hub-frame-contract:end -->
 
-- **HUB-14**：依 hub-frame-contract 在各頁指定章節開頭加入一張「模型、推理、協作：三件不同的事」表，依序列出模型、推理、協作，每欄一格。內容取自同頁既有教材，保留原章節與 HUB-03 的產品區分。沿用 HUB-06 色票，以原生表格加共用 `.lab-table` 容器呈現（可聚焦、有捲動提示），窄螢幕可在表格範圍內橫向捲動，390px 時頁面無水平溢出。表格不讀寫瀏覽器儲存。
+- **HUB-14**：依 hub-frame-contract 在各頁指定章節加入（Claude 在章節開頭，Codex 在選模型對照之後）一張「模型、推理、協作：三件不同的事」表，依序列出模型、推理、協作，每欄一格。內容取自同頁既有教材（Codex 的三格是這三句說明唯一的出處，段落不重複），保留原章節與 HUB-03 的產品區分。沿用 HUB-06 色票，以原生表格加共用 `.lab-table` 容器呈現（可聚焦、有捲動提示），窄螢幕可在表格範圍內橫向捲動，390px 時頁面無水平溢出。表格不讀寫瀏覽器儲存。
 
-- **HUB-04**：四頁與入口同步維護 README、規格及 Node/Chromium 測試；仍須走 PR、測試與核准，不能宣稱未經驗證的 Pages 已部署。原 Orca 首頁與鏡像逐字一致，`guide.html` 維持原教學契約，可改善主題、字體、返回入口及教學文案閱讀性。
+- **HUB-04**：各專題頁與入口同步維護 README、規格及 Node/Chromium 測試；仍須走 PR、測試與核准，不能宣稱未經驗證的 Pages 已部署。原 Orca 首頁與鏡像逐字一致，`guide.html` 維持原教學契約，可改善主題、字體、返回入口及教學文案閱讀性。
 
 
-- **HUB-05**：共同入口以工作需求引導四專題，依序說明適用對象、學習內容、可取得成果及行動入口。README 先介紹全站，再呈現 Orca 子專題；入口、README、公開介紹不得互相矛盾。入口及導覽文案採專業、清楚的教學語氣，保留工作情境與操作引導，避免宣傳口號、遊戲化用語及不必要的裝飾性表情符號。GitHub About 及正式網址待發布核准後同步。
+- **HUB-05**：共同入口以工作需求引導三專題，依序說明適用對象、學習內容、可取得成果及行動入口。README 先介紹全站，再呈現 Orca 子專題；入口、README、公開介紹不得互相矛盾。入口及導覽文案採專業、清楚的教學語氣，保留工作情境與操作引導，避免宣傳口號、遊戲化用語及不必要的裝飾性表情符號。GitHub About 及正式網址待發布核准後同步。
 
-<!-- hub-task-entry-contract:start -->
-| 入口 | 工作情境 | 目標 |
-| --- | --- | --- |
-| 整理文件 | 手上有兩版文件，想找出改了哪些地方並核對原文 | `claude-guide.html#ch7` |
-| 改畫面 | 手機版的按鈕太擠，想指出需要調整的位置並確認修改結果 | `guide.html#designer` |
-| 開發功能 | 要加入一項新功能，想先選適合這個開發任務的 Codex 模型 | `codex-models.html#models` |
-| 多 AI 分工 | 想把文件整理、局部切版和測試初稿分開做，先判斷哪些任務適合交給 Luna | `luna-ultracode-guide.html#tasks-title` |
-<!-- hub-task-entry-contract:end -->
-
-- **HUB-13**：學習中心在「學習專題」說明與四張既有工具卡之間，依 hub-task-entry-contract 提供「我想做什麼」入口。各入口以 `a.task-card` 呈現工作情境並直連教材章節，保留原有工具卡內容與連結。1280px 寬度採並排或格狀，390px 寬度採單欄，頁面不得出現非預期水平溢出。連結可用鍵盤聚焦且焦點可見。Claude 的收合章節沿用既有深層連結展開行為。
-- **HUB-06**：六個頁面及相容鏡像以 editorial「lab」風格色票為基準：底色 #E4E4E2、卡片／表格底 #F4F4F2、主文字與細線 #111111、次要文字 #4A4A48、弱分隔線 #C4C4C1、橘紅 #FF4A1C 與小字橘色 #A82C0C。#FF4A1C 只用於大面積色塊、粗橫帶與大標裝飾，不得作小字顏色，色塊上的文字用 #111111；需要橘色的小字、連結與焦點提示用 #A82C0C。白色只用於黑底上的文字與圖示。全站直角（border-radius 0）、無陰影、無漸層；保留語意警告色（無圓角、細框）。裝飾圖形為灰階，教學截圖保留原色並加 1px 細框；橘紅色塊只出現在 Hero 橫帶。正文、標題、表格、按鈕與一般輸入控制項以 Noto Sans TC／PingFang TC／Microsoft JhengHei／system-ui 為首選，不以 Maple Mono 作為一般文字字體；顯示字（頁尾 `learn.`、Hero 的 `001` 與關鍵字等少數裝飾）可用 Avenir Next／Futura／Century Gothic 後接上述中文字體。程式碼、指令、Prompt 文字區使用 Maple Mono NF CN，由官方推薦靜態 CDN 選用，離線以系統等寬及繁中字體備援。建置：以 Vite + Vue 3 + Tailwind CSS 在 build 時預先產生每頁完整靜態 HTML 輸出到 `dist/`，不做純 SPA；無 JavaScript 時內容仍完整。允許同源打包的 JavaScript 供互動 hydrate；不得載入第三方 JavaScript，亦不用 CDN 載入 Vue 或 Tailwind。部署：GitHub Actions 建置後以 Pages artifact 發布 `dist/`，僅 push main 觸發；Pages 來源由分支切換為 Actions 屬人工發布步驟，切換前根目錄舊 HTML 暫時保留。部署後由 verify-live 自動驗證線上 7 頁、引用資源與首頁鏡像一致；CDN 冷啟動時最多重試約 10 分鐘。字體載入失敗不能阻斷教學；需實測字體實際載入而非僅檢查宣告；外部字體請求與連線資訊限制須揭露。
+- **HUB-13**：學習中心只有一種專題入口：「學習專題」說明後，依「辦公應用」（Claude App）與「AI 開發」（Orca × OpenSpec、Codex 模型與派工）兩組呈現專題卡，組名為 h3、卡片標題為 h4。每張卡先以「問題句」寫出讀者手上的工作（原「我想做什麼」的情境併入此句），再寫適合對象、學習內容、學習成果與行動連結；不另設與專題卡重複的任務入口。專題卡是唯一的「專題入口」；其後的「依關鍵字找」（HUB-29）是查詢用索引，只列直達章節的關鍵字，不重複專題卡的介紹、不連到專題首頁。Hero 橘帶的裝飾關鍵字與專題一致（Claude、Orca、Codex）。1280px 寬度兩欄、390px 單欄，頁面不得出現非預期水平溢出；連結可用鍵盤聚焦且焦點可見。
+- **HUB-06**：各教材頁、轉址頁及相容鏡像以 editorial「lab」風格色票為基準：底色 #E4E4E2、卡片／表格底 #F4F4F2、主文字與細線 #111111、次要文字 #4A4A48、弱分隔線 #C4C4C1、橘紅 #FF4A1C 與小字橘色 #A82C0C。#FF4A1C 只用於大面積色塊、粗橫帶與大標裝飾，不得作小字顏色，色塊上的文字用 #111111；需要橘色的小字、連結與焦點提示用 #A82C0C。白色只用於黑底上的文字與圖示。全站直角（border-radius 0）、無陰影、無漸層；保留語意警告色（無圓角、細框）。裝飾圖形為灰階，教學截圖保留原色並加 1px 細框；橘紅色塊只出現在 Hero 橫帶。正文、標題、表格、按鈕與一般輸入控制項以 Noto Sans TC／PingFang TC／Microsoft JhengHei／system-ui 為首選，不以 Maple Mono 作為一般文字字體；顯示字（頁尾 `learn.`、Hero 的 `001` 與關鍵字等少數裝飾）可用 Avenir Next／Futura／Century Gothic 後接上述中文字體。程式碼、指令、Prompt 文字區使用 Maple Mono NF CN，由官方推薦靜態 CDN 選用，離線以系統等寬及繁中字體備援。建置：以 Vite + Vue 3 + Tailwind CSS 在 build 時預先產生每頁完整靜態 HTML 輸出到 `dist/`，不做純 SPA；無 JavaScript 時內容仍完整。允許同源打包的 JavaScript 供互動 hydrate；不得載入第三方 JavaScript，亦不用 CDN 載入 Vue 或 Tailwind。部署：GitHub Actions 建置後以 Pages artifact 發布 `dist/`，僅 push main 觸發；Pages 來源由分支切換為 Actions 屬人工發布步驟，切換前根目錄舊 HTML 暫時保留。部署後由 verify-live 自動驗證線上 7 頁、引用資源與首頁鏡像一致；CDN 冷啟動時最多重試約 10 分鐘。字體載入失敗不能阻斷教學；需實測字體實際載入而非僅檢查宣告；外部字體請求與連線資訊限制須揭露。建置與開發伺服器輸出的每一頁都在 `<head>` 內（頁面 head 模板的內嵌樣式之後）載入本站樣式，內容首次繪製時已套用樣式，換頁時不先出現無樣式畫面。
 - **HUB-07**：Issue #15 管理主題、互動回歸與預覽；#17 追蹤全站文案閱讀性、操作引導及人工試讀。功能分支以 PR 進入 dev；正式發布需人工驗收、核准及 main/GitHub Pages 驗證。不得以舊版 CI 結果宣稱新版通過。#85 起唯一自動觸發為 main push；PR、dev push 與排程均不觸發。Node／Chromium、Nuxt SSG／parity／visual、SEO、依賴稽核／授權與體積預算必須全部成功才可封裝及部署；任何失敗、取消、略過不得發布，保留 verify-live。
 
-- **HUB-09**：六個教材頁的桌機主要可用版心上限為 1440px；保留適當外邊距及既有窄螢幕、手機與列印規則。Claude 的引導式操作、進階與參考區不得再限制為 1060px；示意圖保留比例，長文保留閱讀行長。Orca 入門鏡像須逐字一致。以 1440px、1920px 真實瀏覽器直接量測各主要容器的可用寬度，保留既有窄螢幕與互動回歸，並附桌機截圖（#19）。
+- **HUB-09**：各教材頁的桌機主要可用版心上限為 1440px；保留適當外邊距及既有窄螢幕、手機與列印規則。Claude 的引導式操作、進階與參考區不得再限制為 1060px；示意圖保留比例，長文保留閱讀行長。Orca 入門鏡像須逐字一致。以 1440px、1920px 真實瀏覽器直接量測各主要容器的可用寬度，保留既有窄螢幕與互動回歸，並附桌機截圖（#19）。
 
 <!-- hub-site-nav-contract:start -->
 | id | 導覽標籤 | 導覽目標 | 所屬頁面 |
@@ -277,25 +263,23 @@
 | hub | 學習中心 | `learning.html` | `learning.html` |
 | claude | Claude | `claude-guide.html` | `claude-guide.html` |
 | orca | Orca | `index.html` | `index.html`、`orca-openspec-designer-guide-with-ui.html`、`guide.html` |
-| codex | Codex | `codex-models.html` | `codex-models.html` |
-| luna | Luna | `luna-ultracode-guide.html` | `luna-ultracode-guide.html` |
+| codex | Codex | `codex-models.html` | `codex-models.html`、`luna-ultracode-guide.html` |
 <!-- hub-site-nav-contract:end -->
 
 <!-- hub-next-topic-contract:start -->
 | 頁面 | 目標 | 連結標題 | 說明句 |
 | --- | --- | --- | --- |
-| `claude-guide.html` | `codex-models.html` | Codex 模型與推理程度 | 工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。 |
-| `codex-models.html` | `luna-ultracode-guide.html` | Luna × UltraCode | 有多個邊界明確的小任務（切版、Mock 資料、測試、文件）時，看 Luna 怎麼分工與驗收；複雜判斷仍交給更強的模型。 |
-| `luna-ultracode-guide.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
+| `claude-guide.html` | `codex-models.html` | Codex 模型與派工 | 工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。 |
+| `codex-models.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
 | `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 Worker 前，查各角色與任務建議用哪個 Codex 模型與推理程度。 |
 | `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |
-| `index.html` | `claude-guide.html` | Claude App 辦公應用入門 | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
+| `index.html` | `claude-guide.html` | Claude App | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
 <!-- hub-next-topic-contract:end -->
 
-- **HUB-11**：六個教材頁與相容鏡像在頁首提供全站導覽（有跳至主要內容連結時置於其後），依 hub-site-nav-contract 列出專題並以唯一的 `aria-current="page"` 標示所在專題。保留各頁原有導覽與返回入口，窄螢幕時導覽維持單行並可在導覽內橫向捲動，連結高度至少 44px，鍵盤焦點可見。學習中心以外各頁在主內容結尾、頁尾之前依 hub-next-topic-contract 提供「接著學」，至少一個連結通往其他專題，相容鏡像沿用首頁契約。兩區塊採 HUB-06 色票：全站導覽為細高頂列，「接著學」為無框的一行式「NEXT」眉標加大字連結與黑方塊箭頭，遵循 HUB-10 自由閱讀。
-- **HUB-15**：六個教材頁與相容鏡像在全站導覽正下方提供同一款頁首列：左側為頁面名稱與副標，右側為本頁選單，保留各頁原有的返回入口與本頁連結。頁首列的位置、高度、左右邊界與樣式各頁一致，窄螢幕時選單移到名稱下方並可在選單內橫向捲動。各頁沿用 HUB-06 的 editorial「lab」視覺語彙：Hero 為左側標題與副標加右側直排標記，下方橘紅橫帶延伸至右緣，橫帶上以超大黑色關鍵字（裝飾用、`aria-hidden`）作主視覺，左下角為大號旋轉編號 `001`；章節以 1px 細線分段，並在 12 欄網格左側欄顯示小型章節編號與眉標，內容從第 4 欄起（未滿 768px 改為標題上方的橫排眉標；首頁工作情境依 LANDING-01 使用獨立全寬閱讀區）；卡片、按鈕與標籤皆為直角；背景、按鈕與插圖一律平塗，不使用漸層。動態限於橘紅橫帶 scaleX 進場、內容淡入上移、箭頭 hover 位移與卡片 hover 標題底線（不加邊條或色塊），只用 transform／opacity 等不影響版面的屬性，不得遮蔽內容或改變可讀性，且在 prefers-reduced-motion: reduce 時全部停用；不改文案、連結與章節結構。
+- **HUB-11**：各教材頁、轉址頁與相容鏡像在頁首提供全站導覽（有跳至主要內容連結時置於其後），依 hub-site-nav-contract 列出專題並以唯一的 `aria-current="page"` 標示所在專題，目前頁各頁一律黑字加底線。返回學習中心由全站導覽的 `learn.` 字標與「學習中心」連結提供（本頁選單規則見 HUB-21），窄螢幕時導覽維持單行並可在導覽內橫向捲動，連結高度至少 44px，鍵盤焦點可見。學習中心與轉址頁以外各頁在主內容結尾、頁尾之前依 hub-next-topic-contract 提供「接著學」，至少一個連結通往其他專題，相容鏡像沿用首頁契約。兩區塊採 HUB-06 色票：全站導覽為細高頂列，「接著學」為無框的一行式「NEXT」眉標加大字連結與黑方塊箭頭，遵循 HUB-10 自由閱讀。
+- **HUB-15**：各教材頁、轉址頁與相容鏡像在全站導覽正下方提供同一款頁首列：左側為頁面名稱與副標，右側為依 HUB-21 的本頁選單。頁首列的位置、高度、左右邊界與樣式各頁一致，窄螢幕時選單移到名稱下方並可在選單內橫向捲動。各頁沿用 HUB-06 的 editorial「lab」視覺語彙：Hero 為左側標題與副標加右側直排標記，下方橘紅橫帶延伸至右緣，橫帶上以超大黑色關鍵字（裝飾用、`aria-hidden`）作主視覺，左下角為大號旋轉編號 `001`（直排標記與 `001` 只在 768px 以上顯示；未滿 768px 橘帶縮成一列）；章節以 1px 細線分段，並在 12 欄網格左側欄顯示小型章節編號與眉標，內容從第 4 欄起（未滿 768px 改為標題上方的橫排眉標；首頁工作情境依 LANDING-01 沿用同一欄線，未滿 768px 為單欄）；卡片、按鈕與標籤皆為直角；背景、按鈕與插圖一律平塗，不使用漸層。已發布的 Nuxt 靜態輸出在載入與切頁時首屏即呈現完整 Hero，禁止自動重播橘紅橫帶 scaleX 進場或內容淡入上移（`src/` 的 Vite 基準仍保留 `lab-band`／`lab-rise` 定義，由 Nuxt 建置移除），文件 canvas 底色為 #E4E4E2。動態限於箭頭 hover 位移與卡片 hover 標題底線（不加邊條或色塊），只用 transform／opacity 等不影響版面的屬性，不得遮蔽內容或改變可讀性，且在 prefers-reduced-motion: reduce 時全部停用；不改文案、連結與章節結構。
 
-- **HUB-10**：Claude、Orca × OpenSpec、Codex、Luna × UltraCode 四專題皆採自由閱讀；不得顯示完成勾選、學習完成數、進度百分比／條、學習進度重設或鎖定後續內容，也不得讀寫學習進度的瀏覽器儲存或外傳狀態。各專題可依工作情境直接進入內容；成果以可見文字、Prompt 輸出及可選擇查看的參考答案核對，不評分、不排名。保留工程人工核准、資安提醒、案例完成率等教材知識；測試須逐頁驗證控制項、持久化 API 與自由跳轉。
+- **HUB-10**：Claude、Orca × OpenSpec、Codex 模型與派工三專題皆採自由閱讀；不得顯示完成勾選、學習完成數、進度百分比／條、學習進度重設或鎖定後續內容，也不得讀寫學習進度的瀏覽器儲存或外傳狀態。各專題可依工作情境直接進入內容；成果以可見文字、Prompt 輸出及可選擇查看的參考答案核對，不評分、不排名。保留工程人工核准、資安提醒、案例完成率等教材知識；測試須逐頁驗證控制項、持久化 API 與自由跳轉。
 
 - **HUB-08**：學習入口以具體工作情境說明適用對象、成果及下一步；教學先交代用途，再提供可執行動作、預期成果與核對方法，技術名詞在需要時說明，進階知識不阻塞入門。使用自然、成熟的台灣繁中；保留產品名稱、數值、來源、限制與安全核准界線。不因精簡文案刪除既有內容、章節、素材或互動。驗收包含桌機／手機、200% 縮放、實際字體及代表讀者人工試讀；未執行者標 NOT_RUN，不以 CI 或編輯評分替代人工驗收。
 
@@ -303,17 +287,17 @@
 | id | 組別 | 短標籤 |
 | --- | --- | --- |
 | why | 入門 | Orca 能幫什麼 |
+| quickstart | 入門 | 第一次開始 |
 | journey | 入門 | 看一個任務如何完成 |
 | crossroles | 入門 | 依職能找用法 |
-| teamwork | 入門 | 從需求到交付 |
-| quickstart | 入門 | 第一次開始 |
 | planning | 每天怎麼用 | 計畫與規格 |
 | openspec | 每天怎麼用 | OpenSpec 同步 |
 | designer | 每天怎麼用 | 設計師工作法 |
 | frontend | 每天怎麼用 | 前端工程流程 |
-| orchestration | 每天怎麼用 | 多 Agent 協作 |
-| safety | 每天怎麼用 | 安全與權限 |
 | mobile | 每天怎麼用 | 手機與裝置測試 |
+| teamwork | 團隊協作 | 從需求到交付 |
+| orchestration | 團隊協作 | 多 Agent 協作 |
+| safety | 團隊協作 | 安全與權限 |
 | problems | 遇到問題查這裡 | 常見痛點 |
 | watchdog | 遇到問題查這裡 | 心跳與故障處理 |
 | reference | 遇到問題查這裡 | 名詞與指令速查 |
@@ -322,29 +306,29 @@
 <!-- claude-chapter-group-contract:start -->
 | id | 組別 |
 | --- | --- |
-| ch1 | 入門 |
-| ch2 | 入門 |
-| ch3 | 入門 |
-| ch4 | 日常工作 |
-| ch6 | 日常工作 |
-| ch7 | 日常工作 |
-| ch15 | 日常工作 |
+| ch1 | 初階 |
+| ch2 | 初階 |
+| ch3 | 初階 |
+| ch4 | 初階 |
+| ch5 | 初階 |
+| ch6 | 進階 |
+| ch7 | 進階 |
 | ch8 | 進階 |
 | ch9 | 進階 |
 | ch10 | 進階 |
 | ch11 | 進階 |
 | ch12 | 進階 |
 | ch13 | 進階 |
-| ch5 | 資安 |
-| ch14 | 資安 |
-| ch16 | 速查 |
+| ch14 | 進階 |
+| ch15 | 進階 |
+| ch16 | 參考 |
 <!-- claude-chapter-group-contract:end -->
 
-- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。快速導覽與章節順序、既有錨點及章節編號依原契約保留。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引，搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。
+- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；既有錨點依原契約保留，章節順序與編號依 HUB-22。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引：組別與各章自己標示的難度（初階／進階／參考）一致，章節依編號 01–16 排列，不跳號；搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。長章節可返回索引：手冊 01–15 章每章末尾提供「回本頁目錄」連到 `#chapter-toc`，目錄收合時點擊即展開；Claude 教材 16 章每章末尾提供「回章節索引」連到 `#chapter-index`。兩者是一般錨點連結，無 JavaScript 可用（手冊目錄在靜態 HTML 預設展開），點擊高度至少 44px，不做浮動按鈕；返回連結的文字不列入 Claude 章節搜尋比對。
 
 ## 10. SEO P0 契約
 
-- **SEO-01**：`seo-pages.json` 是 Nuxt 發布產出的 canonical 清冊；六個主頁各有獨立 title、description、繁中 lang、canonical 與 Open Graph title、description、url、type。首頁與相容鏡像逐字相同並指向 `/notes/`。
+- **SEO-01**：`seo-pages.json` 是 Nuxt 發布產出的 canonical 清冊；`pages` 列出的主頁各有獨立 title、description、繁中 lang、canonical 與 Open Graph title、description、url、type。首頁與相容鏡像逐字相同並指向 `/notes/`。`redirects` 列出舊網址轉址頁與目標：轉址頁的 canonical 與 og:url 指向目標頁，不進 sitemap，也不參與 title／description 重複檢查。
 - **SEO-02**：Nuxt 靜態產出之 sitemap 僅列清冊中的 HTTPS canonical URL，排除鏡像及重複項，不虛構 lastmod。產出 `robots.txt` 指向 sitemap，使用允許爬取的既有預設政策；GitHub Pages 專案路徑的 robots 並非網域根目錄，不能宣稱控制搜尋引擎政策。
 - **SEO-03**：dev／main PR 於本機建置及驗證 Nuxt 站點；main push 由發布 CI 對同一候選產物驗證 metadata、sitemap、robots 和站內連結；負向測試需驗證錯誤會被攔截。required checks 的實際強制狀態需另行確認，正式索引及 Search Console 驗證屬 #30。
 
@@ -356,3 +340,71 @@
 - **HUB-19**：產品設定路徑以當前 Anthropic 官方文件和適用版本／方案為準，標示操作示意而非實機截圖。Team／Enterprise 可集中發放指示及技能；Enterprise Inference Hooks 是組織端政策檢查，資料已進入服務，不是端點上傳前 DLP。Code 本機設定與 Hooks 不可描述為所有 Chat／Cowork 的通用防護；部分本機 Cowork 的設備政策須依官方文件及實際環境驗證。實際 Claude Desktop 匯入、觸發、公司管理設定及真人試讀須獨立驗收，未執行列 NOT_RUN，不宣稱安全已生效。官方來源與查證日期留在教材。
 
 - **HUB-20**（#83）：Claude 第 2 章 `#ch2` 增補 `#claude-model-effort` 進階選型教材，含當期 API 規格、App／Code／API Effort、Adaptive Thinking、選擇矩陣、具名 benchmark、費用、Ultracode 與 Agent 調度。查核日期、來源、官方數據及教材建議明確分開；沿用可聚焦表格、原章節索引與自由閱讀，不增加章節、學習追蹤或工具權限。Node／Chromium 驗證靜態內容、章節直達、鍵盤與窄螢幕無頁面溢出；未實機執行的 CLI 及真人試讀標 NOT_RUN。
+
+### 資訊架構收斂：導覽層級（#91 A 階段）
+
+- **HUB-21**：每頁只保留三層導覽，各有分工：全站導覽（切換專題、返回學習中心）、頁首本頁選單（本頁重點章節或同專題頁面）、頁內章節目錄（僅長篇手冊）。章末的「回本頁目錄」「回章節索引」（HUB-12）只是返回同一份章節目錄，不算另一套或第四層導覽。本頁選單不得重複全站導覽已有的學習中心或其他專題連結；只有連到站外的本頁選單連結顯示 ↗，本頁段落與站內頁面不顯示；學習中心的本頁選單為「學習專題、依關鍵字找、使用說明、GitHub」。學習中心的 GitHub、Orca 入門頁的完整手冊與官方網站、手冊的入門頁屬同專題或外部參考，可保留。各頁本頁選單：Orca 入門頁為「選擇工作情境、完整操作手冊、Orca 官方」；完整手冊為「Orca 入門頁、第一次開始、遇到問題、速查」；Claude 為「安全入門、Chat 或 Cowork、跟著學、進階選學、完整教材」；Codex 為「選模型、推理程度、派工建議、Luna 分工、官方來源」。Claude 的「對話（Chat）與 Cowork 怎麼選？」（`#compare`）為獨立章節，位於安全入門之後、引導式操作之前，讓讀者先選工作方式再開始練習；內容與 `#ch8` 連結不變。該章節只直接顯示一句說明與「選用原則」，兩欄比較表收在 `#compare-table` 摺疊區且預設收合，避免把引導式操作往下推；從本頁選單或 `#compare` 錨點進入時自動展開比較表。同一頁的標題不得同名；Codex 頁的 Luna 派工配置以「拆解／執行／審查」區分兩個 Sol High 階段。不刪除教材內容、錨點或互動。
+
+### 資訊架構收斂：Orca 手冊章節順序（#91 B 階段）
+
+- **HUB-22**：完整手冊的章節依讀者進度排成四組，頁面順序、章節編號（01–15）與本頁目錄一致：入門（Orca 能幫什麼 → 第一次開始 → 看一個任務如何完成 → 依職能找用法）、每天怎麼用（計畫與規格、OpenSpec 同步、設計師工作法、前端工程流程、手機與裝置測試）、團隊協作（從需求到交付、多 Agent 協作、安全與權限）、遇到問題查這裡（常見痛點、心跳與故障處理、名詞與指令速查），對應 WEB-11 的四階學習路徑。查問題用的章節集中在最後，不夾在學習章節之間。手冊 hero 不重複入門頁與「Orca 能幫什麼」的價值說明卡，也不另列角色卡（4 張角色卡與「依職能找用法」的 12 種職能重複，且「團隊主管」原本誤導到心跳章節）；只保留一列行動：「從第一個任務開始」（主要行動）、「依職能找用法」、「看一個任務如何完成」、「我遇到問題，需要排查」。所有章節 id、角色與教學錨點、深層連結、教材內容與互動不變。每章直接可見章名下的結論、第一步或判斷表與安全提醒，其餘內容收在一層原生 `details`（收合標題約 20 字以內），同章盡量合併；從站內連結、深層連結或重新整理進入收合區內的錨點會展開並定位，無 JavaScript 時可點開閱讀。頁面高度除以視窗高度，1280×800 不超過 24、390×844 不超過 32，以合併重複內容與收合達成，不靠壓縮行高或間距；章節間距桌機 96px、手機 64px，章首上內距桌機 48px、手機 24px。
+
+### 資訊架構收斂：Codex 與 Luna 合併為「模型與派工」（#91 C 階段，2026-12-21 重整）
+
+- **HUB-23**：Luna 是 Codex 的四個模型之一，不另成專題。`codex-models.html`「Codex 模型與派工」是模型選擇、推理程度與派工建議的唯一出處，章節依序為：01 選模型（`#models`）、02 推理程度、Max／Ultra 與成本（`#effort`、`#ultra`、`#cost`，含 GPT-6 Luna 各推理程度用法表）、03 Orca 派工建議（`#dispatch`）、04 Luna 分工（`#luna`、`#luna-tasks`、`#luna-fleet`、`#luna-rules`）、05 官方來源（`#sources`，含原 Luna 頁來源與「派工建議不是官方 benchmark」的適用範圍）。長表格與補充說明收在原生 `<details>`，每段最多一個、預設收合；安全提醒直接可見；進入收合區內的錨點時自動展開。390×844 不超過 9 屏、1280×800 不超過 7 屏。Luna 內容只用 Codex 頁既有的表格、`.flow` 區塊與 `.note` 呈現，不新增色彩、字體或元件樣式；唯一的版面規則是三項並列的 `.flow` 在 768px 以上排成三欄；同一句選型建議或定義只寫一次。`luna-ultracode-guide.html` 為轉址頁：全站導覽標示 Codex、canonical 與 og:url 指向 `codex-models.html`，載入後把舊錨點對到新章節（`#definition-title`→`#luna`、`#models-title`→`#models`、`#effort-title`→`#effort`、`#tasks-title`→`#luna-tasks`、`#fleet-title`→`#luna-fleet`、`#rules-title`／`#metrics-title`→`#luna-rules`，無錨點時到 `#luna`）並取代目前網址；無 JavaScript 時列出新章節連結。Codex 頁的全站導覽與其他頁相同（`lab-nav`，含 `learn.` 字標）；本頁選單在未滿 768px 時移到頁面名稱下方，依 HUB-15 可在選單內橫向捲動。
+
+### 閱讀字級與行長（#91 D 階段）
+
+- **HUB-24**：各教材頁與相容鏡像的字級分三層，由 `src/styles/main.css` 的 token 統一：要讀的句子（段落、清單、說明、表格儲存格、步驟、檢查點、測驗選項與回饋）用 `--lab-text-body` 16px；註解、來源、路徑、表頭、按鈕與導覽等輔助文字用 `--lab-text-min`（桌機 14px、未滿 768px 為 15px）；12px 只用於全大寫眉標、標籤與導覽，不放完整句子。程式碼、指令與 Prompt 文字區維持等寬字體與既有字級。段落、清單與說明的行長上限為 `--lab-measure` 36em（約每行 36 個中文字），頁面樣式不得再以 68ch 等寫死值放寬。`tests/browser-readability.mjs` 在 390px 與 1280px 逐頁檢查：main 內 30 字以上的閱讀文字至少 80% 為 16px 以上、段落／清單／說明每行不超過 40 個中文字、文字對比至少 4.5:1；比例門檻以字數計，輔助文字計入分母。實際字體、200% 縮放與代表讀者試讀仍依 HUB-08 由人工驗收。
+
+### 全站名稱與用語（#91 E 階段）
+
+- **HUB-25**：每個專題全站只用一個名稱，學習中心卡片、頁首名稱、`<title>`／og:title 與全站導覽一致：學習中心為「AI 實務學習中心」（英文副名 AI Learning Hub，只作副標或網站名後綴）、Claude 為「Claude App」、Orca 為「Orca × OpenSpec」（入門頁與「Orca × OpenSpec 完整手冊」）、Codex 為「Codex 模型與派工」；專題頁不得自稱 Learning Hub。模型投入思考的設定全站稱「推理程度（Effort）」，不得改寫為推理等級、推理強度或努力程度；唯一例外是指認 Claude 介面上的實際標籤（操作圖、操作路徑、圖說與「介面上標示為『努力程度』」的說明），且同處須說明即推理程度。
+
+
+
+### Orca 新版介面圖解與新手練習（#102）
+
+- **HUB-26**：Orca 完整手冊的多 Agent 章節以 UI-first 教學為主，包含可追溯的官方介面圖、繁體中文操作目的／下一步／常見誤區，以及 15–20 分鐘的安全新手練習。官方圖片需提供 alt、caption、原始文件來源與版本限制；優先採用 Orca 官方 Repo README／Feature Wall 中固定 commit 的主介面、Chat／Terminal、Diff 與新版 Mobile 圖片，不能以舊版手機圖冒充新版 Home 畫面。教材須追蹤最新穩定桌面版（2026-12-22 為 v1.4.319）；v1.4.316 新增的 Experimental Threads view 與 Agent Launcher 差異須明確區分 Agents Feed／Activity Center，不把不同入口混為一談。當前教材素材固定於 Orca v1.4.316 release commit 2c4d6387ff75d332e5c5189f6b1e575cd877dfef（2026-12-20），來源 URL 不使用浮動 main。Agents Feed 是跨 Worktree 事件回顧，需說明 Cmd/Ctrl+F 篩選與右鍵／多選操作；Activity Center 是 Experimental 待處理收件匣，需同時啟用 Experimental App rail 與 Activity Center 兩項設定，需說明 Unreads／Select／清除限制與 Bot popover 回覆，不包含執行中的工作與已派發子 Worker；通知鈴鐺不被兩者取代。Structured Chat 的支援 Agent、平台與權限模式依官方文件標示，不把不支援的 WSL／SSH／Agent 描述為原生 Structured Chat。新手練習使用無機密、可丟棄的測試 Repo，要求建立獨立 Worktree、只修改單一 README、觀察 Feed、檢查 Diff；預設不 Push、不開 PR、不部署。官方圖片如非當前版本截圖，必須明確標註為概念參考，不可宣稱逐像素一致。
+
+### 拿到 Prompt 之後怎麼換成自己的
+
+- **HUB-27**：`claude-guide.html` 18 個引導案例的提示詞下方以一行「改用自己的資料時要換：…。只用公司核准的資料。」列出該案例素材實際出現的檔名、欄位與（有日期時的）日期；有 JavaScript 的引導流程與無 JavaScript 的完整步驟都要有，兩者由同一份案例資料產生。提示詞、素材、參考答案不因此改寫。
+
+### Claude 完整教材搜尋
+
+- **HUB-28**：`claude-guide.html#library` 的搜尋在瀏覽器內比對，不儲存、不傳出輸入內容。行為：
+  - 章節比對全文時不含每章重複插入的職務練習（`.role-context`）與「回章節索引」。
+  - 以空白分隔的多個詞要全部符合。
+  - 常見問法以同義詞比對，集中放在 `src/pages/claude-guide/search.js`，不顯示在頁面上；「額度用完」「配額」「用量」找得到 ch3，「上傳失敗」「附件上傳失敗」「讀不到檔案」找得到 ch5。
+  - 章節索引在命中章節下列出內文含全部搜尋詞的小節（該章 h3，各有固定 id），點選後展開章節並定位到該小節；只由同義詞命中時只列章節。
+  - 職務案例的搜尋結果放在章節清單上方。
+  - 結果數以常駐的 `role="status"` 文字告知（找到幾章、幾個職務案例）。
+  - 沒有符合的章節時列出可改搜的詞按鈕，按下即以該詞搜尋，且每個詞都要有結果。
+
+### 依關鍵字找
+
+- **HUB-29**：`learning.html` 在專題卡之後、教材使用說明之前提供 `#keywords`「依關鍵字找」靜態清單，每項為關鍵字、一句白話與連結，整項可點、高度至少 44px，項目與順序依下表。目標必須是該頁實際存在的 id；從清單點入後，目標所在的收合區塊展開、目標標題進入視窗。無 JavaScript 時清單與連結仍可用；收合章節由瀏覽器停在其標題列，點一下即可展開。此清單是查詢索引，不是 HUB-05 所述的專題入口，不重複專題卡介紹、不連到專題首頁。
+
+<!-- hub-keyword-contract:start -->
+| 關鍵字 | 目標 |
+| --- | --- |
+| 額度 | claude-guide.html#ch3 |
+| 附件上傳失敗 | claude-guide.html#ch5-s4 |
+| Skill | claude-guide.html#ch10 |
+| MCP | claude-guide.html#ch13 |
+| Projects | claude-guide.html#ch6 |
+| Cowork | claude-guide.html#ch8 |
+| 排程 | claude-guide.html#ch12 |
+| 文件比對 | claude-guide.html#ch7 |
+| 個資與資安 | claude-guide.html#office-safety |
+| Worktree | guide.html#reference |
+| Worker 沒回應 | guide.html#watchdog |
+| OpenSpec | guide.html#openspec |
+| 推理程度（Effort） | codex-models.html#effort |
+| Ultra／UltraCode | codex-models.html#luna |
+<!-- hub-keyword-contract:end -->
+
+### 首屏
+
+- **HUB-30**：在 1280×800 與 390×844，`learning.html` 第一屏看得到第一張專題卡的標題，`index.html` 第一屏看得到第一個工作情境的標題。`learning.html` 的「第一次來，這樣開始」三步驟放在專題卡之後；未滿 768px 時橘帶仍顯示「瀏覽學習專題」文字，且不與裝飾關鍵字重疊。沿用 HUB-15 的視覺語彙，只調尺寸與間距。

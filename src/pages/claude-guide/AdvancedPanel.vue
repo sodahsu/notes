@@ -7,7 +7,7 @@ const emit = defineEmits(['reveal']);
 <template>
   <section class="lab-section claude-collapsible-section">
     <div class="lab-section-meta">
-      <span>02</span>
+      <span>03</span>
       <small>ADVANCED</small>
     </div>
     <details class="lab-accordion library-panel advanced-panel" id="advanced">

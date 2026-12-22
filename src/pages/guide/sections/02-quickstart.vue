@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="quickstart" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="05" eyebrow="START / 第一次開始" title="第一次開始" /><p class="chapter-subtitle">第一次使用：選擇需求整理或程式開發</p></div>
+        <div><SectionHeading number="02" eyebrow="START / 第一次開始" title="第一次開始" /><p class="chapter-subtitle">第一次使用：選擇需求整理或程式開發</p></div>
         <p>共通前提是 Orca 與你要使用的 Agent CLI／帳號已安裝並完成登入。第一次設定可能超過五分鐘，先完成一個小任務即可。</p>
       </div>
 
@@ -54,17 +54,24 @@ import SectionHeading from "../../../components/SectionHeading.vue";
             <div class="step"><b>5</b><span>人工 Review 後再 Commit、Push、開 PR。</span></div>
           </div>
           <div class="callout"><b>一個完整功能一張工作桌。</b> UI、Mock、互動與驗收通常留在同一個 Worktree。</div>
+          <p class="first-loop"><a class="role-jump" href="#orca-ui-first-loop">先用介面完成一輪（實作步驟）→</a></p>
           <a class="role-jump" href="#frontend">前端開發 SOP →</a>
           <span> · </span>
           <a class="role-jump" href="#designer">設計師操作 →</a>
         </div>
       </div>
 
-      <div class="card soft" style="margin-top:14px;">
-        <strong>什麼時候才需要進階？</strong>
+      <details class="lab-accordion">
+        <summary>什麼時候才需要進階？</summary>
+        <div class="detail-body">
+        <div class="card soft" style="margin-top:14px;">
+        
         <p>當你有多個獨立任務、長時間 Worker 或需要協調多個 Agent，才開始學 Orchestration、Heartbeat、Watchdog。不要為了使用 Orca 而刻意把簡單工作複雜化。</p>
         <div class="cta-row"><a class="btn" href="#orchestration">學多 Agent 協作 →</a><a class="btn" href="#watchdog">學心跳與故障恢復 →</a></div>
       </div>
+        </div>
+      </details>
+      <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
   </section>
 

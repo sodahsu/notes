@@ -1,7 +1,7 @@
 // Capture and compare full-page screenshots. Usage: PW_CHANNEL=chrome node scripts/style-cleanup-capture.mjs capture OUTPUT or compare BASELINE OUTPUT
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { extname, join, resolve } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { browserOptions } from '../tests/helpers.mjs';
 const [mode, first, second] = process.argv.slice(2);
@@ -14,7 +14,7 @@ try {
  if(mode==='capture') {
   const dist=resolve('dist'), out=resolve(first); await mkdir(out,{recursive:true});
   const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png'};
-  server=createServer(async(req,res)=>{const file=resolve(dist,'.'+decodeURIComponent(new URL(req.url,'http://x').pathname));if(!file.startsWith(dist+'/'))return res.writeHead(403).end();try{const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(data)}catch{res.writeHead(404).end()}});
+  server=createServer(async(req,res)=>{const file=resolve(dist,'.'+decodeURIComponent(new URL(req.url,'http://x').pathname));if(!file.startsWith(dist+sep))return res.writeHead(403).end();try{const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(data)}catch{res.writeHead(404).end()}});
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   for(const width of widths) {const context=await browser.newContext({viewport:{width,height:width===390?844:800},deviceScaleFactor:1,reducedMotion:'reduce'});const page=await context.newPage();
    for(const name of pages){await page.goto(`http://127.0.0.1:${server.address().port}/${name}.html`,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important}'});await page.screenshot({path:join(out,`${name}-${width}.png`),fullPage:true});console.log(`${name} ${width} captured`)}await context.close()}
