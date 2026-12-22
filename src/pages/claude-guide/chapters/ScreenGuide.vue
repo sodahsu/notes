@@ -16,7 +16,7 @@ defineProps({
     </button>
     <figcaption>
       <ol>
-        <li v-for="(step, i) in steps" :key="step"><b>{{ i + 1 }}</b> {{ step }}</li>
+        <li v-for="(step, i) in steps" :key="step"><b>{{ i + 1 }}</b> <span>{{ step }}</span></li>
       </ol>
       <p class="small">依官方文件重繪，位置及外觀非實機截圖。<a :href="href" rel="noopener noreferrer" target="_blank">開啟官方操作教學</a></p>
     </figcaption>

@@ -442,7 +442,7 @@ for (const device of viewports) {
           assert.equal(await compareTable.evaluate(el=>el.open),true,'page menu opens compare table');
           await page.locator('.lab-page-header nav a[href="#office-safety"]').click();
           await page.waitForURL(/#office-safety$/);
-          assert.equal(await page.locator('#office-safety .lab-section-title').isVisible(),true);
+          assert.equal(await page.locator('#office-safety h2').isVisible(),true);
           assert.match(await page.locator('#office-safety').innerText(),/不是強制阻擋/);
           for(const rule of ['只用公司核准帳號','不連接未核准服務','交辦工作只選專用資料夾','電腦控制有此選項就先關閉','須由權責人員覆核','送出後收不回'])
             assert.ok((await page.locator('#office-safety').innerText()).includes(rule),'visible without expanding: '+rule);

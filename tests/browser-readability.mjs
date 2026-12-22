@@ -14,7 +14,7 @@ const output = resolve(process.env.READABILITY_ARTIFACT_DIR || join(tmpdir(), 'n
 mkdirSync(output, { recursive: true });
 const pages = [
   ['learning.html', '[data-hero-band] a'],
-  ['claude-guide.html', '.lab-hero-band .lab-arrow'],
+  ['claude-guide.html', '[data-hero-band] a'],
   ['index.html', '.lab-hero-band .lab-arrow'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
   ['codex-models.html', '.page-menu a[href="#models"]'],
@@ -22,7 +22,7 @@ const pages = [
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
   'learning.html': ['main.learning-main #topics > div'],
-  'claude-guide.html': ['main.lab-container', '#office-safety'],
+  'claude-guide.html': ['#start > div', '#office-safety > .on-dark > div'],
   'index.html': ['main.lab-container'],
   'guide.html': ['main.wrap'],
   'codex-models.html': ['main.shell'],

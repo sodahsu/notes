@@ -1,9 +1,10 @@
 <script setup>
 import { nextTick, onMounted, onUnmounted, reactive, ref } from 'vue';
 import PageHeader from '../../components/PageHeader.vue';
-import Hero from '../../components/Hero.vue';
 import NextTopic from '../../components/NextTopic.vue';
-import FlowMap from '../../components/FlowMap.vue';
+import Container from '../../components/ui/Container.vue';
+import Hero from '../../components/ui/Hero.vue';
+import RoleStart from './RoleStart.vue';
 import OfficeSafety from './OfficeSafety.vue';
 import ModeCompare from './ModeCompare.vue';
 import GuideFlow from './GuideFlow.vue';
@@ -82,6 +83,12 @@ function reveal(id) {
   libraryRef.value?.openChapter(id);
 }
 
+function startRole(role) {
+  state.role = role;
+  // 第 4 步是第一次送出提示詞，也就是第一個動手練習。
+  guideRef.value?.setStep(3, true);
+}
+
 function openAdvanced() {
   const el = document.getElementById('advanced');
   if (el) {
@@ -144,38 +151,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-  
-    
-    
     <PageHeader title="Claude App" subtitle="引導式自學 · v3.0" href="#top" :links="menu" />
-    <main id="main" class="lab-container" tabindex="-1">
+    <main id="main" class="claude-main" tabindex="-1">
       <div id="top">
-        <Hero
-          eyebrow="CLAUDE LEARNING HUB / 2026.12"
-          title="Claude App"
-          subtitle="辦公應用入門"
-          description="給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。"
-          description-secondary="不必依序完成；初階約 50 分鐘，進階依需求選學。"
-          art="claude"
-          marker="CLAUDE / LEARNING HUB"
-          href="#guide"
-          cta="開始學習 →"
-        >
-          <div class="hero-links">
-            <a href="https://claude.ai" rel="noopener noreferrer" target="_blank">開啟 Claude 網頁版 ↗</a>
-          </div>
+        <Hero href="#start" cta="開始學習" art="claude">
+          <template #title>Claude App</template>
+          <template #subtitle>辦公應用入門</template>
+          給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。
         </Hero>
       </div>
 
-      <div class="page-flow">
-        <FlowMap
-          label="你準備核准的資料，交給 Claude 整理，最後由你核對結果"
-          from="你|準備核准資料"
-          :items="['Claude|整理']"
-          to="你|核對結果"
-          people
-        />
-      </div>
+      <RoleStart @start="startRole" />
 
       <OfficeSafety @notify="notify" />
 
@@ -190,33 +176,36 @@ onUnmounted(() => {
         @open-advanced="openAdvanced"
       />
 
-      <noscript v-html="fallbackHtml" />
+      <Container><noscript v-html="fallbackHtml" /></Container>
 
-      <AdvancedPanel @reveal="reveal" />
+      <Container class="space-y-4 border-t border-ink py-10 md:py-14">
+        <AdvancedPanel @reveal="reveal" />
 
-      <LibrarySection
-        ref="libraryRef"
-        :role="state.role"
-        @notify="notify"
-        @reveal="reveal"
-        @go-case="goCase"
-        @zoom="openZoom"
-      />
+        <LibrarySection
+          ref="libraryRef"
+          :role="state.role"
+          @notify="notify"
+          @reveal="reveal"
+          @go-case="goCase"
+          @zoom="openZoom"
+        />
 
-      <QuizPanel />
+        <QuizPanel />
+      </Container>
 
-      <NextTopic class-name="lab-next" :links="next" />
+      <Container class="pb-10">
+        <NextTopic class-name="lab-next" :links="next" />
+      </Container>
     </main>
 
-    
-
-    <div class="toast" id="toast" role="status" :hidden="!toastVisible">{{ toastText }}</div>
-    <dialog ref="dialogRef" aria-labelledby="image-dialog-title" id="image-dialog" @close="onDialogClose">
-      <div class="zoom-head">
-        <h2 id="image-dialog-title">{{ zoomTitle }}</h2>
+    <div class="toast fixed right-5 bottom-5 z-50 max-w-[calc(100vw-40px)] border border-white bg-ink px-4 py-3 text-note text-white" id="toast" role="status" :hidden="!toastVisible">{{ toastText }}</div>
+    <dialog ref="dialogRef" class="m-auto max-h-[92vh] w-[min(96vw,1140px)] overflow-auto border border-ink bg-surface p-4 text-ink backdrop:bg-[#111111c7] md:p-5" aria-labelledby="image-dialog-title" id="image-dialog" @close="onDialogClose">
+      <div class="zoom-head sticky left-0 mb-3 flex items-center justify-between gap-3">
+        <h2 class="text-body font-bold" id="image-dialog-title">{{ zoomTitle }}</h2>
         <button ref="closeBtnRef" class="btn" id="close-image" type="button" @click="closeZoom">關閉（Esc）</button>
       </div>
-      <img id="zoomed-image" :src="zoomSrc || undefined" :alt="zoomAlt" />
-      <p class="small">重繪示意，非實機截圖。實際功能依版本及帳號而異。</p>
+      <!-- 手機把圖放大到比螢幕寬，左右滑動才看得清楚介面文字 -->
+      <img class="w-full max-w-none! border border-ink max-md:w-180" id="zoomed-image" :src="zoomSrc || undefined" :alt="zoomAlt" />
+      <p class="small sticky left-0 mt-2">重繪示意，非實機截圖。實際功能依版本及帳號而異。</p>
     </dialog>
 </template>
