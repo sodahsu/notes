@@ -44,7 +44,7 @@
 - **LANDING-06**：保留舊網址錨點相容性，從 `/#watchdog`、`/#role-*` 等既有技術章節入口自動導至 `guide.html#...`；`/#journey` 保留為短首頁的體驗入口，完整教學改由 `guide.html?case=...#tutorialLab` 開啟對應情境。
 - **LANDING-07**：桌面與手機的 tab 切換、鍵盤操作、成果即時顯示、Prompt 複製成功／失敗、舊錨點轉送與所有完整手冊舊功能必須通過 Node 與 Chromium 回歸測試。
 - **LANDING-08**：這是使用動機導向的資訊架構假設；CI 只可證明互動與技術規格，不可宣稱已用訪談或可用性測試證明「更容易學習」。
-- **LANDING-09**：首頁與逐字鏡像提供 canonical 及 Open Graph 的 title、description、url、type；標題與描述沿用頁面既有 `<title>` 與 meta description。不得要求圖像或 favicon 中繼資料。
+- **LANDING-09**：首頁與逐字鏡像提供 canonical 及 Open Graph 的 title、description、url、type；標題與描述沿用頁面既有 `<title>` 與 meta description。分享圖等其他中繼資料依 SEO-04。
 - **LANDING-10**：每個情境的示範 Prompt 附近以一行說明哪些內容是虛構示範、改用自己的工作時要換什麼，依該情境實際內容撰寫；無 JavaScript 版本同樣顯示。示範 Prompt 原文不因此改寫。
 
 完整手冊只有一個章節導覽：hero 後依 chapter-group-contract 分組的「本頁目錄」（HUB-12），列出全部 page-section-contract 章節。原本另列 10 個章節的「快速導覽」與目錄重複，已於 HUB-21 移除，各章錨點不變。
@@ -96,7 +96,7 @@
 - **WEB-11**：提供分階學習路徑：第一次完成單一任務、日常工作流、多 Agent 協作、團隊治理；每階段說明適用時機與下一步，不要求新手先學完進階術語。
 - **WEB-12**：首頁情境捷徑必須能通往對應的完整教程，進一步由完整手冊的職能捷徑開啟各自 Prompt；不可全部導向同一泛用案例。
 - **WEB-13**：Quickstart 必須將文件／需求工作與程式／介面工作分流；文件唯讀分析不要求 Worktree，程式修改才進入 Git 工作區流程。
-- **WEB-14**：完整手冊提供自己的 canonical 及 Open Graph 的 title、description、url、type；標題與描述沿用頁面既有 `<title>` 與 meta description。此文字中繼標籤不要求圖像或 favicon。
+- **WEB-14**：完整手冊提供自己的 canonical 及 Open Graph 的 title、description、url、type；標題與描述沿用頁面既有 `<title>` 與 meta description。分享圖等其他中繼資料依 SEO-04。
 
 
 ## 3. 互動式實作教學契約
@@ -331,6 +331,10 @@
 - **SEO-01**：`seo-pages.json` 是正式站（`dist/`）的 canonical 清冊；`pages` 列出的主頁各有獨立 title、description、繁中 lang、canonical 與 Open Graph title、description、url、type。首頁與相容鏡像逐字相同並指向 `/notes/`。`redirects` 列出舊網址轉址頁與目標：轉址頁的 canonical 與 og:url 指向目標頁，不進 sitemap，也不參與 title／description 重複檢查。
 - **SEO-02**：建置產出的 sitemap 僅列清冊中的 HTTPS canonical URL，排除鏡像及重複項，不虛構 lastmod。產出 `robots.txt` 指向 sitemap，使用允許爬取的既有預設政策；GitHub Pages 專案路徑的 robots 並非網域根目錄，不能宣稱控制搜尋引擎政策。
 - **SEO-03**：dev／main PR 於本機建置及驗證站點；main push 由發布 CI 對同一候選產物驗證 metadata、sitemap、robots 和站內連結；負向測試需驗證錯誤會被攔截。required checks 的實際強制狀態需另行確認，正式索引及 Search Console 驗證屬 #30。
+- **SEO-04**：`pages` 列出的主頁各有分享中繼資料：1200×630 PNG 的 `og:image`（絕對網址、80KB 以內）、`og:image:width`／`height`／`alt`、`og:locale`（zh_TW）、`og:site_name`（AI 實務學習中心）與 `twitter:card`（summary_large_image）。圖由 `scripts/og-images.mjs` 以該頁 `HeroArt` 插畫加頁名產生後存於 `public/og/`，不接進建置。轉址頁不附分享圖；鏡像頁是首頁的逐字副本，canonical 仍指向首頁。
+- **SEO-05**：主頁各有一段 `application/ld+json`，由建置依 `seo-pages.json` 產生：學習中心為 WebSite，其餘為 LearningResource 加 BreadcrumbList。url 與 canonical、description 與 meta description、image 與 og:image 一致，名稱與對象須出現在頁面可見文字；不寫評分、作者與日期。頁面沒有可見問答時不使用 FAQPage。
+- **SEO-06**：建置由同一份資料產生 `llms.txt`，列出三套教材、適合對象與主頁連結，不列鏡像與轉址頁。GitHub Pages 專案路徑下的 `/notes/llms.txt` 不在網域根目錄，不能宣稱任何 AI 服務一定會讀取。
+- **SEO-07**：title 與 description 以讀者會搜尋的說法說明「這頁教什麼、給誰」，title 以 HUB-25 的專題名稱開頭，不誇大。
 
 ### Claude 桌面版安全入門（#25）
 

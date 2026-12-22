@@ -20,7 +20,7 @@ const stylesheets = html => [...html.matchAll(/<link rel="stylesheet" href="\.\/
 
 test('artifact holds only built pages, bundles, SEO files and authored public assets', () => {
   const files = list(root);
-  const expected = [...all, '.nojekyll', 'robots.txt', 'sitemap.xml', ...list('public')];
+  const expected = [...all, '.nojekyll', 'robots.txt', 'sitemap.xml', 'llms.txt', ...list('public')];
   // 多出來的檔案（含 .vite manifest）一律視為外洩。
   assert.deepEqual(files.filter(file => !expected.includes(file) && !/^assets\/[\w-]+\.(js|css)$/.test(file)), []);
   assert.deepEqual(expected.filter(file => !files.includes(file)), []);
@@ -59,6 +59,18 @@ test('each page loads the shared stylesheet and only its own page styles', () =>
       if (own.length) assert.ok(!own.every(file => css.includes(file)), `${name} also loads ${other} styles`);
     }
   }
+});
+
+test('share images and structured data ship only with canonical pages', () => {
+  const { pages: canonical, redirects } = JSON.parse(readFileSync('seo-pages.json', 'utf8'));
+  for (const name of canonical) {
+    const html = read(name);
+    const image = html.match(/<meta property="og:image" content="https:\/\/sodahsu\.github\.io\/notes\/(og\/[\w-]+\.png)">/)?.[1];
+    assert.ok(image && list(root).includes(image), name + ' og:image');
+    assert.doesNotThrow(() => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]), name);
+  }
+  for (const name of Object.keys(redirects)) assert.doesNotMatch(read(name), /og:image|application\/ld\+json/, name);
+  assert.doesNotMatch(read('llms.txt'), /luna-ultracode-guide|designer-guide-with-ui/);
 });
 
 test('HUB-15: published styles do not autoplay the hero entrance', () => {

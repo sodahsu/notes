@@ -4,6 +4,7 @@ import { renderToString } from 'vue/server-renderer';
 import { copyFile, readFile, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../src/pages.js';
 import { navigationHead } from './navigation-head.mjs';
+import { llmsText, seoHead } from './seo.mjs';
 
 await build();
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
@@ -20,12 +21,16 @@ function closure(key, seen = new Set()) {
   return seen;
 }
 
+const seo = JSON.parse(await readFile('seo-pages.json', 'utf8'));
+const heads = new Map();
+
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
 try {
   for (const [name, modulePath, headPath] of pages) {
     const Page = (await server.ssrLoadModule(modulePath)).default;
     const markup = await renderToString(createSSRApp(Page));
     const head = await readFile(headPath, 'utf8');
+    heads.set(name, head);
     const chunks = [...closure('src/client.js', closure(modulePath.replace(/^\//, '')))].map(key => manifest[key]);
     const css = [...new Set(chunks.flatMap(chunk => chunk.css || []))]
       // 全站樣式在前、頁面樣式在後，串接順序決定覆蓋結果。
@@ -34,17 +39,17 @@ try {
     // 頁面元件是動態 import；先宣告，少等一輪才開始下載。
     const preload = chunks.filter(chunk => chunk.file !== client.file)
       .map(chunk => `<link rel="modulepreload" href="./${chunk.file}">`).join('');
-    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}${navigationHead}${css}${preload}</head><body><div id="app">${markup}</div><script type="module" src="./${client.file}"></script></body></html>`;
+    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}${seoHead(seo, name, head)}${navigationHead}${css}${preload}</head><body><div id="app">${markup}</div><script type="module" src="./${client.file}"></script></body></html>`;
     await writeFile(`dist/${name}`, html);
   }
 } finally { await server.close(); }
 await copyFile('dist/index.html', 'dist/orca-openspec-designer-guide-with-ui.html');
 
-const seo = JSON.parse(await readFile('seo-pages.json', 'utf8'));
 const escapeXml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const urls = seo.pages.map(page => new URL(page === 'index.html' ? '' : page, seo.base).href);
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${seo.base}sitemap.xml\n`);
+await writeFile('dist/llms.txt', llmsText(seo, heads));
 await writeFile('dist/.nojekyll', '');
 // manifest 只供本腳本組 <head>，不屬於網站內容。
 await rm('dist/.vite', { recursive: true, force: true });
