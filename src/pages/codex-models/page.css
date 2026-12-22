@@ -1,0 +1,11 @@
+/* 本頁專用的工具類別：放在單頁樣式，其他頁不用下載（單頁 CSS 預算很緊）。
+   共用元件也要一起掃：同一個元素上的基本類別若只在這裡重出、響應式變體卻留在全站樣式，順序一亂變體會被蓋掉。 */
+@reference "../../styles/main.css";
+@import "tailwindcss/utilities" layer(utilities) source(none);
+/* @reference 會連全站樣式的掃描範圍一起帶入；學習中心專用的與本頁用不到的要排除，否則重複輸出 */
+@source not "../learning";
+@source not "../../components/ui/Card.vue";
+@source not inline("filter");
+@source "./*.vue";
+@source "../../components/ui/*.vue";
+@source "../../components/ModelReasoningTable.vue";

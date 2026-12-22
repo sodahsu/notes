@@ -25,7 +25,7 @@ test("shared Claude palette, optional font and unified introduction",()=>{
       assert.match(styles,/--font-mono:\s*"?Maple Mono NF CN"?/);
       assert.match(styles,/--default-font-family:\s*var\(--font-sans\)/);
       assert.match(styles,/--default-mono-font-family:\s*var\(--font-mono\)/);
-      if (path === 'index.html') { assert.match(html,/<textarea id="missionPrompt" class="[^"]*\bfont-mono\b/); assert.match(styles,/\.font-mono\{[^}]*var\(--font-mono\)/); }
+      if (path === 'index.html') { assert.match(html,/<textarea id="missionPrompt" class="[^"]*\bfont-mono\b/); assert.match(styles,/\.font-mono\{[^}]*var\(--font-mono[,)]/); }
     }
     assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
