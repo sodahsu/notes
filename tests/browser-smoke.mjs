@@ -407,12 +407,16 @@ for (const device of viewports) {
       assert.equal(await page.locator('.lab-nav a[aria-current="page"]').count(),1);
       const useAccordion=page.locator('#how .lab-accordion');
       const accordionSummary=useAccordion.locator('summary');
+      // 資料與權限提醒不展開就看得到；其餘說明預設收合，展開後可讀（停用 JavaScript 亦同）。
+      assert.ok(await page.locator('#how .lab-callout').isVisible());
+      assert.match(await page.locator('#how .lab-callout').innerText(),/正式資料、權限與執行結果/);
+      assert.equal(await useAccordion.getAttribute('open'),null);
+      assert.equal(await useAccordion.locator('p').first().isVisible(),false);
+      await accordionSummary.click();
       assert.equal(await useAccordion.getAttribute('open'),'');
-      assert.ok(await useAccordion.locator('p').first().isVisible(),'learning content remains visible without JavaScript');
+      assert.ok(await useAccordion.locator('p').first().isVisible(),'learning content remains readable without JavaScript');
       await accordionSummary.click();
       assert.equal(await useAccordion.getAttribute('open'),null);
-      await accordionSummary.click();
-      assert.equal(await useAccordion.getAttribute('open'),'');
       await assertReadableTypography(page,'learning.html');
       for (const card of await page.locator('.topic-card').all()) {
         assert.ok(await card.locator('.question').isVisible());

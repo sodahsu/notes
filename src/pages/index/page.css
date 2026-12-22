@@ -125,6 +125,11 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  }
 }
 
+/* 圖示放在卡片右上角，不增加高度，第一屏仍看得到第一個情境標題（HUB-30） */
+.index-page .mission-tab{position:relative}
+.index-page .mission-tab .lab-icon{position:absolute;top:12px;right:0;margin:0;width:32px;height:32px}
+.index-page .mission-n,.index-page .mission-tab strong{padding-right:40px}
+
 /* #72: compact, centered reading area for this interactive section only. */
 .index-page .index-journey{inline-size:100%;max-inline-size:1040px;min-inline-size:0;margin-inline:auto;grid-template-columns:minmax(0,1fr)}
 .index-page .index-journey>*{grid-column:1/-1;min-inline-size:0;max-inline-size:100%}
