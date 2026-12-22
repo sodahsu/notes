@@ -61,7 +61,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
     {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://orca.dev/'}
   ]" />
   <div class="index-hero-wrap" aria-labelledby="heroTitle"><span class="sr-only" id="heroTitle">AI 開發協作與工作流程</span>
-  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="選擇工作情境" :hero-words="['Orca']">
+  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="選擇工作情境" art="orca">
     <p class="hero-lede">看 Orca 怎麼處理三種常見工作。</p>
     <div class="hero-actions"><SiteLink href="guide.html#quickstart">快速入門 →</SiteLink><Callout>這是可互動的情境示範，不會真的操作你的專案。</Callout></div>
   </Hero></div>
