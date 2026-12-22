@@ -1,0 +1,90 @@
+// 發布產物檢查：dist/ 就是正式站的全部內容。
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { pages } from '../src/pages.js';
+
+const root = process.env.TEST_HTML_ROOT || 'dist';
+const list = dir => readdirSync(dir, { recursive: true, withFileTypes: true })
+  .filter(entry => entry.isFile()).map(entry => relative(dir, join(entry.parentPath, entry.name)));
+const read = name => readFileSync(join(root, name), 'utf8');
+const names = pages.map(([name]) => name);
+const mirror = 'orca-openspec-designer-guide-with-ui.html';
+const all = [...names, mirror];
+const canonicalOf = name => {
+  const target = name === mirror ? 'index.html' : name === 'luna-ultracode-guide.html' ? 'codex-models.html' : name;
+  return 'https://sodahsu.github.io/notes/' + (target === 'index.html' ? '' : target);
+};
+const stylesheets = html => [...html.matchAll(/<link rel="stylesheet" href="\.\/(assets\/[^"]+\.css)">/g)].map(m => m[1]);
+
+test('artifact holds only built pages, bundles, SEO files and authored public assets', () => {
+  const files = list(root);
+  const expected = [...all, '.nojekyll', 'robots.txt', 'sitemap.xml', 'llms.txt', ...list('public')];
+  // 多出來的檔案（含 .vite manifest）一律視為外洩。
+  assert.deepEqual(files.filter(file => !expected.includes(file) && !/^assets\/[\w-]+\.(js|css)$/.test(file)), []);
+  assert.deepEqual(expected.filter(file => !files.includes(file)), []);
+});
+
+test('public assets are published byte for byte', () => {
+  const assets = list('public');
+  assert.ok(assets.filter(file => file.startsWith('claude-guide-assets/')).length >= 15);
+  for (const file of assets) assert.ok(readFileSync(join(root, file)).equals(readFileSync(join('public', file))), file + ' changed');
+});
+
+test('every entry is pre-rendered with canonical, and every referenced bundle exists', () => {
+  const files = list(root);
+  for (const name of all) {
+    const html = read(name);
+    assert.match(html, /<main\b/, name);
+    assert.match(html, /<h1\b/, name);
+    assert.ok(html.includes(`<link rel="canonical" href="${canonicalOf(name)}">`), name + ' canonical');
+    const refs = [...html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]);
+    assert.ok(refs.some(ref => ref.endsWith('.js')), name + ' has no bundle');
+    for (const ref of refs) assert.ok(files.includes(ref), name + ' missing ' + ref);
+  }
+  assert.ok(readFileSync(join(root, 'index.html')).equals(readFileSync(join(root, mirror))), 'mirror differs');
+});
+
+test('each page loads the shared stylesheet and only its own page styles', () => {
+  const sets = names.map(name => [name, stylesheets(read(name))]);
+  const common = sets[0][1][0];
+  for (const [name, css] of sets) assert.equal(css[0], common, name + ' must load shared styles first');
+  assert.ok(sets.some(([, css]) => css.length > 1), 'no page styles to compare');
+  for (const [name, css] of sets) {
+    for (const [other, otherCss] of sets) {
+      if (name === other) continue;
+      // 全用 Tailwind 工具類別的頁面沒有自己的樣式檔，沒有東西可外漏。
+      const own = otherCss.slice(1);
+      if (own.length) assert.ok(!own.every(file => css.includes(file)), `${name} also loads ${other} styles`);
+    }
+  }
+});
+
+test('share images and structured data ship only with canonical pages', () => {
+  const { pages: canonical, redirects } = JSON.parse(readFileSync('seo-pages.json', 'utf8'));
+  for (const name of canonical) {
+    const html = read(name);
+    const image = html.match(/<meta property="og:image" content="https:\/\/sodahsu\.github\.io\/notes\/(og\/[\w-]+\.png)">/)?.[1];
+    assert.ok(image && list(root).includes(image), name + ' og:image');
+    assert.doesNotThrow(() => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]), name);
+  }
+  for (const name of Object.keys(redirects)) assert.doesNotMatch(read(name), /og:image|application\/ld\+json/, name);
+  assert.doesNotMatch(read('llms.txt'), /luna-ultracode-guide|designer-guide-with-ui/);
+});
+
+test('HUB-15: published styles do not autoplay the hero entrance', () => {
+  for (const file of list(root).filter(f => /\.(css|html)$/.test(f))) {
+    assert.doesNotMatch(read(file), /animation(?:-name)?:[^;}"]*\blab-(?:band|rise)\b|@keyframes\s+lab-(?:band|rise)\b/, file);
+  }
+});
+
+test('page switching uses native browser features only and respects reduced motion', () => {
+  for (const name of all) {
+    const head = read(name).split('</head>')[0];
+    assert.ok(head.includes('@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}'), name);
+    const rules = JSON.parse(head.match(/<script type="speculationrules">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(rules.prerender[0].eagerness, 'moderate');
+    assert.doesNotMatch(read(name), /<script\b[^>]*\bsrc=["'](?:https?:)?\/\//i, name + ' loads third-party script');
+  }
+});

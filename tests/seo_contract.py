@@ -1,6 +1,7 @@
 """Offline SEO contracts for the GitHub Pages project. Python stdlib only."""
 import json
 import re
+import struct
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -13,6 +14,9 @@ from urllib.parse import urljoin, urlsplit, unquote
 BASE = "https://sodahsu.github.io/notes/"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ROOT = Path(__file__).resolve().parents[1]
+IMAGE_LIMIT = 80 * 1024
+# 網站沒有評分、作者頭銜與發布日期可佐證，結構化資料出現這些欄位就是虛構。
+UNVERIFIABLE = {"aggregateRating", "review", "author", "datePublished", "dateModified"}
 
 class Page(HTMLParser):
     def __init__(self, source):
@@ -25,6 +29,10 @@ class Page(HTMLParser):
         self.missing_alt = 0
         self.in_title = False
         self.in_head = False
+        self.json_ld = []
+        self.text = []
+        self.in_json_ld = False
+        self.hidden = 0
         self.feed(source)
         self.close()
 
@@ -33,6 +41,11 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in ("script", "style"):
+            self.hidden += 1
+            if a.get("type") == "application/ld+json":
+                self.in_json_ld = True
+                self.json_ld.append("")
         if tag == "html":
             self.record("lang", a.get("lang"))
         if tag == "head":
@@ -58,6 +71,9 @@ class Page(HTMLParser):
             self.missing_alt += int("alt" not in a)
 
     def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.hidden -= 1
+            self.in_json_ld = False
         if tag == "title":
             self.in_title = False
         if tag == "head":
@@ -66,6 +82,10 @@ class Page(HTMLParser):
     def handle_data(self, text):
         if self.in_title:
             self.values["title"][-1] += text
+        if self.in_json_ld:
+            self.json_ld[-1] += text
+        elif not self.in_head and not self.hidden:
+            self.text.append(text)
 
     def one(self, key):
         vals = self.values.get(key, [])
@@ -93,6 +113,91 @@ def check_page(path, page, target):
             errors.append(f"{path}: indexable page has noindex directive")
     if page.h1 != 1:
         errors.append(f"{path}: expected one H1, found {page.h1}")
+    return errors
+
+def image_url(path):
+    return BASE + "og/" + path.replace(".html", ".png")
+
+def check_image(path, file):
+    if not file.is_file():
+        return [f"{path}: og:image file missing: {file.name}"]
+    data = file.read_bytes()
+    errors = []
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 24 or struct.unpack(">II", data[16:24]) != (1200, 630):
+        errors.append(f"{path}: og:image must be a 1200x630 PNG")
+    if len(data) > IMAGE_LIMIT:
+        errors.append(f"{path}: og:image is larger than {IMAGE_LIMIT} bytes")
+    return errors
+
+def keys_of(value):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            yield key
+            yield from keys_of(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from keys_of(child)
+
+def check_json_ld(path, page, pages):
+    if len(page.json_ld) != 1:
+        return [f"{path}: expected one JSON-LD block, found {len(page.json_ld)}"]
+    try:
+        data = json.loads(page.json_ld[0])
+        if data["@context"] != "https://schema.org":
+            raise ValueError("unexpected @context")
+        nodes = {node["@type"]: node for node in data["@graph"]}
+        main = [nodes[kind] for kind in ("WebSite", "LearningResource", "TechArticle") if kind in nodes]
+        if len(main) != 1:
+            raise ValueError("expected one main node")
+        main = main[0]
+        errors = []
+        if main["url"] != canonical(path):
+            errors.append(f"{path}: JSON-LD url differs from canonical")
+        if main["description"] != page.one("description"):
+            errors.append(f"{path}: JSON-LD description differs from meta description")
+        if main["image"] != page.one("og:image"):
+            errors.append(f"{path}: JSON-LD image differs from og:image")
+        visible = "".join(page.text)
+        for label in [main["name"]] + [item["audienceType"] for item in main["audience"]]:
+            if label not in visible:
+                errors.append(f"{path}: JSON-LD says {label!r} but the page does not show it")
+        if "BreadcrumbList" in nodes:
+            items = nodes["BreadcrumbList"]["itemListElement"]
+            if ([item["position"] for item in items] != list(range(1, len(items) + 1))
+                    or items[-1]["item"] != canonical(path)
+                    or any(item["item"] not in {canonical(p) for p in pages} for item in items)):
+                errors.append(f"{path}: breadcrumb does not lead to the canonical page")
+        elif path != "learning.html":
+            errors.append(f"{path}: missing BreadcrumbList")
+        for key in sorted(UNVERIFIABLE & set(keys_of(data))):
+            errors.append(f"{path}: JSON-LD has unverifiable field {key}")
+        return errors
+    except (ValueError, KeyError, TypeError, IndexError) as e:
+        return [f"{path}: invalid JSON-LD: {e}"]
+
+def check_share(root, path, page, pages):
+    errors = []
+    expected = {"og:image": image_url(path), "og:image:width": "1200", "og:image:height": "630",
+                "og:locale": "zh_TW", "og:site_name": "AI 實務學習中心", "twitter:card": "summary_large_image", "og:image:alt": None}
+    for field, value in expected.items():
+        try:
+            found = page.one(field)
+            if value is not None and found != value:
+                errors.append(f"{path}: {field} must be {value}")
+        except ValueError as e:
+            errors.append(f"{path}: {e}")
+    errors.extend(check_image(path, root / "og" / path.replace(".html", ".png")))
+    errors.extend(check_json_ld(path, page, pages))
+    return errors
+
+def check_llms(source, pages):
+    links = re.findall(r"\]\((\S+?)\)", source)
+    expected = {canonical(p) for p in pages}
+    errors = []
+    if set(links) - expected:
+        errors.append(f"llms.txt: links to non-canonical pages {sorted(set(links) - expected)}")
+    if expected - set(links):
+        errors.append(f"llms.txt: missing pages {sorted(expected - set(links))}")
     return errors
 
 def check_sitemap(source, expected):
@@ -176,6 +281,13 @@ def validate(root):
                     pass
         if path in aliases and (root / path).read_bytes() != (root / aliases[path]).read_bytes():
             errors.append(f"{path}: mirror differs from {aliases[path]}")
+    for path in canonical_pages:
+        errors.extend(check_share(root, path, pages[path], canonical_pages))
+    for path in redirects:
+        if pages[path].json_ld or "og:image" in pages[path].values:
+            errors.append(f"{path}: redirect page must not be promoted")
+    llms = root / "llms.txt"
+    errors.extend(check_llms(llms.read_text(encoding="utf-8"), canonical_pages) if llms.is_file() else ["llms.txt: missing"])
     for path, page in pages.items():
         for href in set(page.links):
             error = check_link(root, pages, path, href)
@@ -219,6 +331,43 @@ class Fixtures(unittest.TestCase):
         self.assertTrue(check_robots("User-agent: *\nDisallow: /\n"))
         self.assertTrue(check_robots("User-agent: *\nAllow: /\n"))
 
+    def share_page(self, *, image=None, ld=None, **overrides):
+        url, image = canonical("guide.html"), image or image_url("guide.html")
+        graph = [{"@type": "LearningResource", "url": url, "name": "手冊", "description": "說明", "image": image,
+                  "audience": [{"audienceType": "PM"}]},
+                 {"@type": "BreadcrumbList", "itemListElement": [{"position": 1, "item": url}]}]
+        graph[0].update(overrides)
+        ld = ld if ld is not None else json.dumps({"@context": "https://schema.org", "@graph": graph})
+        meta = {"og:image": image, "og:image:width": "1200", "og:image:height": "630", "og:image:alt": "手冊",
+                "og:locale": "zh_TW", "og:site_name": "AI 實務學習中心", "twitter:card": "summary_large_image"}
+        tags = "".join(f'<meta property="{k}" content="{v}">' for k, v in meta.items())
+        return Page(f'<html><head><meta name="description" content="說明">{tags}<script type="application/ld+json">{ld}</script></head><body><h1>手冊</h1><p>給 PM</p></body></html>')
+
+    def test_share_metadata_and_json_ld(self):
+        png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + struct.pack(">II", 1200, 630)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "og").mkdir()
+            image = root / "og" / "guide.png"
+            def check(page):
+                return check_share(root, "guide.html", page, ["guide.html"])
+            self.assertTrue(check(self.share_page()), "missing image file")
+            image.write_bytes(png)
+            self.assertEqual(check(self.share_page()), [])
+            for page in (self.share_page(image=BASE + "og/other.png"), self.share_page(ld="{broken"),
+                         self.share_page(ld=""), self.share_page(url=BASE), self.share_page(description="別的"),
+                         self.share_page(name="頁面沒寫的名稱"), self.share_page(author="某人")):
+                self.assertTrue(check(page))
+            for data in (png[:-4] + struct.pack(">I", 600), png + bytes(IMAGE_LIMIT), b"not a png"):
+                image.write_bytes(data)
+                self.assertTrue(check(self.share_page()))
+
+    def test_llms(self):
+        good = f"- [手冊]({canonical('guide.html')}): 說明\n"
+        self.assertEqual(check_llms(good, ["guide.html"]), [])
+        for source in ("", good + f"- [鏡像]({BASE}orca-openspec-designer-guide-with-ui.html)\n"):
+            self.assertTrue(check_llms(source, ["guide.html"]))
+
     def test_noindex(self):
         page = self.page()
         page.record("robots", "follow, noindex")
@@ -228,7 +377,7 @@ if __name__ == "__main__":
     if "--self-test" in sys.argv:
         unittest.main(argv=[sys.argv[0]])
     else:
-        failures = validate(ROOT / "pilot/nuxt/site/notes")
+        failures = validate(ROOT / "dist")
         for failure in failures:
             print(failure, file=sys.stderr)
         sys.exit(bool(failures))

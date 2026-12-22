@@ -11,4 +11,4 @@ function run(args) {
   assert.equal(result.status, 0, (result.stdout || "") + (result.stderr || ""));
 }
 test("SEO checker passes positive and negative fixtures", () => run(["--self-test"]));
-test("SEO contract covers Nuxt output, sitemap, robots and internal links", { skip: !process.env.SEO_REQUIRED && !existsSync(new URL("../pilot/nuxt/site/notes/sitemap.xml", import.meta.url)) }, () => run([]));
+test("SEO contract covers built output, sitemap, robots and internal links", { skip: !process.env.SEO_REQUIRED && !existsSync(new URL("../dist/sitemap.xml", import.meta.url)) }, () => run([]));
