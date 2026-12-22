@@ -3799,10 +3799,10 @@ index f1034d6..0000000
 -</template>
 diff --git a/src/pages/guide/sections/02-quickstart.vue b/src/pages/guide/sections/02-quickstart.vue
 new file mode 100644
-index 0000000..c718e09
+index 0000000..dbaa848
 --- /dev/null
 +++ b/src/pages/guide/sections/02-quickstart.vue
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,78 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -3811,7 +3811,7 @@ index 0000000..c718e09
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="02" eyebrow="START / 第一次開始" title="第一次開始" /><p class="chapter-subtitle">第一次使用：選擇需求整理或程式開發</p></div>
-+        <p>共通前提是 Orca 與你要使用的 Agent CLI／帳號已安裝並完成登入。第一次設定可能超過五分鐘，先完成一個小任務即可。</p>
++        <p>第一次設定可能超過五分鐘，先完成一個小任務即可。</p>
 +      </div>
 +
 +      <div class="grid three">
@@ -3822,7 +3822,7 @@ index 0000000..c718e09
 +        </div>
 +        <div class="card">
 +          <strong>② 準備你已使用的 Agent</strong>
-+          <p>例如 Claude Code、Codex。Orca 是工作環境，不是另一個模型；先完成 CLI 與帳號登入。</p>
++          <p>例如 Claude Code、Codex。先完成 CLI 與帳號登入。</p>
 +        </div>
 +        <div class="card">
 +          <strong>③ 加入既有專案</strong>
@@ -3850,7 +3850,6 @@ index 0000000..c718e09
 +        <div class="card">
 +          <p class="eyebrow">PATH B · UX / FRONTEND / ENGINEERING</p>
 +          <h3>我要修改畫面或開發功能</h3>
-+          <p>這條路徑會碰到 Git，因此先隔離工作目錄，再讓 Agent 修改。</p>
 +          <div class="steps" style="margin-top:12px;">
 +            <div class="step"><b>1</b><span>從正確的整合分支建立一個功能 Worktree。</span></div>
 +            <div class="step"><b>2</b><span>先讀相關 SPEC／OpenSpec，確認允許修改的範圍。</span></div>
@@ -4113,10 +4112,10 @@ index 18e7bac..0000000
 -</template>
 diff --git a/src/pages/guide/sections/03-journey.vue b/src/pages/guide/sections/03-journey.vue
 new file mode 100644
-index 0000000..d6abdb7
+index 0000000..08b8579
 --- /dev/null
 +++ b/src/pages/guide/sections/03-journey.vue
-@@ -0,0 +1,77 @@
+@@ -0,0 +1,88 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +import Tutorial from "../Tutorial.vue";
@@ -4134,39 +4133,21 @@ index 0000000..d6abdb7
 +        <article class="card accent">
 +          <p class="eyebrow">PM / SA · 需求與規格</p>
 +          <h3>把一堆需求討論，整理成可以開發的工作</h3>
-+          <div class="steps" style="margin-top:12px;">
-+            <div class="step"><b>1</b><span>提供會議紀錄、現有流程、Repo／規格等可用來源。</span></div>
-+            <div class="step"><b>2</b><span>Agent 唯讀整理角色、流程、狀態、例外與未知事項。</span></div>
-+            <div class="step"><b>3</b><span>產出流程草稿、Scenario、需求差異與決策清單。</span></div>
-+          </div>
 +          <div class="callout"><b>成果：</b>可審查的需求與規格草稿，不是 AI 自動核准的業務規則。</div>
-+          <p class="note">適合：需求反覆、SA 原型不一致、前後端對流程理解不同。</p>
 +          <a class="role-jump" href="#role-sa">看 SA 實際 Prompt →</a>
 +        </article>
 +
 +        <article class="card">
 +          <p class="eyebrow">UX / DESIGN · 畫面與互動</p>
 +          <h3>把「這個畫面不順」變成可定位、可修改的問題</h3>
-+          <div class="steps" style="margin-top:12px;">
-+            <div class="step"><b>1</b><span>在 Orca Browser 開啟正在開發的頁面。</span></div>
-+            <div class="step"><b>2</b><span>用 Design Mode 點選元件，描述預期互動與畫面。</span></div>
-+            <div class="step"><b>3</b><span>Agent 修改後，檢查 Diff、桌機與手機狀態。</span></div>
-+          </div>
 +          <div class="callout"><b>成果：</b>可操作的介面修改與可檢查的變更紀錄。</div>
-+          <p class="note">適合：AI 產生的 HTML 雛形品質不一、畫面需要快速迭代。</p>
 +          <a class="role-jump" href="#role-ux">看設計師實際 Prompt →</a>
 +        </article>
 +
 +        <article class="card">
 +          <p class="eyebrow">ENGINEERING · 開發與協作</p>
 +          <h3>讓多個功能並行開發，仍然知道誰在做、如何驗收</h3>
-+          <div class="steps" style="margin-top:12px;">
-+            <div class="step"><b>1</b><span>每個可獨立驗收的功能建立自己的 Worktree。</span></div>
-+            <div class="step"><b>2</b><span>Coordinator 分派 Task，Worker 回報進度與阻塞。</span></div>
-+            <div class="step"><b>3</b><span>檢查 Heartbeat、Diff、測試與 PR，再決定整合。</span></div>
-+          </div>
 +          <div class="callout"><b>成果：</b>隔離的功能變更、測試證據與可追蹤交付。</div>
-+          <p class="note">適合：多個 Agent 同時開發、任務容易互相踩檔或需要長時間執行。</p>
 +          <a class="role-jump" href="#orchestration">看多 Agent 協作方式 →</a>
 +        </article>
 +      </div>
@@ -4174,7 +4155,36 @@ index 0000000..d6abdb7
 +<div v-html="tutorialDataScript"></div>
 +
 +      <details class="lab-accordion" id="tutorial-practice">
-+        <summary>互動實作與四階學習路線</summary>
++        <summary>案例步驟、互動實作與四階路線</summary>
++        <div class="grid three case-steps">
++          <div class="card">
++            <p class="eyebrow">PM / SA · 需求與規格</p>
++            <div class="steps">
++            <div class="step"><b>1</b><span>提供會議紀錄、現有流程、Repo／規格等可用來源。</span></div>
++            <div class="step"><b>2</b><span>Agent 唯讀整理角色、流程、狀態、例外與未知事項。</span></div>
++            <div class="step"><b>3</b><span>產出流程草稿、Scenario、需求差異與決策清單。</span></div>
++          </div>
++            <p class="note">適合：需求反覆、SA 原型不一致、前後端對流程理解不同。</p>
++          </div>
++          <div class="card">
++            <p class="eyebrow">UX / DESIGN · 畫面與互動</p>
++            <div class="steps">
++            <div class="step"><b>1</b><span>在 Orca Browser 開啟正在開發的頁面。</span></div>
++            <div class="step"><b>2</b><span>用 Design Mode 點選元件，描述預期互動與畫面。</span></div>
++            <div class="step"><b>3</b><span>Agent 修改後，檢查 Diff、桌機與手機狀態。</span></div>
++          </div>
++            <p class="note">適合：AI 產生的 HTML 雛形品質不一、畫面需要快速迭代。</p>
++          </div>
++          <div class="card">
++            <p class="eyebrow">ENGINEERING · 開發與協作</p>
++            <div class="steps">
++            <div class="step"><b>1</b><span>每個可獨立驗收的功能建立自己的 Worktree。</span></div>
++            <div class="step"><b>2</b><span>Coordinator 分派 Task，Worker 回報進度與阻塞。</span></div>
++            <div class="step"><b>3</b><span>檢查 Heartbeat、Diff、測試與 PR，再決定整合。</span></div>
++          </div>
++            <p class="note">適合：多個 Agent 同時開發、任務容易互相踩檔或需要長時間執行。</p>
++          </div>
++        </div>
 +        <div class="detail-body">
 +        <p>先看你熟悉的工作，再理解背後用了哪些 Orca 功能。每個案例都標出 Agent 能做的事，以及仍需由人決定的部分。</p>
 +        <Tutorial />
@@ -4196,10 +4206,10 @@ index 0000000..d6abdb7
 +</template>
 diff --git a/src/pages/guide/sections/04-crossroles.vue b/src/pages/guide/sections/04-crossroles.vue
 new file mode 100644
-index 0000000..85b7377
+index 0000000..1b30c3e
 --- /dev/null
 +++ b/src/pages/guide/sections/04-crossroles.vue
-@@ -0,0 +1,306 @@
+@@ -0,0 +1,318 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +import CopyPrompt from "../CopyPrompt.vue";
@@ -4216,8 +4226,9 @@ index 0000000..85b7377
 +      <h3 style="margin-block:22px 12px;">各職能可複製的 Prompt｜點選情境展開</h3>
 +
 +      <details class="lab-accordion" id="role-pm">
-+        <summary>PM｜專案需求新增：先排計畫、找依賴，不直接叫 AI 開發</summary>
++        <summary>PM｜排計畫、找依賴</summary>
 +        <div class="detail-body">
++          <p>專案需求新增：先排計畫、找依賴，不直接叫 AI 開發。</p>
 +          <p><b>輸入：</b>合約範圍、需求變更、會議紀錄、交期與可用人力。<b>交付：</b>WBS、里程碑、依賴、風險、決策紀錄；沒有來源的工期不得假裝精確。</p>
 +          <div class="role-prompt">
 +<pre class="code">專案：【專案名稱】
@@ -4239,8 +4250,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-po">
-+        <summary>PO／業務負責人｜決定做什麼、哪些規則可交付</summary>
++        <summary>PO｜決定做什麼</summary>
 +        <div class="detail-body">
++          <p>決定做什麼、哪些規則可交付。</p>
 +          <p><b>輸入：</b>業務目標、使用者需求、法規或合約限制、SA 問題清單。<b>交付：</b>優先順序、驗收條件、核准／駁回紀錄。</p>
 +          <div class="role-prompt">
 +<pre class="code">業務目標：【這次要達成的目標】
@@ -4262,8 +4274,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-sa">
-+        <summary>SA｜從服務流程與 HTML 原型整理需求、狀態與 API 契約</summary>
++        <summary>SA｜整理流程與契約</summary>
 +        <div class="detail-body">
++          <p>從服務流程與 HTML 原型整理需求、狀態與 API 契約。</p>
 +          <p><b>輸入：</b>核准的需求、訪談記錄、既有資料、API 文件、前後台原型。<b>交付：</b>角色／流程／狀態表、資料契約、OpenSpec 草稿及差異報告。</p>
 +          <div class="role-prompt">
 +<pre class="code">分析對象：【你的系統與流程名稱，取代下方的考選繳費舉例】
@@ -4286,8 +4299,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-ux">
-+        <summary>UX/UI｜檢查 SA／PM 產生的 HTML 雛形，讓 AI 幫忙整理體驗</summary>
++        <summary>UX/UI｜檢查 HTML 雛形</summary>
 +        <div class="detail-body">
++          <p>檢查 SA／PM 產生的 HTML 雛形，讓 AI 幫忙整理體驗。</p>
 +          <p><b>輸入：</b>原型、流程與設計規範。<b>交付：</b>可定位的問題清單、優先順序、調整後畫面與測試結果。</p>
 +          <div class="role-prompt">
 +<pre class="code">原型：【原型連結或檔案位置】
@@ -4307,8 +4321,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-frontdesign">
-+        <summary>前端設計師｜原型變成可操作的 Vue 互動與可驗收元件</summary>
++        <summary>前端設計師｜做可操作元件</summary>
 +        <div class="detail-body">
++          <p>原型變成可操作的 Vue 互動與可驗收元件。</p>
 +          <p><b>輸入：</b>核准流程、設計系統、原型與 API／Mock 範圍。<b>交付：</b>可操作頁面、元件狀態、RWD／無障礙紀錄。</p>
 +          <div class="role-prompt">
 +<pre class="code">指定功能：【功能名稱】
@@ -4329,8 +4344,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-frontend">
-+        <summary>Frontend｜規格確認後再切 Worktree，Mock 與互動留同一功能</summary>
++        <summary>Frontend｜確認規格再開發</summary>
 +        <div class="detail-body">
++          <p>規格確認後再切 Worktree，Mock 與互動留同一功能。</p>
 +          <p><b>輸入：</b>已核准 Scenario、既有 Vue 專案、API／Mock 契約。<b>交付：</b>功能 Diff、測試、Browser 操作證據、提交紀錄。</p>
 +          <div class="role-prompt">
 +<pre class="code">指定功能：【這次要處理的完整功能名稱】
@@ -4352,8 +4368,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-backend">
-+        <summary>Backend｜從 SA 契約檢查 API、授權及資料交易</summary>
++        <summary>Backend｜檢查 API 與授權</summary>
 +        <div class="detail-body">
++          <p>從 SA 契約檢查 API、授權及資料交易。</p>
 +          <p><b>輸入：</b>已批准流程、OpenAPI／Swagger、資料模型與現有後端實作。<b>交付：</b>契約差異、交易及錯誤處理方案、整合測試結果。</p>
 +          <div class="role-prompt">
 +<pre class="code">指定功能：【功能或 API 名稱】
@@ -4373,8 +4390,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-qa">
-+        <summary>QA｜從驗收 Scenario 產生測試矩陣，而不是讓 AI 猜預期結果</summary>
++        <summary>QA｜產生測試矩陣</summary>
 +        <div class="detail-body">
++          <p>從驗收 Scenario 產生測試矩陣，而不是讓 AI 猜預期結果。</p>
 +          <p><b>輸入：</b>核准規格、環境與測試帳號權限。<b>交付：</b>案例表、結果、截圖或重現證據、缺陷清單。</p>
 +          <div class="role-prompt">
 +<pre class="code">測試對象：【功能或流程名稱，取代下方的報名／繳費／補件舉例】
@@ -4395,8 +4413,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-security">
-+        <summary>資安／個資｜在設計與開發階段提早做風險盤點</summary>
++        <summary>資安／個資｜提早盤點風險</summary>
 +        <div class="detail-body">
++          <p>在設計與開發階段提早做風險盤點。</p>
 +          <p><b>輸入：</b>資料分類、權限矩陣、資料流、前後端程式及企業資安政策。<b>交付：</b>風險清單、證據、修正責任與複驗結果。</p>
 +          <div class="role-prompt">
 +<pre class="code">稽核對象：【功能名稱】
@@ -4416,8 +4435,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-devops">
-+        <summary>DevOps／維運｜上線前產出部署與回復計畫</summary>
++        <summary>DevOps／維運｜部署與回復</summary>
 +        <div class="detail-body">
++          <p>上線前產出部署與回復計畫。</p>
 +          <p><b>輸入：</b>部署架構、環境設定、CI/CD、資料變更、驗收結果與維運窗口。<b>交付：</b>部署檢查表、回復策略、監控及交接紀錄。</p>
 +          <div class="role-prompt">
 +<pre class="code">版本與範圍：【系統名稱、版本與這次變更】
@@ -4437,8 +4457,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-support">
-+        <summary>系統管理／客服｜將使用問題變成可追蹤修復工作</summary>
++        <summary>系統管理／客服｜追蹤修復</summary>
 +        <div class="detail-body">
++          <p>將使用問題變成可追蹤修復工作。</p>
 +          <p><b>輸入：</b>去識別化通報、操作路徑、系統版本、錯誤紀錄與支援知識庫。<b>交付：</b>問題分類、重現方式、Issue 與操作說明。</p>
 +          <div class="role-prompt">
 +<pre class="code">系統：【系統名稱與版本】
@@ -4458,8 +4479,9 @@ index 0000000..85b7377
 +      </details>
 +
 +      <details class="lab-accordion" id="role-lead">
-+        <summary>主管／Coordinator｜跨專案決定工作優先級與 AI 派工邊界</summary>
++        <summary>主管／Coordinator｜排優先級</summary>
 +        <div class="detail-body">
++          <p>跨專案決定工作優先級與 AI 派工邊界。</p>
 +          <p><b>輸入：</b>各專案需求、既有承諾、團隊容量及阻塞。<b>交付：</b>優先級、Owner、可並行範圍、決策與驗收閘門。</p>
 +          <div class="role-prompt">
 +<pre class="code">專案範圍：【要一起排序的專案】
@@ -5139,10 +5161,10 @@ index bbeee66..0000000
 -</template>
 diff --git a/src/pages/guide/sections/10-teamwork.vue b/src/pages/guide/sections/10-teamwork.vue
 new file mode 100644
-index 0000000..2c16684
+index 0000000..0912a66
 --- /dev/null
 +++ b/src/pages/guide/sections/10-teamwork.vue
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,68 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -5161,7 +5183,10 @@ index 0000000..2c16684
 +        <span class="node">PR／部署</span><span class="arrow">→</span>
 +        <span class="node">監控／維運</span>
 +      </div>
-+      <h3 style="margin-block:18px 12px;">責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
++      <div class="callout">PO／業務權責確認價值、範圍、業務規則與接受條件；AI 不能代簽核准。</div>
++      <details class="lab-accordion">
++        <summary>各階段誰負責、誰批准</summary>
++        <h3 style="margin-block:18px 12px;">責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
 +      <div class="table-scroll">
 +        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table">
 +          <thead><tr><th scope="col">階段</th><th scope="col">主要執行</th><th scope="col">人工決策／核准</th><th scope="col">必要證據與規格同步</th></tr></thead>
@@ -5174,6 +5199,7 @@ index 0000000..2c16684
 +          </tbody>
 +        </table></div>
 +      </div>
++      </details>
 +      <div>
 +        
 +        <div class="card">
@@ -5208,10 +5234,10 @@ index 0000000..2c16684
 +
 +</template>
 diff --git a/src/pages/guide/sections/11-orchestration.vue b/src/pages/guide/sections/11-orchestration.vue
-index b7935d1..82e67ee 100644
+index b7935d1..180476f 100644
 --- a/src/pages/guide/sections/11-orchestration.vue
 +++ b/src/pages/guide/sections/11-orchestration.vue
-@@ -6,14 +6,111 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+@@ -6,14 +6,113 @@ import SectionHeading from "../../../components/SectionHeading.vue";
      <div class="section-card">
        <div class="section-head">
          <div><SectionHeading number="11" eyebrow="FLEET / 多 Agent 協作" title="多 Agent 協作" /><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
@@ -5222,9 +5248,9 @@ index b7935d1..82e67ee 100644
 -        <div class="card"><strong>Worker</strong><p>只負責明確 Task。只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId；阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></div>
 +      <div class="callout"><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</div>
 +
-+      <div class="callout"><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</div>
-+      <div class="callout"><b>禁止雙重派工：</b>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher；不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</div>
-+      <details open class="lab-accordion" id="orca-ui-first-loop">
++      <div class="callout"><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</div>
++      <div class="callout"><b>禁止雙重派工：</b>同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher。</div>
++      <details class="lab-accordion" id="orca-ui-first-loop">
 +        <summary>先用介面完成一輪：從專案到交付（推薦新手）</summary>
 +        <div class="detail-body">
 +          <p>多數日常工作不需要先打 Orchestration CLI。先用 Orca 桌面介面建立工作區、啟動 Agent、追蹤進度與審查 Diff；只有需要明確 Coordinator／Worker 任務生命週期、跨 Agent 派工或自動化時，才進一步使用下方 CLI 與原生 Orchestration。</p>
@@ -5317,6 +5343,8 @@ index b7935d1..82e67ee 100644
 +      <details class="lab-accordion">
 +        <summary>CLI 派工、監督與安全檢查</summary>
 +        <div class="detail-body">
++        <p>依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。</p>
++        <p>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</p>
 +        <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
 +        <div class="grid three">
 +        <div class="card accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、處理提問與完成回報、檢查結果。採事件喚醒；收到 Orca 通知後再 check，不需永久輪詢。</p></div>
@@ -5328,7 +5356,7 @@ index b7935d1..82e67ee 100644
          <span class="node">Run</span><span class="arrow">→</span>
          <span class="node">Task</span><span class="arrow">→</span>
          <span class="node spec">Dispatch / Worker</span><span class="arrow">→</span>
-@@ -21,30 +118,25 @@ import SectionHeading from "../../../components/SectionHeading.vue";
+@@ -21,30 +120,25 @@ import SectionHeading from "../../../components/SectionHeading.vue";
          <span class="node">Worker Done</span><span class="arrow">→</span>
          <span class="node">Review / Gate</span>
        </div>
@@ -5370,7 +5398,7 @@ index b7935d1..82e67ee 100644
            <pre class="code"># Worker 阻塞時，依 preamble 將問題送給所屬 Run
  orca orchestration ask \
    --question "API 尚未完成，這個頁面可以先用 Mock 嗎？" \
-@@ -53,23 +145,19 @@ orca orchestration ask \
+@@ -53,23 +147,19 @@ orca orchestration ask \
  # 需要等待答案時，才加 --wait；也可用 --resume &lt;message_id&gt;
  orca orchestration ask --resume &lt;message_id&gt; --wait --json
  
@@ -5401,7 +5429,7 @@ index b7935d1..82e67ee 100644
            <pre class="code"># Coordinator 被 Orca 喚醒後
  orca orchestration check --run &lt;runId&gt; --json
  
-@@ -77,14 +165,24 @@ orca orchestration check --run &lt;runId&gt; --json
+@@ -77,14 +167,24 @@ orca orchestration check --run &lt;runId&gt; --json
  orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
  orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50 --json
  
@@ -5433,7 +5461,7 @@ index b7935d1..82e67ee 100644
          <div class="label">Coordinator 監督規則（可複製）</div>
          <pre>請使用 Orca 官方 Orchestration，不要用文字模擬 Worker。
  先確認 Runtime、Run、Task、Dispatch 與 Worktree 狀態。
-@@ -94,9 +192,12 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
+@@ -94,9 +194,12 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
  派工後不要無意義地永久輪詢；只有明確需要 wait 模式時才使用等待命令。
  遇到需求不明、重大範圍變更、個資或不可逆操作，回來向我確認。
  不要因為沒有新訊息就認定 Worker 已死亡；先檢查 Dispatch、Worker 輸出與實際程序。
@@ -5589,10 +5617,10 @@ index cd1ef0e..0000000
 -</template>
 diff --git a/src/pages/guide/sections/13-problems.vue b/src/pages/guide/sections/13-problems.vue
 new file mode 100644
-index 0000000..94e75d2
+index 0000000..26e1545
 --- /dev/null
 +++ b/src/pages/guide/sections/13-problems.vue
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,18 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +import Problems from "../Problems.vue";
@@ -5602,7 +5630,6 @@ index 0000000..94e75d2
 +    <div class="section-card">
 +      <div class="section-head">
 +        <div><SectionHeading number="13" eyebrow="TROUBLESHOOT / 常見卡關" title="常見痛點" /><p class="chapter-subtitle">我現在遇到這個問題，要用哪個 Orca 功能？</p></div>
-+        <p>每個案例都固定用同一個結構：白話 → 在哪裡按 → 工程師要知道什麼 → OpenSpec → 操作 → 驗證。</p>
 +      </div>
 +
 +      <Problems />
@@ -5756,10 +5783,10 @@ index a380dde..0000000
 -</template>
 diff --git a/src/pages/guide/sections/14-watchdog.vue b/src/pages/guide/sections/14-watchdog.vue
 new file mode 100644
-index 0000000..46ed626
+index 0000000..8b2c1d7
 --- /dev/null
 +++ b/src/pages/guide/sections/14-watchdog.vue
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,93 @@
 +<script setup>
 +import SectionHeading from "../../../components/SectionHeading.vue";
 +</script>
@@ -5780,7 +5807,7 @@ index 0000000..46ed626
 +        </tbody>
 +      </table></div>
 +      <p class="note">表中指令只查看狀態。Orca 沒有保證心跳逾時後會自動停止、重啟或重派；要停止或重試，先照 <a class="role-jump" href="#watchdog-check-commands">A｜先檢查再恢復</a> 查證。</p>
-+      <details open id="watchdog-check-commands">
++      <details class="lab-accordion" id="watchdog-check-commands">
 +        <summary>A｜Worker 疑似卡住時，先檢查再恢復</summary>
 +        <div class="detail-body">
 +          <pre class="code">orca orchestration worker-show --dispatch &lt;dispatchId&gt; --json
@@ -5801,7 +5828,7 @@ index 0000000..46ed626
 +      </details>
 +      <div class="callout"><b>最重要的原則：</b>Heartbeat 是訊號，Dashboard 是狀態視圖，Watchdog 是監督政策，Recovery 是經查證後的處置。四者不能混為一談。只有積極證明前一個 Dispatch 已 failed／stopped，才可考慮明確 retry；<code>consumer_fenced</code>、<code>outcome_unknown</code>、遠端失聯或單純沒有新訊息，都不能單獨授權重派、release 或停止 Worker。</div>
 +      <details class="lab-accordion">
-+        <summary>四種心跳與監督表的差別</summary>
++        <summary>四種心跳、監督表與長時間等待</summary>
 +        <div class="detail-body">
 +        <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
 +        <div class="grid two">
@@ -5832,11 +5859,6 @@ index 0000000..46ed626
 +      </div>
 +        <p class="note">Orca 沒有在上述官方文件承諾通用的 Worker heartbeat 固定秒數。Watchdog 門檻應由團隊依任務型態、模型延遲與長指令時間設定，不要把 15 秒誤當 Worker 心跳週期。</p>
 +        <p class="note">官方參考：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration / Worker heartbeat / explicit retry</a>、<a href="https://orca.dev/docs/model/agents-sessions" target="_blank" rel="noopener noreferrer">Agent Dashboard / Restart chip</a>、<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile heartbeat troubleshooting</a>、<a href="https://orca.dev/docs/remote-servers" target="_blank" rel="noopener noreferrer">Remote Server Supervisor</a>。</p>
-+        </div>
-+      </details>
-+      <details class="lab-accordion">
-+        <summary>長時間等待與 Server 穩定運作</summary>
-+        <div class="detail-body">
 +        <h3>B｜長時間等待、手機轉圈或 Agent 已結束，怎麼判斷？</h3>
 +        <ul>
 +            <li><b>Orchestration check 等待：</b>CLI 在等待期間會每 15 秒把小型 JSON keepalive 行（<code>_keepalive</code>）寫到 stderr；這是 check 命令仍在等待的訊號，不是 Worker 自己的 heartbeat。舊名 <code>_heartbeat</code> 暫時保留相容。</li>
