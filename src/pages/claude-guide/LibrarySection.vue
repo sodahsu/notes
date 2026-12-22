@@ -135,7 +135,7 @@ defineExpose({ openChapter });
 </script>
 
 <template>
-  <Disclosure class="library-panel border! border-ink! bg-surface px-4 md:px-6" id="library">
+  <Disclosure class="library-panel border! border-ink! bg-surface px-4 max-md:-mx-5 max-md:border-x-0! md:px-6" id="library">
       <template #summary>
         <span class="library-label min-w-0 py-2">
           <strong class="block text-card font-bold text-balance">完整圖解教材與功能查詢</strong>

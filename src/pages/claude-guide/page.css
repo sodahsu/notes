@@ -43,6 +43,31 @@
   .claude-page .on-dark .prompt { border: 1px solid var(--color-ink-2); }
 
   .claude-page .case-swap { margin: 8px 0 16px; }
+  .claude-page .prompt-fold > summary { padding: 10px 0; font-size: var(--lab-text-min); line-height: 24px; }
+
+  /* 提問／交辦對照卡：比較表與第 08 章共用 */
+  .claude-page .compare-grid { display: grid; gap: 24px; margin-top: 16px; }
+  .claude-page .compare-card { min-width: 0; padding: 20px; border: 1px solid var(--color-ink); background: var(--color-surface); }
+  .claude-page .compare-card header { padding-bottom: 12px; border-bottom: 1px solid var(--color-ink); }
+  .claude-page .compare-card header :is(h3, h4) { margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .claude-page .compare-card header span { font-size: var(--lab-text-min); color: var(--color-ink-2); }
+  .claude-page .compare-card dl > div { padding: 12px 0; border-bottom: 1px solid var(--color-line-soft); }
+  .claude-page .compare-card dl > div:last-child { border-bottom: 0; }
+  .claude-page .compare-card dt { font-weight: 700; }
+  .claude-page .compare-card dd { color: var(--color-ink-2); }
+  @media (min-width: 768px) { .claude-page .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* 引導步驟的模型與額度小卡，無 JavaScript 版共用同一組 class */
+  .claude-page .guide-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .claude-page .guide-quota { display: grid; gap: 16px; }
+  .claude-page :is(.guide-models, .guide-quota) > div { padding-top: 12px; border-top: 1px solid var(--color-ink); }
+  .claude-page :is(.guide-models, .guide-quota) :is(strong, span) { display: block; }
+  .claude-page :is(.guide-models, .guide-quota) strong { font-size: 1.25rem; }
+  .claude-page .guide-models .guide-recommended { padding-inline: 12px; padding-bottom: 12px; border-top-width: 4px; background: var(--color-surface); }
+  @media (min-width: 768px) {
+    .claude-page .guide-models { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .claude-page .guide-quota { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   /* 表格：外觀沿用全站 .lab-table，這裡只補教材表格的對齊 */
   .claude-page .lab-table { margin: 16px 0; }
@@ -92,7 +117,9 @@
 
   /* 測驗：整列選項可點 */
   .claude-page .quiz-item { min-width: 0; padding-top: 16px; border-top: 1px solid var(--color-line-soft); }
-  .claude-page .quiz-item legend { font-weight: 700; }
+  /* legend 浮動後才不會騎在分隔線上 */
+  .claude-page .quiz-item legend { float: left; width: 100%; font-weight: 700; }
+  .claude-page .quiz-item legend + label { clear: both; }
   .claude-page .quiz-item legend b { margin-right: 4px; font-family: var(--font-display); color: var(--color-ink-2); }
   .claude-page .quiz-item label { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 8px 0; cursor: pointer; }
   .claude-page .quiz-item input { flex: none; width: 16px; height: 16px; margin-top: 6px; accent-color: var(--color-ink); }

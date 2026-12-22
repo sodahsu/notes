@@ -245,7 +245,7 @@ defineExpose({ setStep });
                         <button type="button" data-mode="chat" :aria-pressed="String(state.mode === 'chat')" @click="selectMode('chat')">提問（上傳附件）</button>
                         <button type="button" data-mode="cowork" :aria-pressed="String(state.mode === 'cowork')" @click="selectMode('cowork')">交辦（授權資料夾）</button>
                       </div>
-                      <Disclosure id="cowork-notes" ref="coworkNotesRef" :hidden="state.mode !== 'cowork'" title="進階：交辦用的資料夾與工作流程">
+                      <Disclosure id="cowork-notes" class="border-b-0!" ref="coworkNotesRef" :hidden="state.mode !== 'cowork'" title="進階：交辦用的資料夾與工作流程">
                           <div class="callout warning">
                             交辦（舊版選 Cowork）：解壓 ZIP，僅授權該 <strong>claude-practice-…</strong> 父資料夾。input 為來源副本（不得修改）；output 為成果。先用手動核准、確認計畫，禁止讀取其他位置及正式系統。提問則上傳 input 內相同素材。
                           </div>
@@ -331,9 +331,9 @@ defineExpose({ setStep });
             </template>
 
             <template v-else-if="state.guideStep === 5">
-              <div class="guide-models grid grid-cols-2 gap-4 md:grid-cols-4 [&>div]:border-t [&>div]:border-ink [&>div]:pt-3 [&_span]:block [&_strong]:block [&_strong]:text-lead">
+              <div class="guide-models">
                 <div><strong>Haiku</strong><span>快速問答、簡單翻譯</span></div>
-                <div class="guide-recommended border-t-4! bg-surface px-3 pb-3"><strong>Sonnet</strong><span>日常主力：Email、文件、表格</span></div>
+                <div class="guide-recommended"><strong>Sonnet</strong><span>日常主力：Email、文件、表格</span></div>
                 <div><strong>Opus</strong><span>複雜比對、深度分析</span></div>
                 <div><strong>Fable</strong><span>特別複雜的長程工作（如可用）</span></div>
               </div>
@@ -341,7 +341,7 @@ defineExpose({ setStep });
             </template>
 
             <template v-else-if="state.guideStep === 6">
-              <div class="guide-quota grid gap-4 md:grid-cols-2 [&>div]:border-t [&>div]:border-ink [&>div]:pt-3 [&_strong]:text-lead">
+              <div class="guide-quota">
                 <div><strong>5 小時額度</strong><p>短時間內的使用量，依帳號顯示的時間重設。</p></div>
                 <div><strong>每週額度</strong><p>整週累積用量；短期額度恢復，不代表每週額度也恢復。</p></div>
               </div>

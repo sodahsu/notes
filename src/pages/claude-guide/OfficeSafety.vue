@@ -21,7 +21,7 @@ function onDownload() {
     <div class="on-dark bg-ink text-white">
       <Container class="py-10 md:py-16">
         <SectionTitle title="使用前先做好安全設定" />
-        <p class="callout warning text-lead font-bold"><strong>先確認再送出：</strong>不要貼入或上傳個資、薪資、銀行帳號、密碼、正式帳冊、機密合約；送出後收不回。Skill 與安全指示只是提醒，不是強制阻擋。</p>
+        <p class="callout warning font-bold md:text-lead"><strong>先確認再送出：</strong>不要貼入或上傳個資、薪資、銀行帳號、密碼、正式帳冊、機密合約；送出後收不回。Skill 與安全指示只是提醒，不是強制阻擋。</p>
         <div class="safety-steps mt-8 grid gap-10 lg:grid-cols-3 lg:items-start lg:gap-6">
 <div class="safety-step min-w-0">
 <span class="block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">1</span>
