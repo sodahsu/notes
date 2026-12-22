@@ -1017,3 +1017,55 @@ for (const device of viewports) {
     assert.deepEqual(flashes, []);
   }));
 }
+
+// 介面一致性（HUB-11、HUB-15、HUB-21）：以下各項改壞時必須失敗
+const consistencyPages = ['learning.html', 'claude-guide.html', 'index.html', 'guide.html', 'codex-models.html'];
+for (const width of [1280, 768, 390]) {
+  const device = {viewport: {width, height: width < 768 ? 844 : 900}};
+  test('HUB-21 HUB-11 ' + width + ': only off-site menu links show an arrow and the current topic looks the same', () => onGuide(device, {}, async page => {
+    const current = [];
+    for (const path of consistencyPages) {
+      await page.goto(getPageUrl(path), {waitUntil: 'load'});
+      const menu = await page.locator('nav[aria-label="本頁選單"] a').evaluateAll(links => links.map(a => ({
+        href: a.getAttribute('href'), arrow: getComputedStyle(a, '::after').content.includes('↗'),
+      })));
+      assert.ok(menu.length, path + ' page menu');
+      for (const link of menu) assert.equal(link.arrow, /^https?:/.test(link.href), path + ' ' + link.href);
+      current.push(await page.locator('nav[aria-label="全站導覽"] a[aria-current="page"]').evaluate(a => {
+        const style = getComputedStyle(a);
+        return [style.color, style.textDecorationLine, style.borderBottomWidth, style.borderBottomStyle].join(' | ');
+      }));
+      const underlined = await page.locator('nav[aria-label="全站導覽"] a, .lab-page-header a, .lab-arrow').evaluateAll(
+        links => links.filter(a => getComputedStyle(a).textDecorationLine !== 'none').map(a => a.textContent.trim()));
+      assert.deepEqual(underlined, [], path + ' chrome links must not be text-underlined');
+    }
+    assert.deepEqual(current, consistencyPages.map(() => 'rgb(17, 17, 17) | none | 2px | solid'));
+  }));
+
+  test('HUB-15 ' + width + ': guide band reaches the viewport edge with a legible arrow and inset words', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'load'});
+    const band = page.locator('.lab-hero-band');
+    await band.scrollIntoViewIfNeeded();
+    const hero = await band.evaluate(el => {
+      const box = node => node.getBoundingClientRect();
+      const edge = document.documentElement.clientWidth;
+      const arrow = el.querySelector('.lab-arrow');
+      const hit = document.elementFromPoint(edge - 1, box(el).top + box(el).height / 2);
+      const label = el.querySelector(':scope > span');
+      return {
+        reachesEdge: el.contains(hit) && Math.abs(box(el).right - edge) <= 1,
+        inset: Math.min(...[...el.querySelectorAll('.lab-hero-words span')].map(word => edge - box(word).right)),
+        gap: box(label).left - box(arrow).right,
+        offCentre: Math.abs((box(label).top + box(label).bottom) / 2 - (box(arrow).top + box(arrow).bottom) / 2),
+        arrowColor: getComputedStyle(arrow).color,
+        overflow: document.documentElement.scrollWidth - edge,
+      };
+    });
+    assert.ok(hero.reachesEdge, 'band is clipped before the viewport edge');
+    assert.ok(hero.inset >= 20, 'hero words too close to the edge: ' + hero.inset);
+    assert.ok(hero.gap >= 8, 'arrow and label need space: ' + hero.gap);
+    assert.ok(hero.offCentre <= 2, 'label not centred on arrow: ' + hero.offCentre);
+    assert.equal(hero.arrowColor, 'rgb(255, 255, 255)');
+    assert.ok(hero.overflow <= 1, 'horizontal overflow: ' + hero.overflow);
+  }));
+}

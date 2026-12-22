@@ -1,7 +1,8 @@
 .guide-page {background:#e4e4e2;color:#111;line-height:1.8;overflow-wrap:anywhere}
 .guide-page .wrap {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:auto;padding:0}
 .guide-page .topnav,.guide-page .tutorial-tabs,.guide-page .cta-row {display:flex;flex-wrap:wrap;gap:16px}
-.guide-page .topnav a,.guide-page a {color:inherit;text-decoration:underline;text-underline-offset:4px}
+/* 正文連結用 :where 壓低權重，讓全站導覽、頁首與 Hero 箭頭沿用共用樣式 */
+.guide-page .topnav a,:where(.guide-page) a {color:inherit;text-decoration:underline;text-underline-offset:4px}
 .guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:128px}
 .guide-page .section-card,.guide-page .card,.guide-page .panel,.guide-page .box {border:0;background:transparent;border-radius:0;box-shadow:none}
 .guide-page .section-head {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
@@ -19,6 +20,7 @@
 .guide-page :is(.card,.problem-btn) small {font-size:var(--lab-text-min);line-height:var(--lab-leading)}
 .guide-page .step>span {max-width:var(--lab-measure)}
 .guide-page .wrap {padding-top:24px}
+.guide-page .lab-hero-band>span {display:inline-flex;align-items:center;min-height:52px}
 .guide-page .lab-hero .lab-eyebrow {margin:0 0 16px}.guide-page .lab-hero-descriptions {margin-top:16px}
 .guide-page .section-card>h3 {font-weight:700}
 /* hero 大字（Spec／Agent）往上凸出色帶，高度約 1.7 倍字級；把色帶下推這段超出量，001 與直排標記才不會被 Spec 蓋到。只在桌面生效，手機版 hero 是直向堆疊 */

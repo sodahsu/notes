@@ -4,7 +4,6 @@ body:has(.learning-main) .lab-nav,
 body:has(.learning-main) .lab-page-header { background:#e4e4e2; border-color:#111; }
 body:has(.learning-main) .lab-nav > div a,
 body:has(.learning-main) .lab-page-header nav a { color:#111; }
-body:has(.learning-main) .lab-nav a[aria-current="page"] { color:#a82c0c; }
 body:has(.learning-main) .lab-page-header > a { color:#111; text-decoration:none; font-size:14px; }
 body:has(.learning-main) .lab-page-header small { color:#4a4a48; }
 body:has(.learning-main) a:focus-visible,
