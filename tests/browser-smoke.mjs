@@ -117,6 +117,7 @@ for (const device of viewports) {
       const levels = journey.locator('.grid.four a.entry');
       assert.equal(await levels.count(), 4, 'four progressive learning levels');
 
+      await page.locator('#tutorial-practice > summary').click();
       const tutorial = page.locator('#tutorialLab');
       const tabs = tutorial.locator('[role="tab"]');
       const expectedTutorialIds = ["tutorial-pm-sa", "tutorial-design", "tutorial-engineering"];
@@ -196,6 +197,7 @@ for (const device of viewports) {
         assert.ok((await page.locator('#problemPrompt').innerText()).length > 10);
       }
 
+      await page.locator('#crossroles summary', {hasText: '12 種職能各負責什麼'}).click();
       const roleLinks = page.locator('#crossroles a.role-jump[href^="#role-"]');
       assert.equal(await roleLinks.count(), roles.length, 'all contracted role cards');
       for (let i = 0; i < roles.length; i++) {
@@ -240,6 +242,7 @@ for (const device of viewports) {
         device.name + ' orchestration horizontal overflow ' + JSON.stringify(orchestrationSize));
 
       const watchdog = page.locator('#watchdog');
+      await watchdog.locator('details').evaluateAll(all => all.forEach(d => { d.open = true; }));
       for (const term of ['Worker Heartbeat', 'Agent Dashboard', 'Mobile Heartbeat',
         'Runtime Supervisor', 'Healthy', 'Stale', 'Unknown／Fenced', 'consumer_fenced',
         'outcome_unknown', 'worker-stop', '--retry-of']) {
@@ -567,6 +570,7 @@ for (const device of viewports) {
       });
       await page.goto(pageUrl, {waitUntil: 'networkidle'});
       assert.equal(await page.evaluate(() => scrollY), 0, 'first load does not scroll');
+      await page.locator('#tutorial-practice').evaluate(el => { el.open = true; });
       const next = page.locator('#tutorialNext');
       // 連續 10 個畫格 scrollY 不變才算靜止，上一輪平滑捲動的尾段不會干擾下一次
       const settled = () => page.evaluate(() => new Promise(done => {
@@ -735,6 +739,52 @@ for (const device of viewports) {
 }
 
 
+// Orca 手冊收合（HUB-22）：長度上限、錨點展開、無 JavaScript 可讀
+const maxScreens = {desktop: 24, mobile: 32};
+
+for (const device of viewports) {
+  test('HUB-22 ' + device.name + ': guide stays within the length budget', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    assert.ok(screens <= maxScreens[device.name], device.name + ' guide is ' + screens.toFixed(2) + ' screens');
+  }));
+
+  test('HUB-22 ' + device.name + ': folded anchors open from deep links, reload and repeated clicks', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    const revealed = async id => {
+      assert.equal(await page.evaluate(id => {
+        for (let d = document.getElementById(id).closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
+        return true;
+      }, id), true, '#' + id + ' must be expanded');
+      await inView(page, '#' + id);
+    };
+    for (const id of ['role-sa', 'tutorialLab', 'orca-ui-visual-guide']) {
+      await page.goto(pageUrl + '#' + id, {waitUntil: 'networkidle'});
+      await revealed(id);
+      await page.reload({waitUntil: 'networkidle'});
+      await revealed(id);
+      await page.goto('about:blank');
+    }
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const link = page.locator('#journey a[href="#role-sa"]');
+    for (let round = 0; round < 2; round++) {
+      await page.locator('#role-sa').evaluate(el => { el.open = false; });
+      await link.click();
+      await revealed('role-sa');
+    }
+  }));
+
+  test('HUB-22 ' + device.name + ' without JavaScript: every folded block opens natively', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    assert.equal(await page.locator('main details details').count(), 0, 'one level of folding only');
+    for (const details of await page.locator('main section details').all()) {
+      const summary = details.locator(':scope > summary');
+      assert.equal(await summary.isVisible(), true);
+      if (!(await isOpen(details))) await summary.click();
+      assert.equal(await details.locator(':scope > :not(summary)').first().isVisible(), true, await summary.innerText());
+    }
+  }));
+}
+
 // 拿到 Prompt 之後怎麼換成自己的（ROLE-05、LANDING-04、LANDING-10、TUTORIAL-12、HUB-27）
 const stubClipboard = (page, mode) => page.evaluate(mode => {
   window.__copied = null;
@@ -819,6 +869,7 @@ for (const device of viewports) {
   test('TUTORIAL-12 ' + device.name + ': replacement hint follows the selected case', () => onGuide(device, {}, async page => {
     await page.goto(pageUrl, {waitUntil: 'networkidle'});
     const data = JSON.parse(await page.locator('#tutorialData').textContent());
+    await page.locator('#tutorial-practice > summary').click();
     const tabs = page.locator('#tutorialLab [role="tab"]');
     for (let i = 0; i < data.length; i++) {
       await tabs.nth(i).click();
@@ -986,6 +1037,74 @@ for (const device of viewports) {
   }));
 }
 
+// HUB-23：Codex 頁的長度上限、錨點展開與無 JavaScript 可讀。
+const codexAnchors = ['models', 'effort', 'ultra', 'cost', 'dispatch', 'luna', 'luna-tasks', 'luna-fleet', 'luna-rules', 'sources'];
+const landed = async (page, id) => {
+  await page.waitForFunction(id => {
+    const el = document.getElementById(id);
+    for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
+    const top = el.getBoundingClientRect().top;
+    return top > -2 && top < innerHeight - 40;
+  }, id, {timeout: 5000});
+};
+for (const device of viewports) {
+  const limit = device.viewport.width < 768 ? 9 : 7;
+  test('HUB-23 ' + device.name + ': Codex page stays within ' + limit + ' screens', () => onGuide(device, {}, async page => {
+    await page.goto(getPageUrl('codex-models.html'), {waitUntil: 'networkidle'});
+    await page.evaluate(() => document.fonts.ready);
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    assert.ok(screens <= limit, 'too long: ' + screens);
+  }));
+
+  test('HUB-23 ' + device.name + ': anchors open collapsed lessons on load, reload, menu and repeat clicks', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    const url = getPageUrl('codex-models.html');
+    for (const id of codexAnchors) {
+      await page.goto('about:blank');
+      await page.goto(url + '#' + id, {waitUntil: 'networkidle'});
+      await landed(page, id);
+    }
+    await page.goto('about:blank');
+    await page.goto(url + '#cost', {waitUntil: 'networkidle'});
+    await page.reload({waitUntil: 'networkidle'});
+    await landed(page, 'cost');
+    // 頁內沒有指向收合區的現成連結，用暫時連結驗證「同一個連結再點一次」。
+    await page.evaluate(() => document.querySelector('#models h2').insertAdjacentHTML('afterend', '<a id="again" href="#cost">cost</a>'));
+    await page.evaluate(() => { document.getElementById('cost').closest('details').open = false; });
+    await page.locator('#again').click();
+    await landed(page, 'cost');
+    for (const link of await page.locator('nav[aria-label="本頁選單"] a').all()) {
+      await link.click();
+      await landed(page, (await link.getAttribute('href')).slice(1));
+    }
+  }));
+
+  test('HUB-23 ' + device.name + ' without JavaScript: collapsed lessons stay readable', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(getPageUrl('codex-models.html'), {waitUntil: 'load'});
+    for (const id of codexAnchors) assert.equal(await page.locator('#' + id).count(), 1, id);
+    for (const section of await page.locator('main details').all()) {
+      const body = section.locator(':scope > :not(summary)').first();
+      assert.equal(await body.isVisible(), false, 'collapsed in the static page');
+      await section.locator('summary').click();
+      assert.equal(await body.isVisible(), true);
+    }
+  }));
+}
+
+// HUB-30：768px 的橘帶上，裝飾關鍵字不可蓋住行動文字。
+test('HUB-30 768: learning keywords stay clear of the call to action', () => onGuide({viewport: {width: 768, height: 900}}, {}, async page => {
+  await page.goto(getPageUrl('learning.html'), {waitUntil: 'networkidle'});
+  await page.evaluate(() => document.fonts.ready);
+  await page.addStyleTag({content: '*,*::before,*::after{animation:none!important}'});
+  const overlap = await page.evaluate(() => {
+    const box = el => el.getBoundingClientRect();
+    const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const targets = [...document.querySelectorAll('.lab-hero-band > span, .lab-hero-band .lab-arrow')].map(box);
+    return [...document.querySelectorAll('.lab-hero-words span')]
+      .filter(word => targets.some(target => hit(box(word), target))).map(word => word.textContent);
+  });
+  assert.deepEqual(overlap, []);
+}));
+
 // HUB-06：樣式在 <head> 載入。延遲本站 CSS，逐影格記錄外觀，換頁時不得先畫出無樣式內容。
 for (const device of viewports) {
   test('HUB-06 ' + device.name + ': content is styled from the first painted frame', () => onGuide(device, {}, async page => {
@@ -1015,5 +1134,57 @@ for (const device of viewports) {
       if (looks.length !== 1) flashes.push({path, looks});
     }
     assert.deepEqual(flashes, []);
+  }));
+}
+
+// 介面一致性（HUB-11、HUB-15、HUB-21）：以下各項改壞時必須失敗
+const consistencyPages = ['learning.html', 'claude-guide.html', 'index.html', 'guide.html', 'codex-models.html'];
+for (const width of [1280, 768, 390]) {
+  const device = {viewport: {width, height: width < 768 ? 844 : 900}};
+  test('HUB-21 HUB-11 ' + width + ': only off-site menu links show an arrow and the current topic looks the same', () => onGuide(device, {}, async page => {
+    const current = [];
+    for (const path of consistencyPages) {
+      await page.goto(getPageUrl(path), {waitUntil: 'load'});
+      const menu = await page.locator('nav[aria-label="本頁選單"] a').evaluateAll(links => links.map(a => ({
+        href: a.getAttribute('href'), arrow: getComputedStyle(a, '::after').content.includes('↗'),
+      })));
+      assert.ok(menu.length, path + ' page menu');
+      for (const link of menu) assert.equal(link.arrow, /^https?:/.test(link.href), path + ' ' + link.href);
+      current.push(await page.locator('nav[aria-label="全站導覽"] a[aria-current="page"]').evaluate(a => {
+        const style = getComputedStyle(a);
+        return [style.color, style.textDecorationLine, style.borderBottomWidth, style.borderBottomStyle].join(' | ');
+      }));
+      const underlined = await page.locator('nav[aria-label="全站導覽"] a, .lab-page-header a, .lab-arrow').evaluateAll(
+        links => links.filter(a => getComputedStyle(a).textDecorationLine !== 'none').map(a => a.textContent.trim()));
+      assert.deepEqual(underlined, [], path + ' chrome links must not be text-underlined');
+    }
+    assert.deepEqual(current, consistencyPages.map(() => 'rgb(17, 17, 17) | none | 2px | solid'));
+  }));
+
+  test('HUB-15 ' + width + ': guide band reaches the viewport edge with a legible arrow and inset words', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'load'});
+    const band = page.locator('.lab-hero-band');
+    await band.scrollIntoViewIfNeeded();
+    const hero = await band.evaluate(el => {
+      const box = node => node.getBoundingClientRect();
+      const edge = document.documentElement.clientWidth;
+      const arrow = el.querySelector('.lab-arrow');
+      const hit = document.elementFromPoint(edge - 1, box(el).top + box(el).height / 2);
+      const label = el.querySelector(':scope > span');
+      return {
+        reachesEdge: el.contains(hit) && Math.abs(box(el).right - edge) <= 1,
+        inset: Math.min(...[...el.querySelectorAll('.lab-hero-words span')].map(word => edge - box(word).right)),
+        gap: box(label).left - box(arrow).right,
+        offCentre: Math.abs((box(label).top + box(label).bottom) / 2 - (box(arrow).top + box(arrow).bottom) / 2),
+        arrowColor: getComputedStyle(arrow).color,
+        overflow: document.documentElement.scrollWidth - edge,
+      };
+    });
+    assert.ok(hero.reachesEdge, 'band is clipped before the viewport edge');
+    assert.ok(hero.inset >= 20, 'hero words too close to the edge: ' + hero.inset);
+    assert.ok(hero.gap >= 8, 'arrow and label need space: ' + hero.gap);
+    assert.ok(hero.offCentre <= 2, 'label not centred on arrow: ' + hero.offCentre);
+    assert.equal(hero.arrowColor, 'rgb(255, 255, 255)');
+    assert.ok(hero.overflow <= 1, 'horizontal overflow: ' + hero.overflow);
   }));
 }

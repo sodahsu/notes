@@ -80,7 +80,7 @@ test("Claude safety entrance preserves freely accessible teaching and states its
   assert.ok(claude.indexOf(section)<claude.indexOf('id="guide"'));
   assert.ok(claude.includes('href="#office-safety"'));
   for(const id of ["office-safety-copy","office-safety-instructions","office-safety-download","office-safety-practice","office-safety-it"])assert.ok(section.includes('id="'+id+'"'),id);
-  for(const phrase of ["不是強制阻擋","不能撤回已傳出的資料","去識別化要在上傳前完成","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-02"])assert.ok(section.includes(phrase),phrase);
+  for(const phrase of ["不是強制阻擋","不能撤回已傳出的資料","去識別化要在上傳前完成","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-22"])assert.ok(section.includes(phrase),phrase);
   assert.match(section,/data-asset="office-safety"/);
   assert.doesNotMatch(section,/<input[^>]*type="checkbox"|<progress\b|<form\b/);
   assert.match(spec,/HUB-16/);
@@ -126,10 +126,9 @@ test("Office Safety download is a single safe ZIP skill and preserves original p
 
 test("HUB-03 HUB-30: intro steps follow the topic cards and Codex states its check date and terms",()=>{
   assert.ok(hub.indexOf('class="learning-intro"')>hub.lastIndexOf('class="lab-card topic-card"'),'intro steps come after the topic cards');
-  assert.match(codex,/資料核對日 2026-12-12/);
-  assert.match(spec,/資料核對日 2026-12-12/);
-  assert.match(codex,/畫面問題可試 Terra（切版也是）/);
-  assert.match(codex,/<td data-label="建議工作">切版、畫面、介面操作、局部修正<\/td>/);
+  assert.match(codex,/資料核對日 2026-12-22/);
+  assert.match(spec,/資料核對日 2026-12-22/);
+  assert.match(codex,/<td data-label="我要做什麼">切版、畫面、介面操作、局部修正<\/td><td data-label="模型 · 推理起步"><strong>GPT-6\.1 Terra<\/strong>/);
   assert.match(codex,/UltraCode 是一種工作方式的稱呼/);
   assert.ok(codex.indexOf('Commander（拆解、指派任務的主代理）')===codex.indexOf('Commander'),'first Commander is explained');
   assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');

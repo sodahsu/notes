@@ -1,8 +1,9 @@
 .guide-page {background:#e4e4e2;color:#111;line-height:1.8;overflow-wrap:anywhere}
 .guide-page .wrap {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:auto;padding:0}
 .guide-page .topnav,.guide-page .tutorial-tabs,.guide-page .cta-row {display:flex;flex-wrap:wrap;gap:16px}
-.guide-page .topnav a,.guide-page a {color:inherit;text-decoration:underline;text-underline-offset:4px}
-.guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:128px}
+/* 正文連結用 :where 壓低權重，讓全站導覽、頁首與 Hero 箭頭沿用共用樣式 */
+.guide-page .topnav a,:where(.guide-page) a {color:inherit;text-decoration:underline;text-underline-offset:4px}
+.guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:96px}
 .guide-page .section-card,.guide-page .card,.guide-page .panel,.guide-page .box {border:0;background:transparent;border-radius:0;box-shadow:none}
 .guide-page .section-head {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 .guide-page .section-head>div {display:contents}.guide-page .section-head .lab-section-meta{grid-column:1 / 4}.guide-page .section-head .lab-section-title,.guide-page .section-head .chapter-subtitle,.guide-page .section-head>p{grid-column:4 / 13}
@@ -12,13 +13,14 @@
 .guide-page .card,.guide-page details,.guide-page .problem-btn {border-top:1px solid #c4c4c1;padding:16px 0}
 .guide-page .card p,.guide-page p {max-width: var(--lab-measure)}.guide-page summary,.guide-page button{cursor:pointer}.guide-page button{font:inherit;border:1px solid #111;background:transparent;color:#111;padding:8px 16px;border-radius:0}.guide-page button[aria-selected=true],.guide-page button[aria-current=true]{background:#111;color:white}.guide-page button:disabled{opacity:.45}
 .guide-page .problem-layout{display:grid;grid-template-columns:1fr 2fr;gap:32px}.guide-page .problem-nav{display:flex;flex-direction:column}.guide-page .problem-btn{text-align:left}.guide-page .problem-btn small{display:block}.guide-page .plain-tech,.guide-page .tutorial-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page pre,.guide-page textarea{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;background:#111;color:#fff;padding:16px;border:0;font:inherit}.guide-page img{max-width:100%;height:auto}.guide-page .step{display:flex;gap:16px}.guide-page table{min-width:36rem;width:100%;border-collapse:collapse}.guide-page th,.guide-page td{padding:14px 16px;text-align:left;border-bottom:1px solid #c4c4c1;vertical-align:top}.guide-page .chapter-toc-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.guide-page .sources{margin:96px 0}
-@media(max-width:767px){.guide-page .section{margin-top:72px}.guide-page .section-head,.guide-page .grid,.guide-page .grid.three,.guide-page .grid.four,.guide-page .problem-layout,.guide-page .plain-tech,.guide-page .tutorial-fields,.guide-page .chapter-toc-groups{display:block}.guide-page .section-head .lab-section-title{font-size:24px}.guide-page .card,.guide-page .box{margin:16px 0}}
+@media(max-width:767px){.guide-page .section{margin-top:64px;padding-top:24px}.guide-page .section-head,.guide-page .grid,.guide-page .grid.three,.guide-page .grid.four,.guide-page .problem-layout,.guide-page .plain-tech,.guide-page .tutorial-fields,.guide-page .chapter-toc-groups{display:block}.guide-page .section-head .lab-section-title{font-size:24px}.guide-page .card,.guide-page .box{margin:16px 0}}
 .guide-page a.card.entry{display:block}
 @media(min-width:768px){.guide-page .section-card> :not(.section-head){margin-left:calc(25% + 6px)}}
 .guide-page pre,.guide-page code,.guide-page textarea{font-family:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,monospace}
 .guide-page :is(.card,.problem-btn) small {font-size:var(--lab-text-min);line-height:var(--lab-leading)}
 .guide-page .step>span {max-width:var(--lab-measure)}
 .guide-page .wrap {padding-top:24px}
+.guide-page .lab-hero-band>span {display:inline-flex;align-items:center;min-height:52px}
 .guide-page .lab-hero .lab-eyebrow {margin:0 0 16px}.guide-page .lab-hero-descriptions {margin-top:16px}
 .guide-page .section-card>h3 {font-weight:700}
 /* hero 大字（Spec／Agent）往上凸出色帶，高度約 1.7 倍字級；把色帶下推這段超出量，001 與直排標記才不會被 Spec 蓋到。只在桌面生效，手機版 hero 是直向堆疊 */
@@ -61,7 +63,6 @@
 .guide-page .problem-main{min-width:0}
 .guide-page .problem-main>*+*{margin-top:24px}
 .guide-page .problem-main .plain-tech>.box{margin:0;border-top:1px solid #c4c4c1;padding-top:12px}
-.guide-page .problem-media .mini{margin-top:16px}
 .guide-page .problem-main .step{gap:12px}
 .guide-page .problem-main .step+.step{margin-top:8px}
 .guide-page .problem-main .step>b{flex:none;min-width:1.25em}
