@@ -158,7 +158,7 @@
 - **PLAN-06**：驗收狀態使用 PASS、FAIL、NOT_RUN、BLOCKED。Git 破壞性操作、正式部署、資料異動與個資揭露保留人工 Gate。
 - **PLAN-07**：Orca 原生編排是 Run／Task／Dispatch／Worker／訊息的唯一狀態管理來源；同一 Task 不得同時交由 Orca 與外部 dispatcher 執行，不建立第二套 dispatcher。
 - **PLAN-08**：Coordinator 模型中立，負責拆解、選路由、派工、監督與最終驗收；編排模式不親自實作。Worker 在授權範圍內修改、測試與回報。Provider／Model／Effort 逐 Worker 依任務、風險與當前 host 能力確認，不繼承 Coordinator 設定。
-- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。
+- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。「第一次開始」的程式／介面路徑提供直達 `#orca-ui-first-loop`（多 Agent 協作章的「先用介面完成一輪」實作步驟）的連結；目標折疊區收合時點擊即展開，重複點擊同一連結也一樣；無 JavaScript 時折疊區預設展開、連結可到達。
 - **PLAN-10**：教材需區分 Sidebar、App rail、Agents Feed、實驗性 Activity Center、Structured Chat、Terminal 與 Mobile Home 的責任；標註版本／平台／Experimental 限制，不以舊截圖或舊選單路徑當作通用介面。
 
 ## 5. 任務管理與端到端交付
@@ -187,7 +187,7 @@
 - **WATCH-02**：Worker heartbeat、Agent Dashboard 狀態、Mobile heartbeat、Runtime Supervisor 必須分別說明，不可混稱同一種心跳。
 - **WATCH-03**：Orchestration `check --wait` 等待期間每 15 秒寫到 stderr 的 JSON keepalive（`_keepalive`；舊名 `_heartbeat` 暫留相容），是等待命令本身的訊號，不是 Worker heartbeat interval。
 - **WATCH-04**：Worker 只有在目前 preamble 明確要求時才送 heartbeat，且需帶 taskId／dispatchId；官方沒有承諾固定 Worker heartbeat 秒數。Watchdog timeout 由團隊依任務類型與長指令設定，不得把 15 秒當成 Worker 週期。
-- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。
+- **WATCH-05**：疑似失聯先檢查 Worker／Dispatch／Terminal；只有確認前一個 Dispatch 安全結束，才可明確 retry，並重新指定 Worktree／host placement。`#watchdog` 章首提供「症狀、先查什麼、指令」短表，指令欄只列本章既有的查看指令，不列停止或重試指令，並註明不保證自動停止、重啟或重派。痛點案例「Worker 沒回應」提供「看檢查指令」連結到本章檢查指令所在的 `#watchdog-check-commands`；該折疊區收合時點擊即展開，無 JavaScript 時預設展開、案例的靜態內容也保有同一連結。
 - **WATCH-06**：Runtime Supervisor 只監督 Orca Server，不可描述為個別 Worker 的看門狗。
 - **WATCH-07**：Agent Dashboard 的 Needs You／Working／Done／Idle 是看板欄位；紅點代表 blocked／interrupted／failed。它是 Agent 狀態，不是業務交付狀態。
 - **WATCH-08**：目前官方建議事件喚醒式 Coordinator 流程：Worker 回報、提問或停止時 Orca 喚醒 Coordinator，Coordinator 再執行 `check --run <runId>`；不可要求永遠輪詢作為唯一監督方式。

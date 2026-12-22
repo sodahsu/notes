@@ -616,3 +616,64 @@ for (const device of viewports) {
     assert.notEqual(await page.evaluate(() => document.activeElement.id), 'tutorialStepTitle');
   }));
 }
+
+const inView = (page, selector) => page.waitForFunction(s => {
+  const box = document.querySelector(s).getBoundingClientRect();
+  return box.top >= -1 && box.top < innerHeight;
+}, selector);
+const isOpen = locator => locator.evaluate(el => el.open);
+
+for (const device of viewports) {
+  test('PLAN-09 WATCH-05 ' + device.name + ': direct links reach the first task and the check commands', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const follow = async (link, target) => {
+      const details = page.locator(target);
+      // 第二輪 hash 沒變、不會有 hashchange，仍須展開
+      for (let round = 0; round < 2; round++) {
+        await details.evaluate(el => { el.open = false; });
+        await link.click();
+        assert.equal(await isOpen(details), true, target + ' must open (round ' + round + ')');
+        await inView(page, target + ' > summary');
+      }
+    };
+    await follow(page.locator('#quickstart a[href="#orca-ui-first-loop"]'), '#orca-ui-first-loop');
+    assert.match(await page.locator('#orca-ui-first-loop > summary').innerText(), /先用介面完成一輪/);
+
+    const commandLink = page.locator('#problemPanel a[href="#watchdog-check-commands"]');
+    const buttons = page.locator('#problemNav button');
+    for (let i = 0; i < problemCases.length; i++) {
+      await buttons.nth(i).click();
+      assert.equal(await commandLink.count(), problemCases[i] === 'worker-watch' ? 1 : 0, 'command link only on the worker case: ' + problemCases[i]);
+    }
+    await buttons.nth(problemCases.indexOf('worker-watch')).click();
+    assert.equal((await commandLink.innerText()).trim(), '看檢查指令 →');
+    await follow(commandLink, '#watchdog-check-commands');
+    assert.match(await page.locator('#watchdog-check-commands pre').innerText(), /worker-show[\s\S]*worker-read/);
+  }));
+
+  test('WATCH-05 ' + device.name + ': symptom table opens the watchdog chapter and only repeats inspect commands', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const table = page.locator('#watchdog .watchdog-triage table');
+    assert.deepEqual((await table.locator('thead th').allTextContents()).map(text => text.trim()), ['症狀', '先查什麼', '指令']);
+    assert.equal(await page.evaluate(() => Boolean(document.querySelector('#watchdog .watchdog-triage')
+      .compareDocumentPosition(document.querySelector('#watchdog .grid')) & Node.DOCUMENT_POSITION_FOLLOWING)), true, 'table sits at the chapter head');
+    const chapter = (await page.locator('#watchdog pre').allTextContents()).join('\n');
+    const commands = (await table.locator('code').allTextContents()).filter(text => text.startsWith('orca '));
+    assert.ok(commands.length >= 3);
+    for (const command of commands) assert.ok(chapter.includes(command), 'command must already exist in this chapter: ' + command);
+    assert.doesNotMatch(await table.innerText(), /worker-stop|worker-start|retry-of|hooks on/);
+    assert.match(await page.locator('#watchdog .watchdog-triage + .note').innerText(), /沒有保證[^。]*自動停止、重啟或重派/);
+    const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
+    assert.ok(size.scroll <= size.view + 2, 'table must not overflow ' + JSON.stringify(size));
+  }));
+
+  test('PLAN-09 WATCH-05 ' + device.name + ': direct links work without JavaScript', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    for (const [from, target] of [['#quickstart', '#orca-ui-first-loop'], ['#problems', '#watchdog-check-commands']]) {
+      assert.equal(await isOpen(page.locator(target)), true, target + ' is open in static HTML');
+      await page.locator(from).locator('a[href="' + target + '"]').first().click();
+      await page.waitForURL(url => url.hash === target);
+      await inView(page, target + ' > summary');
+    }
+  }));
+}

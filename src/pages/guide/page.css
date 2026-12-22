@@ -68,3 +68,11 @@
 .guide-page .problem-main .prompt{margin-top:16px}
 .guide-page .problem-main .verify{border-left:2px solid #111;padding-left:16px}
 @media(max-width:767px){.guide-page .tutorial-field+.tutorial-field,.guide-page .problem-main .plain-tech>.box+.box,.guide-page .problem-main .grid.two>div+div{margin-top:24px}.guide-page .problem-main{margin-top:32px}}
+
+/* 接續下一步的直達連結與心跳章首短表（PLAN-09、WATCH-05） */
+.guide-page :is(.first-loop,.problem-commands) a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.guide-page .problem-commands{margin-top:8px}
+.guide-page .watchdog-triage td code{font-size:var(--lab-text-min)}
+.guide-page .watchdog-triage td code.cmd{display:block}
+.guide-page .watchdog-triage td code.cmd+code.cmd{margin-top:8px}
+.guide-page .watchdog-triage td code span{white-space:nowrap}
