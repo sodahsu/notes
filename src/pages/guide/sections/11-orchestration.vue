@@ -8,7 +8,7 @@ import FlowMap from "../../../components/FlowMap.vue";
 </script>
 <template>
 <Chapter id="orchestration" group="團隊協作" title="多 Agent 協作" subtitle="不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責">
-      <div class="duo md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
+      <div class="duo max-md:[&>.flow-map]:my-2! md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
         <FlowMap label="分派的 AI 拆工作，三個執行的 AI 在授權範圍內分頭做，最後由分派的 AI 驗收" from="分派的 AI|拆工作" :items="['執行的 AI|工作 1','執行的 AI|工作 2','執行的 AI|工作 3']" to="分派的 AI|驗收" />
         <div>
           <Callout><b>這是實驗功能（Orchestration）。</b>由一個 AI 分派工作，其他 AI 執行。</Callout>
@@ -109,7 +109,7 @@ import FlowMap from "../../../components/FlowMap.vue";
         <p>依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。</p>
         <p>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</p>
         <p>Orchestration 是 Orca 的正式多代理任務編排機制，適合需要 Task ownership、完成追蹤、相依關係與人工決策 Gate 的工作。單一小任務仍可直接使用 Terminal。</p>
-        <div class="grid gap-6 md:grid-cols-3 my-4">
+        <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
         <Card class="accent"><strong>Coordinator</strong><p>建立 Run、拆 Task、分派 Worker、處理提問與完成回報、檢查結果。採事件喚醒；收到 Orca 通知後再 check，不需永久輪詢。</p></Card>
         <Card><strong>Worker</strong><p>只負責明確 Task。進度用 task-update --note 留註記；只有 Worker preamble 明確要求時才送 heartbeat，並帶 taskId／dispatchId。阻塞時透過 ask 提問；完成時只回報自己這次 Dispatch 的結果。</p></Card>
         <Card><strong>Run / Task / Dispatch</strong><p>Run 是協調空間與收件匣；Task 是工作項目；Dispatch 是一次實際執行。Worker 回報必須帶 taskId 與 dispatchId。</p></Card>

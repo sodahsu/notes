@@ -34,7 +34,7 @@ import Flow from "../Flow.vue";
         <p>進度和業務核准，仍以公司原本的系統為準。</p>
         <Callout><b>注意：</b>這是建議做法。不代表你的 Orca 已登入這些服務，或有寫入權限。</Callout>
       <h3>進階功能：何時使用？</h3>
-      <div class="grid gap-6 md:grid-cols-2 my-4">
+      <div class="grid gap-4 md:gap-6 md:grid-cols-2 my-4">
         <Card><strong>固定做法與外接工具（Skills、MCP）</strong><p>把公司重複的規格、品牌、資安檢查固定下來。先查來源和權限，避免讀到別專案不該看的資料。</p></Card>
         <Card><strong>定時執行與遠端連線（Automations、SSH）</strong><p>需要時才開。先確認何時執行、在哪台電腦、誰授權、會不會改到正在使用的系統。</p></Card>
       </div>

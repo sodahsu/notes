@@ -17,7 +17,7 @@ const entries = [['crossroles', '依職能找用法'], ['journey', '看一個任
     </div>
   </div>
 
-  <nav class="chapter-toc mt-6" id="chapter-toc" aria-label="本頁目錄">
+  <nav class="chapter-toc mt-6 mb-6" id="chapter-toc" aria-label="本頁目錄">
     <details class="lab-accordion" open>
       <summary>本頁目錄</summary>
       <div class="chapter-toc-groups grid gap-x-6 gap-y-4 md:grid-cols-2 lg:grid-cols-4">

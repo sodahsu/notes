@@ -11,7 +11,7 @@ import Flow from "../Flow.vue";
 <template>
 <Chapter id="quickstart" group="入門" title="第一次開始" subtitle="第一次使用：選擇需求整理或程式開發">
 
-      <ol class="big-steps grid gap-8 bg-ink p-5 text-white md:grid-cols-3 md:gap-6 md:p-10 [&_.lab-icon]:stroke-white!">
+      <ol class="big-steps grid gap-6 bg-ink p-5 text-white md:grid-cols-3 md:p-10 [&_.lab-icon]:stroke-white!">
         <Tile as="li" icon="screen" plain>
           <template #before><span class="number block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">1</span></template>
           <strong class="block text-lead">下載並安裝 Orca</strong>
@@ -30,7 +30,7 @@ import Flow from "../Flow.vue";
         </Tile>
       </ol>
 
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid gap-4 md:gap-6 md:grid-cols-2">
         <Tile class="accent">
           <p class="eyebrow text-note font-bold text-accent-ink">路線 A · PM／PO／SA</p>
           <h3 class="text-lead">我只要整理文件</h3>

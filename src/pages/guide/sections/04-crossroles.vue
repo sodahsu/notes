@@ -256,7 +256,7 @@ API 未確認時不得自行新增業務規則。
       </div>
 
       <Fold title="12 種職能各負責什麼">
-        <div class="grid gap-6 md:grid-cols-3 my-4">
+        <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
         <Card class="accent"><strong>PM｜專案經理</strong><p>需求變更、WBS、里程碑與風險；確認交付、時程及責任，不能讓 AI 自行承諾。</p><Jump href="#role-pm">查看情境與 Prompt</Jump></Card>
         <Card class="accent"><strong>PO｜業務負責人</strong><p>釐清業務價值、優先順序、接受條件；負責需求與規則的核准。</p><Jump href="#role-po">查看情境與 Prompt</Jump></Card>
         <Card class="accent"><strong>SA｜系統分析師</strong><p>服務流程、角色權限、狀態轉換、API 契約；區分批准需求與原型假設。</p><Jump href="#role-sa">查看情境與 Prompt</Jump></Card>

@@ -7,7 +7,7 @@ import Icon from "../../../components/Icon.vue";
 <template>
 <Chapter id="mobile" group="每天怎麼用" title="手機與裝置測試" subtitle="先判斷你要測哪一種手機情境">
 
-      <div class="grid gap-6 md:grid-cols-3">
+      <div class="grid gap-4 md:gap-6 md:grid-cols-3">
         <Tile icon="screen" class="accent"><strong>只想看手機版排版？</strong><p>用瀏覽器模擬手機尺寸，最快。</p></Tile>
         <Tile icon="phone"><strong>要測手機 App？</strong><p>用手機模擬器，可測鍵盤和手勢。</p></Tile>
         <Tile icon="people"><strong>人在外面看 AI？</strong><p>用 Orca 手機版遙控，它不能測試。</p></Tile>

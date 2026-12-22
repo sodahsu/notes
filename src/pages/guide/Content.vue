@@ -10,6 +10,7 @@ const content = [
   '[&_.lab-arrow+span]:text-balance max-[380px]:[&_.lab-arrow+span]:max-w-[4.5em]',
   '[:where(&_.section_a)]:underline [:where(&_.section_a)]:underline-offset-4',
   'subhead:mb-2 subhead:font-bold',
+  '[&_summary]:text-balance',
   '[:where(&_.detail-body>*+*)]:mt-4 body-ul:list-disc body-ul:pl-6 body-ol:list-decimal body-ol:pl-6 [&_.detail-body_li+li:not(.node)]:mt-1',
   'figure-img:w-full figure-img:border figure-img:border-ink [&_figcaption]:mt-2 [&_figcaption]:text-note',
 ];

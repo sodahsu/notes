@@ -9,7 +9,7 @@ import FlowMap from "../../../components/FlowMap.vue";
 <template>
 <Chapter id="watchdog" group="遇到問題查這裡" title="心跳與故障處理" subtitle="不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復">
       <h3 id="watchdog-triage-title">看到什麼，先做什麼</h3>
-      <div class="duo-wide xl:flex xl:items-start xl:gap-8 xl:[&>.flow-map]:w-105! xl:[&>.flow-map]:shrink-0 xl:[&>div]:min-w-0">
+      <div class="duo-wide max-md:[&>.flow-map]:my-2! xl:flex xl:items-start xl:gap-8 xl:[&>.flow-map]:w-105! xl:[&>.flow-map]:shrink-0 xl:[&>div]:min-w-0">
         <FlowMap label="AI 沒回話時先看狀態：還在跑就等它做完；確定停了才能重試；不確定就繼續查，不要停掉或重派" from="AI 沒回話|先看狀態" :items="['還在跑|等它做完','確定停了|才能重試','不確定|繼續查，不要停掉或重派']" />
         <div>
       <div class="lab-table watchdog-triage [&_table]:w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top [&_td_code]:text-note [&_code.cmd]:block [&_code.cmd+code.cmd]:mt-2 [&_code_span]:whitespace-nowrap" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
@@ -53,12 +53,12 @@ orca orchestration worker-start \
       <Callout><b>最重要的原則：</b>沒有回應，不等於停了。確認前一個真的停了，才能重試。</Callout>
       <Fold title="四種心跳、監督表與長時間等待">
         <p>這一章把 Orca 已提供的狀態與心跳能力，和團隊應建立的 Watchdog 監督規則分開。這樣才不會把「有 heartbeat 訊息」誤認為「Worker 失聯會自動重啟」。</p>
-        <div class="grid gap-6 md:grid-cols-2 my-4">
+        <div class="grid gap-4 md:gap-6 md:grid-cols-2 my-4">
         <Card class="accent"><strong>Orca 原生已有的能力</strong><p>Orchestration heartbeat 訊息、Agent Dashboard（實驗功能，已不再提供給新使用者）、Mobile companion 狀態同步、Worker inspect／stop／明確 retry、Worker 程序結束時通知 Coordinator、Agent 結束後 Restart chip，以及 Runtime Supervisor（特定平台）。</p></Card>
         <Card><strong>Orca 沒有明確保證的能力</strong><p>官方文件沒有承諾一個通用 Worker Watchdog 會因心跳逾時而自動判定死亡、殺掉程序並重派。Orca 只在能證明 Worker 程序已結束時，才把該次 Dispatch 標為失敗並通知 Coordinator；連續失敗三次會停止重試。這一層應先採用「偵測 → 查證 → 人工／Coordinator 決策 → 明確恢復」的策略。</p></Card>
       </div>
         <h3>先分清楚四種「心跳／狀態」</h3>
-        <div class="grid gap-6 md:grid-cols-2 my-4">
+        <div class="grid gap-4 md:gap-6 md:grid-cols-2 my-4">
         <Card><strong>1. Worker Heartbeat｜Orchestration 訊息</strong><p>Orchestration 支援 heartbeat 訊息；只有目前 Worker preamble 明確要求時才送出，且需關聯正確的 <code>taskId</code> 與 <code>dispatchId</code>。不代表固定秒數的程序存活探針。</p></Card>
         <Card><strong>2. Agent Dashboard｜執行狀態</strong><p>Agent Dashboard 是實驗功能，官方說明已不再提供給新使用者；先前已啟用的人，仍可在 Settings → Experimental 看到。看板顯示 Needs You、Working、Done、Idle（約 30 分鐘沒回報的安靜 Agent，預設隱藏）。它是狀態視圖，不是 Worker 程序存活保證。你的版本沒有這個看板時，用下方 hooks 指令與 worker-show 查狀態即可。</p><pre class="code">orca agent hooks status --json
 orca agent hooks on --json</pre></Card>

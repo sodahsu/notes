@@ -13,7 +13,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
 <template>
 <Chapter id="journey" group="入門" title="看一個任務如何完成" subtitle="從需求、畫面到程式：三個實際工作案例">
 
-      <div class="grid gap-6 md:grid-cols-3">
+      <div class="grid gap-4 md:gap-6 md:grid-cols-3">
         <Tile as="article" icon="doc" class="accent action relative flex flex-col gap-3">
           
           <h3 class="text-lead">把一堆需求討論，整理成可以開發的工作</h3>
@@ -39,7 +39,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
 <div v-html="tutorialDataScript"></div>
 
       <Fold id="tutorial-practice" title="案例步驟、互動實作與四階路線" bare>
-        <div class="grid case-steps gap-6 md:grid-cols-3 my-4">
+        <div class="grid case-steps gap-4 md:gap-6 md:grid-cols-3 my-4">
           <Card>
             <p class="eyebrow text-note font-bold text-accent-ink">PM / SA · 需求與規格</p>
             <div class="steps">
@@ -72,7 +72,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
         <p>先看你熟悉的工作，再理解背後用了哪些 Orca 功能。每個案例都標出 Agent 能做的事，以及仍需由人決定的部分。</p>
         <Tutorial />
         <h3>依你的熟悉程度，逐步學習</h3>
-        <div class="grid gap-6 md:grid-cols-4 my-4">
+        <div class="grid gap-4 md:gap-6 md:grid-cols-4 my-4">
         <Card as="a" class="entry block no-underline" href="#quickstart"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 1</span> 先完成一件事</strong><p>一個 Agent、一個任務。先學會開始、看成果與驗收。</p></Card>
         <Card as="a" class="entry block no-underline" href="#designer"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 2</span> 日常工作流</strong><p>Browser、Design Mode、Worktree、Diff 與測試。</p></Card>
         <Card as="a" class="entry block no-underline" href="#orchestration"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 3</span> 多 Agent 協作</strong><p>Coordinator、Worker、Task、Heartbeat 與訊息處理。</p></Card>

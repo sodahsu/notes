@@ -39,7 +39,7 @@ import Term from "../Term.vue";
         <Term name="Runtime Supervisor">監督 Orca Server 程序並在異常退出後重啟，不是個別 Worker 的看門狗。</Term>
         <Term name="Recovery">查證狀態後停止、保留或明確重試 Worker 的處置流程。</Term>
       </div>
-        <div class="grid gap-6 md:grid-cols-2 my-4">
+        <div class="grid gap-4 md:gap-6 md:grid-cols-2 my-4">
         <Card>
           <strong>Browser / 手機常用</strong>
           <pre class="code">orca status --json
