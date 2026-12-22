@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="planning" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="05" eyebrow="計畫與規格" title="計畫與規格" /><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
+        <div><SectionHeading number="05" eyebrow="每天怎麼用" title="計畫與規格" /><p class="chapter-subtitle">先把問題與驗收寫清楚，再決定要不要派 AI</p></div>
       </div>
       <div class="sop" aria-label="AI 計畫審查流程">
         <span class="node">需求與來源</span><span class="arrow">→</span>

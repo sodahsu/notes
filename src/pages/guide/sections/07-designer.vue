@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="designer" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="07" eyebrow="設計師實作" title="設計師工作法" /><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
+        <div><SectionHeading number="07" eyebrow="每天怎麼用" title="設計師工作法" /><p class="chapter-subtitle">不用先變工程師，先學會「指、看、改、驗」</p></div>
       </div>
 
       <div class="roles">

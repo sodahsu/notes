@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="orchestration" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="11" eyebrow="多 Agent 協作" title="多 Agent 協作" /><p class="chapter-subtitle">從「同時開很多 AI」升級成「每個 Worker 都有任務與負責人」</p></div>
+        <div><SectionHeading number="11" eyebrow="團隊協作" title="多 Agent 協作" /><p class="chapter-subtitle">不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責</p></div>
       </div>
                         <div class="callout"><b>這是實驗功能（Orchestration）。</b>負責分派的 AI（Coordinator）把工作派給負責執行的 AI（Worker）。</div>
       <div class="callout"><b>誰做什麼：</b>分派的 AI 拆工作、盯進度、回答問題、最後驗收，自己不動手。執行的 AI 只在授權範圍內修改、測試、回報。</div>

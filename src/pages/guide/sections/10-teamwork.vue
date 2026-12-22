@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="teamwork" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="10" eyebrow="從需求到交付" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
+        <div><SectionHeading number="10" eyebrow="團隊協作" title="從需求到交付" /><p class="chapter-subtitle">每一棒都有負責人、交付物與驗收證據</p></div>
         <p>導入 AI，不是每個人各開各的聊天視窗。需求、規格、程式、測試與上線要能一路追查。Orca 幫忙串起任務；進度和業務核准仍以公司原本的系統為準。</p>
       </div>
       <div class="sop" aria-label="專案端到端交付流程">

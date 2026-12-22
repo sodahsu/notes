@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="safety" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="12" eyebrow="安全與權限" title="安全與權限" /><p class="chapter-subtitle">先確認 Agent 能做什麼，再決定放手到什麼程度</p></div>
+        <div><SectionHeading number="12" eyebrow="團隊協作" title="安全與權限" /><p class="chapter-subtitle">先確認 AI 能做什麼，再決定放手到什麼程度</p></div>
         <p>Orca 可以讓 AI 助手自己做更多事。獨立工作資料夾（Worktree）不是安全沙箱，只分開版本管理的檔案。政府與客戶專案的權限、資料、上線，都要另外把關。</p>
       </div>
       <div class="grid three">

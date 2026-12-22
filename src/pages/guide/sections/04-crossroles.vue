@@ -6,7 +6,7 @@ import CopyPrompt from "../CopyPrompt.vue";
 <section id="crossroles" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="04" eyebrow="依職能找用法" title="依職能找用法" /><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
+        <div><SectionHeading number="04" eyebrow="入門" title="依職能找用法" /><p class="chapter-subtitle">先選你要完成的工作，不必先學完整個 Orca</p></div>
         <p>只看和自己有關的部分就好。這是建議做法，不是 Orca 內建的管理功能。PM／SA 照用公司原本的任務清單（Issue）與核准流程。</p>
       </div>
       <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>

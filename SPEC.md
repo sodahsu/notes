@@ -270,7 +270,7 @@
 | 頁面 | 目標 | 連結標題 | 說明句 |
 | --- | --- | --- | --- |
 | `claude-guide.html` | `codex-models.html` | Codex 模型與派工 | 工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。 |
-| `codex-models.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。 |
+| `codex-models.html` | `guide.html#orchestration` | 多 Agent 協作 | 要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。 |
 | `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。 |
 | `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |
 | `index.html` | `claude-guide.html` | Claude App | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
@@ -324,7 +324,7 @@
 | ch16 | 參考 |
 <!-- claude-chapter-group-contract:end -->
 
-- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，原標題逐字保留為副標，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；既有錨點依原契約保留，章節順序與編號依 HUB-22。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引：組別與各章自己標示的難度（初階／進階／參考）一致，章節依編號 01–16 排列，不跳號；搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。長章節可返回索引：手冊 01–15 章每章末尾提供「回本頁目錄」連到 `#chapter-toc`，目錄收合時點擊即展開；Claude 教材 16 章每章末尾提供「回章節索引」連到 `#chapter-index`。兩者是一般錨點連結，無 JavaScript 可用（手冊目錄在靜態 HTML 預設展開），點擊高度至少 44px，不做浮動按鈕；返回連結的文字不列入 Claude 章節搜尋比對。
+- **HUB-12**：Orca 完整手冊依 chapter-group-contract 在 hero 後呈現本頁目錄，組內按章節順序排列，未滿 768px 預設收合。章節使用契約短標籤，章名上方小字為所屬組別，副標用一般人讀得懂的一句話，頁尾提供常見痛點、心跳與故障處理、名詞與指令速查的連結。本頁目錄是手冊唯一的章節導覽；既有錨點依原契約保留，章節順序與編號依 HUB-22。Claude 教材依 claude-chapter-group-contract 分組顯示章節索引：組別與各章自己標示的難度（初階／進階／參考）一致，章節依編號 01–16 排列，不跳號；搜尋與難度篩選隱藏無符合章節的組別，點選章節可直接展開。兩頁的分組不限制閱讀順序。長章節可返回索引：手冊 01–15 章每章末尾提供「回本頁目錄」連到 `#chapter-toc`，目錄收合時點擊即展開；Claude 教材 16 章每章末尾提供「回章節索引」連到 `#chapter-index`。兩者是一般錨點連結，無 JavaScript 可用（手冊目錄在靜態 HTML 預設展開），點擊高度至少 44px，不做浮動按鈕；返回連結的文字不列入 Claude 章節搜尋比對。
 
 ## 10. SEO P0 契約
 

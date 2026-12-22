@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="why" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="01" eyebrow="為什麼值得用" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
+        <div><SectionHeading number="01" eyebrow="入門" title="Orca 能幫什麼" /><p class="chapter-subtitle">什麼時候值得使用 Orca？</p></div>
         <p>只偶爾問 AI 一個問題，用一般聊天就好。要幾個 AI 同時做事、又要看得住，才需要 Orca。</p>
       </div>
       <div class="callout"><b>適合：</b>已在用 Claude Code、Codex 這類 AI 助手（Agent）。想同時做幾件事，再逐一檢查。<br><b>Orca 不會替你做這些：</b>核准需求、保證程式品質、救回每個停掉的 AI。</div>

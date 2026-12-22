@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="mobile" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="09" eyebrow="手機與裝置測試" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
+        <div><SectionHeading number="09" eyebrow="每天怎麼用" title="手機與裝置測試" /><p class="chapter-subtitle">先判斷你要測哪一種手機情境</p></div>
       </div>
 
       <div class="grid three" style="margin-bottom:14px;">

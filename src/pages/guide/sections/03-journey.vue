@@ -8,7 +8,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
 <section id="journey" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="03" eyebrow="看實際案例" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
+        <div><SectionHeading number="03" eyebrow="入門" title="看一個任務如何完成" /><p class="chapter-subtitle">從需求、畫面到程式：三個實際工作案例</p></div>
       </div>
 
       <div class="grid three">

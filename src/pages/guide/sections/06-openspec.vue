@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="openspec" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="06" eyebrow="規格" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 管工作上下文，OpenSpec 管規格與驗證同步</p></div>
+        <div><SectionHeading number="06" eyebrow="每天怎麼用" title="OpenSpec 同步" /><p class="chapter-subtitle">Orca 帶 AI 做事，OpenSpec 記下該做成什麼</p></div>
       </div>
 
       <div class="grid three">

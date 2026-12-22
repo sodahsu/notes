@@ -7,7 +7,7 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
 <section id="frontend" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="08" eyebrow="前端工程" title="前端工程流程" /><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
+        <div><SectionHeading number="08" eyebrow="每天怎麼用" title="前端工程流程" /><p class="chapter-subtitle">每天照這個順序做</p></div>
       </div>
 
       <div class="sop">

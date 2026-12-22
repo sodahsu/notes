@@ -5,7 +5,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
 <section id="reference" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="15" eyebrow="名詞與指令速查" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
+        <div><SectionHeading number="15" eyebrow="遇到問題查這裡" title="名詞與指令速查" /><p class="chapter-subtitle">看到術語不用怕，先翻成白話</p></div>
       </div>
 
       <div class="glossary">

@@ -7,7 +7,7 @@ import effort from './effort.vue';
 import dispatch from './dispatch.vue';
 import luna from './luna.vue';
 import sources from './sources.vue';
-const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 Worker 各有任務與負責人時，看 Orca 的 Orchestration 怎麼拆 Task、追蹤完成與回報。' }];
+const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。' }];
 const sections = [
   { id: 'models', number: '01', eyebrow: 'CODEX / GUIDE', title: '手上的工作該用哪個模型？', content: models },
   { id: 'effort', number: '02', eyebrow: 'CODEX / GUIDE', title: '推理程度、Max／Ultra 與成本', content: effort },
