@@ -62,7 +62,7 @@ orca orchestration worker-start \
   --task &lt;taskId&gt; --retry-of &lt;dispatchId&gt; \
   --worktree "id:&lt;repo-id&gt;::&lt;worktree-path&gt;" \
   --agent &lt;verified-agent-id&gt; --json</pre>
-          <p>重試時要重新指定 Worktree／host placement；官方 recovery 指引說明 placement 不會自動沿用。<code>--retry-of</code> 指向最新一次已證實失敗的嘗試。<code>outcome_unknown</code>、遠端失聯或 <code>consumer_fenced</code> 都不是失敗證據；先查 Worker liveness、收件匣競爭、Dispatch 與終端輸出。若原 Worker 仍可能寫入相同檔案或資料，不得啟動第二個 Writer。</p>
+          <p>Orca 1.4.316 的 <code>worker-start --help</code> 說明：同一台機器重試時，若未給 <code>--worktree</code> 或 <code>--terminal</code>，會沿用原 Dispatch 的工作區；該工作區已不存在或沒有紀錄時，指令會失敗。本手冊建議重試時仍明確指定完整 Worktree ID 與 host，避免落在錯的工作區。<code>--retry-of</code> 指向最新一次已證實失敗的嘗試。<code>outcome_unknown</code>、遠端失聯或 <code>consumer_fenced</code> 都不是失敗證據；先查 Worker liveness、收件匣競爭、Dispatch 與終端輸出。若原 Worker 仍可能寫入相同檔案或資料，不得啟動第二個 Writer。</p>
         </div>
       </details>
       <details class="lab-accordion">
