@@ -2,6 +2,8 @@
 @import "tailwindcss" source(none);
 @source "../components/ui";
 @source "../pages/learning";
+@source "../pages/index/*.vue";
+@source "../pages/codex-models/*.vue";
 /* 其他頁沿用同名類別，原本靠自動掃描產出，拿掉會改變它們的版面 */
 @source inline("grid sr-only filter");
 @theme {

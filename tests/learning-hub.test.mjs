@@ -7,7 +7,7 @@ import {stripSlotBoundaries} from "./ssr-link-markup.mjs";
 const read=p=>readFileSync(p,"utf8");
 const spec=read("SPEC.md"), hub=read("learning.html"), home=read("index.html"), claude=read("claude-guide.html"), guide=read("guide.html"), codex=read("codex-models.html");
 const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x?.endsWith(".html"));
-test("three topics follow contract and preserve original entry",()=>{assert.equal(rows.length,3);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(path).length>1000);assert.ok(read("README.md").includes(path)||path==="index.html");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab"/g)||[]).length,3);});
+test("three topics follow contract and preserve original entry",()=>{assert.equal(rows.length,3);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(path).length>1000);assert.ok(read("README.md").includes(path)||path==="index.html");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab[ "]/g)||[]).length,3);});
 test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
 
 test("shared Claude palette, optional font and unified introduction",()=>{
@@ -25,7 +25,7 @@ test("shared Claude palette, optional font and unified introduction",()=>{
       assert.match(styles,/--font-mono:\s*"?Maple Mono NF CN"?/);
       assert.match(styles,/--default-font-family:\s*var\(--font-sans\)/);
       assert.match(styles,/--default-mono-font-family:\s*var\(--font-mono\)/);
-      if (path === 'index.html') assert.match(styles,/\.index-page textarea[^}]*var\(--font-mono\)/);
+      if (path === 'index.html') { assert.match(html,/<textarea id="missionPrompt" class="[^"]*\bfont-mono\b/); assert.match(styles,/\.font-mono\{[^}]*var\(--font-mono\)/); }
     }
     assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
@@ -129,7 +129,7 @@ test("HUB-03 HUB-30: intro steps follow the topic cards and Codex states its che
   assert.ok(hub.indexOf('class="learning-intro"')>hub.lastIndexOf('<article class="topic-card')&&hub.includes('<article class="topic-card'),'intro steps come after the topic cards');
   assert.match(codex,/資料核對日 2026-12-22/);
   assert.match(spec,/資料核對日 2026-12-22/);
-  assert.match(codex,/<td data-label="我要做什麼">切版、畫面、介面操作、局部修正<\/td><td data-label="模型 · 推理起步"><strong>GPT-6\.1 Terra<\/strong>/);
+  assert.match(codex,/切版、畫面、介面操作、局部修正<\/td><td[^>]*><strong[^>]*>GPT-6\.1 Terra<\/strong>/);
   assert.match(codex,/UltraCode 是一種做法/);
   assert.ok(codex.indexOf('Commander（拆解、指派任務的主代理）')===codex.indexOf('Commander'),'first Commander is explained');
   assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');
