@@ -1406,3 +1406,6 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 /* 章末返回章節索引（HUB-12） */
 .claude-page .chapter-back a{display:inline-flex;align-items:center;min-height:44px}
+
+/* 案例提示詞下方的替換說明（HUB-27） */
+.claude-page .case-swap { margin: 8px 0 16px; }

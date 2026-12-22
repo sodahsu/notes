@@ -11,7 +11,13 @@ import LibrarySection from './LibrarySection.vue';
 import QuizPanel from './QuizPanel.vue';
 import { CASES } from './data.js';
 import fallback from './fallback.html?raw';
+import { caseSwapLine } from './case-swap.js';
 import heroArt from './hero-art.html?raw';
+// 無 JavaScript 版的 18 個案例在提示詞下方補同一句替換說明，不在 fallback.html 重寫 18 次。
+const fallbackHtml = Object.values(CASES).reduce(
+  (html, c) => html.replace(`<pre>${c.cowork}</pre></div>`, match => `${match}<p class="case-swap">${caseSwapLine(c)}</p>`),
+  fallback,
+);
 const menu = [
   { href: '#office-safety', label: '安全入門' },
   { href: '#compare', label: 'Chat 或 Cowork' },
@@ -179,7 +185,7 @@ onUnmounted(() => {
         @open-advanced="openAdvanced"
       />
 
-      <noscript v-html="fallback" />
+      <noscript v-html="fallbackHtml" />
 
       <AdvancedPanel @reveal="reveal" />
 

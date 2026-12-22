@@ -39,12 +39,13 @@
 - **LANDING-01**：首頁以一個主標、簡短副標、3 張情境選擇及 1 個動態成果預覽呈現短情境，另可提供全站共用的 `.site-nav` 與頁尾前的 `.next-topic`。兩區塊不增加 LANDING-03 的必要動作；不得再次把 15 個技術章節直接攤在首頁。桌面三張情境卡的角色眉標、標題、說明依列對齊，不因標題換行而垂直置中；未滿 768px 維持單欄自然高度。章節眉標及卡片不可超出可視寬度；首頁工作情境區獨立置中（最大 1040px），眉標放在標題上方，互動內容佔滿該區寬度，不使用左側空欄。
 - **LANDING-02**：情境選擇會更新「原本問題、整理後示意、簡短 Prompt、完整操作連結」。選擇或切換情境時立即顯示對應成果，必須標示只是示範。
 - **LANDING-03**：首頁完成任務只需 3 個動作：選情境 → 看前後差異 → 複製第一句／進入詳細步驟；不得要求先懂 Git、Worker 或 OpenSpec。
-- **LANDING-04**：Prompt 複製成功才顯示成功；失敗時選取完整可編輯區供手動複製。無真正 Orca 執行、無登入、無個資、無教學資料儲存或傳輸；允許靜態網頁字體資源請求及使用者點擊官方連結。
+- **LANDING-04**：首頁示範 Prompt 的文字框可直接編輯，「複製這句話」複製文字框目前內容；切換到另一個情境時，文字框回到該情境原文。輸入內容不寫入任何儲存空間、不傳輸，重新載入即回到原文。複製成功才顯示成功；失敗時選取文字框全文供手動複製。無真正 Orca 執行、無登入、無個資、無教學資料儲存或傳輸；允許靜態網頁字體資源請求及使用者點擊官方連結。
 - **LANDING-05**：首頁與鏡像 HTML byte-identical；完整手冊獨立在 `guide.html`，原有 15 個章節、12 職能、6 個問題與 3 套完整互動教學全部保留。上線時驗證兩層連結，不得只測首頁。
 - **LANDING-06**：保留舊網址錨點相容性，從 `/#watchdog`、`/#role-*` 等既有技術章節入口自動導至 `guide.html#...`；`/#journey` 保留為短首頁的體驗入口，完整教學改由 `guide.html?case=...#tutorialLab` 開啟對應情境。
 - **LANDING-07**：桌面與手機的 tab 切換、鍵盤操作、成果即時顯示、Prompt 複製成功／失敗、舊錨點轉送與所有完整手冊舊功能必須通過 Node 與 Chromium 回歸測試。
 - **LANDING-08**：這是使用動機導向的資訊架構假設；CI 只可證明互動與技術規格，不可宣稱已用訪談或可用性測試證明「更容易學習」。
 - **LANDING-09**：首頁與逐字鏡像提供 canonical 及 Open Graph 的 title、description、url、type；標題與描述沿用頁面既有 `<title>` 與 meta description。不得要求圖像或 favicon 中繼資料。
+- **LANDING-10**：每個情境的示範 Prompt 附近以一行說明哪些內容是虛構示範、改用自己的工作時要換什麼，依該情境實際內容撰寫；無 JavaScript 版本同樣顯示。示範 Prompt 原文不因此改寫。
 
 完整手冊只有一個章節導覽：hero 後依 chapter-group-contract 分組的「本頁目錄」（HUB-12），列出全部 page-section-contract 章節。原本另列 10 個章節的「快速導覽」與目錄重複，已於 HUB-21 移除，各章錨點不變。
 
@@ -121,6 +122,7 @@
 - **TUTORIAL-09**：Node 測試須將 tutorial-contract 與實際面板、步驟、Prompt 數量及必要欄位對照；Chromium E2E 驗證切換、前後步、複製回退、無完成勾選、手機版及無 JS 例外。
 - **TUTORIAL-10**：修改教學步驟、案例或 Prompt 時，同一 PR 同步更新 SPEC、兩份 HTML、README（若影響入口）、Node 與 Chromium 測試。
 - **TUTORIAL-11**：切換教學案例重置該案例目前步驟至第一步；不得記錄完成勾選，不得儲存或傳送學習進度。
+- **TUTORIAL-12**：每個案例在 Prompt 上方以一行說明哪些內容是虛構示範、改用自己的工作時要換什麼，依該案例實際內容撰寫；Prompt 原文不改、文字區維持唯讀；無 JavaScript 版本同樣顯示。
 
 ## 3. 角色情境契約
 
@@ -147,6 +149,7 @@
 - **ROLE-02**：政府標案與多階段繳費案例僅示範，不代表未經確認的客戶業務規則。
 - **ROLE-03**：PM／SA 文件分析不必預設建立 Worktree；只有需要修改 Repo 或獨立開發功能時才考慮。
 - **ROLE-04**：Role Prompt 預設唯讀，區分已確認、推論、待確認；寫入、對外操作與業務核准由人決定。
+- **ROLE-05**：完整手冊 12 個職能 Prompt 可直接改用。每個 Prompt 開頭是 1～3 行「名稱：【要填的內容】」欄位（依該職能「輸入」段落決定），空一行後接原本的 Prompt 本文；`#crossroles` 章首提示「先把【】換成自己的內容；機敏資料先去識別化」。有 JavaScript 時每個 Prompt 下方有複製按鈕（高度至少 44px），複製整段（欄位加本文）；成功才顯示「已複製提示詞」，無法複製時選取該 Prompt 全文並顯示「已選取文字，請手動複製」，不得顯示成功。無 JavaScript 時不出現複製按鈕，Prompt 仍可展開閱讀與手動選取。
 
 ## 4. Planning、Orchestration 與規格同步
 
@@ -363,3 +366,7 @@
 ### Orca 新版介面圖解與新手練習（#102）
 
 - **HUB-26**：Orca 完整手冊的多 Agent 章節以 UI-first 教學為主，包含可追溯的官方介面圖、繁體中文操作目的／下一步／常見誤區，以及 15–20 分鐘的安全新手練習。官方圖片需提供 alt、caption、原始文件來源與版本限制；優先採用 Orca 官方 Repo README／Feature Wall 中固定 commit 的主介面、Chat／Terminal、Diff 與新版 Mobile 圖片，不能以舊版手機圖冒充新版 Home 畫面。教材須追蹤最新穩定桌面版；v1.4.316 新增的 Experimental Threads view 與 Agent Launcher 差異須明確區分 Agents Feed／Activity Center，不把不同入口混為一談。當前教材素材固定於 Orca v1.4.316 release commit 2c4d6387ff75d332e5c5189f6b1e575cd877dfef（2026-12-20），來源 URL 不使用浮動 main。Agents Feed 是跨 Worktree 事件回顧，需說明 Cmd/Ctrl+F 篩選與右鍵／多選操作；Activity Center 是 Experimental 待處理收件匣，需同時啟用 Experimental App rail 與 Activity Center 兩項設定，需說明 Unreads／Select／清除限制與 Bot popover 回覆，不包含執行中的工作與已派發子 Worker；通知鈴鐺不被兩者取代。Structured Chat 的支援 Agent、平台與權限模式依官方文件標示，不把不支援的 WSL／SSH／Agent 描述為原生 Structured Chat。新手練習使用無機密、可丟棄的測試 Repo，要求建立獨立 Worktree、只修改單一 README、觀察 Feed、檢查 Diff；預設不 Push、不開 PR、不部署。官方圖片如非當前版本截圖，必須明確標註為概念參考，不可宣稱逐像素一致。
+
+### 拿到 Prompt 之後怎麼換成自己的
+
+- **HUB-27**：`claude-guide.html` 18 個引導案例的提示詞下方以一行「改用自己的資料時要換：…。只用公司核准的資料。」列出該案例素材實際出現的檔名、欄位與（有日期時的）日期；有 JavaScript 的引導流程與無 JavaScript 的完整步驟都要有，兩者由同一份案例資料產生。提示詞、素材、參考答案不因此改寫。

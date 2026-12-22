@@ -92,14 +92,14 @@ Claude 教材為引導式單頁 HTML，完整參考教材、圖片及虛構練�
 | **設計師：手機版介面修改** | 問題定位 → 鎖定最小修改範圍 → 驗收清單 | 使用 Browser／Design Mode 定位元件，限定表單 CTA 與必要樣式的修改範圍，驗收手機、桌機、鍵盤與 Diff | [UX／Design 4 步教學](https://sodahsu.github.io/notes/guide.html?case=tutorial-design#tutorialLab) |
 | **工程／主管：多 AI 難監督** | 任務分工 → 心跳與狀態查證 → 人工驗收把關 | 一個功能一個 Worktree、一位主要 Writer；先查證心跳、Dashboard 與 Terminal 再恢復，最後由**人類確認測試與 Diff** 才整合 | [Engineering 5 步教學](https://sodahsu.github.io/notes/guide.html?case=tutorial-engineering#tutorialLab) |
 
-> **體驗說明**：首頁與教學模擬都是靜態示範，**不會**連線執行 Orca 或改動你的專案；產出的 Prompt 只要把內容換成你自己的非機敏示範資料，就能直接貼到有權限的 AI 工具裡使用。
+> **體驗說明**：首頁與教學模擬都是靜態示範，**不會**連線執行 Orca 或改動你的專案；首頁的示範 Prompt 可直接在文字框裡改（不儲存），旁邊說明哪些是虛構內容、要換什麼；換成你自己的非機敏資料後，就能貼到有權限的 AI 工具裡使用。Claude 教材的 18 個案例提示詞下方同樣列出要換的檔名與欄位。
 
 ---
 
 ### 完整操作手冊
 
 進階操作請參閱 [完整操作手冊 (`guide.html`)](https://sodahsu.github.io/notes/guide.html)：
-- **[12 種跨職能 Prompt 範本 (`#crossroles`)](https://sodahsu.github.io/notes/guide.html#crossroles)**：涵蓋 PM、PO、SA、UX/UI 設計師、前端設計師、前端工程師、後端工程師、QA、資安／個資、DevOps／維運、系統管理／客服、主管／協調者，點開即複製。
+- **[12 種跨職能 Prompt 範本 (`#crossroles`)](https://sodahsu.github.io/notes/guide.html#crossroles)**：涵蓋 PM、PO、SA、UX/UI 設計師、前端設計師、前端工程師、後端工程師、QA、資安／個資、DevOps／維運、系統管理／客服、主管／協調者；每個 Prompt 開頭有 1～3 個【】欄位，換成自己的內容（機敏資料先去識別化）後按複製。
 - **[三套共 13 步互動實戰教學 (`#tutorialLab`)](https://sodahsu.github.io/notes/guide.html#tutorialLab)**：從 PM／SA 需求收斂（4 步）、UX／Design 畫面修正（4 步）到 Engineering 多 Agent 交付（5 步），每步都有前置條件、Prompt、預期輸出與人工檢查點。
 - **[心跳監控與 Watchdog 監督流程 (`#watchdog`)](https://sodahsu.github.io/notes/guide.html#watchdog)**：章首短表依症狀列出先查什麼與查看指令；分清楚 Worker Heartbeat、Agent Dashboard、Mobile Heartbeat 與 Runtime Supervisor 的真實能力與界線，避免誤以為 AI 卡住就會自動重啟。
 - **[Git Worktree 分支隔離開發 (`#orchestration`)](https://sodahsu.github.io/notes/guide.html#orchestration)**：讓不同功能在各自獨立的 Worktree 中開發，避免平行寫入衝突。

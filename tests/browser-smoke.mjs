@@ -733,3 +733,125 @@ for (const device of viewports) {
     }));
   }
 }
+
+
+// 拿到 Prompt 之後怎麼換成自己的（ROLE-05、LANDING-04、LANDING-10、TUTORIAL-12、HUB-27）
+const stubClipboard = (page, mode) => page.evaluate(mode => {
+  window.__copied = null;
+  const value = mode === 'missing' ? undefined : {writeText: async text => {
+    if (mode === 'reject') throw new Error('denied');
+    window.__copied = text;
+  }};
+  Object.defineProperty(navigator, 'clipboard', {configurable: true, value});
+  if (mode !== 'ok') document.execCommand = () => false;
+}, mode);
+const selection = page => page.evaluate(() => window.getSelection().toString());
+
+for (const device of viewports) {
+  test('ROLE-05 ' + device.name + ': role prompts copy whole text and never fake success', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    assert.match(await page.locator('#crossroles').innerText(), /先把【】換成自己的內容；機敏資料先去識別化。/);
+    for (const id of roles) {
+      await page.locator('#' + id).evaluate(el => { el.open = true; });
+      const button = page.locator('#' + id + ' .role-prompt button');
+      const pre = page.locator('#' + id + ' .role-prompt pre');
+      const status = page.locator('#' + id + ' .role-prompt [role="status"]');
+      const text = await pre.textContent();
+      assert.match(text, /^[^\n：]+：【[^】]+】\n/, id + ' starts with a fill-in field');
+      assert.ok(await height(button) >= 44, id + ' touch target');
+      await stubClipboard(page, 'ok');
+      await button.click();
+      assert.equal(await page.evaluate(() => window.__copied), text, id + ' copies fields and body');
+      assert.equal(await status.innerText(), '已複製提示詞');
+    }
+    const id = roles[0];
+    const text = await page.locator('#' + id + ' pre').textContent();
+    for (const mode of ['missing', 'reject']) {
+      await page.evaluate(() => window.getSelection().removeAllRanges());
+      await stubClipboard(page, mode);
+      await page.locator('#' + id + ' .role-prompt button').click();
+      assert.equal(await page.locator('#' + id + ' .role-prompt [role="status"]').innerText(), '已選取文字，請手動複製', mode);
+      assert.equal((await selection(page)).replaceAll('\r', ''), text, mode + ': whole prompt selected');
+    }
+    const size = await page.evaluate(() => ({view: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth}));
+    assert.ok(size.scroll <= size.view + 2, JSON.stringify(size));
+  }));
+
+  test('ROLE-05 ' + device.name + ' without JavaScript: no dead button, prompts stay readable', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    assert.equal(await page.locator('#crossroles .role-prompt button').count(), 0);
+    await page.locator('#role-qa > summary').click();
+    assert.ok(await page.locator('#role-qa .role-prompt pre').isVisible());
+  }));
+
+  test('LANDING-04 LANDING-10 ' + device.name + ': edited prompt is what gets copied and resets per scenario', () => onGuide(device, {}, async page => {
+    await page.goto(getPageUrl('index.html'), {waitUntil: 'networkidle'});
+    const missions = JSON.parse(await page.locator('#missionData').textContent());
+    const tabs = page.locator('.mission-tab');
+    const field = page.locator('#missionPrompt');
+    const open = () => page.locator('#missionPromptDetails').evaluate(el => { el.open = true; });
+    await open();
+    assert.equal((await page.locator('#missionSwap').innerText()).startsWith(missions[0].swap), true);
+    await field.fill('請整理【我的專案】的需求');
+    await tabs.nth(0).click();
+    await open();
+    assert.equal(await field.inputValue(), '請整理【我的專案】的需求', 'reselecting the same scenario keeps the edit');
+    await stubClipboard(page, 'ok');
+    await page.locator('#copyMission').click();
+    assert.equal(await page.evaluate(() => window.__copied), '請整理【我的專案】的需求');
+    await stubClipboard(page, 'missing');
+    await page.locator('#copyMission').click();
+    assert.match(await page.locator('#missionCopyStatus').innerText(), /無法自動複製/);
+    assert.equal(await field.evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd)), '請整理【我的專案】的需求');
+    await tabs.nth(1).click();
+    await open();
+    assert.equal(await field.inputValue(), missions[1].prompt);
+    assert.ok((await page.locator('#missionSwap').innerText()).startsWith(missions[1].swap));
+    await tabs.nth(0).click();
+    await open();
+    assert.equal(await field.inputValue(), missions[0].prompt, 'switching back restores the original');
+    await field.fill('暫時的內容');
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
+    await page.reload({waitUntil: 'networkidle'});
+    assert.equal(await field.inputValue(), missions[0].prompt, 'nothing is kept across reloads');
+  }));
+
+  test('TUTORIAL-12 ' + device.name + ': replacement hint follows the selected case', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const data = JSON.parse(await page.locator('#tutorialData').textContent());
+    const tabs = page.locator('#tutorialLab [role="tab"]');
+    for (let i = 0; i < data.length; i++) {
+      await tabs.nth(i).click();
+      assert.equal(await page.locator('#tutorialSwap').innerText(), data[i].swap);
+      assert.equal(await page.locator('#tutorialPrompt').inputValue(), data[i].steps[0].prompt);
+      assert.equal(await page.locator('#tutorialPrompt').getAttribute('readonly'), '');
+    }
+  }));
+
+  test('HUB-27 ' + device.name + ': guided flow shows the files to replace for every case', () => onGuide(device, {}, async page => {
+    await page.goto(getPageUrl('claude-guide.html'), {waitUntil: 'networkidle'});
+    let seen = 0;
+    for (const role of ['admin', 'finance', 'hr']) {
+      await page.locator('[data-guide-stage="0"]').click();
+      await page.locator('[data-role="' + role + '"]').click();
+      await page.locator('[data-guide-stage="3"]').click();
+      await page.locator('#practice .guide-options').evaluate(el => { el.open = true; });
+      for (const value of await page.locator('#case-select option').evaluateAll(options => options.map(o => o.value))) {
+        await page.locator('#case-select').selectOption(value);
+        const files = await page.locator('#case-downloads button').evaluateAll(buttons => buttons.map(b => b.textContent.replace('下載', '').trim()));
+        const line = await page.locator('#role-swap').textContent();
+        assert.match(line, /^改用自己的資料時要換：檔名 /);
+        for (const file of files) assert.ok(line.includes(file), value + ' ' + file);
+        seen++;
+      }
+    }
+    assert.equal(seen, 18);
+    await page.locator('#guide-next').click();
+    assert.ok(await page.locator('#role-swap').isVisible());
+  }));
+
+  test('HUB-27 ' + device.name + ' without JavaScript: all 18 cases carry the hint', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(getPageUrl('claude-guide.html'), {waitUntil: 'domcontentloaded'});
+    assert.equal(await page.locator('.nojs-case .case-swap').count(), 18);
+  }));
+}
