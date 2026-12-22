@@ -10,20 +10,6 @@ import CopyPrompt from "../CopyPrompt.vue";
         <p>每個職能只需要先學與自己工作相關的部分。以下是 Orca + Agent 的建議工作法，不代表 Orca 內建 PM／SA 專屬管理功能；PM／SA 仍使用公司既有的 Issue、專案與核准流程。</p>
       </div>
       <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
-      <div class="grid three">
-        <div class="card accent"><strong>PM｜專案經理</strong><p>需求變更、WBS、里程碑與風險；確認交付、時程及責任，不能讓 AI 自行承諾。</p><a class="role-jump" href="#role-pm">查看情境與 Prompt</a></div>
-        <div class="card accent"><strong>PO｜業務負責人</strong><p>釐清業務價值、優先順序、接受條件；負責需求與規則的核准。</p><a class="role-jump" href="#role-po">查看情境與 Prompt</a></div>
-        <div class="card accent"><strong>SA｜系統分析師</strong><p>服務流程、角色權限、狀態轉換、API 契約；區分批准需求與原型假設。</p><a class="role-jump" href="#role-sa">查看情境與 Prompt</a></div>
-        <div class="card"><strong>UX/UI｜設計師</strong><p>資訊架構、原型可用性、RWD、無障礙、例外狀態的體驗驗收。</p><a class="role-jump" href="#role-ux">查看情境與 Prompt</a></div>
-        <div class="card"><strong>前端設計師</strong><p>將互動原型落成可測的 Vue 頁面，治理元件與版面品質。</p><a class="role-jump" href="#role-frontdesign">查看情境與 Prompt</a></div>
-        <div class="card"><strong>Frontend｜前端工程師</strong><p>功能 Worktree、共用元件、Mock／API 整合、工程品質與 Diff。</p><a class="role-jump" href="#role-frontend">查看情境與 Prompt</a></div>
-        <div class="card"><strong>Backend｜後端工程師</strong><p>API 契約、權限、狀態交易與資料完整性，配合前端整合測試。</p><a class="role-jump" href="#role-backend">查看情境與 Prompt</a></div>
-        <div class="card"><strong>QA｜測試人員</strong><p>從已核准 Scenario 建立正常、邊界、失敗、權限案例與證據。</p><a class="role-jump" href="#role-qa">查看情境與 Prompt</a></div>
-        <div class="card"><strong>資安／個資負責人</strong><p>資料最小化、風險評估、權限與供應商資料處理界線。</p><a class="role-jump" href="#role-security">查看情境與 Prompt</a></div>
-        <div class="card"><strong>DevOps｜維運</strong><p>部署計畫、環境、回復策略、監控及上線變更管制。</p><a class="role-jump" href="#role-devops">查看情境與 Prompt</a></div>
-        <div class="card"><strong>系統管理／客服</strong><p>操作回饋、障礙重現、知識庫與維運交接。</p><a class="role-jump" href="#role-support">查看情境與 Prompt</a></div>
-        <div class="card"><strong>Lead｜主管／協調者</strong><p>多專案優先順序、AI 寫入邊界、審查 Gate 與交付決策。</p><a class="role-jump" href="#role-lead">查看情境與 Prompt</a></div>
-      </div>
 
       <h3 style="margin-block:22px 12px;">各職能可複製的 Prompt｜點選情境展開</h3>
 
@@ -292,6 +278,25 @@ API 未確認時不得自行新增業務規則。
         </div>
       </details>
 
+      <details class="lab-accordion">
+        <summary>12 種職能各負責什麼</summary>
+        <div class="detail-body">
+        <div class="grid three">
+        <div class="card accent"><strong>PM｜專案經理</strong><p>需求變更、WBS、里程碑與風險；確認交付、時程及責任，不能讓 AI 自行承諾。</p><a class="role-jump" href="#role-pm">查看情境與 Prompt</a></div>
+        <div class="card accent"><strong>PO｜業務負責人</strong><p>釐清業務價值、優先順序、接受條件；負責需求與規則的核准。</p><a class="role-jump" href="#role-po">查看情境與 Prompt</a></div>
+        <div class="card accent"><strong>SA｜系統分析師</strong><p>服務流程、角色權限、狀態轉換、API 契約；區分批准需求與原型假設。</p><a class="role-jump" href="#role-sa">查看情境與 Prompt</a></div>
+        <div class="card"><strong>UX/UI｜設計師</strong><p>資訊架構、原型可用性、RWD、無障礙、例外狀態的體驗驗收。</p><a class="role-jump" href="#role-ux">查看情境與 Prompt</a></div>
+        <div class="card"><strong>前端設計師</strong><p>將互動原型落成可測的 Vue 頁面，治理元件與版面品質。</p><a class="role-jump" href="#role-frontdesign">查看情境與 Prompt</a></div>
+        <div class="card"><strong>Frontend｜前端工程師</strong><p>功能 Worktree、共用元件、Mock／API 整合、工程品質與 Diff。</p><a class="role-jump" href="#role-frontend">查看情境與 Prompt</a></div>
+        <div class="card"><strong>Backend｜後端工程師</strong><p>API 契約、權限、狀態交易與資料完整性，配合前端整合測試。</p><a class="role-jump" href="#role-backend">查看情境與 Prompt</a></div>
+        <div class="card"><strong>QA｜測試人員</strong><p>從已核准 Scenario 建立正常、邊界、失敗、權限案例與證據。</p><a class="role-jump" href="#role-qa">查看情境與 Prompt</a></div>
+        <div class="card"><strong>資安／個資負責人</strong><p>資料最小化、風險評估、權限與供應商資料處理界線。</p><a class="role-jump" href="#role-security">查看情境與 Prompt</a></div>
+        <div class="card"><strong>DevOps｜維運</strong><p>部署計畫、環境、回復策略、監控及上線變更管制。</p><a class="role-jump" href="#role-devops">查看情境與 Prompt</a></div>
+        <div class="card"><strong>系統管理／客服</strong><p>操作回饋、障礙重現、知識庫與維運交接。</p><a class="role-jump" href="#role-support">查看情境與 Prompt</a></div>
+        <div class="card"><strong>Lead｜主管／協調者</strong><p>多專案優先順序、AI 寫入邊界、審查 Gate 與交付決策。</p><a class="role-jump" href="#role-lead">查看情境與 Prompt</a></div>
+      </div>
+        </div>
+      </details>
       <div class="callout"><b>把各職能串起來：</b>PM 整理計畫 → PO 核准業務 → SA 建立契約 → UX/UI／前端設計師定義體驗 → 前後端實作 → QA／資安驗收 → 維運與支援交接 → 主管依權責決定交付。Orca 負責協作與可追溯工作；人負責業務決策和品質責任。</div>
       <p class="chapter-back"><a href="#chapter-toc">回本頁目錄</a></p>
     </div>
