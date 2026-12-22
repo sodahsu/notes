@@ -24,6 +24,6 @@ defineProps({ href: String, cta: String, art: String });
     </div>
     <!-- 定位沿用全站的 .lab-hero-art，這裡只放大桌機寬度；下移 1px 蓋掉小數高度露出的橘線。
          lg 以上拿掉插畫自帶的灰底板讓橘帶連續；更窄時插畫的橘色人物會落在橘帶上而看不見，所以保留 -->
-    <div class="lab-hero-art -bottom-px! max-md:w-[min(46vw,200px)]! md:w-[clamp(260px,60vw-190px,540px)]! lg:[&_.hero-art>g>path:first-child]:hidden" aria-hidden="true"><HeroArt :name="art" /></div>
+    <div class="lab-hero-art -bottom-px! max-md:w-[min(47vw,200px)]! md:w-[clamp(260px,60vw-190px,540px)]! lg:[&_.hero-art>g>path:first-child]:hidden" aria-hidden="true"><HeroArt :name="art" /></div>
   </section>
 </template>

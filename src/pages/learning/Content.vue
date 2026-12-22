@@ -55,9 +55,9 @@ const keywords = [
       <Container class="pt-6 pb-16 md:pt-8 md:pb-24">
         <SectionTitle title="學習專題">挑最相關的一套，不必依序讀完。</SectionTitle>
         <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
-          <section v-for="group in groups" :key="group.id" class="topic-group flex min-w-0 flex-col" :class="group.span" :aria-labelledby="'group-' + group.id">
+          <section v-for="group in groups" :key="group.id" :class="['topic-group flex min-w-0 flex-col', group.span]" :aria-labelledby="'group-' + group.id">
             <h3 :id="'group-' + group.id" class="mb-3 text-body font-bold">{{ group.title }}</h3>
-            <div class="grid flex-1 gap-6" :class="group.columns">
+            <div :class="['grid flex-1 gap-6', group.columns]">
               <Card v-for="topic in group.topics" :key="topic.href" v-bind="topic" />
             </div>
           </section>
@@ -71,8 +71,8 @@ const keywords = [
           <h2 id="start-title" class="text-title font-bold">第一次來，這樣開始</h2>
           <ol class="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
             <li v-for="(step, index) in steps" :key="step" class="text-balance text-lead font-medium md:text-body lg:text-lead">
-              <span class="mb-3 flex items-center gap-4 text-accent" aria-hidden="true">
-                <span class="font-display text-6xl/none font-extrabold">{{ index + 1 }}</span>
+              <span class="mb-3 flex items-center gap-4 text-line-soft" aria-hidden="true">
+                <span class="font-display text-6xl/none font-extrabold text-accent">{{ index + 1 }}</span>
                 <template v-if="index < steps.length - 1"><span class="hidden h-px flex-1 bg-ink-2 md:block"></span><span class="hidden md:block">→</span></template>
               </span>
               {{ step }}
