@@ -1,5 +1,4 @@
 <script setup>
-import './page.css';
 import SiteNav from '../../components/SiteNav.vue';
 import SiteFooter from '../../components/SiteFooter.vue';
 import PageHeader from '../../components/PageHeader.vue';

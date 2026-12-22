@@ -3,4 +3,4 @@
 defineProps({ as: { type: String, default: 'div' } });
 </script>
 
-<template><component :is="as" class="card min-w-0 border-t border-line-soft pt-4"><slot /></component></template>
+<template><component :is="as" class="card card-line"><slot /></component></template>

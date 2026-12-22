@@ -73,10 +73,10 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
         <Tutorial />
         <h3>依你的熟悉程度，逐步學習</h3>
         <div class="grid four gap-4 md:gap-6 md:grid-cols-4 my-4">
-        <Card as="a" class="entry block no-underline" href="#quickstart"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 1</span> 先完成一件事</strong><p>一個 Agent、一個任務。先學會開始、看成果與驗收。</p></Card>
-        <Card as="a" class="entry block no-underline" href="#designer"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 2</span> 日常工作流</strong><p>Browser、Design Mode、Worktree、Diff 與測試。</p></Card>
-        <Card as="a" class="entry block no-underline" href="#orchestration"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 3</span> 多 Agent 協作</strong><p>Coordinator、Worker、Task、Heartbeat 與訊息處理。</p></Card>
-        <Card as="a" class="entry block no-underline" href="#watchdog"><strong><span class="badge inline-block border border-ink px-2 text-note font-semibold">LEVEL 4</span> 團隊治理</strong><p>Watchdog、Recovery、資安權限、規格同步與交付 Gate。</p></Card>
+        <Card as="a" class="entry block no-underline" href="#quickstart"><strong><span class="badge">LEVEL 1</span> 先完成一件事</strong><p>一個 Agent、一個任務。先學會開始、看成果與驗收。</p></Card>
+        <Card as="a" class="entry block no-underline" href="#designer"><strong><span class="badge">LEVEL 2</span> 日常工作流</strong><p>Browser、Design Mode、Worktree、Diff 與測試。</p></Card>
+        <Card as="a" class="entry block no-underline" href="#orchestration"><strong><span class="badge">LEVEL 3</span> 多 Agent 協作</strong><p>Coordinator、Worker、Task、Heartbeat 與訊息處理。</p></Card>
+        <Card as="a" class="entry block no-underline" href="#watchdog"><strong><span class="badge">LEVEL 4</span> 團隊治理</strong><p>Watchdog、Recovery、資安權限、規格同步與交付 Gate。</p></Card>
       </div>
         <p class="note">不需要從 Level 1 一路讀到 Level 4。依工作需求進入即可；只有在多任務、長時間或多人協作時，才需要進階監督能力。</p>
         </div>

@@ -31,7 +31,7 @@ import Icon from "../../../components/Icon.vue";
         <Step n="4"><strong>本站也要同步：</strong>變更教學章節或職能時，同一個 PR 更新 <a href="https://github.com/sodahsu/notes/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>、兩份 HTML、README 與相關 tests，通過驗證後才整合。</Step>
       </div>
         <div class="prompt">
-        <div class="label mb-1 text-note font-bold text-ink-2">規格漂移檢查 Prompt（預設唯讀）</div>
+        <div class="label">規格漂移檢查 Prompt（預設唯讀）</div>
         <pre>請以唯讀稽核角度比較已批准需求、OpenSpec、SA 原型、Mock、OpenAPI、前後端實作與測試。
 區分：已確認業務意圖／可重現現況／推測／衝突。
 標出 INTENT_GAP、CONTRACT_GAP、IMPLEMENTATION_DRIFT、SPEC_DRIFT、UNKNOWN，

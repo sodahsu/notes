@@ -8,16 +8,11 @@ import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { navigationHead } from './scripts/navigation-head.mjs';
 
-// HUB-15：網站不自動重播橘帶 scaleX 進場與內容淡入上移。src/ 仍保留定義，只在輸出時移除。
-const noHeroAutoplay = {
-  postcssPlugin: 'hub-15-no-hero-autoplay',
-  Declaration: { animation(decl) { if (/\blab-(band|rise)\b/.test(decl.value)) decl.remove(); } },
-  AtRule: { keyframes(rule) { if (/^lab-(band|rise)$/.test(rule.params)) rule.remove(); } },
-};
-
 export default defineConfig({
   base: './',
-  plugins: [vue(), tailwindcss(), {
+  plugins: [
+    // 元件範本裡的註解是給開發者看的，不輸出到網頁
+    vue({ template: { compilerOptions: { comments: false } } }), tailwindcss(), {
     name: 'prerendered-pages-dev',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
@@ -39,6 +34,5 @@ export default defineConfig({
       });
     }
   }],
-  css: { postcss: { plugins: [noHeroAutoplay] } },
   build: { manifest: true, rollupOptions: { input: 'src/client.js' } }
 });

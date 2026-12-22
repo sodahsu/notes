@@ -8,10 +8,9 @@ const content = [
   // ui/Hero 沒有開放標題與按鈕文字的樣式
   '[&_h1]:max-w-[8em] [&_h1]:text-[length:clamp(2.125rem,10.5vw,2.75rem)] md:[&_h1]:text-[length:clamp(2.5rem,5vw,4rem)]',
   '[&_.lab-arrow+span]:text-balance max-[380px]:[&_.lab-arrow+span]:max-w-[4.5em]',
-  '[:where(&_.section_a)]:underline [:where(&_.section_a)]:underline-offset-4',
   'subhead:mb-2 subhead:font-bold',
   '[&_summary]:text-balance',
-  '[:where(&_.detail-body>*+*)]:mt-4 body-ul:list-disc body-ul:pl-6 body-ol:list-decimal body-ol:pl-6 [&_.detail-body_li+li:not(.node)]:mt-1',
+  'body-ul:list-disc body-ul:pl-6 body-ol:list-decimal body-ol:pl-6 [&_.detail-body_li+li:not(.node)]:mt-1',
   'figure-img:w-full figure-img:border figure-img:border-ink [&_figcaption]:mt-2 [&_figcaption]:text-note',
 ];
 let media, sync;

@@ -6,7 +6,7 @@ import NextTopic from "../../../components/NextTopic.vue";
 </script>
 <template>
 <section class="section mt-3 md:mt-6">
-    <Container class="section-card border-t border-ink pt-6 md:pt-12 [:where(&>*+*)]:mt-4 md:[:where(&>*+*)]:mt-6">
+    <Container class="section-card">
       <Fold title="最後記住三種責任">
         <p class="note"><a href="#reference">需要查指令或術語？前往名詞與指令速查 →</a></p>
         <p class="note"><b>一句話：</b>Orca 帶 AI 做事，OpenSpec 記規格，定期回報讓你早點發現卡住。</p>

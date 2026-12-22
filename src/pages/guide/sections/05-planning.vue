@@ -18,7 +18,7 @@ import Flow from "../Flow.vue";
         <Card><strong>獨立功能｜Worktree Fleet</strong><p>只有可獨立驗收、檔案邊界清楚的多功能實作，才各開一個 Worktree。相同功能的 UI、Mock、互動通常同一個 Worktree。</p></Card>
       </div>
         <div class="prompt">
-        <div class="label mb-1 text-note font-bold text-ink-2">通用 Planning 提示詞｜先貼給 Agent，確認後才開工</div>
+        <div class="label">通用 Planning 提示詞｜先貼給 Agent，確認後才開工</div>
         <pre>你是這次工作的計畫協調者，現在只做唯讀分析，不能修改程式、文件或 Git。
 先檢查我提供的需求來源、現況、既有規格及可取得的專案證據。
 請輸出：

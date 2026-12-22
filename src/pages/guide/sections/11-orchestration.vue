@@ -180,7 +180,7 @@ orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;</pre>
   --pending &lt;pending-task-count&gt; --from-orca --run &lt;run_id&gt;</pre>
           <p>目前共享額度池、API Credits 與訂閱升級治理仍由 Ai-agent #1516／PR #1539 追蹤，需等待人工核准及實機證據；不得把提案寫成已整合功能。公司與個人帳號、不同計費來源及不同重置窗口不可混算；付費重置、API 超額與方案升級均須人工核准。</p>
         <div class="prompt">
-        <div class="label mb-1 text-note font-bold text-ink-2">Coordinator 監督規則（可複製）</div>
+        <div class="label">Coordinator 監督規則（可複製）</div>
         <pre>請使用 Orca 官方 Orchestration，不要用文字模擬 Worker。
 先確認 Runtime、Run、Task、Dispatch 與 Worktree 狀態。
 每個 Worker 都要有明確範圍、主要寫入者、完成定義與驗收證據。

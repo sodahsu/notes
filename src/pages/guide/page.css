@@ -1,25 +1,24 @@
-/* 本頁專用的工具類別：只掃本目錄的元件，不進全站樣式表，其他頁不多載（docs/baselines 的單頁 CSS 預算）。 */
 @reference "../../styles/main.css";
-@import "tailwindcss/utilities" layer(utilities) source(none);
-@source "./**/*.vue";
-/* @reference 會一併帶入 main.css 的來源，那些類別全站樣式表已經有 */
-@source not "../../components/ui";
-@source not "../learning";
-@source not inline("grid sr-only filter");
-/* ui/Hero 在 md 以上改寫這幾個值；本檔載入較後，重複輸出會把它的 md: 蓋掉 */
-@source not inline("mt-2 pt-5 pb-4 gap-2.5");
-/* 教材內文的英文單字，不是類別 */
-@source not inline("container sticky fixed inline");
-/* 間距直接輸出數值，省下每條規則的 var() 與 calc() */
-@theme inline reference { --spacing:.25rem; }
-
-/* 教材內文是成批的元素，給常用的後代選擇器短名 */
-@custom-variant subhead (& :is(h3,h4));
-@custom-variant figure-img (& figure img);
-@custom-variant body-ul (& .detail-body ul);
-@custom-variant body-ol (& .detail-body ol:not(.sop));
-
-/* 以下工具類別不適合表達，寫成一般規則。
+/* 本頁重複出現的元件；放 components 層，個別位置仍可用工具類別調整 */
+@layer components {
+ :where(.guide-page .section a) {@apply underline underline-offset-4;}
+ :where(.guide-page .detail-body>*+*) {@apply mt-4;}
+ .guide-page .section-card {@apply border-t border-ink pt-6 md:pt-12;}
+ :where(.guide-page .section-card>*+*) {@apply mt-4 md:mt-6;}
+ .guide-page .chapter-group {@apply text-note font-bold text-accent-ink;}
+ .guide-page .chapter-subtitle {@apply mt-2 text-lead text-ink-2;}
+ .guide-page :is(.role-jump,.chapter-back a) {@apply inline-flex min-h-11 items-center font-bold;}
+ .guide-page .btn {@apply inline-flex min-h-11 cursor-pointer items-center border border-ink px-4 py-2 font-semibold no-underline disabled:opacity-45;}
+ .guide-page .callout {@apply border-l-2 border-accent-ink pl-4;}
+ .guide-page .card-line {@apply min-w-0 border-t border-line-soft pt-4;}
+ .guide-page .term {@apply border-t border-line-soft py-3;}
+ .guide-page .problem-btn {@apply block min-h-12 cursor-pointer border border-ink px-4 py-3 text-left font-semibold aria-[current=true]:bg-ink aria-[current=true]:text-white;}
+ .guide-page .tutorial-tab {@apply inline-flex min-h-11 cursor-pointer items-center border border-ink px-4 py-2 font-semibold aria-selected:bg-ink aria-selected:text-white;}
+ .guide-page .sop {@apply my-4 flex flex-wrap items-center gap-x-7 gap-y-3 pr-6 md:my-6;}
+ .guide-page .label {@apply mb-1 text-note font-bold text-ink-2;}
+ .guide-page .badge {@apply inline-block border border-ink px-2 text-note font-semibold;}
+}
+/* 版面寫在元件的工具類別上，這裡只留工具類別不適合表達的規則。
    目錄編號是偽元素（data-n），目前章節由腳本掛 aria-current */
 .guide-page .chapter-toc li a {display:flex;align-items:center;gap:8px;min-height:44px;line-height:1.4}
 .guide-page .chapter-toc li a::before {content:attr(data-n);flex:none;font-weight:400}

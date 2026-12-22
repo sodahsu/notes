@@ -6,7 +6,7 @@ defineProps({ title: String, dark: Boolean });
 
 <template>
   <details :class="['group border-y', dark ? 'border-ink-2' : 'border-line-soft']">
-    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-2 font-semibold after:grid after:size-8 after:shrink-0 after:place-items-center after:text-xl/none after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden" :class="dark ? 'after:bg-white after:text-ink' : 'after:bg-ink after:text-white'"><slot name="summary">{{ title }}</slot></summary>
+    <summary :class="['ui-fold', dark && 'ui-fold-dark']"><slot name="summary">{{ title }}</slot></summary>
     <div class="space-y-4 pt-4 pb-4 text-body"><slot /></div>
   </details>
 </template>

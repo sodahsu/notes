@@ -53,7 +53,7 @@ orca skills get orca-emulator-android</pre>
 - 表格使用既定 mobile pattern，不由 AI 自行發明
 - WebView 與一般 Browser 不一致時先標記待確認</pre>
         <div class="prompt">
-        <div class="label mb-1 text-note font-bold text-ink-2">手機 QA Prompt</div>
+        <div class="label">手機 QA Prompt</div>
         <pre>先不要修改程式。
 
 請用 iPhone 12 viewport 檢查目前頁面，依 OpenSpec 驗證：
