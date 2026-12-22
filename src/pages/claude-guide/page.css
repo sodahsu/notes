@@ -43,6 +43,8 @@
   .claude-page .on-dark .prompt { border: 1px solid var(--color-ink-2); }
 
   .claude-page .case-swap { margin: 8px 0 16px; }
+  /* 320px 時「接著學」的標題會剩一個字在第二行 */
+  .claude-page .lab-next strong { display: block; text-wrap: balance; }
   .claude-page .prompt-fold > summary { padding: 10px 0; font-size: var(--lab-text-min); line-height: 24px; }
 
   /* 提問／交辦對照卡：比較表與第 08 章共用 */
