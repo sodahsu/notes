@@ -1,5 +1,4 @@
 
-.pilot-words {position:absolute;right:var(--lab-gutter);bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;pointer-events:none;animation:lab-rise .6s ease-out both}
 html[data-page="codex-models.html"] body {background:#e4e4e2;color:#111;font:400 16px/1.8 var(--lab-cjk)}
 html[data-page="codex-models.html"] .shell {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)))}
 html[data-page="codex-models.html"] :is(.site-nav,.page-bar) {background:#e4e4e2;border-bottom:1px solid #111;min-height:44px;height:44px;padding-block:0;padding-inline:max(var(--lab-gutter),calc((100% - 1200px)/2))}
@@ -14,7 +13,6 @@ html[data-page="codex-models.html"] .hero::after {content:'CODEX / LEARN 2026';g
 html[data-page="codex-models.html"] .hero::before {content:'001';display:block;grid-column:1 / 4;grid-row:5;align-self:end;background:transparent;width:max-content;min-height:0;color:#111;font:800 64px/.9 var(--font-display);writing-mode:vertical-rl}
 html[data-page="codex-models.html"] .pilot-band {position:relative;display:flex;align-items:end;grid-column:4 / 13;grid-row:5;min-height:160px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));margin:32px 0 0;background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
 html[data-page="codex-models.html"] .pilot-arrow {position:relative;z-index:1;display:grid;place-items:center;flex:none;width:56px;height:56px;background:#111;color:white;font-size:28px;text-decoration:none;transition:transform .2s}html[data-page="codex-models.html"] .pilot-arrow:hover {transform:translateX(4px)}
-html[data-page="codex-models.html"] .pilot-words {right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0}
 html[data-page="codex-models.html"] .panel {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:80px;padding:32px 0 0;border:0;border-top:1px solid #111;border-radius:0;background:transparent;box-shadow:none;animation:none}
 html[data-page="codex-models.html"] .shell>div+.panel {margin-top:48px}
 html[data-page="codex-models.html"] .panel:hover {border-left:0;transform:none;box-shadow:none}html[data-page="codex-models.html"] :is(.panel,.next-topic)::after,html[data-page="codex-models.html"] .panel>h2::before {content:none}
@@ -30,7 +28,6 @@ html[data-page="codex-models.html"] .next-topic {width:min(var(--lab-width),calc
 html[data-page="codex-models.html"] footer {border-top:1px solid #111;background:#111;color:white;padding:32px}html[data-page="codex-models.html"] footer a {color:white}html[data-page="codex-models.html"] footer::before {content:'learn.';display:block;flex-basis:100%;font:800 clamp(3rem,6vw,6rem)/.9 var(--font-display);letter-spacing:-.04em}
 html[data-page="codex-models.html"] :is(a,button):focus-visible {outline:2px solid #111;outline-offset:3px}
 @media (max-width:767px) {
- html[data-page="codex-models.html"] .pilot-words {right:var(--lab-gutter);bottom:18px;flex-direction:row;column-gap:12px;font-size:28px;line-height:.85}
  html[data-page="codex-models.html"] .page-bar {flex-direction:column;align-items:stretch;gap:0;height:auto}html[data-page="codex-models.html"] .page-bar .page-brand small {display:none}html[data-page="codex-models.html"] .page-bar .page-menu {width:100%}
  html[data-page="codex-models.html"] .hero {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:20px}html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 5;grid-row:1}html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 5;grid-row:2}html[data-page="codex-models.html"] .hero .pilot-title h1 {font-size:34px}html[data-page="codex-models.html"] .hero .pilot-title .pilot-subtitle {margin-top:8px}html[data-page="codex-models.html"] .hero>p {grid-column:1 / 5;grid-row:3}html[data-page="codex-models.html"] .hero .checked-date {margin-top:0}html[data-page="codex-models.html"] .hero::before,html[data-page="codex-models.html"] .hero::after {content:none}html[data-page="codex-models.html"] .pilot-band {grid-column:1 / 5;grid-row:4;width:calc(100% + 2 * var(--lab-gutter));margin:0 calc(-1 * var(--lab-gutter));min-height:64px;align-items:center}
  html[data-page="codex-models.html"] .shell>div+.panel {margin-top:32px}

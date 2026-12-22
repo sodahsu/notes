@@ -91,10 +91,10 @@ for (const page of pages) {
     const start = html.indexOf('<section id="quickstart"');
     const end = html.indexOf("</section>", start);
     const quickstart = html.slice(start, end);
-    assert.ok(quickstart.includes("PATH A · PM / PO / SA"));
-    assert.ok(quickstart.includes("PATH B · UX / FRONTEND / ENGINEERING"));
-    assert.ok(quickstart.includes("這條路徑不需要 Worktree"));
-    assert.ok(quickstart.includes("建立一個功能 Worktree"));
+    assert.ok(quickstart.includes("路線 A · PM／PO／SA"));
+    assert.ok(quickstart.includes("路線 B · 設計與開發"));
+    assert.ok(quickstart.includes("這條路徑不需要獨立工作資料夾（Worktree）"));
+    assert.ok(quickstart.includes("開一個獨立工作資料夾（Worktree）"));
   });
 
   test(page + ": every contracted role has a scenario, prompt and human reviewer", () => {

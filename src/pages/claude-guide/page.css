@@ -141,12 +141,6 @@ button:disabled { opacity: 0.45; cursor: default; }
   font: 600 var(--lab-text-min)/1 var(--lab-cjk);
   letter-spacing: 0.08em;
 }
-.claude-page .lab-hero-words {
-  bottom: 92px;
-  font: 800 clamp(88px, 10vw, 148px)/0.82 var(--font-display);
-  letter-spacing: -0.04em;
-  color: #111111;
-}
 
 /* Editorial 12-col sections */
 .claude-page .lab-section {
@@ -1373,8 +1367,30 @@ button:disabled { opacity: 0.45; cursor: default; }
 .claude-page .guide-column > p { margin: 0 0 12px; }
 .claude-page .guide-column > h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 700; line-height: 1.5; color: #111111; }
 .claude-page .guide-column > .callout { margin-top: 16px; }
-.claude-page #office-safety .guide-column > ol { margin: 12px 0 16px; padding-left: 1.5em; list-style: decimal; }
-.claude-page #office-safety .guide-column > ol > li { margin-bottom: 4px; padding-left: 4px; }
+.claude-page #office-safety ol { margin: 12px 0 16px; padding-left: 1.5em; list-style: decimal; }
+.claude-page #office-safety ol > li { margin-bottom: 4px; padding-left: 4px; }
+
+/* 安全入門三步驟：圖示與步驟名稱同列，細節收在各步驟下 */
+.claude-page .safety-step { min-width: 0; margin: 32px 0; }
+/* 桌機三步驟並排，一眼看完順序，頁面也不拉長 */
+@media (min-width: 1024px) {
+  .claude-page .safety-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--lab-gap); align-items: start; }
+}
+.claude-page .guide-visual.first-step { max-width: 560px; }
+.claude-page .safety-steps .prompt-head { flex-wrap: wrap; }
+.claude-page .safety-steps .prompt .copy { white-space: nowrap; }
+.claude-page .safety-step > h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.claude-page .safety-step > h3 .lab-icon { flex: none; margin: 0; }
+.claude-page .safety-step > p { margin: 0 0 12px; }
+.claude-page .prompt-fold > summary { padding: 10px 0; font-size: var(--lab-text-min); cursor: pointer; }
+.claude-page .prompt-fold > summary:focus-visible { outline-color: #ffffff; }
+
+/* 開頭分工圖：與章節內容同一欄線 */
+.claude-page .page-flow { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--lab-gap); margin-top: 24px; }
+.claude-page .page-flow > svg { grid-column: 4 / 13; }
+@media (max-width: 767px) {
+  .claude-page .page-flow > svg { grid-column: 1 / -1; }
+}
 
 /* 章末返回章節索引（HUB-12） */
 .claude-page .chapter-back a{display:inline-flex;align-items:center;min-height:44px}

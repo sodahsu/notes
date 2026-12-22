@@ -23,8 +23,8 @@
 .guide-page .lab-hero-band>span {display:inline-flex;align-items:center;min-height:52px}
 .guide-page .lab-hero .lab-eyebrow {margin:0 0 16px}.guide-page .lab-hero-descriptions {margin-top:16px}
 .guide-page .section-card>h3 {font-weight:700}
-/* hero 大字（Spec／Agent）往上凸出色帶，高度約 1.7 倍字級；把色帶下推這段超出量，001 與直排標記才不會被 Spec 蓋到。只在桌面生效，手機版 hero 是直向堆疊 */
-@media(min-width:768px){.guide-page .lab-hero-band{margin-top:max(0px,calc(clamp(72px,8vw,116px)*1.7 - 128px))}}
+/* 插畫往上凸出橘帶；縮小並下推，001 與直排標記才不會被蓋到 */
+@media(min-width:768px){.guide-page .lab-hero-art{width:clamp(230px,28vw,350px)}.guide-page .lab-hero-band{margin-top:88px}}
 .guide-page .chapter-toc a[aria-current=location] {font-weight:700;text-decoration-thickness:2px;text-decoration-color:#a82c0c}
 
 /* 內文層級：h3 原本是 16px／字重 400／邊距 0，清單無編號，步驟標題與內文分不出來。
@@ -84,3 +84,19 @@
 /* 職能 Prompt 複製列（ROLE-05） */
 .guide-page .prompt-copy{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
 .guide-page .prompt-copy button{min-height:44px}
+/* 名詞與白話之間留出間距 */
+.guide-page .term b{margin-right:8px}
+/* 流程步驟畫成方塊；.human 是要由人來做的步驟 */
+.guide-page .sop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin:24px 0;padding-right:22px}
+/* 箭頭跟著前一格，換行時才不會落在行首 */
+.guide-page .sop .arrow{display:none}
+.guide-page .sop .node:not(:last-child)::after{content:"→";position:absolute;left:100%;width:26px;text-align:center;font-weight:400}
+.guide-page .sop .node{position:relative;padding:8px 12px;border:1px solid #111;background:#f4f4f2;font-weight:600}
+.guide-page .sop .human{background:#ff4a1c}
+
+/* 手機上圖示放在文字左側，不讓每張卡多佔一列高度 */
+@media(max-width:767px){.guide-page .icon-card{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-content:start}.guide-page .icon-card>*{grid-column:2;justify-self:start}.guide-page .icon-card>.lab-icon{grid-column:1;grid-row:1 / span 4;margin:0}}
+/* 第一個痛點的本機截圖（HUB-06：保留原色、1px 細框） */
+.guide-page .problem-shot{margin-inline:0}.guide-page .problem-shot img{display:block;width:100%;max-width:280px;aspect-ratio:399/220;object-fit:cover;object-position:top;border:1px solid #111}
+/* 手機上痛點按鈕只留問題，功能名在點開後的面板顯示 */
+@media(max-width:767px){.guide-page .problem-btn small{display:none}}

@@ -55,7 +55,6 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-hero-marker {grid-column:12;writing-mode:vertical-rl;border-left:1px solid #111;font-size:12px;letter-spacing:.12em}
 .lab-hero-band {position:relative;grid-column:3 / 13;display:flex;align-items:end;gap:16px;min-height:120px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
 .lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white;text-decoration:none}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
-.lab-hero-words {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;pointer-events:none;animation:lab-rise .6s ease-out both}
 .lab-eyebrow,.lab-badge {font-size:12px;line-height:1.5;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 .lab-button {display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:12px 16px;border:1px solid #111;text-decoration:none;cursor:pointer}.lab-button-primary {background:#111;color:white}.lab-button-secondary {background:transparent;color:#111}
 .lab-card {background:transparent;border:0;border-top:1px solid #111;padding:20px 0}.lab-card:hover h2,.lab-card:hover h3 {text-decoration:underline;text-underline-offset:4px}
@@ -78,12 +77,10 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
  .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
  .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr}
- .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
  /* HUB-15 手機 Hero：不放裝飾用的 001 與直排標記，橘帶縮成一列，首屏留給正文與主要行動。
     html body 與 .lab-hero 用來壓過各頁以 .xxx-page 前綴寫死的桌機尺寸 */
  html body .lab-hero :is(.lab-hero-number,.lab-hero-marker) {display:none}
  html body .lab-hero .lab-hero-band {min-height:64px;margin-top:0;align-items:center}
- html body .lab-hero .lab-hero-words {bottom:18px;column-gap:10px;font-size:28px}
  :root {--lab-text-min:15px}
  /* 手機表格一律不橫向捲動：2 欄改為 100% 寬自然換行（第一欄保留 6em 避免被擠成 2 字寬）；3 欄以上手機寬度下每欄不到 6 字，堆疊成卡片，欄名取自 td 的 data-label。[role=region] 重複是為了壓過各頁（含 Nuxt 的 html[data-page] 前綴）寫死的 36rem 最小寬度 */
  html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) {overflow-x:visible}
@@ -103,3 +100,19 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 @media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .num {text-align:right;font-variant-numeric:tabular-nums}
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* 流程圖：橘色一律代表「由人來做」，黑底是負責分派的 AI */
+.flow-map {display:block;width:100%;max-width:480px;height:auto;margin:24px 0}
+.flow-map path {fill:none;stroke:#111;stroke-width:1.5}.flow-map rect {fill:#f4f4f2;stroke:#111}
+.flow-map text {fill:#111;font:700 15px var(--lab-cjk);text-anchor:middle}.flow-map .sub {font-weight:400;font-size:13px}
+.flow-map .person rect {fill:#ff4a1c}.flow-map .lead rect {fill:#111}.flow-map .lead text {fill:#fff}
+.lab-icon {display:block;width:40px;height:40px;margin:0 0 12px;fill:none;stroke:#111;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+/* HUB-32 主視覺插畫：站在橘帶上，右緣對齊內容欄；桌機往上凸出橘帶，手機縮在橘帶右側，首屏留給第一個選項 */
+.lab-hero-art {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0;width:clamp(230px,32vw,400px);pointer-events:none}
+.hero-art {display:block;width:100%;height:auto}
+.hero-art-name {font-family:var(--font-display);font-weight:800}
+@media(max-width:767px) {
+ .lab-hero-art {right:0;width:min(50vw,200px)}
+ html body .lab-hero .lab-hero-band,html body .hero .pilot-band {min-height:min(31.25vw,125px);align-items:flex-end}
+ html body .lab-hero .lab-hero-band>span {max-width:calc(100vw - min(50vw,200px) - 76px);line-height:1.4}
+ .hero-art-name {display:none}
+}

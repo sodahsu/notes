@@ -7,10 +7,27 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
 <section id="frontend" class="section">
     <div class="section-card">
       <div class="section-head">
-        <div><SectionHeading number="08" eyebrow="BUILD / 前端工程" title="前端工程流程" /><p class="chapter-subtitle">每天就跑這條 SOP</p></div>
+        <div><SectionHeading number="08" eyebrow="每天怎麼用" title="前端工程流程" /><p class="chapter-subtitle">每天照這個順序做</p></div>
       </div>
 
       <div class="sop">
+        <span class="node">開獨立資料夾</span><span class="arrow">→</span>
+        <span class="node">讀規格</span><span class="arrow">→</span>
+        <span class="node">AI 製作</span><span class="arrow">→</span>
+        <span class="node">自動測試</span><span class="arrow">→</span>
+        <span class="node human">人看修改對照</span><span class="arrow">→</span>
+        <span class="node">存檔並上傳</span><span class="arrow">→</span>
+        <span class="node">併回團隊版本</span>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div class="card"><strong>什麼叫完成？</strong><p>AI 說做好了還不算。規格、測試、畫面和修改對照都過了才算。</p></div>
+      </div>
+
+      <details class="lab-accordion">
+        <summary>工程流程與開新功能的第一段話</summary>
+        <div class="detail-body">
+        <div class="sop">
         <span class="node">工作整合分支</span><span class="arrow">→</span>
         <span class="node">Feature Worktree</span><span class="arrow">→</span>
         <span class="node spec">OpenSpec</span><span class="arrow">→</span>
@@ -21,16 +38,7 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
         <span class="node">Stage / Commit / Push</span><span class="arrow">→</span>
         <span class="node">整合回工作整合分支</span>
       </div>
-
-      <div class="grid three" style="margin-top:14px;">
-        <div class="card"><strong>Worktree 怎麼切？</strong><p>以「可獨立驗收的完整功能」為單位。會員管理一個、報名流程一個。UI / Mock / Interaction 通常留在同一個功能 Worktree。</p></div>
-        <div class="card"><strong>Agent 怎麼分工？</strong><p>同一功能可以換很多 AI，但功能生命週期跟著 Worktree / Git，不跟著某個聊天 session。</p></div>
-        <div class="card"><strong>什麼叫完成？</strong><p>不是 Agent 說 Done。至少要有：OpenSpec 對齊、相關 typecheck / test / build、Browser 驗證、Diff Review。</p></div>
-      </div>
-
-      <details class="lab-accordion">
-        <summary>開新功能的第一段話（可複製）</summary>
-        <div class="detail-body">
+        <p class="note"><b>工程用語原文：</b>以「可獨立驗收的完整功能」為單位。會員管理一個、報名流程一個。UI / Mock / Interaction 通常留在同一個功能 Worktree。同一功能可以換很多 AI，但功能生命週期跟著 Worktree / Git，不跟著某個聊天 session。不是 Agent 說 Done。至少要有：OpenSpec 對齊、相關 typecheck / test / build、Browser 驗證、Diff Review。</p>
         <p>工程師不需要另外一套教學。白話層往下一層，就是 branch、worktree、dev server、test、diff、commit。</p>
         <div class="prompt">
         <div class="label">開新功能時，先這樣跟 AI 說</div>

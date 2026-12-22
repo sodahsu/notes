@@ -5,6 +5,7 @@ import PageHeader from '../../components/PageHeader.vue';
 import Hero from '../../components/Hero.vue';
 import SectionHeading from '../../components/SectionHeading.vue';
 import Callout from '../../components/Callout.vue';
+import Icon from '../../components/Icon.vue';
 import NextTopic from '../../components/NextTopic.vue';
 import { missions, oldSections } from './data.js';
 const selectedId = ref(missions[0].id);
@@ -60,8 +61,8 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
     {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://orca.dev/'}
   ]" />
   <div class="index-hero-wrap" aria-labelledby="heroTitle"><span class="sr-only" id="heroTitle">AI 開發協作與工作流程</span>
-  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="選擇工作情境" :hero-words="['Orca']">
-    <p class="hero-lede">需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker 與 OpenSpec。</p>
+  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="選擇工作情境" art="orca">
+    <p class="hero-lede">看 Orca 怎麼處理三種常見工作。</p>
     <div class="hero-actions"><SiteLink href="guide.html#quickstart">快速入門 →</SiteLink><Callout>這是可互動的情境示範，不會真的操作你的專案。</Callout></div>
   </Hero></div>
 
@@ -69,24 +70,24 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
     <section id="journey" class="lab-section index-journey" aria-labelledby="missionHeading">
       <SectionHeading number="01" eyebrow="APPLICATION SCENARIOS" title="選擇工作情境" />
       <span class="sr-only" id="missionHeading">選擇工作情境</span>
-      <p class="section-desc">選一個你遇過的問題，看看整理前後的差異。這個示範不需要安裝工具。</p>
+      <p class="section-desc">不用裝工具。</p>
       <div class="missions" role="tablist" aria-label="選擇工作情境">
         <button v-for="(mission, index) in missions" :id="mission.id" :key="mission.id" ref="tabs" class="mission-tab" type="button" role="tab" :aria-selected="selectedId === mission.id" aria-controls="missionPanel" :tabindex="selectedId === mission.id ? 0 : -1" @click="choose(mission.id)" @keydown="moveTab($event,index)">
-          <span class="mission-n">0{{ index + 1 }} · {{ mission.label }}</span><strong>{{ mission.title }}</strong><small>{{ mission.hint }}</small>
+          <Icon :name="mission.icon" /><span class="mission-n">0{{ index + 1 }} · {{ mission.label }}</span><strong>{{ mission.title }}</strong><small>{{ mission.hint }}</small>
         </button>
       </div>
       <div class="try-panel" id="missionPanel" role="tabpanel" tabindex="0" :aria-labelledby="selectedId">
         <div class="panel-head"><h3 id="missionTitle" aria-live="polite">{{ selected.title }}</h3><span class="demo-tag">示範情境，不是真實執行</span></div>
         <div class="before-after">
-          <div class="example"><h4>現在卡住的樣子</h4><p id="missionBefore" class="before-text">{{ selected.before }}</p></div>
+          <div class="example"><h4>現在</h4><p id="missionBefore" class="before-text">{{ selected.before }}</p></div>
           <div class="example outcome" id="missionOutcome">
-            <h4>AI 可以先整理成…</h4>
+            <h4>AI 整理後</h4>
             <div id="missionResult"><p id="missionAfterTitle" class="outcome-title">{{ selected.afterTitle }}</p><ul id="missionOutputs"><li v-for="([label,text]) in selected.outputs" :key="label"><b>{{ label }}</b>{{ text }}</li></ul></div>
           </div>
         </div>
-        <div class="panel-actions"><SiteLink id="missionGuide" class="more-guide" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">想真的做一次？看完整 {{ selected.steps }} ↗</SiteLink></div>
+        <div class="panel-actions"><SiteLink id="missionGuide" class="more-guide" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">看完整 {{ selected.steps }} ↗</SiteLink></div>
         <details id="missionPromptDetails" ref="promptDetails" class="lab-accordion prompt-details">
-          <summary>查看可複製的 AI 指令</summary>
+          <summary>可複製的 AI 指令</summary>
           <div>
             <p>複製下方提示詞（Prompt），貼到你有權使用的 AI 或 Orca Agent。請改用不含機敏資訊的練習資料，不要貼入客戶個資。</p>
             <label for="missionPrompt" class="section-eyebrow">第一句 Prompt</label>
@@ -100,8 +101,8 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
     </section>
     <section class="index-next-step" id="learn">
       <SectionHeading number="02" eyebrow="NEXT STEP" title="完整操作與進階教學" />
-      <p>想實際做一次？完整手冊提供依職能選擇的操作步驟（12 種職能、13 步互動教學），以及多 AI 協作等進階內容。</p>
-      <SiteLink class="primary-link" href="guide.html">查看完整操作手冊 →</SiteLink>
+      <p>手冊有 12 種職能、13 步教學，含 Worktree、Worker、OpenSpec。</p>
+      <SiteLink class="primary-link" href="guide.html">打開完整手冊 →</SiteLink>
     </section>
   </main>
   <NextTopic :links="[
