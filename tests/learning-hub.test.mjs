@@ -128,8 +128,7 @@ test("HUB-03 HUB-30: intro steps follow the topic cards and Codex states its che
   assert.ok(hub.indexOf('class="learning-intro"')>hub.lastIndexOf('class="lab-card topic-card"'),'intro steps come after the topic cards');
   assert.match(codex,/資料核對日 2026-12-22/);
   assert.match(spec,/資料核對日 2026-12-22/);
-  assert.match(codex,/畫面問題可試 Terra（切版也是）/);
-  assert.match(codex,/<td data-label="建議工作">切版、畫面、介面操作、局部修正<\/td>/);
+  assert.match(codex,/<td data-label="我要做什麼">切版、畫面、介面操作、局部修正<\/td><td data-label="模型 · 推理起步"><strong>GPT-6\.1 Terra<\/strong>/);
   assert.match(codex,/UltraCode 是一種工作方式的稱呼/);
   assert.ok(codex.indexOf('Commander（拆解、指派任務的主代理）')===codex.indexOf('Commander'),'first Commander is explained');
   assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');

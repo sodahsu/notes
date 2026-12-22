@@ -62,6 +62,8 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
 body:has(.learning-main) .lab-footer { margin-top:0; }
 body:has(.learning-main) .lab-footer > div { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
 body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px; }
+/* 平板寬度的橘帶較窄，原字級的 Codex 會蓋到「瀏覽學習專題」 */
+@media(min-width:768px) and (max-width:899px) { .learning-main .lab-hero-words { font-size:40px; } }
 @media(max-width:767px) {
   .learning-main { width:calc(100% - 40px); }
   .learning-main .lab-hero { row-gap:12px; padding-top:12px; }
@@ -70,9 +72,8 @@ body:has(.learning-main) .lab-footer a { color:white; text-underline-offset:4px;
   #topics > .lab-section-meta { margin-bottom:4px; }
   #topics > .lab-section-title { margin-bottom:8px; }
   .learning-main .lab-hero-copy { grid-column:1/13; }
-  .learning-main .lab-hero-marker { display:none; }
-  .learning-main .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; min-height:80px; margin-top:0; }
-  .learning-main .lab-hero-words { bottom:40px; display:flex; flex-direction:row; justify-content:flex-end; column-gap:10px; font-size:32px; }
+  .learning-main .lab-hero .lab-hero-band { grid-column:1/13; width:calc(100% + 40px); margin-left:-20px; min-height:72px; align-items:flex-end; }
+  .learning-main .lab-hero .lab-hero-words { bottom:40px; display:flex; flex-direction:row; justify-content:flex-end; column-gap:10px; font-size:28px; }
   .learning-main .lab-hero-band > span { font-weight:600; }
   .learning-intro { display:block; margin:0 0 72px; padding-top:16px; }
   .learning-intro > * { margin:0; }

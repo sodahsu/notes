@@ -79,6 +79,11 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
  .lab-page-header {align-items:stretch;flex-direction:column}.lab-page-header nav {width:100%}
  .lab-hero-copy {grid-column:1 / 13}.lab-hero-marker {grid-column:1 / 13;writing-mode:horizontal-tb;border-left:0}.lab-hero-band {grid-column:1 / 13;width:calc(100% + 2 * var(--lab-gutter));margin-inline:calc(-1 * var(--lab-gutter))}.lab-hero-number {grid-column:1 / 13;writing-mode:horizontal-tb;font-size:48px}.lab-hero-descriptions {grid-template-columns:1fr}
  .lab-hero-words {right:var(--lab-gutter);bottom:64px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;max-width:calc(100% - 2 * var(--lab-gutter));font-size:56px;line-height:.85}
+ /* HUB-15 手機 Hero：不放裝飾用的 001 與直排標記，橘帶縮成一列，首屏留給正文與主要行動。
+    html body 與 .lab-hero 用來壓過各頁以 .xxx-page 前綴寫死的桌機尺寸 */
+ html body .lab-hero :is(.lab-hero-number,.lab-hero-marker) {display:none}
+ html body .lab-hero .lab-hero-band {min-height:64px;margin-top:0;align-items:center}
+ html body .lab-hero .lab-hero-words {bottom:18px;column-gap:10px;font-size:28px}
  :root {--lab-text-min:15px}
  /* 手機表格一律不橫向捲動：2 欄改為 100% 寬自然換行（第一欄保留 6em 避免被擠成 2 字寬）；3 欄以上手機寬度下每欄不到 6 字，堆疊成卡片，欄名取自 td 的 data-label。[role=region] 重複是為了壓過各頁（含 Nuxt 的 html[data-page] 前綴）寫死的 36rem 最小寬度 */
  html body [role=region][role=region]:is(.lab-table,.table-wrap,.frame-table) {overflow-x:visible}

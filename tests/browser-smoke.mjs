@@ -986,6 +986,74 @@ for (const device of viewports) {
   }));
 }
 
+// HUB-23：Codex 頁的長度上限、錨點展開與無 JavaScript 可讀。
+const codexAnchors = ['models', 'effort', 'ultra', 'cost', 'dispatch', 'luna', 'luna-tasks', 'luna-fleet', 'luna-rules', 'sources'];
+const landed = async (page, id) => {
+  await page.waitForFunction(id => {
+    const el = document.getElementById(id);
+    for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) return false;
+    const box = el.getBoundingClientRect();
+    return box.top < innerHeight - 40 && box.bottom > 40 && box.top > -40;
+  }, id, {timeout: 5000});
+};
+for (const device of viewports) {
+  const limit = device.viewport.width < 768 ? 9 : 7;
+  test('HUB-23 ' + device.name + ': Codex page stays within ' + limit + ' screens', () => onGuide(device, {}, async page => {
+    await page.goto(getPageUrl('codex-models.html'), {waitUntil: 'networkidle'});
+    await page.evaluate(() => document.fonts.ready);
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    assert.ok(screens <= limit, 'too long: ' + screens);
+  }));
+
+  test('HUB-23 ' + device.name + ': anchors open collapsed lessons on load, reload, menu and repeat clicks', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    const url = getPageUrl('codex-models.html');
+    for (const id of codexAnchors) {
+      await page.goto('about:blank');
+      await page.goto(url + '#' + id, {waitUntil: 'networkidle'});
+      await landed(page, id);
+    }
+    await page.goto('about:blank');
+    await page.goto(url + '#cost', {waitUntil: 'networkidle'});
+    await page.reload({waitUntil: 'networkidle'});
+    await landed(page, 'cost');
+    // 頁內沒有指向收合區的現成連結，用暫時連結驗證「同一個連結再點一次」。
+    await page.evaluate(() => document.querySelector('#models h2').insertAdjacentHTML('afterend', '<a id="again" href="#cost">cost</a>'));
+    await page.evaluate(() => { document.getElementById('cost').closest('details').open = false; });
+    await page.locator('#again').click();
+    await landed(page, 'cost');
+    for (const link of await page.locator('nav[aria-label="本頁選單"] a').all()) {
+      await link.click();
+      await landed(page, (await link.getAttribute('href')).slice(1));
+    }
+  }));
+
+  test('HUB-23 ' + device.name + ' without JavaScript: collapsed lessons stay readable', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(getPageUrl('codex-models.html'), {waitUntil: 'load'});
+    for (const id of codexAnchors) assert.equal(await page.locator('#' + id).count(), 1, id);
+    for (const section of await page.locator('main details').all()) {
+      const body = section.locator(':scope > :not(summary)').first();
+      assert.equal(await body.isVisible(), false, 'collapsed in the static page');
+      await section.locator('summary').click();
+      assert.equal(await body.isVisible(), true);
+    }
+  }));
+}
+
+// HUB-30：768px 的橘帶上，裝飾關鍵字不可蓋住行動文字。
+test('HUB-30 768: learning keywords stay clear of the call to action', () => onGuide({viewport: {width: 768, height: 900}}, {}, async page => {
+  await page.goto(getPageUrl('learning.html'), {waitUntil: 'networkidle'});
+  await page.evaluate(() => document.fonts.ready);
+  await page.addStyleTag({content: '*,*::before,*::after{animation:none!important}'});
+  const overlap = await page.evaluate(() => {
+    const box = el => el.getBoundingClientRect();
+    const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const targets = [...document.querySelectorAll('.lab-hero-band > span, .lab-hero-band .lab-arrow')].map(box);
+    return [...document.querySelectorAll('.lab-hero-words span')]
+      .filter(word => targets.some(target => hit(box(word), target))).map(word => word.textContent);
+  });
+  assert.deepEqual(overlap, []);
+}));
+
 // HUB-06：樣式在 <head> 載入。延遲本站 CSS，逐影格記錄外觀，換頁時不得先畫出無樣式內容。
 for (const device of viewports) {
   test('HUB-06 ' + device.name + ': content is styled from the first painted frame', () => onGuide(device, {}, async page => {
