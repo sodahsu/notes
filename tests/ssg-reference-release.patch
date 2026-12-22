@@ -3511,7 +3511,7 @@ index 69a0eee..0000000
 -  </nav>
 -
 diff --git a/src/pages/guide/page.css b/src/pages/guide/page.css
-index d36d00b..3e7a4f0 100644
+index d36d00b..cd7183b 100644
 --- a/src/pages/guide/page.css
 +++ b/src/pages/guide/page.css
 @@ -1,8 +1,9 @@
@@ -3526,7 +3526,7 @@ index d36d00b..3e7a4f0 100644
  .guide-page .section-card,.guide-page .card,.guide-page .panel,.guide-page .box {border:0;background:transparent;border-radius:0;box-shadow:none}
  .guide-page .section-head {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
  .guide-page .section-head>div {display:contents}.guide-page .section-head .lab-section-meta{grid-column:1 / 4}.guide-page .section-head .lab-section-title,.guide-page .section-head .chapter-subtitle,.guide-page .section-head>p{grid-column:4 / 13}
-@@ -10,9 +11,76 @@
+@@ -10,9 +11,78 @@
  .guide-page .section-card> :not(.section-head),.guide-page .guide-intro,.guide-page .chapter-toc,.guide-page .chapter-quick-links {margin-top:24px}
  .guide-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page .grid.three,.guide-page .grid.four{grid-template-columns:repeat(3,minmax(0,1fr))}
  .guide-page .card,.guide-page details,.guide-page .problem-btn {border-top:1px solid #c4c4c1;padding:16px 0}
@@ -3606,6 +3606,8 @@ index d36d00b..3e7a4f0 100644
 +/* 職能 Prompt 複製列（ROLE-05） */
 +.guide-page .prompt-copy{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
 +.guide-page .prompt-copy button{min-height:44px}
++/* 名詞與白話之間留出間距 */
++.guide-page .term b{margin-right:8px}
 diff --git a/src/pages/guide/problems.json b/src/pages/guide/problems.json
 index 213f2e1..446998d 100644
 --- a/src/pages/guide/problems.json
