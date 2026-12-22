@@ -108,3 +108,4 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .flow-map path {fill:none;stroke:#111;stroke-width:1.5}.flow-map rect {fill:#f4f4f2;stroke:#111}
 .flow-map text {fill:#111;font:700 15px var(--lab-cjk);text-anchor:middle}.flow-map .sub {font-weight:400;font-size:13px}
 .flow-map .person rect {fill:#ff4a1c}.flow-map .lead rect {fill:#111}.flow-map .lead text {fill:#fff}
+.lab-icon {display:block;width:40px;height:40px;margin:0 0 12px;fill:none;stroke:#111;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
