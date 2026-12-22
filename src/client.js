@@ -6,7 +6,11 @@ const entry = pages.find(([filename]) => filename === document.documentElement.d
 if (entry) {
   const load = modules[entry[1].replace('/src/', './')];
   if (!load) throw new Error(`Page module missing: ${entry[1]}`);
-  load().then(({ default: Page }) => createSSRApp(Page).mount('#app'));
+  load().then(({ default: Page }) => {
+    createSSRApp(Page).mount('#app');
+    // 靜態 HTML 一到就可見；自動化測試要靠這個標記分辨互動是否已接上。
+    document.documentElement.dataset.ready = 'true';
+  });
 }
 
 // Native <details> stays usable without JS; with JS, a hash pointing inside a collapsed one opens it.

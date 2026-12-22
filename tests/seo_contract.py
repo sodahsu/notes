@@ -228,7 +228,7 @@ if __name__ == "__main__":
     if "--self-test" in sys.argv:
         unittest.main(argv=[sys.argv[0]])
     else:
-        failures = validate(ROOT / "pilot/nuxt/site/notes")
+        failures = validate(ROOT / "dist")
         for failure in failures:
             print(failure, file=sys.stderr)
         sys.exit(bool(failures))

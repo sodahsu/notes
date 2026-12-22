@@ -6,6 +6,14 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
+import { navigationHead } from './scripts/navigation-head.mjs';
+
+// HUB-15：網站不自動重播橘帶 scaleX 進場與內容淡入上移。src/ 仍保留定義，只在輸出時移除。
+const noHeroAutoplay = {
+  postcssPlugin: 'hub-15-no-hero-autoplay',
+  Declaration: { animation(decl) { if (/\blab-(band|rise)\b/.test(decl.value)) decl.remove(); } },
+  AtRule: { keyframes(rule) { if (/^lab-(band|rise)$/.test(rule.params)) rule.remove(); } },
+};
 
 export default defineConfig({
   base: './',
@@ -24,12 +32,13 @@ export default defineConfig({
           const css = ['/src/styles/main.css', entry[1].replace(/Page\.vue$/, 'page.css')]
             .filter(path => existsSync(new URL(`.${path}`, import.meta.url)))
             .map(path => `<link rel="stylesheet" href="${path}">`).join('');
-          const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${filename}"><head>${head}${css}</head><body><div id="app">${markup}</div><script type="module" src="/src/client.js"></script></body></html>`;
+          const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${filename}"><head>${head}${navigationHead}${css}</head><body><div id="app">${markup}</div><script type="module" src="/src/client.js"></script></body></html>`;
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.end(await server.transformIndexHtml(req.url, html));
         } catch (error) { next(error); }
       });
     }
   }],
+  css: { postcss: { plugins: [noHeroAutoplay] } },
   build: { manifest: true, rollupOptions: { input: 'src/client.js' } }
 });

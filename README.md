@@ -124,23 +124,25 @@ npm test          # 先 build，再執行 node --test tests/*.test.mjs
 # 瀏覽器測試需 Playwright；本機可用已安裝的 Chrome：
 PW_CHANNEL=chrome node --test tests/browser-smoke.mjs
 PW_CHANNEL=chrome node --test tests/browser-readability.mjs
+# 跨頁導覽、手機寬度與換頁矩陣（Chromium＋WebKit，不吃 PW_CHANNEL）：
+npm run test:navigation
 ```
 
-未設定 `PW_CHANNEL` 時使用 Playwright 自帶 Chromium（先執行 `npx playwright install chromium`）。
+未設定 `PW_CHANNEL` 時使用 Playwright 自帶瀏覽器（先執行 `npx playwright install chromium webkit`）。
 
 ### 部署與舊 HTML
 
-`main` 推送後由 `.github/workflows/deploy-pages.yml` 建置 Nuxt 靜態候選站 `pilot/nuxt/site/notes`，全部品質閘門通過後以 GitHub Pages artifact 部署。部署完成後，`verify-live` 會檢查線上頁面、引用資源及首頁相容鏡像是否與本次部署一致；CDN 尚未更新時會持續重試。根目錄舊 HTML 仍保留，移除另由 #45 處理。
+`main` 推送後由 `.github/workflows/deploy-pages.yml` 以 Vite 建置一次 `dist/`，全部品質閘門通過後把同一份產物以 GitHub Pages artifact 部署。部署完成後，`verify-live` 會檢查線上頁面、引用資源及首頁相容鏡像是否與本次部署一致；CDN 尚未更新時會持續重試。根目錄舊 HTML 仍保留，移除另由 #45 處理。
 
 桌機主要版心上限為 1440px；Claude 操作區及比較表可使用較寬的畫面，保留既有手機排版與長文閱讀行長。
 
-自動 CI 僅在人工核准後推送 `main` 時執行；PR、feature/dev push 與排程不觸發。PR 前先依 [本機驗證與發布品質閘門](docs/ci-release.md) 執行測試並附證據。main CI 執行 Node、Chromium 桌面／手機、readability、Nuxt SSG、SEO、依賴稽核與體積預算；全部成功才封裝及部署同一候選站點，之後 verify-live。字體、縮放或人工試讀未確認仍須標 BLOCKED／NOT_RUN。
+自動 CI 僅在人工核准後推送 `main` 時執行；PR、feature/dev push 與排程不觸發。PR 前先依 [本機驗證與發布品質閘門](docs/ci-release.md) 執行測試並附證據。main CI 執行 Node、Chromium 桌面／手機、readability、WebKit 導覽與換頁、SEO、依賴稽核與體積預算；全部成功才封裝及部署同一候選站點，之後 verify-live。字體、縮放或人工試讀未確認仍須標 BLOCKED／NOT_RUN。
 
 本輪文案的原句、修改理由與未驗收範圍見 [閱讀性變更對照](docs/readability-review-17.md)。
 
 ## 檔案結構
 
-頁面原始碼在 `src/`（Vue 元件、Tailwind token、頁面登記），build 產物在 `dist/`；以下根目錄 HTML 是舊版靜態檔，切換 Pages 來源前仍供線上站使用，之後由後續 PR 移除。
+頁面原始碼在 `src/`（Vue 元件、Tailwind token、頁面登記），build 產物在 `dist/`，也就是正式站的全部內容；以下根目錄 HTML 是舊版靜態檔，建置不再使用，之後由後續 PR 移除。
 
 - `learning.html`：三專題共同入口。
 - `claude-guide.html`：Claude 引導式單頁教材。
@@ -156,4 +158,4 @@ PW_CHANNEL=chrome node --test tests/browser-readability.mjs
 
 官方資源：[Claude](https://claude.com/) · [Orca](https://orca.dev/docs) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [OpenAI 開發文件](https://developers.openai.com/).
 
-Nuxt 發布候選站的 SEO 清冊位於 `seo-pages.json`；建置產生 sitemap 與指向它的 robots.txt，在 PR 前於本機檢查，並於 main 發布閘門檢查同一候選產物的 metadata 和站內連結。GitHub Pages 專案路徑下的 robots.txt 不能取代網域根目錄設定；正式索引與 Search Console 驗證另由 #30 追蹤。
+正式站的 SEO 清冊位於 `seo-pages.json`；建置產生 sitemap 與指向它的 robots.txt，在 PR 前於本機檢查，並於 main 發布閘門檢查同一候選產物的 metadata 和站內連結。GitHub Pages 專案路徑下的 robots.txt 不能取代網域根目錄設定；正式索引與 Search Console 驗證另由 #30 追蹤。
