@@ -1732,6 +1732,17 @@ index 2421bf0..b2a1783 100644
 +  if (link?.hash && link.href === location.href) setTimeout(openForHash);
 +});
  openForHash();
+diff --git a/src/components/Accordion.vue b/src/components/Accordion.vue
+index 3290f17..1ddbac9 100644
+--- a/src/components/Accordion.vue
++++ b/src/components/Accordion.vue
+@@ -1,4 +1,5 @@
+ <script setup>
+ defineProps({ title: String, initialOpen: Boolean });
++// 不需要預設展開時完全不綁 open：否則 hydration 會把深層連結剛展開的區塊又收起來。
+ </script>
+-<template><details class="lab-accordion" :open="initialOpen"><summary>{{ title }}</summary><slot /></details></template>
++<template><details class="lab-accordion" v-bind="initialOpen ? { open: true } : {}"><summary>{{ title }}</summary><slot /></details></template>
 diff --git a/src/components/ModelReasoningTable.vue b/src/components/ModelReasoningTable.vue
 index 86edd32..71d7c2a 100644
 --- a/src/components/ModelReasoningTable.vue
