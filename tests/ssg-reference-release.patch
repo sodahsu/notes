@@ -6075,7 +6075,7 @@ index 3f866ec..1fd57b6 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><link rel="canonical" href="https://sodahsu.github.io/notes/"><meta property="og:title" content="Orca｜AI 開發協作入門"><meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><meta property="og:url" content="https://sodahsu.github.io/notes/"><meta property="og:type" content="website"><title>Orca｜AI 開發協作入門</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/"><meta property="og:title" content="Orca × OpenSpec｜AI 開發協作入門"><meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。"><meta property="og:url" content="https://sodahsu.github.io/notes/"><meta property="og:type" content="website"><title>Orca × OpenSpec｜AI 開發協作入門</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/index/page.css b/src/pages/index/page.css
-index 108f637..6cd2ecb 100644
+index 108f637..5c423e9 100644
 --- a/src/pages/index/page.css
 +++ b/src/pages/index/page.css
 @@ -13,65 +13,62 @@ body:has(.index-page){background:#e4e4e2;color:#111}
@@ -6173,7 +6173,7 @@ index 108f637..6cd2ecb 100644
  .index-page .lab-next a::after{content:'→';position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:44px;background:#111;color:white}
  .index-page .lab-footer{margin-top:64px;padding:32px clamp(20px,5vw,64px);background:#111;color:white}
  .index-page .lab-footer strong{font:800 64px/.9 var(--font-display);letter-spacing:-.04em}
-@@ -92,19 +89,20 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -92,19 +89,17 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  .index-page .index-hero-label{position:absolute;left:-9999px}
  .index-page .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
  @media(max-width:767px){
@@ -6192,10 +6192,7 @@ index 108f637..6cd2ecb 100644
 - .index-page .lab-hero-words{right:clamp(20px,5vw,64px);bottom:84px;flex-direction:row;font-size:56px}
 + .index-page .lab-hero-copy>.hero-lede{grid-column:1/5;grid-row:3}
 + .index-page .hero-actions{grid-column:1/5;grid-row:4;gap:8px}
-+ .index-page .lab-hero-marker{grid-column:1/5;grid-row:5;padding-left:0;writing-mode:horizontal-tb;border:0;white-space:nowrap}
-+ /* 編號疊在橘帶左側、箭頭右邊，省下獨立一列（HUB-30）。 */
-+ .index-page .lab-hero-number{grid-column:1/3;grid-row:6;align-self:end;justify-self:start;margin:0 0 12px 52px;z-index:1;writing-mode:horizontal-tb;font-size:32px}
-+ .index-page .lab-hero-band{grid-column:1/5;grid-row:6;min-height:64px;width:calc(100% + 2 * clamp(20px,5vw,64px));margin:4px calc(-1 * clamp(20px,5vw,64px)) 0}
++ .index-page .lab-hero-band{grid-column:1/5;grid-row:2;min-height:64px;width:calc(100% + 2 * clamp(20px,5vw,64px));margin:4px calc(-1 * clamp(20px,5vw,64px)) 0}
 + .index-page .lab-hero-words{right:clamp(20px,5vw,64px);bottom:20px;flex-direction:row;font-size:48px}
   .index-page .lab-container{width:calc(100% - 2 * clamp(20px,5vw,64px))}
 - .index-page .lab-section{display:block;margin-top:72px;padding-top:24px}
@@ -6203,7 +6200,7 @@ index 108f637..6cd2ecb 100644
   .index-page .lab-section-meta{margin-bottom:16px}
   .index-page .lab-section-title{font-size:24px;margin:0 0 16px}
   .index-page .missions{grid-template-columns:1fr;gap:8px;margin-top:16px}
-@@ -120,7 +118,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -120,7 +115,7 @@ body:has(.index-page){background:#e4e4e2;color:#111}
   .index-page .lab-footer{flex-direction:column;margin-top:48px}
   .index-page .lab-footer>div{align-items:flex-start;flex-direction:column}
  }
@@ -6212,7 +6209,7 @@ index 108f637..6cd2ecb 100644
  
  /* Keep all three text rows aligned, including wrapped titles, on wide screens. */
  @supports (grid-template-rows:subgrid){
-@@ -141,3 +139,58 @@ body:has(.index-page){background:#e4e4e2;color:#111}
+@@ -141,3 +136,58 @@ body:has(.index-page){background:#e4e4e2;color:#111}
  .index-page .index-journey .panel-head,.index-page .index-journey .prompt-actions{flex-wrap:wrap}
  .index-page .index-journey .before-after{grid-template-columns:repeat(2,minmax(0,1fr))}
  @media(max-width:767px){.index-page .index-journey .before-after{grid-template-columns:minmax(0,1fr)}}
