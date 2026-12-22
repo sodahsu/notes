@@ -15,17 +15,17 @@ mkdirSync(output, { recursive: true });
 const pages = [
   ['learning.html', '[data-hero-band] a'],
   ['claude-guide.html', '[data-hero-band] a'],
-  ['index.html', '.lab-hero-band .lab-arrow'],
+  ['index.html', '[data-hero-band] a'],
   ['guide.html', '.hero .cta-row a[href="#quickstart"]'],
-  ['codex-models.html', '.page-menu a[href="#models"]'],
+  ['codex-models.html', 'nav[aria-label="本頁選單"] a[href="#models"]'],
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
   'learning.html': ['main.learning-main #topics > div'],
   'claude-guide.html': ['#start > div', '#office-safety > .on-dark > div'],
-  'index.html': ['main.lab-container'],
+  'index.html': ['main.index-main #journey > div'],
   'guide.html': ['main.wrap'],
-  'codex-models.html': ['main.shell'],
+  'codex-models.html': ['main.codex-main #models > div'],
 };
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
 after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringify(report, null, 2) + '\n'));
