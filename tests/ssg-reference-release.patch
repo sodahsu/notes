@@ -3201,10 +3201,15 @@ index f833a7b..aed17b8 100644
 +<blockquote class="lab-quote pilot-code">第一次選模型：一般功能先用 Sol；畫面問題可試 Terra（切版也是）；文件或重複小任務可試 Luna；複雜架構再考慮 Astra（選單有 GPT-6.3 Astra 才選得到）。</blockquote><div class="table-wrap" tabindex="0" role="region" aria-label="模型比較表"><span class="table-scroll-hint">← 左右滑動查看表格 →</span><table><thead><tr><th>模型</th><th>主要優勢</th><th>建議工作</th><th>推理起步</th></tr></thead><tbody><tr><td data-label="模型"><strong>GPT-6.3 Astra</strong></td><td data-label="主要優勢">高難度工程</td><td data-label="建議工作">架構、跨系統除錯、重大重構</td><td data-label="推理起步">Low–Medium，再依難度升級</td></tr><tr><td data-label="模型"><strong>GPT-6.2 Sol</strong></td><td data-label="主要優勢">日常主力</td><td data-label="建議工作">功能開發、除錯、整合、程式碼審查（Code Review）</td><td data-label="推理起步">Medium</td></tr><tr><td data-label="模型"><strong>GPT-6.1 Terra</strong></td><td data-label="主要優勢">視覺理解、局部修改</td><td data-label="建議工作">切版、畫面、介面操作、局部修正</td><td data-label="推理起步">Low 起步，必要時 Medium</td></tr><tr><td data-label="模型"><strong>GPT-6 Luna</strong></td><td data-label="主要優勢">高頻、小型任務</td><td data-label="建議工作">分類、資料擷取、文件整理、規則比對</td><td data-label="推理起步">Low–High 依任務調整</td></tr></tbody></table></div><p>官方建議多數 Codex 工作可先用 Sol，複雜工作用 Astra，小型重複任務用 Luna，視覺推理用 Terra。以上推理起步為教材的使用策略，非宣稱每個客戶端的預設值。Codex CLI 要先更新：GPT-6.2 是 0.171.0 才進內建模型清單，GPT-6.3 Astra 則在 0.177.3 成為預設（本機查到的最新版是 0.177.x）。官方文件只明確寫出 Terra 需 0.159.0 以上；Astra 6.3 的最低版本官方沒寫，請以最新版為準。可用模型依方案、工作區及客戶端而異，在 CLI 可用 /model 查看。</p><div class="note warning">不適合：Luna 不宜獨立承擔高風險架構決策；Terra 不宜在未驗證下接管整套系統重構。所有模型都必須檢查實際成果，不能保證正確或自行取得權限。</div>
  </template>
 diff --git a/src/pages/codex-models/page.css b/src/pages/codex-models/page.css
-index 6287dc3..516e21b 100644
+index 6287dc3..751065d 100644
 --- a/src/pages/codex-models/page.css
 +++ b/src/pages/codex-models/page.css
-@@ -9,15 +9,15 @@ html[data-page="codex-models.html"] .page-bar .page-menu a {color:#111;border:0;
+@@ -5,19 +5,19 @@ html[data-page="codex-models.html"] .shell {width:min(var(--lab-width),calc(100%
+ html[data-page="codex-models.html"] :is(.site-nav,.page-bar) {background:#e4e4e2;border-bottom:1px solid #111;min-height:44px;height:44px;padding-block:0;padding-inline:max(var(--lab-gutter),calc((100% - 1200px)/2))}
+ html[data-page="codex-models.html"] .site-nav {gap:0}html[data-page="codex-models.html"] .site-nav a {color:#111;background:transparent;border-radius:0;font-size:12px;letter-spacing:.12em}html[data-page="codex-models.html"] .site-nav a[aria-current=page] {border-bottom:2px solid #111}
+ html[data-page="codex-models.html"] .page-bar .page-mark {display:none}html[data-page="codex-models.html"] .page-bar .page-brand {color:#111;font:600 14px/1.2 var(--lab-cjk)}html[data-page="codex-models.html"] .page-bar .page-brand small {color:#111;font:400 12px/1.2 var(--lab-cjk)}
+-html[data-page="codex-models.html"] .page-bar .page-menu a {color:#111;border:0;border-radius:0;background:transparent;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:0 8px;min-height:44px}html[data-page="codex-models.html"] .page-bar .page-menu a::after {content:'↗';margin-left:.45em}html[data-page="codex-models.html"] .page-bar .page-menu a:hover {background:transparent;color:#111;text-decoration:underline;text-decoration-color:#a82c0c;transform:none}
++html[data-page="codex-models.html"] .page-bar .page-menu a {color:#111;border:0;border-radius:0;background:transparent;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:0 8px;min-height:44px}html[data-page="codex-models.html"] .page-bar .page-menu a[href^="http"]::after {content:'↗';margin-left:.45em}html[data-page="codex-models.html"] .page-bar .page-menu a:hover {background:transparent;color:#111;text-decoration:underline;text-decoration-color:#a82c0c;transform:none}
  html[data-page="codex-models.html"] .hero {position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;padding:64px 0 0;border:0;overflow:visible}
  html[data-page="codex-models.html"] .hero .kicker:not(.grade .kicker) {grid-column:1 / 8;grid-row:1;color:#111;border:0;border-radius:0;padding:0;font:600 12px/1.2 var(--lab-cjk);letter-spacing:.12em}
  html[data-page="codex-models.html"] .hero .pilot-title {grid-column:1 / 8;grid-row:2 / 4;align-self:center}html[data-page="codex-models.html"] .hero .pilot-title h1 {color:#111;font:700 var(--lab-hero-title)/1.15 var(--lab-cjk);letter-spacing:-.01em;margin:0}html[data-page="codex-models.html"] .hero .pilot-title h1 span {color:#111}html[data-page="codex-models.html"] .pilot-title h1 span,html[data-page="codex-models.html"] .pilot-subtitle span {display:inline-block;white-space:nowrap}html[data-page="codex-models.html"] .hero .pilot-title .pilot-subtitle {max-width:none;margin:16px 0 0;color:#4a4a48;font:500 var(--lab-hero-subtitle)/1.3 var(--lab-cjk)}
@@ -3405,10 +3410,20 @@ index 69a0eee..b4917e9 100644
 -  </nav>
 -
 diff --git a/src/pages/guide/page.css b/src/pages/guide/page.css
-index d36d00b..b471051 100644
+index d36d00b..f236f20 100644
 --- a/src/pages/guide/page.css
 +++ b/src/pages/guide/page.css
-@@ -10,9 +10,76 @@
+@@ -1,7 +1,8 @@
+ .guide-page {background:#e4e4e2;color:#111;line-height:1.8;overflow-wrap:anywhere}
+ .guide-page .wrap {width:min(var(--lab-width),calc(100% - 2 * var(--lab-gutter)));margin:auto;padding:0}
+ .guide-page .topnav,.guide-page .tutorial-tabs,.guide-page .cta-row {display:flex;flex-wrap:wrap;gap:16px}
+-.guide-page .topnav a,.guide-page a {color:inherit;text-decoration:underline;text-underline-offset:4px}
++/* 正文連結用 :where 壓低權重，讓全站導覽、頁首與 Hero 箭頭沿用共用樣式 */
++.guide-page .topnav a,:where(.guide-page) a {color:inherit;text-decoration:underline;text-underline-offset:4px}
+ .guide-page .section {border-top:1px solid #111;padding-top:48px;margin-top:128px}
+ .guide-page .section-card,.guide-page .card,.guide-page .panel,.guide-page .box {border:0;background:transparent;border-radius:0;box-shadow:none}
+ .guide-page .section-head {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+@@ -10,9 +11,77 @@
  .guide-page .section-card> :not(.section-head),.guide-page .guide-intro,.guide-page .chapter-toc,.guide-page .chapter-quick-links {margin-top:24px}
  .guide-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-page .grid.three,.guide-page .grid.four{grid-template-columns:repeat(3,minmax(0,1fr))}
  .guide-page .card,.guide-page details,.guide-page .problem-btn {border-top:1px solid #c4c4c1;padding:16px 0}
@@ -3423,6 +3438,7 @@ index d36d00b..b471051 100644
 +.guide-page :is(.card,.problem-btn) small {font-size:var(--lab-text-min);line-height:var(--lab-leading)}
 +.guide-page .step>span {max-width:var(--lab-measure)}
 +.guide-page .wrap {padding-top:24px}
++.guide-page .lab-hero-band>span {display:inline-flex;align-items:center;min-height:52px}
 +.guide-page .lab-hero .lab-eyebrow {margin:0 0 16px}.guide-page .lab-hero-descriptions {margin-top:16px}
 +.guide-page .section-card>h3 {font-weight:700}
 +/* hero 大字（Spec／Agent）往上凸出色帶，高度約 1.7 倍字級；把色帶下推這段超出量，001 與直排標記才不會被 Spec 蓋到。只在桌面生效，手機版 hero 是直向堆疊 */
@@ -5717,7 +5733,7 @@ index 60d0913..28e2a35 100644
 +[{"id":"tutorial-pm-sa","label":"PM／SA｜需求整理","summary":"示範：以虛構的線上報名服務，把零散的問題整理成可審查的流程與 Scenario。只做唯讀分析，不假設業務規則已獲核准。","swap":"虛構示範：線上報名服務、報名者與審核者、草稿／送出／補件狀態，以及未定的付款與通知規則。用在自己的工作時，換成你的服務名稱、角色、狀態與未定規則；需求來源只用已去識別化、可交給 Agent 的內容。","steps":[{"title":"準備需求來源","input":"虛構情境：線上報名可填資料、儲存草稿與送出；付款與通知規則仍未確認。","action":"在有權限的 Orca 專案開啟 Agent；先提供已可公開的需求草稿或範例，不必建立 Worktree。","prompt":"請以唯讀方式理解以下虛構線上報名情境：使用者可儲存草稿、送出報名；付款、通知及補件規則尚未確認。不要修改檔案。請列出可確認的事實、仍需證據的假設、缺少的來源和要問 PO／SA 的問題。","output":"需求來源表，分成「已知」、「推論」與「待確認」。","review":"人工確認來源可用且無個資、Token 或客戶機敏資訊；不把推論當作已批准需求。"},{"title":"盤點角色、狀態與例外","input":"前一步的需求來源表；既有系統流程或經授權可讀的 Repo／Mock。","action":"請 Agent 依來源整理角色、狀態轉換、API／資料交接與例外；先提出缺口，不自行發明業務規則。","prompt":"請依據已確認的需求來源，唯讀整理報名者、審核者的角色與權限、草稿／送出／補件狀態、每個狀態的入口與出口，以及 401／403／404／405 等例外。所有無證據項目標記「待確認」，附證據來源，不修改程式。","output":"文字版服務流程、狀態表和缺漏清單。","review":"由 SA 逐條查來源；權限、狀態及支付規則未經核准前不得視為定稿。"},{"title":"產生可驗收 Scenario","input":"已確認流程、狀態表與待確認清單。","action":"讓 Agent 產生 happy path、錯誤狀態與補件情境的 Scenario 草稿，並列驗收方式。","prompt":"根據已確認的虛構報名流程，整理 Given／When／Then 驗收 Scenario：草稿儲存、送出報名、資料缺漏、逾期與無權限存取。逐條附依據，無依據的規則另列為問題，不要寫入 openspec/specs/。","output":"可供 PM／SA／QA 討論的 Scenario 草稿與測試矩陣。","review":"檢查 Scenario 是否可測、角色是否明確、邊界與例外是否都可追溯。"},{"title":"提交人工核准與規格交接","input":"Scenario 草稿、決策問題、資料與 API 契約差異。","action":"請 Agent 彙整待核准事項、建議的 OpenSpec Change 草稿及交付責任；不要自動批准、提交或部署。","prompt":"請將已確認流程、Scenario、API／Mock 差異及待決策事項整理成審查摘要。分列 PO／SA／QA 的核准項目與建議下一步。未批准的內容只放 Change 草稿，已實作且驗證的現行規格才可建議同步至 openspec/specs/。本步不要寫入或提交任何正式檔案。","output":"決策清單、Change 草稿提綱、下一位工程師可接手的範圍與驗收條件。","review":"PO／SA 人工核准需求與規則後，才授權下一階段修改規格或開發。"}]},{"id":"tutorial-design","label":"UX／Design｜畫面改善","summary":"示範：檢查虛構報名表單的行動版與錯誤回饋。要明確定位畫面、限制修改範圍，再做設計和工程驗收。","swap":"虛構示範：報名表單、390px 手機畫面、主要按鈕（CTA）被固定頁尾或虛擬鍵盤遮住。換成你的頁面與元件名稱、目標寬度、看到的問題與驗收項目。","steps":[{"title":"對照原型與現況","input":"測試 Repo、可啟動的開發頁面、既有設計規範與已確認的流程。","action":"在功能 Worktree 啟動 dev server，用 Orca Browser 開啟 localhost，先確認桌面和手機現況。","prompt":"請先唯讀比較目前報名表單的既有設計規範、頁面實作與 390px 手機顯示。列出資訊層級、錯誤訊息、欄位間距、主要 CTA 和鍵盤操作的差異。請不要修改程式，先回報可重現問題與畫面證據。","output":"可重現的 UX 問題清單、受影響頁面與現況證據。","review":"設計師確認優先順序、實際螢幕尺寸與修改範圍，避免依 AI 猜測擴大重構。"},{"title":"使用 Design Mode 定位問題","input":"已確認的問題清單，例如手機版送出按鈕被固定底欄遮住。","action":"使用 Browser／Design Mode 指定元素；以文字說明預期互動與驗收條件。","prompt":"我在 Orca Browser／Design Mode 已選取報名表單主要 CTA。請依目前選取元素、程式碼與已確認設計規範，提出最小修改方案，使 390px viewport 的 CTA 不被 fixed footer 或虛擬鍵盤遮住。先列出會影響的元件、CSS、互動與回歸風險，不要碰其他功能。","output":"有明確元素定位的修改計畫與預期畫面。","review":"人工確認選取的確實是正確元素、修改不會破壞桌面版或共用元件。"},{"title":"讓 Agent 限定範圍修改","input":"已核准的最小修改計畫、功能 Worktree 與檔案清單。","action":"授權 Agent 在當前 Worktree 修改必要元件與樣式；請它同步說明 Diff。","prompt":"依已核准範圍，只調整報名表單主要 CTA 的響應式版面和必要互動。優先沿用現有 CSS token／元件；不要加入新依賴或修改其他路由。完成後列出實際修改檔案、Diff 摘要、已跑和未跑的檢查。","output":"受控範圍內的 UI 修改與 Diff 摘要。","review":"逐檔檢查 Diff；未經核准的修改退回，避免不必要的樣式與功能擴散。"},{"title":"驗收 RWD、操作與交付","input":"修改後的頁面、相關 Scenario、測試命令與既有 Git 變更。","action":"在 Browser 檢查 390px 與桌面、鍵盤、錯誤提示；執行專案適用的 lint／test／build，再 Review。","prompt":"請依既有規格驗收報名表單：390px 不得有非預期橫向捲動、主要 CTA 可點擊且不被遮住、錯誤訊息可讀、Tab／Enter 可操作。列 PASS／FAIL／NOT_RUN／BLOCKED，附畫面及測試證據；未驗證不得寫 PASS。檢查 Diff 後提出 PR 摘要，先不要合併。","output":"桌機／手機驗收表、相關測試證據與 PR 草稿。","review":"設計師驗收 UX，工程師確認可維護性；由授權者決定是否合併。"}]},{"id":"tutorial-engineering","label":"Engineering｜多 Agent 交付","summary":"示範：虛構報名功能的前端與 QA 並行。重點是隔離、Dispatch 身分、Heartbeat 訊號與人工整合 Gate，不宣稱 Worker 會自動恢復。","swap":"虛構示範：報名功能、前端與 QA 並行。換成你的功能名稱、測試專案、Worktree 範圍與驗收指令；Task／Dispatch ID 一律用實際回傳值，不要照抄或自行編號。","steps":[{"title":"建立功能 Worktree 與驗收邊界","input":"已核准的 Issue／Change、專案整合分支、明確的功能範圍。","action":"在 Orca 建立一個可獨立驗收的功能 Worktree；盤點檔案 ownership、Mock、API 與測試。","prompt":"請先讀取這個測試專案的 Issue、OpenSpec 與現有實作，唯讀提出一個「報名表單功能」Worktree 的範圍、主要 Writer、相關 Mock／API、不可修改區域、驗收標準和測試命令。確認後才建立或修改檔案。","output":"獨立 Worktree 計畫、受影響檔案清單與 Definition of Done。","review":"人工確認基底分支、寫入範圍、共用元件影響和權限；Worktree 不是 OS sandbox。"},{"title":"分派正式 Task／Dispatch","input":"功能 Worktree、DoD 與可獨立執行的工作項目。","action":"使用 Orca 官方 Orchestration 建立 Run／Task，由 Coordinator 分派 Worker；每個寫入目標明確。","prompt":"請使用 Orca 官方 Orchestration，不要文字模擬多代理。先確認已啟用的 Orchestration 版本及 orca skills get orchestration --full，再整理 Run、Task、Dispatch 及 Worker ownership。實作任務只能有一個主要 Writer；QA 可先唯讀檢查。建立後回報真實 taskId、dispatchId 和 Worktree，不得捏造 ID。","output":"可追溯 Run／Task／Dispatch 關係、Worker 分工與執行狀態。","review":"確認是否真的建立 Dispatch、是否有寫入衝突；若環境不支援則標 BLOCKED，不可假裝已啟動。"},{"title":"觀察 Heartbeat 與 Worker 阻塞","input":"執行中的 Run／Task／Dispatch、Terminal 最近輸出與工作檢查點。","action":"Coordinator 處理 Worker 提問與完成訊息；依現行 preamble 要求確認 heartbeat，不只看 Dashboard。","prompt":"請以 Coordinator 身分查驗這次真實 Run 的 Task、Dispatch、Terminal 輸出與 Worker 訊息。只有目前 preamble 要求時才期待 Worker heartbeat；區分 Working、Waiting／Blocked、Stale 和 Failed。若疑似失聯先查證，不可只因無心跳就自動停止或 retry，回報可追溯證據。","output":"Worker 狀態摘要、阻塞原因、待決策事項及下一個 checkpoint。","review":"人工／Coordinator 確認沒有重複 Writer，若要重派，先確認原 Dispatch 安全結束並重新指定 placement。"},{"title":"執行 QA 與規格核對","input":"Worker 的修改 Diff、測試證據、已批准的 OpenSpec／Scenario。","action":"讓 QA／資安唯讀驗證，必要時指定獨立 Reviewer；不要把 Worker Done 視為 QA PASS。","prompt":"請對照已核准的 Scenario 與目前 Diff 做唯讀驗證：表單狀態、未授權回應、空白資料、RWD、敏感資訊顯示。執行專案允許的 lint／typecheck／test／build；每項列 PASS／FAIL／NOT_RUN／BLOCKED 與證據。檢查有無 SPEC_DRIFT，未經核准的業務規則不得回寫現行規格。","output":"QA／資安檢查表、測試結果、規格漂移與修正清單。","review":"QA 與規格 owner 逐項確認 PASS；任何未跑測試不得視為完成。"},{"title":"Review、PR 與人工整合 Gate","input":"可 Review 的功能 Commit、QA 證據與同步的 Change／Spec。","action":"Coordinator 核對完成後產生 PR 摘要，交人工 Review；合併與部署需由授權者決定。","prompt":"請整理本次功能 PR：Issue、Worktree、Run／Task／Dispatch、變更檔案、測試證據、SPEC 影響、風險與回滾方法。確認沒有其他 Worker 正在寫入同一檔案。請準備 PR 與驗收摘要，不要自動合併、部署、強制推送或刪除工作區。","output":"有檔案、測試、規格與責任紀錄的 PR 和交付摘要。","review":"主管／工程負責人審核 PR、CI、資料與部署權限；只有人工批准後才整合。"}]}]
 \ No newline at end of file
 diff --git a/src/pages/index/Content.vue b/src/pages/index/Content.vue
-index 45b5c55..ac011f9 100644
+index 45b5c55..f95977e 100644
 --- a/src/pages/index/Content.vue
 +++ b/src/pages/index/Content.vue
 @@ -9,14 +9,15 @@ import NextTopic from '../../components/NextTopic.vue';
@@ -5755,12 +5771,12 @@ index 45b5c55..ac011f9 100644
 -    {label:'AI 學習中心',href:'learning.html'}, {label:'看案例',href:'#journey'},
 -    {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://www.onorca.dev/'}
 +  <PageHeader title="Orca × OpenSpec" subtitle="入門情境" href="./" :links="[
-+    {label:'看案例',href:'#journey'},
++    {label:'選擇工作情境',href:'#journey'},
 +    {label:'完整操作手冊',href:'guide.html'}, {label:'Orca 官方',href:'https://orca.dev/'}
    ]" />
    <div class="index-hero-wrap" aria-labelledby="heroTitle"><span class="sr-only" id="heroTitle">AI 開發協作與工作流程</span>
 -  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026" href="#journey" cta="瀏覽應用案例" :hero-words="['Orca']">
-+  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="瀏覽應用案例" :hero-words="['Orca']">
++  <Hero eyebrow="ORCA × AI WORKFLOW" title="AI 開發協作與工作流程" marker="ORCA / LEARN MATERIALS 2026.12" href="#journey" cta="選擇工作情境" :hero-words="['Orca']">
      <p class="hero-lede">需求沒講清楚、手機畫面需要修改，或同時開了好幾個 AI 不知如何管理？先看 Orca 如何協助處理這三種工作，再到完整手冊學習 Worktree、Worker 與 OpenSpec。</p>
      <div class="hero-actions"><SiteLink href="guide.html#quickstart">快速入門 →</SiteLink><Callout>這是可互動的情境示範，不會真的操作你的專案。</Callout></div>
    </Hero></div>
@@ -6148,10 +6164,17 @@ index 084cb09..9703a14 100644
 -<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI Learning Hub｜AI 實務學習中心"><meta property="og:description" content="依工作情境選擇 Claude、Orca、Codex 或 Luna × UltraCode 的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI Learning Hub｜AI 實務學習中心</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 +<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e4e2"><meta name="description" content="依工作情境選擇 Claude App、Orca × OpenSpec 或 Codex 模型與派工的繁體中文實務教學。"><link rel="icon" href="./favicon.ico" sizes="32x32"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://sodahsu.github.io/notes/learning.html"><meta property="og:title" content="AI 實務學習中心｜AI Learning Hub"><meta property="og:description" content="依工作情境選擇 Claude App、Orca × OpenSpec 或 Codex 模型與派工的繁體中文實務教學。"><meta property="og:url" content="https://sodahsu.github.io/notes/learning.html"><meta property="og:type" content="website"><title>AI 實務學習中心｜AI Learning Hub</title><link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 diff --git a/src/pages/learning/page.css b/src/pages/learning/page.css
-index c84c172..c138f63 100644
+index c84c172..9ed34b1 100644
 --- a/src/pages/learning/page.css
 +++ b/src/pages/learning/page.css
-@@ -11,20 +11,20 @@ body:has(.learning-main) a:focus-visible,
+@@ -4,27 +4,26 @@ body:has(.learning-main) .lab-nav,
+ body:has(.learning-main) .lab-page-header { background:#e4e4e2; border-color:#111; }
+ body:has(.learning-main) .lab-nav > div a,
+ body:has(.learning-main) .lab-page-header nav a { color:#111; }
+-body:has(.learning-main) .lab-nav a[aria-current="page"] { color:#a82c0c; }
+ body:has(.learning-main) .lab-page-header > a { color:#111; text-decoration:none; font-size:14px; }
+ body:has(.learning-main) .lab-page-header small { color:#4a4a48; }
+ body:has(.learning-main) a:focus-visible,
  body:has(.learning-main) button:focus-visible,
  body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline-offset:3px; }
  .learning-main { width:min(1200px,calc(100% - 2 * clamp(20px,5vw,64px))); margin:0 auto; }
@@ -6179,7 +6202,7 @@ index c84c172..c138f63 100644
  .learning-intro > * { grid-column:4/11; margin:0; }
  .learning-intro p { font-size:20px; font-weight:700; }
  .learning-intro ol { padding-left:1.5em; }
-@@ -34,47 +34,55 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
+@@ -34,47 +33,55 @@ body:has(.learning-main) summary:focus-visible { outline:2px solid #111; outline
  .learning-section .lab-section-meta small { color:#4a4a48; font-size:12px; letter-spacing:.12em; }
  .learning-section > .lab-section-title { grid-column:4/13; grid-row:1; margin:0; color:#111; font:700 32px/1.2 var(--font-sans); letter-spacing:-.01em; text-wrap:balance; }
  .learning-content { grid-column:4/13; min-width:0; }
@@ -6439,7 +6462,7 @@ index 4e601cc..45d92e1 100644
  /* 章節編號與眉標同列：桌機在左側欄，手機在標題上方（與 codex-models 一致）。 */
  .lab-section-head>.lab-section-no,.lab-section-head>.lab-section-eyebrow{grid-column:1/4;grid-row:1;margin:0;align-self:start}
 diff --git a/src/styles/main.css b/src/styles/main.css
-index a717dbf..393b4eb 100644
+index a717dbf..73ff041 100644
 --- a/src/styles/main.css
 +++ b/src/styles/main.css
 @@ -13,10 +13,15 @@
@@ -6464,6 +6487,8 @@ index a717dbf..393b4eb 100644
  .lab-nav a[aria-current=page] {color:#111;border-bottom:2px solid #111}
 -.lab-wordmark {font-size:22px!important;font-weight:800!important}
 -.lab-page-header {min-height:44px}.lab-page-header>a {font-size:14px;font-weight:600}.lab-page-header small,.lab-next span {display:block}.lab-page-header small {color:#4a4a48}
+-.lab-page-header nav a {border:0;background:transparent;text-transform:uppercase}.lab-page-header nav a::after {content:'↗';margin-left:.45em}
+-.lab-hero {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;overflow:hidden;padding-top:64px}
 +.lab-wordmark {font-size:22px!important;font-weight:800!important;flex:none;white-space:nowrap}
 +/* 手機（<480px）導覽分兩列：品牌一列、五個連結一列均分；單列在 360px 放不下 learn. 加五個連結（需約 367px），Luna 會被切到視窗外。html body nav 與重複 class 用來壓過各頁（含 Nuxt 以 html[data-page] 前綴的版本）把導覽鎖死 44px 高度的規則 */
 +@media(max-width:479px) {
@@ -6472,17 +6497,19 @@ index a717dbf..393b4eb 100644
 + html body nav.site-nav.site-nav:not(.lab-nav) {overflow:visible;justify-content:space-between}
 + html body nav.site-nav.site-nav:not(.lab-nav) a {padding-inline:8px}
 +}
-+.lab-page-header {min-height:44px}.lab-page-header>a {font-size:14px;font-weight:600}.lab-page-header small,.lab-next span {display:block}.lab-page-header small {color:#4a4a48;font-size:12px;line-height:1.5}
- .lab-page-header nav a {border:0;background:transparent;text-transform:uppercase}.lab-page-header nav a::after {content:'↗';margin-left:.45em}
- .lab-hero {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;overflow:hidden;padding-top:64px}
++.lab-page-header {min-height:44px}.lab-page-header>a {font-size:14px;font-weight:600;text-decoration:none}.lab-page-header small,.lab-next span {display:block}.lab-page-header small {color:#4a4a48;font-size:12px;line-height:1.5}
++.lab-page-header nav a {border:0;background:transparent;text-transform:uppercase}.lab-page-header nav a[href^="http"]::after {content:'↗';margin-left:.45em}
++.lab-hero {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-top:64px}
  .lab-hero-copy {grid-column:1 / 11}.lab-hero h1 {font:700 var(--lab-hero-title)/1.15 var(--lab-cjk);letter-spacing:-.01em}
  .lab-hero-title .lab-hero-subtitle {margin:16px 0 0;color:#4a4a48;font:500 var(--lab-hero-subtitle)/1.3 var(--lab-cjk)}
 -.lab-hero-descriptions {display:grid;grid-template-columns:repeat(2,minmax(0,28ch));gap:24px}.lab-hero-descriptions p {font:400 12px/1.8 var(--lab-cjk)}
 +.lab-hero-descriptions {display:grid;grid-template-columns:repeat(2,minmax(0,20em));gap:24px}.lab-hero-descriptions p {font:400 var(--lab-text-body)/1.8 var(--lab-cjk)}
  .lab-hero-number {font:800 64px/.9 var(--font-display);writing-mode:vertical-rl}
  .lab-hero-marker {grid-column:12;writing-mode:vertical-rl;border-left:1px solid #111;font-size:12px;letter-spacing:.12em}
- .lab-hero-band {position:relative;grid-column:3 / 13;display:flex;align-items:end;min-height:120px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
- .lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
+-.lab-hero-band {position:relative;grid-column:3 / 13;display:flex;align-items:end;min-height:120px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
+-.lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
++.lab-hero-band {position:relative;grid-column:3 / 13;display:flex;align-items:end;gap:16px;min-height:120px;width:calc(100% + max(var(--lab-gutter),(100vw - 1200px)/2));background:#ff4a1c;transform-origin:left;animation:lab-band .6s ease-out}
++.lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white;text-decoration:none}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
  .lab-hero-words {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:0;display:flex;flex-direction:column;align-items:flex-end;color:#111;font:800 clamp(72px,8vw,116px)/.85 var(--font-display);letter-spacing:-.04em;pointer-events:none;animation:lab-rise .6s ease-out both}
 -.lab-eyebrow,.lab-badge {font-size:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 +.lab-eyebrow,.lab-badge {font-size:12px;line-height:1.5;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
