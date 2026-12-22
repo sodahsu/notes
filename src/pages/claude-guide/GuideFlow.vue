@@ -362,7 +362,7 @@ defineExpose({ setStep });
           </div>
         </div>
 
-        <div class="guide-visual" id="guide-visual" :hidden="!currentStep.image">
+        <div class="guide-visual" :class="{ 'first-step': state.guideStep === 0 }" id="guide-visual" :hidden="!currentStep.image">
           <button class="guide-image" id="guide-image" type="button" @click="onZoomStepImage">
             <img id="guide-image-src" :src="currentStep.image?.src" :alt="currentStep.image?.alt || ''" />
             <span>點圖放大 ↗</span>

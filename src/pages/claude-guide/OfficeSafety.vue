@@ -20,6 +20,7 @@ function onDownload() {
     <SectionHeading number="00" eyebrow="使用前 / 安全入門" title="使用前先做好安全設定" />
     <div class="guide-column">
 <div class="callout warning"><strong>先確認再送出：</strong>不要貼入或上傳個資、薪資、銀行帳號、密碼、正式帳冊、機密合約；送出後收不回。Skill 與安全指示只是提醒，不是強制阻擋。</div>
+<div class="safety-steps">
 <div class="safety-step">
 <h3><Icon name="people" />1. 選對帳號與操作方式</h3>
 <p>只用公司核准帳號，不連接未核准服務；電腦控制有此選項就先關閉。Cowork 只選專用資料夾放核准副本，需要核准時選手動；不選桌面、整顆磁碟或公司共享資料夾。</p>
@@ -50,6 +51,7 @@ function onDownload() {
 <ol><li>側欄 Plugins → Add → Upload plugin。舊介面：Customize → Skills → ＋ → Create skill → Upload a skill。</li><li>選 office-safety.zip，不需解壓縮。</li><li>確認技能顯示並啟用。</li></ol>
 <p class="small">若看不到技能功能，請 IT 確認訂閱與組織設定；技能功能可能需要啟用程式碼執行及檔案建立，不要為了安裝自行開放公司未核准的能力。公司集中發放的技能不必重複匯入。</p>
 </div></details>
+</div>
 </div>
 <details class="lab-accordion optional-notes" id="office-safety-practice"><summary><span>依部門做一次安全練習</span></summary><div class="optional-notes-body"><p>全部使用下列虛構情境文字，不附真實文件。貼到 Claude，明確要求使用 office-safety 技能，觀察是否提醒；沒有提醒時也不能當成資料已安全。</p>
 <div class="table-wrap lab-table" role="region" tabindex="0" aria-label="三個部門的虛構安全練習"><table><caption class="sr-only">依部門的安全練習</caption><thead><tr><th scope="col">部門</th><th scope="col">虛構練習指令</th><th scope="col">應看到的提醒與人工核對</th></tr></thead><tbody>
