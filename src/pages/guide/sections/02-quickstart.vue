@@ -29,7 +29,7 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <div class="card accent">
           <p class="eyebrow">路線 A · PM／PO／SA</p>
           <h3>我只要整理文件</h3>
-          <p>只整理會議紀錄，不一定需要 Orca。要 AI 讀專案資料時，才打開專案和 AI 助手。例如舊規格、模擬畫面（Mock）、介接資料（API）。</p>
+          <p>只整理會議紀錄，不一定需要 Orca。</p>
           <div class="steps" style="margin-top:12px;">
             <div class="step"><b>1</b><span>把資料交給 AI，要它只讀、不改。</span></div>
             <div class="step"><b>2</b><span>要它分成已確認、推論、待確認，並附出處。</span></div>

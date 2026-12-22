@@ -9,12 +9,12 @@ import SectionHeading from "../../../components/SectionHeading.vue";
       </div>
 
       <div class="grid three">
-        <div class="card accent"><strong>開工前：定範圍</strong><p>寫下要做什麼、不做什麼、哪些待確認。一個工作資料夾只做這件事。</p></div>
-        <div class="card accent"><strong>實作中：當共同語言</strong><p>換一個 AI 時，先讀同一份規格（OpenSpec）。需求變了就改規格，不要只在聊天裡改。</p></div>
-        <div class="card accent"><strong>收工前：拿來對答案</strong><p>規格寫「該做什麼」，畫面是「做成什麼」，修改對照是「改了什麼」。三個一起比。</p></div>
+        <div class="card accent"><strong>開工前：定範圍</strong><p>寫下要做什麼、不做什麼。</p></div>
+        <div class="card accent"><strong>實作中：當共同語言</strong><p>需求變了就改規格，不要只在聊天裡改。</p></div>
+        <div class="card accent"><strong>收工前：拿來對答案</strong><p>比對規格、畫面和修改對照。</p></div>
       </div>
 
-      <div class="callout"><b>分清楚兩種規格：</b>「打算改的」和「已確認做到的」要分開放。批准的需求和實際做法不同時，先標記並指定負責人，不可自動改任何一邊。<b>改程式時，同一次修改就要檢查並更新相關規格與測試。</b></div>
+      <div class="callout"><b>規格和實際做法不同時：</b>先標記並指定負責人，不可自動改任何一邊。</div>
 
       <div class="grid two" style="margin-top:14px;">
         

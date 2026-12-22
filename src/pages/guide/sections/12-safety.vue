@@ -6,20 +6,21 @@ import SectionHeading from "../../../components/SectionHeading.vue";
     <div class="section-card">
       <div class="section-head">
         <div><SectionHeading number="12" eyebrow="團隊協作" title="安全與權限" /><p class="chapter-subtitle">先確認 AI 能做什麼，再決定放手到什麼程度</p></div>
-        <p>Orca 可以讓 AI 助手自己做更多事。獨立工作資料夾（Worktree）不是安全沙箱，只分開版本管理的檔案。政府與客戶專案的權限、資料、上線，都要另外把關。</p>
+        <p>獨立工作資料夾（Worktree）不是安全沙箱，擋不住 AI 碰到其他資料。</p>
       </div>
       <div class="grid three">
-        <div class="card accent"><strong>先檢查權限設定</strong><p>Orca 可能讓 AI 助手一啟動就有很大權限。到 Settings → Agents → Agent Permissions 檢查權限預設和每個 AI 助手的啟動參數。依專案敏感度，調到夠用就好。不要假設每個動作都會再問你。你自己填過的值，Orca 不會蓋掉。</p></div>
-        <div class="card"><strong>密碼、金鑰和個資不給 AI</strong><p>正式系統的金鑰（API Key、Token）、個資、客戶機密檔案、沒授權的外接服務，都不能給 AI。改用去掉身分的資料、最小權限、另外的測試環境。</p></div>
-        <div class="card"><strong>收不回的事，要指定人核准</strong><p>正式部署、刪除資料、改權限、強制推送、資料庫改版（migration）、對外寄送、付款，都要指定的人審核。AI 回報完成，不能自動放行。</p></div>
+        <div class="card accent"><strong>先檢查權限設定</strong><p>到 Settings → Agents → Agent Permissions 調到夠用就好。不要假設每個動作都會再問你。</p></div>
+        <div class="card"><strong>密碼、金鑰和個資不給 AI</strong><p>客戶機密檔案也不行。改用去掉身分的測試資料。</p></div>
+        <div class="card"><strong>收不回的事，要指定人核准</strong><p>部署、刪除、改權限、對外寄送、付款，都要有人核准。AI 說完成，不能自動放行。</p></div>
       </div>
       <div class="grid two" style="margin-top:14px;">
-        <div class="card"><strong>外掛（Skills、MCP）和模型服務先查來源</strong><p>先查來源、安裝指令、授權範圍、資料會傳去哪、供應商政策。產品的使用回報設定，不能保證模型服務怎麼處理資料。沒批准，不要接上能寫入客戶資料的服務。</p></div>
-        <div class="card"><strong>遮住畫面，不等於資料受保護</strong><p>遮姓名、遮部分身分證字號、錯誤頁（404／405／403）、表單檢查，有幫助，但只是畫面上的防護。誰能看資料、資料怎麼保護，必須由後端伺服器把關。</p></div>
+        <div class="card"><strong>外掛（Skills、MCP）和模型服務先查來源</strong><p>確認來源、權限和資料會傳去哪。沒批准，不要接上客戶資料。</p></div>
+        <div class="card"><strong>遮住畫面，不等於資料受保護</strong><p>誰能看資料，必須由後端伺服器把關。</p></div>
       </div>
       <details class="lab-accordion">
-        <summary>不能只改給 AI 的話，規格要同步</summary>
+        <summary>完整安全說明與規格同步</summary>
         <div class="detail-body">
+        <ul><li>獨立工作資料夾只分開版本管理的檔案。政府與客戶專案的權限、資料、上線，都要另外把關。</li><li>Orca 可能讓 AI 助手一啟動就有很大權限。到 Settings → Agents → Agent Permissions 檢查權限預設和每個 AI 助手的啟動參數。依專案敏感度，調到夠用就好。不要假設每個動作都會再問你。你自己填過的值，Orca 不會蓋掉。</li><li>正式系統的金鑰（API Key、Token）、個資、客戶機密檔案、沒授權的外接服務，都不能給 AI。改用去掉身分的資料、最小權限、另外的測試環境。</li><li>正式部署、刪除資料、改權限、強制推送、資料庫改版（migration）、對外寄送、付款，都要指定的人審核。AI 回報完成，不能自動放行。</li><li>先查來源、安裝指令、授權範圍、資料會傳去哪、供應商政策。產品的使用回報設定，不能保證模型服務怎麼處理資料。沒批准，不要接上能寫入客戶資料的服務。</li><li>遮姓名、遮部分身分證字號、錯誤頁（404／405／403）、表單檢查，有幫助，但只是畫面上的防護。誰能看資料、資料怎麼保護，必須由後端伺服器把關。</li></ul>
         <p class="note">官方權限參考：<a href="https://orca.dev/docs/agents/supported" target="_blank" rel="noopener noreferrer">Supported agents &amp; permission defaults</a>、<a href="https://orca.dev/docs/settings" target="_blank" rel="noopener noreferrer">Settings</a>。請依實際 Orca 版本確認設定名稱。</p>
         <p class="note"><b>工程用語原文：</b>依專案敏感度檢查各 Agent 的 launch arguments。真正的存取控制與敏感資料保護必須在後端可信任邊界落實。</p>
         <h3>規格與文件要同步修改，不能只修改 AI Prompt</h3>

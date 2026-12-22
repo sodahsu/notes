@@ -11,11 +11,11 @@ import SectionHeading from "../../../components/SectionHeading.vue";
         <span class="node">需求與來源</span><span class="arrow">→</span>
         <span class="node">只讀不改的調查</span><span class="arrow">→</span>
         <span class="node spec">草擬計畫</span><span class="arrow">→</span>
-        <span class="node">人工確認</span><span class="arrow">→</span>
+        <span class="node human">人工確認</span><span class="arrow">→</span>
         <span class="node">分工執行</span><span class="arrow">→</span>
-        <span class="node">驗收與交接</span>
+        <span class="node human">驗收與交接</span>
       </div>
-      <div class="callout"><b>重要界線：</b>只整理文件，不必開工作資料夾。要改專案檔案、開發或測試，才照權限進行。AI 不能代替 PM、SA 或業務負責人核准。</div>
+      <div class="callout"><b>橘色步驟由人來做。</b>AI 不能代替 PM、SA 或業務負責人核准。</div>
       <details class="lab-accordion">
         <summary>三種分工與計畫提示詞</summary>
         <div class="detail-body">

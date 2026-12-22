@@ -351,7 +351,7 @@
 
 ### 資訊架構收斂：Codex 與 Luna 合併為「模型與派工」（#91 C 階段，2026-12-21 重整）
 
-- **HUB-23**：Luna 是 Codex 的四個模型之一，不另成專題。`codex-models.html`「Codex 模型與派工」是模型選擇、推理程度與派工建議的唯一出處，章節依序為：01 選模型（`#models`）、02 推理程度、Max／Ultra 與成本（`#effort`、`#ultra`、`#cost`，含 GPT-6 Luna 各推理程度用法表）、03 Orca 派工建議（`#dispatch`）、04 Luna 分工（`#luna`、`#luna-tasks`、`#luna-fleet`、`#luna-rules`）、05 官方來源（`#sources`，含原 Luna 頁來源與「派工建議不是官方 benchmark」的適用範圍）。長表格與補充說明收在原生 `<details>`，每段最多一個、預設收合；安全提醒直接可見；進入收合區內的錨點時自動展開。390×844 不超過 9 屏、1280×800 不超過 7 屏。Luna 內容只用 Codex 頁既有的表格、`.flow` 區塊與 `.note` 呈現，不新增色彩、字體或元件樣式；唯一的版面規則是三項並列的 `.flow` 在 768px 以上排成三欄；同一句選型建議或定義只寫一次。`luna-ultracode-guide.html` 為轉址頁：全站導覽標示 Codex、canonical 與 og:url 指向 `codex-models.html`，載入後把舊錨點對到新章節（`#definition-title`→`#luna`、`#models-title`→`#models`、`#effort-title`→`#effort`、`#tasks-title`→`#luna-tasks`、`#fleet-title`→`#luna-fleet`、`#rules-title`／`#metrics-title`→`#luna-rules`，無錨點時到 `#luna`）並取代目前網址；無 JavaScript 時列出新章節連結。Codex 頁的全站導覽與其他頁相同（`lab-nav`，含 `learn.` 字標）；本頁選單在未滿 768px 時移到頁面名稱下方，依 HUB-15 可在選單內橫向捲動。
+- **HUB-23**：Luna 是 Codex 的四個模型之一，不另成專題。`codex-models.html`「Codex 模型與派工」是模型選擇、推理程度與派工建議的唯一出處，章節依序為：01 選模型（`#models`）、02 推理程度、Max／Ultra 與成本（`#effort`、`#ultra`、`#cost`，含 GPT-6 Luna 各推理程度用法表）、03 Orca 派工建議（`#dispatch`）、04 Luna 分工（`#luna`、`#luna-tasks`、`#luna-fleet`、`#luna-rules`）、05 官方來源（`#sources`，含原 Luna 頁來源與「派工建議不是官方 benchmark」的適用範圍）。長表格與補充說明收在原生 `<details>`，每段最多一個、預設收合；安全提醒直接可見；進入收合區內的錨點時自動展開。390×844 不超過 9 屏、1280×800 不超過 7 屏。Luna 內容只用 Codex 頁既有的表格、`.flow` 區塊、`.note` 與共用流程圖（HUB-31）呈現，不新增色彩、字體或元件樣式；唯一的版面規則是三項並列的 `.flow` 在 768px 以上排成三欄；同一句選型建議或定義只寫一次。`luna-ultracode-guide.html` 為轉址頁：全站導覽標示 Codex、canonical 與 og:url 指向 `codex-models.html`，載入後把舊錨點對到新章節（`#definition-title`→`#luna`、`#models-title`→`#models`、`#effort-title`→`#effort`、`#tasks-title`→`#luna-tasks`、`#fleet-title`→`#luna-fleet`、`#rules-title`／`#metrics-title`→`#luna-rules`，無錨點時到 `#luna`）並取代目前網址；無 JavaScript 時列出新章節連結。Codex 頁的全站導覽與其他頁相同（`lab-nav`，含 `learn.` 字標）；本頁選單在未滿 768px 時移到頁面名稱下方，依 HUB-15 可在選單內橫向捲動。
 
 ### 閱讀字級與行長（#91 D 階段）
 
@@ -408,3 +408,4 @@
 ### 首屏
 
 - **HUB-30**：在 1280×800 與 390×844，`learning.html` 第一屏看得到第一張專題卡的標題，`index.html` 第一屏看得到第一個工作情境的標題。`learning.html` 的「第一次來，這樣開始」三步驟放在專題卡之後；未滿 768px 時橘帶仍顯示「瀏覽學習專題」文字，且不與裝飾關鍵字重疊。沿用 HUB-15 的視覺語彙，只調尺寸與間距。
+- **HUB-31**：用流程圖取代文字，不在文字之外另外疊加。分工與判斷用共用元件 `FlowMap`（SVG，附完整文字替代說明，不載入外部圖片）：手冊第 01 章（你交代 → AI 分頭做 → 你檢查）、第 11 章（分派 → 執行 → 驗收）、第 14 章（AI 沒回話時：還在跑就等、確定停了才能重試、不確定就繼續查），以及 Codex 頁 Luna 派工。循序步驟用 `.sop` 方塊，箭頭跟在前一格之後。橘色代表由人來做，黑底代表負責分派的 AI 或判斷起點。圖不得暗示 Orca 會自動停止、重啟或重派；被圖取代的安全說明，完整原文保留在同章收合區。
