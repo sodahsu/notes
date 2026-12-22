@@ -12,5 +12,112 @@
   },
   "redirects": {
     "luna-ultracode-guide.html": "codex-models.html"
+  },
+  "siteName": "AI 實務學習中心",
+  "meta": {
+    "learning.html": {
+      "name": "AI 實務學習中心",
+      "type": "WebSite",
+      "ogLines": [
+        "AI 實務",
+        "學習中心"
+      ],
+      "ogNote": "上班族的 AI 工具教學",
+      "art": "learning",
+      "audience": [
+        "行政",
+        "財務",
+        "人資"
+      ]
+    },
+    "index.html": {
+      "name": "Orca × OpenSpec",
+      "type": "LearningResource",
+      "parent": "learning.html",
+      "ogLines": [
+        "Orca ×",
+        "OpenSpec"
+      ],
+      "ogNote": "PM、SA、設計與工程的協作入門",
+      "art": "orca",
+      "audience": [
+        "PM",
+        "SA",
+        "設計師",
+        "工程"
+      ]
+    },
+    "guide.html": {
+      "name": "Orca × OpenSpec 完整手冊",
+      "type": "LearningResource",
+      "parent": "index.html",
+      "ogLines": [
+        "Orca × OpenSpec",
+        "完整手冊"
+      ],
+      "ogNote": "職能用法、案例實作、多 Agent 協作",
+      "art": "guide",
+      "audience": [
+        "PM",
+        "設計師",
+        "工程"
+      ]
+    },
+    "claude-guide.html": {
+      "name": "Claude App",
+      "type": "LearningResource",
+      "parent": "learning.html",
+      "ogLines": [
+        "Claude App"
+      ],
+      "ogNote": "行政、財務、人資的入門教學",
+      "art": "claude",
+      "audience": [
+        "行政",
+        "財務",
+        "人資"
+      ]
+    },
+    "codex-models.html": {
+      "name": "Codex 模型與派工",
+      "type": "LearningResource",
+      "parent": "learning.html",
+      "ogLines": [
+        "Codex",
+        "模型與派工"
+      ],
+      "ogNote": "模型怎麼選、推理程度怎麼調",
+      "art": "codex",
+      "audience": [
+        "團隊"
+      ]
+    }
+  },
+  "llms": {
+    "summary": "給一般上班族與軟體團隊的繁體中文 AI 工具教學網站。自由閱讀，不需註冊；示範內容是靜態示意，不會連線操作任何 AI 帳號或公司系統。",
+    "topics": [
+      {
+        "name": "Claude App",
+        "audience": "行政、財務、人資與 AI 新手",
+        "pages": [
+          "claude-guide.html"
+        ]
+      },
+      {
+        "name": "Orca × OpenSpec",
+        "audience": "PM、SA、設計師、工程師與團隊主管",
+        "pages": [
+          "index.html",
+          "guide.html"
+        ]
+      },
+      {
+        "name": "Codex 模型與派工",
+        "audience": "用 Codex 開發的人與團隊主管",
+        "pages": [
+          "codex-models.html"
+        ]
+      }
+    ]
   }
 }
