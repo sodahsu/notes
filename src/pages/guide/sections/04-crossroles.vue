@@ -1,20 +1,18 @@
 <script setup>
 import Callout from "../Callout.vue";
-import Card from "../Card.vue";
 import Chapter from "../Chapter.vue";
 import Fold from "../Fold.vue";
-import Jump from "../Jump.vue";
 import CopyPrompt from "../CopyPrompt.vue";
 </script>
 <template>
-<Chapter id="crossroles" group="入門" title="依職能找用法" subtitle="先選你要完成的工作，不必先學完整個 Orca">
-    <template #lead><p class="mt-3">這是建議做法，不是 Orca 內建功能。</p></template>
+<Chapter id="crossroles" title="依職能找用法" description="12 種工作各自的做法和提示詞">
+      <p>這是建議做法，不是 Orca 內建功能。</p>
       <Callout>Orca 幫忙協作和留紀錄；決定與品質由人負責。</Callout>
       <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
 
       <div class="role-columns md:grid md:grid-cols-2 md:items-start md:gap-x-6">
       <Fold id="role-pm" title="PM 專案經理｜排計畫">
-          <p>專案需求新增：先排計畫、找依賴，不直接叫 AI 開發。</p>
+          <p>專案需求新增：先排計畫、找依賴，不直接叫 AI 開發，也不讓 AI 自行承諾時程。</p>
           <p><b>輸入：</b>合約範圍、需求變更、會議紀錄、交期與可用人力。<b>交付：</b>WBS、里程碑、依賴、風險、決策紀錄；沒有來源的工期不得假裝精確。</p>
           <div class="role-prompt">
 <pre class="code">專案：【專案名稱】
@@ -117,7 +115,7 @@ import CopyPrompt from "../CopyPrompt.vue";
         </Fold>
 
       <Fold id="role-frontend" title="Frontend 前端｜先確認規格">
-          <p>規格確認後再切 Worktree，Mock 與互動留同一功能。</p>
+          <p>規格確認後再切 Worktree，Mock、API 整合與互動留同一功能，並顧好共用元件與工程品質。</p>
           <p><b>輸入：</b>已核准 Scenario、既有 Vue 專案、API／Mock 契約。<b>交付：</b>功能 Diff、測試、Browser 操作證據、提交紀錄。</p>
           <div class="role-prompt">
 <pre class="code">指定功能：【這次要處理的完整功能名稱】
@@ -131,7 +129,7 @@ import CopyPrompt from "../CopyPrompt.vue";
 4. 對應的 lint／typecheck／test／build／Browser 驗證
 5. 一個功能 Worktree 的實作與提交計畫
 API 未確認時不得自行新增業務規則。
-計畫核准後才實作，完成後先審查 Diff，再整合至 soda。</pre>
+計畫核准後才實作，完成後先審查 Diff，再合併到團隊的整合分支。</pre>
           <CopyPrompt />
           </div>
           <p><b>人工驗收：</b>測試有實際執行證據，Diff 僅含需求修改；不得將未完成測試報成通過。</p>
@@ -177,7 +175,7 @@ API 未確認時不得自行新增業務規則。
         </Fold>
 
       <Fold id="role-security" title="資安／個資｜提早找風險">
-          <p>在設計與開發階段提早做風險盤點。</p>
+          <p>在設計與開發階段提早做風險盤點，含資料最小化與供應商資料處理界線。</p>
           <p><b>輸入：</b>資料分類、權限矩陣、資料流、前後端程式及企業資安政策。<b>交付：</b>風險清單、證據、修正責任與複驗結果。</p>
           <div class="role-prompt">
 <pre class="code">稽核對象：【功能名稱】
@@ -215,7 +213,7 @@ API 未確認時不得自行新增業務規則。
         </Fold>
 
       <Fold id="role-support" title="系統管理／客服｜追蹤修復">
-          <p>將使用問題變成可追蹤修復工作。</p>
+          <p>將使用問題變成可追蹤修復工作，並做好維運交接。</p>
           <p><b>輸入：</b>去識別化通報、操作路徑、系統版本、錯誤紀錄與支援知識庫。<b>交付：</b>問題分類、重現方式、Issue 與操作說明。</p>
           <div class="role-prompt">
 <pre class="code">系統：【系統名稱與版本】
@@ -255,22 +253,6 @@ API 未確認時不得自行新增業務規則。
         </Fold>
       </div>
 
-      <Fold title="12 種職能各負責什麼">
-        <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
-        <Card class="accent"><strong>PM｜專案經理</strong><p>需求變更、WBS、里程碑與風險；確認交付、時程及責任，不能讓 AI 自行承諾。</p><Jump href="#role-pm">查看情境與 Prompt</Jump></Card>
-        <Card class="accent"><strong>PO｜業務負責人</strong><p>釐清業務價值、優先順序、接受條件；負責需求與規則的核准。</p><Jump href="#role-po">查看情境與 Prompt</Jump></Card>
-        <Card class="accent"><strong>SA｜系統分析師</strong><p>服務流程、角色權限、狀態轉換、API 契約；區分批准需求與原型假設。</p><Jump href="#role-sa">查看情境與 Prompt</Jump></Card>
-        <Card><strong>UX/UI｜設計師</strong><p>資訊架構、原型可用性、RWD、無障礙、例外狀態的體驗驗收。</p><Jump href="#role-ux">查看情境與 Prompt</Jump></Card>
-        <Card><strong>前端設計師</strong><p>將互動原型落成可測的 Vue 頁面，治理元件與版面品質。</p><Jump href="#role-frontdesign">查看情境與 Prompt</Jump></Card>
-        <Card><strong>Frontend｜前端工程師</strong><p>功能 Worktree、共用元件、Mock／API 整合、工程品質與 Diff。</p><Jump href="#role-frontend">查看情境與 Prompt</Jump></Card>
-        <Card><strong>Backend｜後端工程師</strong><p>API 契約、權限、狀態交易與資料完整性，配合前端整合測試。</p><Jump href="#role-backend">查看情境與 Prompt</Jump></Card>
-        <Card><strong>QA｜測試人員</strong><p>從已核准 Scenario 建立正常、邊界、失敗、權限案例與證據。</p><Jump href="#role-qa">查看情境與 Prompt</Jump></Card>
-        <Card><strong>資安／個資負責人</strong><p>資料最小化、風險評估、權限與供應商資料處理界線。</p><Jump href="#role-security">查看情境與 Prompt</Jump></Card>
-        <Card><strong>DevOps｜維運</strong><p>部署計畫、環境、回復策略、監控及上線變更管制。</p><Jump href="#role-devops">查看情境與 Prompt</Jump></Card>
-        <Card><strong>系統管理／客服</strong><p>操作回饋、障礙重現、知識庫與維運交接。</p><Jump href="#role-support">查看情境與 Prompt</Jump></Card>
-        <Card><strong>Lead｜主管／協調者</strong><p>多專案優先順序、AI 寫入邊界、審查 Gate 與交付決策。</p><Jump href="#role-lead">查看情境與 Prompt</Jump></Card>
-      </div>
-        </Fold>
       </Chapter>
 
 

@@ -147,26 +147,25 @@ test("Short landing and its legacy alias remain byte-identical", () => {
 
 for (const page of pages) {
   test(page + ": switching cases changes content without recreating buttons", async () => withPage(false, async p => {
+    await p.locator('#problems > summary').click();
     const buttons=p.locator('#problemNav button');assert.equal(await buttons.count(),problemCaseCount);
     await buttons.first().evaluate(el=>el.dataset.identity='kept');const titles=new Set();
     for(let i=problemCaseCount-1;i>=0;i--){await buttons.nth(i).click();assert.equal((await p.locator('#problemKicker').innerText()).trim(),'痛點 '+(i+1));titles.add(await p.locator('#problemTitle').innerText());assert.ok(await p.locator('#problemFeature').innerText());assert.equal(await buttons.nth(i).getAttribute('aria-controls'),'problemPanel');for(let j=0;j<problemCaseCount;j++)assert.equal(await buttons.nth(j).getAttribute('aria-current'),String(i===j))}
     assert.equal(titles.size,problemCaseCount);assert.match(await p.locator('#problemTitle').innerText(),/AI 做到一半/);assert.equal(await buttons.first().getAttribute('data-identity'),'kept');
   }));
-  test(page + ": switching on mobile brings the new content into view", async () => withPage(true,async p=>{await p.locator('#problemNav button').nth(3).click();assert.equal((await p.locator('#problemKicker').innerText()).trim(),'痛點 4');assert.ok(Math.abs((await p.locator('#problemPanel').boundingBox()).y)<100)}));
+  test(page + ": switching on mobile brings the new content into view", async () => withPage(true,async p=>{await p.locator('#problems > summary').click();await p.locator('#problemNav button').nth(3).click();assert.equal((await p.locator('#problemKicker').innerText()).trim(),'痛點 4');assert.ok(Math.abs((await p.locator('#problemPanel').boundingBox()).y)<100)}));
 }
 
 test("All internal navigation links resolve and navigation stays stable", () => {
   const html = readFileSync(pages[0], "utf8");
-  const navigation = html.match(/<nav class="chapter-toc[^"]*"[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
-  assert.ok(navigation, "missing chapter navigation");
-  const sectionIds = new Set([...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]));
+  const chapterSpec = spec.split("<!-- chapter-group-contract:start -->")[1].split("<!-- chapter-group-contract:end -->")[0]
+    .trim().split("\n").slice(2).map(line => line.split("|")[1].trim());
+  const sectionIds = new Set([...html.matchAll(/<(?:section|details)\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]));
   const allIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
-  const linkedSections = [...navigation.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
   const links = [...html.matchAll(/<a\b[^>]*href="#([^"]+)"/g)].map((m) => m[1]);
 
-  assert.ok(linkedSections.length >= 8, "primary navigation remains available");
-  assert.equal(new Set(linkedSections).size, linkedSections.length, "navigation targets must be unique");
-  for (const id of linkedSections) assert.ok(sectionIds.has(id), "navigation must target a section: #" + id);
+  assert.ok(chapterSpec.length >= 8, "chapter list remains available");
+  for (const id of chapterSpec) assert.ok(sectionIds.has(id), "chapter list must hold: #" + id);
   for (const id of links) assert.ok(allIds.has(id), "missing anchor target: " + id);
   assert.match(readFileSync("src/pages/guide/Problems.vue", "utf8"), /behavior:\s*["']auto["']/, "avoid unstable animated jumps");
   assert.match(html, /id="problemTitle" aria-live="polite"/);
@@ -176,7 +175,7 @@ test("Native accordions remain structurally toggleable", () => {
   const html = readFileSync(pages[0], "utf8");
   const opens = [...html.matchAll(/<details(?:\s[^>]*)?>/g)];
   const closes = [...html.matchAll(/<\/details>/g)];
-  const summaries = [...html.matchAll(/<summary>/g)];
+  const summaries = [...html.matchAll(/<summary(?=[\s>])[^>]*>/g)];
   const summaryCloses = [...html.matchAll(/<\/summary>/g)];
   assert.ok(opens.length >= 8, "existing FAQ accordions must remain");
   assert.equal(opens.length, closes.length, "every details is closed");
@@ -195,6 +194,7 @@ test("External and button-styled links have valid destinations", () => {
 });
 
 for (const page of pages) {
- test(page + ": each section link highlights when selected", async () => withPage(false,async p=>{const links=p.locator('.chapter-toc a');for(let i=0;i<await links.count();i++){const href=await links.nth(i).getAttribute('href');await links.nth(i).click();await p.waitForFunction(hash=>location.hash===hash&&document.querySelector(`.chapter-toc a[href="${hash}"]`)?.getAttribute('aria-current')==='location',href);for(let j=0;j<await links.count();j++)assert.equal(await links.nth(j).getAttribute('aria-current'),i===j?'location':null)}}));
- test(page + ": role links expand the matching prompt on desktop and mobile", async () => {for(const mobile of [false,true])await withPage(mobile,async p=>{await p.locator('#crossroles summary',{hasText:'12 種職能各負責什麼'}).click();const links=p.locator('#crossroles a.role-jump[href^="#role-"]');assert.equal(await links.count(),roleCount);for(let i=0;i<roleCount;i++){const link=links.nth(i),href=await link.getAttribute('href');await link.click();assert.equal(await p.locator(href).evaluate(el=>el.open),true)}})});
+ test(page + ": every chapter row opens, then 收起這章 closes it and returns focus to the row", async () => withPage(false,async p=>{const rows=p.locator('details.chapter-row');assert.equal(await rows.count(),14);for(let i=0;i<14;i++){const row=rows.nth(i),summary=row.locator(':scope > summary');await summary.click();assert.equal(await row.evaluate(el=>el.open),true);const back=row.locator(':scope > div > .chapter-back a');for(let round=0;round<2;round++){await row.evaluate(el=>{el.open=true});await back.click();assert.equal(await row.evaluate(el=>el.open),false,'closes (round '+round+')');assert.equal(await summary.evaluate(el=>document.activeElement===el),true);const y=(await summary.boundingBox()).y;assert.ok(y>=-1&&y<800,'row in view '+y)}}}));
+ test(page + ": a link to the current chapter still opens it after 收起這章", async () => withPage(false,async p=>{const row=p.locator('#safety'),link=p.locator('#git-worktree a[href="#safety"]');for(let round=0;round<2;round++){await link.click();await p.waitForFunction(()=>document.getElementById('safety').open);await row.locator(':scope > div > .chapter-back a').click();assert.equal(await row.evaluate(el=>el.open),false)}}));
+ test(page + ": every role fold and role link opens the matching prompt on desktop and mobile", async () => {for(const mobile of [false,true])await withPage(mobile,async p=>{await p.locator('#crossroles > summary').click();const folds=p.locator('#crossroles details[id^="role-"]');assert.equal(await folds.count(),roleCount);for(let i=0;i<roleCount;i++){const fold=folds.nth(i);await fold.locator(':scope > summary').click();assert.equal(await fold.evaluate(el=>el.open),true);assert.ok(await fold.locator('pre.code').isVisible())}const links=p.locator('a.role-jump[href^="#role-"]'),count=await links.count();assert.ok(count>=2,'journey keeps its role shortcuts');for(let i=0;i<count;i++){const link=links.nth(i),href=await link.getAttribute('href');await p.locator(href).evaluate(el=>{el.open=false});await p.evaluate(()=>document.querySelectorAll('#journey, #journey details').forEach(el=>{el.open=true}));await link.click();assert.equal(await p.locator(href).evaluate(el=>el.open),true)}})});
 }

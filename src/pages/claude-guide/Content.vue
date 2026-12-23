@@ -17,8 +17,8 @@ import { buildNoscript } from './noscript.js';
 const fallbackHtml = buildNoscript(fallback);
 const menu = [
   { href: '#office-safety', label: '安全入門' },
-  { href: '#compare', label: '提問或交辦' },
   { href: '#guide', label: '跟著學' },
+  { href: '#compare', label: '提問或交辦' },
   { href: '#advanced', label: '進階選學' },
   { href: '#library', label: '完整教材' },
 ];
@@ -26,11 +26,11 @@ const next = [
   {
     href: 'codex-models.html',
     title: 'Codex 模型與派工',
-    description: '工作開始碰到切版、開發功能或除錯時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調推理。',
+    description: '要做網頁、寫程式時再讀。',
   },
 ];
 
-const state = reactive({ role: 'admin', selection: {}, mode: 'chat', guideStep: 0 });
+const state = reactive({ role: 'admin', selection: {}, mode: 'chat', guideStep: 3 });
 const guideRef = ref(null);
 const libraryRef = ref(null);
 const dialogRef = ref(null);
@@ -65,12 +65,6 @@ function reveal(id) {
     return;
   }
   if (id === 'guide') return;
-  // 比較表預設收合；從本頁選單進入代表讀者就是要比較，直接展開。
-  if (id === 'compare') {
-    const table = document.getElementById('compare-table');
-    if (table) table.open = true;
-    return;
-  }
   const target = document.getElementById(id);
   if (target) {
     let parent = target.parentElement;
@@ -154,18 +148,16 @@ onUnmounted(() => {
     <PageHeader title="Claude App" subtitle="引導式自學 · v3.0" href="#top" :links="menu" />
     <main id="main" class="claude-main" tabindex="-1">
       <div id="top">
-        <Hero href="#start" cta="開始學習" art="claude">
+        <Hero href="#start" cta="先試一次" art="claude">
           <template #title>Claude App</template>
           <template #subtitle>辦公應用入門</template>
-          給行政、財務、人資的入門教材。從第一次對話開始，依職務選擇練習。
+          Claude 是聽得懂中文的 AI 助理，會寫信、整理表格、讀文件。
         </Hero>
       </div>
 
       <RoleStart @start="startRole" />
 
       <OfficeSafety @notify="notify" />
-
-      <ModeCompare @reveal="reveal" />
 
       <GuideFlow
         ref="guideRef"
@@ -178,7 +170,9 @@ onUnmounted(() => {
 
       <Container><noscript v-html="fallbackHtml" /></Container>
 
-      <Container class="space-y-4 border-t border-ink py-10 md:py-14">
+      <Container class="py-6 md:py-10 [&>details+details]:border-t-0">
+        <ModeCompare @reveal="reveal" />
+
         <AdvancedPanel @reveal="reveal" />
 
         <LibrarySection

@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { blockExternal, serveSite } from './site-server.mjs';
 
 // Additional #15/#17 evidence. Full tutorial interactions stay in browser-smoke.mjs.
 const output = resolve(process.env.READABILITY_ARTIFACT_DIR || join(tmpdir(), 'notes-readability'));
@@ -24,7 +25,7 @@ const wideContainers = {
   'learning.html': ['main.learning-main #topics > div'],
   'claude-guide.html': ['#start > div', '#office-safety > .on-dark > div'],
   'index.html': ['main.index-main #journey > div'],
-  'guide.html': ['#why > .section-card', '#chapter-toc'],
+  'guide.html': ['#why', '#quickstart > .ui-page'],
   'codex-models.html': ['main.codex-main #models > div'],
 };
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
@@ -365,4 +366,74 @@ test('readability: body type scale, line length and contrast (HUB-24)', { timeou
       await context.close();
     }
   } finally { await browser.close(); }
+});
+
+// HUB-34：第一眼的份量。算法：1280px、main 內、不展開任何收合區（summary 算），扣掉空白後的字數。
+const firstViewBudget = { 'learning.html': 460, 'index.html': 330, 'claude-guide.html': 800, 'codex-models.html': 700, 'guide.html': 1450 };
+
+test('HUB-34: each page opens within its visible-character budget', { timeout: 120000 }, async () => {
+  // 走 HTTP：file:// 不會掛載 client.js，字數和讀者看到的不同。
+  const server = await serveSite(), browser = await chromium.launch(browserOptions({ headless: true }));
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await blockExternal(context, server.base);
+    const page = await context.newPage();
+    const counts = {};
+    for (const path of Object.keys(firstViewBudget)) {
+      await page.goto(server.base + path, { waitUntil: 'networkidle' });
+      counts[path] = await page.evaluate(() => {
+        let total = 0;
+        const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const parent = walker.currentNode.parentElement;
+          if (parent.closest('script,style,noscript') || (parent.closest('details:not([open])') && !parent.closest('summary'))) continue;
+          if (parent.checkVisibility({ checkVisibilityCSS: true })) total += walker.currentNode.data.replace(/\s/g, '').length;
+        }
+        return total;
+      });
+    }
+    report.firstView = counts;
+    for (const [path, limit] of Object.entries(firstViewBudget)) assert.ok(counts[path] > 0 && counts[path] <= limit, path + ': ' + counts[path] + ' > ' + limit);
+  } finally { await browser.close(); await server.close(); }
+});
+
+// HUB-35：收合區全部打開後，量手機上每一段的行數與清單項目的間距。
+test('HUB-35: opened sections stay readable on a phone', { timeout: 120000 }, async () => {
+  const server = await serveSite(), browser = await chromium.launch(browserOptions({ headless: true }));
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await blockExternal(context, server.base);
+    const page = await context.newPage(), problems = [];
+    for (const path of Object.keys(firstViewBudget)) {
+      await page.goto(server.base + path, { waitUntil: 'networkidle' });
+      problems.push(...await page.evaluate(name => {
+        const found = [], short = e => name + ' ' + e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40);
+        for (const d of document.querySelectorAll('main details')) d.open = true;
+        const block = 'p,ul,ol,div,table,pre,dl,figure';
+        for (const e of document.querySelectorAll('main :is(p,li,dd)')) {
+          if (!e.checkVisibility() || e.querySelector(block) || e.closest('pre,textarea,.sr-only')) continue;
+          const text = e.textContent.trim(), links = [...e.querySelectorAll('a')].reduce((n, a) => n + a.textContent.length, 0);
+          if (e.tagName === 'P' && /^(\d+\.\s|・)/.test(text)) found.push('用段落排清單：' + short(e));
+          const range = document.createRange(); range.selectNodeContents(e);
+          const lines = new Set([...range.getClientRects()].filter(r => r.width > 1).map(r => Math.round((r.top + r.bottom) / 2 / 8))).size;
+          if (links < text.length / 2 && lines > 6 && e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight) > 6.5) found.push('一段超過 6 行：' + short(e));
+        }
+        for (const list of document.querySelectorAll('main :is(ul:not([class]),ol:not([class]),.steps)')) {
+          if (!list.checkVisibility() || getComputedStyle(list).display !== 'block') continue;
+          for (const [a, b] of [...list.children].slice(1).map((li, i) => [list.children[i], li])) {
+            if (b.getBoundingClientRect().top - a.getBoundingClientRect().bottom < 11.5) { found.push('清單項目太近：' + short(b)); break; }
+          }
+        }
+        for (const e of document.querySelectorAll('main p+p, main :is(ul,ol)+p, main p+:is(ul,ol)')) {
+          const before = e.previousElementSibling;
+          if (!e.checkVisibility() || !before.checkVisibility() || e.closest('.sr-only')) continue;
+          const a = before.getBoundingClientRect(), b = e.getBoundingClientRect();
+          if (b.top >= a.top + 4 && b.left < a.right && b.top - a.bottom < 3.5) found.push('兩段貼在一起：' + short(e));
+        }
+        return found;
+      }, path));
+    }
+    report.crowded = problems;
+    assert.deepEqual(problems, []);
+  } finally { await browser.close(); await server.close(); }
 });
