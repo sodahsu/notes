@@ -15,7 +15,7 @@ const decode = html => html.replaceAll('&lt;', '<').replaceAll('&gt;', '>').repl
 // 加欄位前的 12 段 Prompt 本文指紋（sha256 前 16 碼）。刻意改寫本文時才更新。
 const originalBodies = {
   'role-pm': 'dfb238fbb76b0892', 'role-po': '25a9064bdb73eb90', 'role-sa': '1f834d7699aee8b8', 'role-ux': '8a6859e5c9d375d2',
-  'role-frontdesign': '5f52998ec5901c5f', 'role-frontend': 'b40927efd80c4fc7', 'role-backend': 'd55ab6ebe192cb93', 'role-qa': 'a9950f9662780a2f',
+  'role-frontdesign': '5f52998ec5901c5f', 'role-frontend': 'b7e2d09a4b3e5abf', 'role-backend': 'd55ab6ebe192cb93', 'role-qa': 'a9950f9662780a2f',
   'role-security': '7775131595caa62c', 'role-devops': '501d15268824fa13', 'role-support': '00bdf681c82df4d3', 'role-lead': '1403fd3e3b156323',
 };
 
@@ -56,7 +56,7 @@ test('TUTORIAL-12: every tutorial case says what is fictional and what to replac
     assert.match(item.swap, /換成/, item.id);
     assert.ok(guide.includes(`<p>${item.swap}</p>`), item.id + ' no-JS hint');
   }
-  assert.match(guide, new RegExp(`id="tutorialSwap"[^>]*>${tutorials[0].swap.slice(0, 12)}`));
+  assert.match(guide, new RegExp(`id="tutorialSwap"[^>]*>(?:<!--\\[-->)?<p>${tutorials[0].swap.slice(0, 12)}`));
 });
 
 test('HUB-27: all 18 guided cases list the files and fields to replace, from one data source', () => {

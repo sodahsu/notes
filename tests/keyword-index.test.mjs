@@ -10,10 +10,10 @@ const rows = spec.split('<!-- hub-keyword-contract:start -->')[1].split('<!-- hu
   .trim().split('\n').slice(2).map(line => line.split('|').slice(1, -1).map(cell => cell.trim()));
 
 test('HUB-29: the keyword list follows its contract and every target id exists', () => {
-  assert.ok(rows.length >= 10 && rows.length <= 14, String(rows.length));
+  assert.ok(rows.length >= 10 && rows.length <= 15, String(rows.length));
   const section = hub.split('<section id="keywords"')[1]?.split('</section>')[0];
   assert.ok(section, 'missing #keywords');
-  const links = [...section.matchAll(/<a href="([^"]+)" class="keyword-link[^"]*"><strong[^>]*>([^<]+)<\/strong><span[^>]*>([^<]+)<\/span><\/a>/g)];
+  const links = [...section.matchAll(/<a href="([^"]+)" class="keyword-link[^"]*">([^<]+)<\/a>/g)];
   assert.deepEqual(links.map(([, href, term]) => [term, href]), rows);
   for (const [term, href] of rows) {
     const [page, id] = href.split('#');

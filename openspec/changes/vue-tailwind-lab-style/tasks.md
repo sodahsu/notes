@@ -9,7 +9,8 @@
 - [x] 7. `verify-guide.yml` 先 build 再測試；新增 `deploy-pages.yml`（原始交付；正式產物其後改由 Nuxt，CI 依 #85 更新）
 - [x] 8. 自動及無 JS 驗證：#42 exact head 615133a，npm ci/build PASS、Node 55/55、smoke 6/6、readability 3/3、42 layout PASS、200% zoom PASS、Maple Mono PASS；anchor inventory 0 缺漏、mirror identical；`docs/vue-tailwind-lab-evidence/no-js-check.txt` 證實 learning/guide 內容完整及原生 details 操作。#43 CI run 48587795774。
 - [x] 9a. 原始人工核准發布與 Pages 來源切換：#43 已發布，#45 記錄線上七頁 verify-live 通過（原始歷史證據，不是今日重新發布）。
-- [ ] 9b. 代表讀者人工試讀（HUB-08）仍 NOT_RUN；通過後方可依 #45 移除根目錄七個舊 HTML。保留 rollback 路徑，不代替真人驗收、不刪舊檔。
+- [ ] 9b. 代表讀者人工試讀（HUB-08）仍 NOT_RUN。
+- [x] 9c. 依 #45 移除根目錄七個舊 HTML：原訂試讀通過後才移除，使用者 2026-12-23 同意不等試讀先移除。移除前後 `dist/` 逐檔相同；退回改用 `git revert`。
 
 ## 2026-12-13 清查
 目前 dev e31791f；已知歷史證據補登，非重跑歷史版本。原始 Change 尚未完成，保留 active。原始 Vite Pages 發布契約已由 #33（Nuxt SSG）及 #85（main-only CI）演進；現行行為以 SPEC.md 與已歸檔 ci-release-governance 為準。

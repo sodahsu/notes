@@ -25,7 +25,6 @@ const prompt5 = '請把以下資料整理成表格，欄位為物品、數量、
     title="讓 Claude 聽懂你的工作需求"
     check="能用四要素完成一封公告，再依需要追問修改。"
   >
-    <p class="path"><strong>介面對照</strong> 聊天 → 輸入需求 → 送出 → 追問</p>
     <p class="subtitle">四個要素就足夠：要做什麼、參考資料、限制、輸出格式。</p>
     <h3 id="ch4-s1" class="heading-2">1. 基本提示詞公式</h3>
     <PromptBox :text="prompt1" />

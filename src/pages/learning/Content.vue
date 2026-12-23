@@ -12,32 +12,31 @@ import Disclosure from '../../components/ui/Disclosure.vue';
 // 依讀者的工作分兩組；每張卡先寫讀者手上的工作，再寫這套教材教什麼。
 const groups = [
   { id: 'office', title: '辦公應用', span: '', columns: '', topics: [
-    { icon: 'doc', title: 'Claude App', question: '比對兩版文件、整理會議紀錄、核對報表資料', audience: '適合：行政、財務、人資', outcome: '讓 Claude 整理與核對資料，知道哪些要自己確認。', action: '開始 Claude 入門', href: 'claude-guide.html' },
+    { icon: 'doc', title: 'Claude App', what: '聽得懂中文的 AI 助理', question: '比對兩版文件、整理會議紀錄、核對報表資料', audience: '適合：行政、財務、人資', action: '開始 Claude 入門', href: 'claude-guide.html' },
   ] },
   { id: 'dev', title: 'AI 開發', span: 'lg:col-span-2', columns: 'md:grid-cols-2', topics: [
-    { icon: 'people', title: 'Orca × OpenSpec', question: '需求一直改、畫面要調整、多個 AI 同時開工難管理', audience: '適合：PM、SA、設計、工程', outcome: '說清楚要改什麼、交給誰、怎麼驗收。', action: '選擇工作情境', href: 'index.html' },
-    { icon: 'code', title: 'Codex 模型與派工', question: '這個開發任務該用哪個模型？小任務能分給多個 AI 嗎？', audience: '適合：AI 開發使用者、團隊主管', outcome: '替手上的任務選模型和推理程度。', action: '比較模型與派工方式', href: 'codex-models.html' },
+    { icon: 'people', title: 'Orca × OpenSpec', what: '讓多個 AI 分頭做事，再由你檢查', question: '需求一直改、畫面要調整、多個 AI 同時開工難管理', audience: '適合：PM、SA、設計、工程', action: '選擇工作情境', href: 'index.html' },
+    { icon: 'code', title: 'Codex 模型與派工', what: 'Codex 是 OpenAI 的寫程式 AI', question: '這個開發任務該用哪個模型？', audience: '適合：AI 開發使用者、團隊主管', action: '比較模型與派工方式', href: 'codex-models.html' },
   ] },
 ];
 
-const steps = ['選一件你想完成的工作。', '跟著畫面或範例練習一次。', '檢查結果，有需要再學進階功能。'];
-
 // 查詢用索引：只連到直接回答該詞的章節，清單與 SPEC 的 hub-keyword-contract 一致（HUB-29）。
 const keywords = [
-  { term: '額度', hint: '怎麼查、怎麼省。', href: 'claude-guide.html#ch3' },
-  { term: '附件上傳失敗', hint: '傳不上去先查什麼。', href: 'claude-guide.html#ch5-s4' },
-  { term: 'Skill', hint: '把做法存起來重用。', href: 'claude-guide.html#ch10' },
-  { term: 'MCP', hint: '連接公司核准的工具。', href: 'claude-guide.html#ch13' },
-  { term: 'Projects', hint: '同類工作的資料放一起。', href: 'claude-guide.html#ch6' },
-  { term: 'Cowork', hint: '交辦多步驟工作，新版已併入對話。', href: 'claude-guide.html#ch8' },
-  { term: '排程', hint: '例行工作自動開始。', href: 'claude-guide.html#ch12' },
-  { term: '文件比對', hint: '比對文件與試算表。', href: 'claude-guide.html#ch7' },
-  { term: '個資與資安', hint: '哪些資料不能給 AI。', href: 'claude-guide.html#office-safety' },
-  { term: 'Worktree', hint: '名詞是什麼意思。', href: 'guide.html#reference' },
-  { term: 'Worker 沒回應', hint: '先查清楚，再停止或重試。', href: 'guide.html#watchdog' },
-  { term: 'OpenSpec', hint: '開工前寫清楚驗收。', href: 'guide.html#openspec' },
-  { term: '推理程度（Effort）', hint: '什麼工作選哪一級。', href: 'codex-models.html#effort' },
-  { term: 'Ultra／UltraCode', hint: '分工和想更深的差別。', href: 'codex-models.html#luna' },
+  { term: '額度', href: 'claude-guide.html#ch3' },
+  { term: '附件上傳失敗', href: 'claude-guide.html#ch5-s4' },
+  { term: 'Skill（存起來重用的做法）', href: 'claude-guide.html#ch10' },
+  { term: 'MCP（連接公司工具）', href: 'claude-guide.html#ch13' },
+  { term: 'Projects（同類資料放一起）', href: 'claude-guide.html#ch6' },
+  { term: 'Cowork（交辦工作）', href: 'claude-guide.html#ch8' },
+  { term: '排程', href: 'claude-guide.html#ch12' },
+  { term: '文件比對', href: 'claude-guide.html#ch7' },
+  { term: '個資與資安', href: 'claude-guide.html#office-safety' },
+  { term: 'Git（存下每個版本）', href: 'guide.html#git-worktree' },
+  { term: '工作樹（獨立資料夾）', href: 'guide.html#git-worktree' },
+  { term: 'Worker 沒回應', href: 'guide.html#watchdog' },
+  { term: 'OpenSpec（先寫好驗收）', href: 'guide.html#openspec' },
+  { term: '推理程度（想多久）', href: 'codex-models.html#effort' },
+  { term: 'Ultra 和 UltraCode 差在哪', href: 'codex-models.html#luna' },
 ];
 </script>
 
@@ -48,12 +47,12 @@ const keywords = [
     <Hero id="hub-title" href="#topics" cta="瀏覽學習專題" art="learning">
       <template #title>AI 實務<wbr>學習中心</template>
       <template #subtitle>從手上的工作，選一套教材開始。</template>
-      照著範例練習就好。<span class="whitespace-nowrap">不確定怎麼用，</span><span class="whitespace-nowrap">先看<SiteLink class="underline" href="#how">學習方式</SiteLink>。</span>
+      <SiteLink class="underline" href="claude-guide.html#guide"><span class="whitespace-nowrap">第一次用 AI？</span><span class="whitespace-nowrap">先請 Claude 幫你寫一封信 →</span></SiteLink>
     </Hero>
 
     <section id="topics" class="scroll-mt-6" aria-label="學習專題">
-      <Container class="pt-6 pb-16 md:pt-8 md:pb-24">
-        <SectionTitle title="學習專題">挑最相關的一套，不必依序讀完。</SectionTitle>
+      <Container class="pt-6 pb-8 md:pt-8 md:pb-12">
+        <SectionTitle title="學習專題" />
         <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
           <section v-for="group in groups" :key="group.id" :class="['topic-group flex min-w-0 flex-col', group.span]" :aria-labelledby="'group-' + group.id">
             <h3 :id="'group-' + group.id" class="mb-3 text-body font-bold">{{ group.title }}</h3>
@@ -65,29 +64,12 @@ const keywords = [
       </Container>
     </section>
 
-    <div class="learning-intro">
-      <section class="bg-ink text-white" aria-labelledby="start-title">
-        <Container class="py-12 md:py-16">
-          <h2 id="start-title" class="text-title font-bold">第一次來，這樣開始</h2>
-          <ol class="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
-            <li v-for="(step, index) in steps" :key="step" class="text-balance text-lead font-medium md:text-body lg:text-lead">
-              <span class="mb-3 flex items-center gap-4 text-line-soft" aria-hidden="true">
-                <span class="font-display text-6xl/none font-extrabold text-accent">{{ index + 1 }}</span>
-                <template v-if="index < steps.length - 1"><span class="hidden h-px flex-1 bg-ink-2 md:block"></span><span class="hidden md:block">→</span></template>
-              </span>
-              {{ step }}
-            </li>
-          </ol>
-        </Container>
-      </section>
-    </div>
-
     <section id="keywords" class="scroll-mt-6" aria-label="依關鍵字找">
-      <Container class="py-16 md:py-24">
-        <SectionTitle title="依關鍵字找">知道要查什麼，從這裡直接跳。</SectionTitle>
-        <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,9.5rem),1fr))] gap-x-4 md:gap-x-6 lg:grid-cols-4">
+      <Container class="pt-8 pb-16 md:pt-12 md:pb-20">
+        <SectionTitle title="依關鍵字找" />
+        <ul class="grid md:grid-cols-2 md:gap-x-6 lg:grid-cols-4">
           <li v-for="item in keywords" :key="item.term" class="min-w-0 border-t border-ink">
-            <SiteLink class="keyword-link group block h-full min-h-11 py-4" :href="item.href"><strong class="block font-bold underline underline-offset-4 group-hover:decoration-accent-ink">{{ item.term }}</strong><span class="mt-1 block text-note text-balance text-ink-2">{{ item.hint }}</span></SiteLink>
+            <SiteLink class="keyword-link flex h-full min-h-11 items-center py-2 font-bold underline underline-offset-4 hover:decoration-accent-ink" :href="item.href">{{ item.term }}</SiteLink>
           </li>
         </ul>
       </Container>

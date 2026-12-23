@@ -22,6 +22,6 @@ test("effort is called 推理程度 everywhere; 努力程度 only names the Clau
   const claude = text(read("claude-guide.html"));
   const uiLabel = [...claude.matchAll(/.{0,24}努力程度.{0,24}/g)].map(([m]) => m);
   for (const m of uiLabel) {
-    assert.match(m, /模型選單 →|選 努力程度：|即推理程度|介面上標示為|模型與努力程度|點擊輸入框/, "unexpected 努力程度 in prose: " + m);
+    assert.match(m, /模型選單 →|選「努力程度」：|即推理程度|介面上標示為|模型與努力程度|點擊輸入框/, "unexpected 努力程度 in prose: " + m);
   }
 });

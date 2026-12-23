@@ -77,7 +77,11 @@ async function exerciseInternal(page, base, errors, label) {
   await ready(page);
   await page.locator('.topic-link[href$="codex-models.html"]').click();
   await page.waitForURL(base + 'codex-models.html');
+  // Luna 的教材收在章節列裡（HUB-34）：點開那一列要看得到，離開後上一頁仍回到學習中心。
+  await page.locator('#dispatch > summary').click();
   await page.locator('#luna-tasks').waitFor();
+  // 掛載完成前離開，WebKit 會把被取消的模組載入回報成 pageerror。
+  await ready(page);
   await page.goBack();
   await page.waitForURL(base + names[0]);
   await page.locator('.learning-main').waitFor();
@@ -181,7 +185,7 @@ for (const [engine, launcher] of engines) {
           await ready(page);
           await page.screenshot({ path: resolve(out, label + '-learning-before.png') });
           const expected = reducedMotion === 'no-preference';
-          const first = await navigateAndSample(page, base, names[1], 'AI 開發協作與工作流程', label + '-to-orca');
+          const first = await navigateAndSample(page, base, names[1], '開發協作入門', label + '-to-orca');
           assert.equal(first, expected, 'view transition must follow prefers-reduced-motion');
           await page.screenshot({ path: resolve(out, label + '-orca.png') });
           const second = await navigateAndSample(page, base, names[0], 'AI 實務學習中心', label + '-to-learning');
@@ -216,6 +220,8 @@ for (const [engine, launcher] of engines) {
         await assertShell(page);
         await page.goBack(); await page.waitForURL(base + 'codex-models.html');
         await page.locator('#models').waitFor();
+        // 下一步是整頁導覽，同樣要等掛載完成。
+        await ready(page);
         assert.deepEqual(errors, []);
         const expected = base + 'codex-models.html?sample=1#models';
         await page.goto(expected); await checkUrl(page, expected);
@@ -251,8 +257,7 @@ for (const [engine, launcher] of engines) {
         const first = await page.locator('#tutorialPrompt').inputValue();
         await page.locator('#tutorialNext').click(); assert.notEqual(await page.locator('#tutorialPrompt').inputValue(), first);
         await page.locator('#tutorialPrev').click(); assert.equal(await page.locator('#tutorialPrompt').inputValue(), first);
-        await page.locator('#crossroles summary', { hasText: '12 種職能各負責什麼' }).click();
-        await page.locator('#crossroles a.role-jump[href="#role-sa"]').click();
+        await page.locator('#journey a.role-jump[href="#role-sa"]').click();
         assert.equal(await page.locator('#role-sa').evaluate(el => el.open), true);
         await assertShell(page);
         assert.deepEqual(errors, []);
@@ -266,7 +271,10 @@ for (const [engine, launcher] of engines) {
         await page.locator('#guide-next').waitFor();
         const step = await page.locator('#step-title').innerText();
         await page.locator('#guide-next').click(); assert.notEqual(await page.locator('#step-title').innerText(), step);
-        const image = page.locator('#guide-image'); await image.waitFor(); await image.click();
+        // 不是每一步都有示意圖：往下走到有圖的那一步，再驗放大與關閉。
+        const image = page.locator('#guide-image');
+        for (let i = 0; i < 6 && !await image.isVisible(); i++) await page.locator('#guide-next').click();
+        await image.waitFor(); await image.click();
         await page.locator('#image-dialog[open]').waitFor();
         await page.locator('#close-image').click(); await page.locator('#image-dialog').waitFor({ state: 'hidden' });
         assert.equal(await image.evaluate(el => el === document.activeElement), true);
@@ -322,11 +330,13 @@ for (const [engine, launcher] of engines) {
       withPage(browser, base, v, label, async (page, errors) => {
         await page.goto(base + 'codex-models.html'); await ready(page);
         await page.evaluate(() => window.__notesInlineDocument = 1);
-        await page.getByRole('link', { name: '延伸：Luna × UltraCode 分工 →', exact: true }).click();
-        await page.waitForURL(base + 'codex-models.html#luna');
-        await page.locator('#luna').waitFor();
+        // 多個 AI 分工收在章節列裡（HUB-34）：先打開那一列，網址跟著換成該列。
+        await page.locator('#dispatch > summary').click(); await page.waitForURL(base + 'codex-models.html#dispatch');
+        await page.getByRole('link', { name: '「手上的工作該用哪個模型？」那張表', exact: true }).click();
+        await page.waitForURL(base + 'codex-models.html#models');
+        await page.locator('#models').waitFor();
         assert.equal(await page.evaluate(() => window.__notesInlineDocument), 1, 'same-page anchor must not reload');
-        await page.goBack(); await page.waitForURL(base + 'codex-models.html');
+        await page.goBack(); await page.waitForURL(base + 'codex-models.html#dispatch');
         await page.getByRole('link', { name: 'Orca 完整協作教學 →', exact: true }).click();
         await page.waitForURL(base + 'guide.html#orchestration');
         await ready(page);
@@ -337,6 +347,7 @@ for (const [engine, launcher] of engines) {
   test(engine + ' inline Codex links work without JS', () => withBrowser(launcher, viewports[1], (browser, base, v) =>
     withPage(browser, base, v, engine + '-codex-inline-no-js', async page => {
       await page.goto(base + 'codex-models.html');
+      await page.locator('#dispatch > summary').click();
       await page.getByRole('link', { name: 'Orca 完整協作教學 →', exact: true }).click();
       await page.waitForURL(base + 'guide.html#orchestration');
       assert.equal(await page.locator('#orchestration').count(), 1);
@@ -385,13 +396,13 @@ for (const [engine, launcher] of engines) {
         const measure = () => page.evaluate(() => {
           const rect = e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom }; };
           const section = document.querySelector('#journey');
-          return { viewport: innerWidth, overflow: document.documentElement.scrollWidth - innerWidth, heading: rect(section.querySelector('h2')), cards: [...section.querySelectorAll('.mission-tab')].map(e => ({ box: rect(e), number: rect(e.querySelector('.mission-n')), title: rect(e.querySelector('strong')), hint: rect(e.querySelector('small')) })) };
+          return { viewport: innerWidth, overflow: document.documentElement.scrollWidth - innerWidth, heading: rect(section.querySelector('h2')), cards: [...section.querySelectorAll('.mission-tab')].map(e => ({ box: rect(e), number: rect(e.querySelector('.mission-n')), title: rect(e.querySelector('strong')) })) };
         });
         const verify = m => {
           assert.equal(m.cards.length, 3); assert.ok(m.overflow <= 2, 'horizontal overflow');
-          for (const x of [m.heading, ...m.cards.flatMap(c => [c.box, c.number, c.title, c.hint])]) assert.ok(x.x >= -1 && x.right <= m.viewport + 1, 'element outside viewport: ' + JSON.stringify(x));
+          for (const x of [m.heading, ...m.cards.flatMap(c => [c.box, c.number, c.title])]) assert.ok(x.x >= -1 && x.right <= m.viewport + 1, 'element outside viewport: ' + JSON.stringify(x));
           if (width >= 768) {
-            for (const key of ['box', 'number', 'title', 'hint']) {
+            for (const key of ['box', 'number', 'title']) {
               const ys = m.cards.map(c => c[key].y); assert.ok(Math.max(...ys) - Math.min(...ys) <= 2, key + ' row misaligned ' + JSON.stringify(ys));
             }
           } else {
@@ -436,7 +447,7 @@ async function assertJourneyReflow(page, label) {
     const root = section.closest('.index-page');
     const container = section.firstElementChild;
     const box = selector => rect(section.querySelector(selector).getBoundingClientRect());
-    return { wide: matchMedia('(min-width: 768px)').matches, missions: box('.missions'), panel: box('.try-panel'), desc: box('h2 + p'), title: box('h2'), innerWidth, clientWidth: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, dpr: devicePixelRatio, cssZoom: getComputedStyle(document.documentElement).zoom, visual: { width: vv.width, scale: vv.scale, left: vv.offsetLeft }, section: rect(container.getBoundingClientRect()), root: rect(root.getBoundingClientRect()), cards, texts };
+    return { wide: matchMedia('(min-width: 768px)').matches, missions: box('.missions'), panel: box('.try-panel'), title: box('h2'), innerWidth, clientWidth: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, dpr: devicePixelRatio, cssZoom: getComputedStyle(document.documentElement).zoom, visual: { width: vv.width, scale: vv.scale, left: vv.offsetLeft }, section: rect(container.getBoundingClientRect()), root: rect(root.getBoundingClientRect()), cards, texts };
   });
   await writeFile(resolve(out, label + '.json'), JSON.stringify(m, null, 2));
   assert.ok(m.scrollWidth <= m.clientWidth + 2, 'document overflow');
@@ -445,11 +456,7 @@ async function assertJourneyReflow(page, label) {
   assert.ok(Math.abs(m.section.left - (m.clientWidth - m.section.right)) <= 2, 'reading area not centered');
   for (const name of ['title', 'missions', 'panel']) assert.ok(Math.abs(m[name].left - m.section.left) <= 1, name + ' left edge misaligned ' + JSON.stringify({ expected: m.section.left, actual: m[name].left }));
   for (const name of ['missions', 'panel']) assert.ok(Math.abs(m[name].right - m.section.right) <= 1, name + ' should end at section edge');
-  if (m.wide) assert.ok(m.title.right <= m.desc.left + 1, 'description should sit beside the title');
-  else {
-    assert.ok(m.title.bottom <= m.desc.top + 1 && Math.abs(m.desc.left - m.section.left) <= 1, 'description should be below the title');
-    assert.ok(m.cards.every((c, i) => Math.abs(c.left - m.cards[0].left) <= 1 && (i === 0 || c.top >= m.cards[i - 1].bottom - 1)), 'mission cards not single column');
-  }
+  if (!m.wide) assert.ok(m.cards.every((c, i) => Math.abs(c.left - m.cards[0].left) <= 1 && (i === 0 || c.top >= m.cards[i - 1].bottom - 1)), 'mission cards not single column');
   for (const x of [...m.cards, ...m.texts]) assert.ok(x.left >= m.section.left - 1 && x.right <= m.section.right + 1, 'clipped text or control ' + JSON.stringify(x));
   return m;
 }

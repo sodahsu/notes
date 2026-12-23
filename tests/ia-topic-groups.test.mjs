@@ -21,8 +21,9 @@ test('學習中心只用一種入口：兩組專題卡，不再有任務入口�
   assert.deepEqual(groups[0].hrefs, ['claude-guide.html']);
   assert.equal((section.match(/<article class="topic-card[^"]*">/g) || []).length, topics.length);
   for (const card of section.split('<article class="topic-card').slice(1)) {
-    // 卡片先寫讀者手上的工作（問題句），再寫學習成果與行動連結
-    assert.match(card, /<h4[^>]*>[^<]+<\/h4><p class="question[^"]*">[^<]+<\/p>[\s\S]*學習成果：[\s\S]*class="topic-link/);
+    // 卡片先寫讀者手上的工作（問題句），再寫適合對象與行動連結
+    assert.match(card, /<h4[^>]*>[^<]+<\/h4><p class="what[^"]*">[^<]+<\/p><p class="question[^"]*">[^<]+<\/p>[\s\S]*class="audience[\s\S]*class="topic-link/);
+    assert.doesNotMatch(card, /學習成果/);
   }
   assert.match(hub, /<div class="lab-hero-art[^"]*" aria-hidden="true"><svg class="hero-art"/);
 });

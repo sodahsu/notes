@@ -1,29 +1,25 @@
 @reference "../../styles/main.css";
 /* 本頁重複出現的元件；放 components 層，個別位置仍可用工具類別調整 */
 @layer components {
- :where(.guide-page .section a) {@apply underline underline-offset-4;}
+ :where(.guide-page :is(.section,.chapter-row) a) {@apply underline underline-offset-4;}
  :where(.guide-page .detail-body>*+*) {@apply mt-4;}
- .guide-page .section-card {@apply border-t border-ink pt-6 md:pt-12;}
- :where(.guide-page .section-card>*+*) {@apply mt-4 md:mt-6;}
  .guide-page .chapter-group {@apply text-note font-bold text-accent-ink;}
- .guide-page .chapter-subtitle {@apply mt-2 text-lead text-ink-2;}
+ .guide-page .chapter-list>.ui-page:not(details) {@apply mt-8 mb-2 first:mt-0;}
  .guide-page :is(.role-jump,.chapter-back a) {@apply inline-flex min-h-11 items-center font-bold;}
  .guide-page .btn {@apply inline-flex min-h-11 cursor-pointer items-center border border-ink px-4 py-2 font-semibold no-underline disabled:opacity-45;}
  .guide-page .callout {@apply border-l-2 border-accent-ink pl-4;}
+ .guide-page .callout+.callout {@apply mt-4;}
+ .guide-page .callout-pair>.callout {@apply md:mt-0;}
+ .guide-page :is(.card,.lab-card,.icon-card)>strong+:is(p,ul,ol) {@apply mt-1;}
  .guide-page .card-line {@apply min-w-0 border-t border-line-soft pt-4;}
- .guide-page .term {@apply border-t border-line-soft py-3;}
+ .guide-page .term {@apply border-t border-line-soft py-4;}
+ .guide-page .term>b {@apply mb-1;}
  .guide-page .problem-btn {@apply block min-h-12 cursor-pointer border border-ink px-4 py-3 text-left font-semibold aria-[current=true]:bg-ink aria-[current=true]:text-white;}
  .guide-page .tutorial-tab {@apply inline-flex min-h-11 cursor-pointer items-center border border-ink px-4 py-2 font-semibold aria-selected:bg-ink aria-selected:text-white;}
  .guide-page .sop {@apply my-4 flex flex-wrap items-center gap-x-7 gap-y-3 pr-6 md:my-6;}
- .guide-page .label {@apply mb-1 text-note font-bold text-ink-2;}
+ .guide-page .label {@apply mb-2 text-note font-bold text-ink-2;}
  .guide-page .badge {@apply inline-block border border-ink px-2 text-note font-semibold;}
 }
-/* 版面寫在元件的工具類別上，這裡只留工具類別不適合表達的規則。
-   目錄編號是偽元素（data-n），目前章節由腳本掛 aria-current */
-.guide-page .chapter-toc li a {display:flex;align-items:center;gap:8px;min-height:44px;line-height:1.4}
-.guide-page .chapter-toc li a::before {content:attr(data-n);flex:none;font-weight:400}
-.guide-page .chapter-toc a[aria-current] {font-weight:700;text-decoration:underline 2px var(--color-accent-ink);text-underline-offset:4px}
-
 /* 流程方塊與箭頭：箭頭是偽元素，掛在前一格，換行時才不會落在行首 */
 .guide-page .sop li {position:relative;border:1px solid var(--color-ink);background:var(--color-surface);padding:8px 12px;font-weight:600}
 .guide-page .sop li.human {background:var(--color-accent)}

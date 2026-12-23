@@ -4,8 +4,8 @@ import SiteFooter from '../../components/SiteFooter.vue';
 import PageHeader from '../../components/PageHeader.vue';
 import Content from './Content.vue';
 const menu = [
-  { label: '選模型', href: '#models' }, { label: '推理程度', href: '#effort' }, { label: '派工建議', href: '#dispatch' },
-  { label: 'Luna 分工', href: '#luna' }, { label: '官方來源', href: '#sources' },
+  { label: '選模型', href: '#models' }, { label: '推理程度', href: '#effort' }, { label: '多個 AI 分工', href: '#dispatch' },
+  { label: '官方來源', href: '#sources' },
 ];
 </script>
 <template>

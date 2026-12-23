@@ -4,7 +4,7 @@ defineProps({
   num: { type: String, required: true },
   stage: { type: String, required: true },
   title: { type: String, required: true },
-  check: { type: String, required: true },
+  check: { type: String, default: undefined },
 });
 </script>
 
@@ -14,7 +14,7 @@ defineProps({
     <summary><span class="lesson-index">{{ num }}</span><span class="lesson-label"><span class="lesson-stage">{{ stage }}</span><h2>{{ title }}</h2></span></summary>
     <div class="lesson-body">
       <slot />
-      <div class="check">{{ ' ' }}<strong>核對方式</strong>｜{{ check }}</div>
+      <div v-if="check" class="check">{{ ' ' }}<strong>核對方式</strong>｜{{ check }}</div>
       <p class="chapter-back"><a href="#chapter-index">回章節索引</a></p>
     </div>
   </details>

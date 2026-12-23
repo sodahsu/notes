@@ -8,7 +8,7 @@ const read=p=>readFileSync(p,"utf8");
 const spec=read("SPEC.md"), hub=read("learning.html"), home=read("index.html"), claude=read("claude-guide.html"), guide=read("guide.html"), codex=read("codex-models.html");
 const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x?.endsWith(".html"));
 test("three topics follow contract and preserve original entry",()=>{assert.equal(rows.length,3);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(path).length>1000);assert.ok(read("README.md").includes(path)||path==="index.html");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab[ "]/g)||[]).length,3);});
-test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
+test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-effort","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
 
 test("shared Claude palette, optional font and unified introduction",()=>{
   for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html"]){
@@ -30,7 +30,7 @@ test("shared Claude palette, optional font and unified introduction",()=>{
     assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
-  assert.match(stripSlotBoundaries(hub),/<h1[^>]*>AI 實務<wbr>學習中心<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,3);assert.match(hub,/教材使用說明/);
+  assert.match(stripSlotBoundaries(hub),/<h1[^>]*>AI 實務<wbr>學習中心<\/h1>/);assert.doesNotMatch(hub,/學習成果|第一次來，這樣開始|learning-intro/);assert.match(hub,/教材使用說明/);
   const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/第三方靜態資源/);assert.match(readme,/\]\(docs\/maintaining\.md\)/);
   // 字體與分支規範是維護者資訊，由 README 連到的維護文件承載。
   const docs=read("docs/maintaining.md");assert.match(docs,/Noto Sans TC/);assert.match(docs,/Maple Mono NF CN/);assert.match(docs,/`dev`/);
@@ -43,21 +43,25 @@ test("learning entry supports task-first reading and next actions",()=>{
   for(const [i,card] of cards.entries()){
     assert.match(card,/<p class="question[^"]*">[^<]+<\/p>/);
     assert.match(card,/<p class="audience[^"]*">適合：[^<]+<\/p>/);
-    assert.match(card,/<p class="outcome[^"]*"><strong>學習成果：<\/strong>[^<]+<\/p>/);
     assert.ok(card.includes('href="'+rows[i]+'"'),rows[i]);
   }
   assert.match(spec,/HUB-08/);
 });
 
 test("model and orchestration guides provide a first-use example",()=>{
-  assert.match(codex,/第一次選模型/);
+  assert.match(codex,/Codex 是 OpenAI 的<span[^>]*>寫程式 AI。<\/span><wbr>這頁幫你照手上的工作選模型。/);
+  assert.match(codex,/可選模型依方案而異。<\/p>[\s\S]*現在試一次<\/h3><ol[^>]*><li>[^<]*\/model。還沒裝？<a[^>]*href="https:\/\/learn\.chatgpt\.com\/docs\/codex\/cli"[^>]*>看官方安裝說明 ↗<\/a><\/li><li>選 GPT-6\.1 Terra 和 Low。<\/li><li>[^<]*只改這個檔案[^<]*<\/li><li>打開 README，確認只多了那一句。<\/li><\/ol>[\s\S]*id="effort"/);
+  assert.doesNotMatch(codex,/主代理/);
+  assert.match(stripSlotBoundaries(hub),/<a[^>]*href="claude-guide\.html#guide"[^>]*>(<!--[^>]*-->)*<span[^>]*>第一次用 AI？<\/span><span[^>]*>先請 Claude 幫你寫一封信 →<\/span>/);
+  assert.equal((hub.match(/<p class="what [^"]*">[^<]+<\/p>/g)||[]).length,3);
+  assert.match(codex,/找你的工作，照右欄選。/);
   assert.match(codex,/第一次試用/);
 });
 
 test("Claude entrance and practice explain the first action and manual verification",()=>{
-  assert.match(claude,/從第一次操作開始/);
+  assert.match(claude,/第一個練習/);
   assert.match(claude,/查看參考答案（可直接查看）/);
-  assert.match(claude,/先閱讀 Claude 的回答或產出檔案，再開啟參考答案。逐項核對結果。/);
+  assert.match(claude,/先看 Claude 的結果，再逐項核對。/);
   assert.match(claude,/依工作需要選學進階功能/);
 });
 
@@ -83,12 +87,50 @@ test("Claude safety entrance preserves freely accessible teaching and states its
   assert.ok(claude.indexOf(section)<claude.indexOf('id="guide"'));
   assert.ok(claude.includes('href="#office-safety"'));
   for(const id of ["office-safety-copy","office-safety-instructions","office-safety-download","office-safety-practice","office-safety-it"])assert.ok(section.includes('id="'+id+'"'),id);
-  for(const phrase of ["不是強制阻擋","不能撤回已傳出的資料","去識別化要在上傳前完成","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-23"])assert.ok(section.includes(phrase),phrase);
+  for(const phrase of ["不是強制阻擋","送出後收不回","只換姓名不算匿名","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-23"])assert.ok(section.includes(phrase),phrase);
+  // 上傳前一定要知道的規則不能藏在收合區裡。
+  const visible=section.replace(/<details\b[\s\S]*<\/details>/g,"").replace(/<[^>]+>/g,"");
+  for(const phrase of [
+    "不要貼、不要上傳：個資、薪資、銀行帳號、密碼、正式帳冊、機密合約。送出後收不回。",
+    "只用公司核准的帳號和服務。桌面版到「設定 → 功能（或系統）→ 電腦控制」，看得到就關掉。",
+    "要用公司資料，先取得核准，並在自己的電腦拿掉姓名、證號、電話、帳號；只換姓名不算匿名。再檢查隱藏工作表、修訂紀錄、檔案屬性，和幾個欄位合起來會不會認出人。",
+    "人事、財務、稅務、法律的結果，要由負責的人覆核。",
+  ])assert.ok(visible.includes(phrase),"visible: "+phrase);
+  // 職務卡會越過安全區直接跳到練習，練習最上面要自己提醒一次。
+  const practice=claude.slice(claude.indexOf('id="guide"'),claude.indexOf('id="guide-stages"'));
+  assert.ok(practice.includes("只用公司核准的帳號和本頁的虛構資料，不要放真的公司資料。"));
+  // 交辦的資料夾與權限，用到的那一步要看得到。
+  const notes=claude.slice(claude.indexOf('id="cowork-notes"'),claude.indexOf('id="role-skill"'));
+  for(const phrase of ["僅授權","父資料夾","手動核准","只是提醒，不是強制阻擋"])assert.ok(notes.includes(phrase),"practice: "+phrase);
+  const ch8=claude.slice(claude.indexOf('id="ch8-s3"'),claude.indexOf('id="ch8-s4"'));
+  for(const phrase of ["僅授權練習資料夾","手動（Manual）","只是提醒，不是強制阻擋"])assert.ok(ch8.includes(phrase),"ch8: "+phrase);
+  for(const phrase of ["只選專用資料夾","手動（Manual）"])assert.ok(section.includes(phrase),"full settings: "+phrase);
   assert.match(section,/data-asset="office-safety"/);
   assert.doesNotMatch(section,/<input[^>]*type="checkbox"|<progress\b|<form\b/);
   assert.match(spec,/HUB-16/);
   assert.match(spec,/HUB-19/);
   assert.match(read("README.md"),/claude-guide\.html#office-safety/);
+});
+
+test("Claude first screen says what Claude is and what each role will get (HUB-33)",async()=>{
+  const at=id=>claude.indexOf(' id="'+id+'"');
+  const sequence=["start","office-safety","guide","compare","advanced","library","quiz-panel"].map(at);
+  assert.ok(sequence.every((v,i)=>v>=0&&(i===0||v>sequence[i-1])),"page order "+sequence);
+  // 章節 id 要在 <details> 本身，從連結進來才會展開。
+  for(const id of ["compare","advanced","library","quiz-panel"])assert.match(claude,new RegExp('<details\\b[^>]*\\sid="'+id+'"'),id);
+  const menu=claude.match(/<header class="lab-page-header[\s\S]*?<\/header>/)?.[0]??claude;
+  const order=["#office-safety","#guide","#compare","#advanced","#library"].map(href=>menu.indexOf('href="'+href+'"'));
+  assert.ok(order.every((at,i)=>at>=0&&(i===0||at>order[i-1])),"page menu order "+order);
+  assert.ok(claude.includes("Claude 是聽得懂中文的 AI 助理，會寫信、整理表格、讀文件。"));
+  assert.match(claude,/id="step-title"[^>]*>送出你的第一個提示詞</,"the first prompt is open on arrival");
+  assert.match(claude,/先試一次/);
+  assert.doesNotMatch(claude,/接著開始辦公應用教學|開始學習|上市優惠規則|完整圖解教學/);
+  const {FIRST_PROMPTS}=await import("../src/pages/claude-guide/data.js");
+  for(const [role,{cta,result}] of Object.entries(FIRST_PROMPTS)){
+    const card=claude.match(new RegExp('data-start-role="'+role+'"[\\s\\S]*?</a>'))?.[0]??"";
+    assert.equal(card.split(cta).length-1,2,role+" card states the outcome for narrow and wide screens");
+    assert.ok(claude.includes("<p>"+result+"</p>"),role+" expected result without JavaScript");
+  }
 });
 
 test("Office Safety download is a single safe ZIP skill and preserves original practice assets",async()=>{
@@ -127,12 +169,12 @@ test("Office Safety download is a single safe ZIP skill and preserves original p
   assert.equal(central+zip.readUInt32LE(end+12),end);
 });
 
-test("HUB-03 HUB-30: intro steps follow the topic cards and Codex states its check date and terms",()=>{
-  assert.ok(hub.indexOf('class="learning-intro"')>hub.lastIndexOf('<article class="topic-card')&&hub.includes('<article class="topic-card'),'intro steps come after the topic cards');
+test("HUB-03 HUB-13: keywords follow the topic cards and Codex states its check date and terms",()=>{
+  assert.ok(hub.indexOf('id="keywords"')>hub.lastIndexOf('<article class="topic-card')&&hub.includes('<article class="topic-card'),'keyword index comes after the topic cards');
   assert.match(codex,/資料核對日 2026-12-22/);
   assert.match(spec,/資料核對日 2026-12-22/);
-  assert.match(codex,/切版、畫面、介面操作、局部修正<\/td><td[^>]*><strong[^>]*>GPT-6\.1 Terra<\/strong>/);
+  assert.match(codex,/切版（把設計稿做成網頁）、畫面、介面操作、局部修正<\/td><td[^>]*><strong[^>]*>GPT-6\.1 Terra<\/strong>/);
   assert.match(codex,/UltraCode 是一種做法/);
-  assert.ok(codex.indexOf('Commander（拆解、指派任務的主代理）')===codex.indexOf('Commander'),'first Commander is explained');
+  assert.doesNotMatch(codex,/Commander/);assert.match(codex,/id="dispatch"[\s\S]*負責分派工作的 AI 用 GPT-6\.2 Sol · Medium；其他工作照<a[^>]*href="#models"/);
   assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');
 });

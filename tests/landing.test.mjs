@@ -27,7 +27,7 @@ test("short homepage preserves detailed guide and legacy alias", () => {
   assert.ok(home.length < 32_000, "landing should be dramatically shorter than the original guide");
   assert.ok(home.length * 4 < guide.length, "home should not repeat a long technical article");
   assert.ok(home.includes('href="guide.html"'), "full guide should be one click away");
-  assert.match(stripSlotBoundaries(home), /<h1[^>]*>AI 開發協作<wbr>與工作流程<\/h1>/);
+  assert.match(stripSlotBoundaries(home), /<h1[^>]*><span class="whitespace-nowrap">Orca × OpenSpec<\/span> <br>開發協作入門<\/h1>/);
   assert.ok(!home.includes('id="watchdog"'), "watchdog belongs in the second level");
   assert.ok(guide.includes('id="watchdog"'), "watchdog guide remains accessible");
   assert.ok(guide.includes('id="tutorialLab"'), "deep interactive tutorial remains accessible");
@@ -62,7 +62,7 @@ test("exactly three mission tabs match the SPEC and have specific short examples
   assert.equal(buttons.length, missions.length);
   for (const mission of missions) {
     assert.ok(home.includes('id="' + mission.id + '"'), "mission tab id missing");
-    for (const key of ["label", "title", "hint", "before", "afterTitle", "prompt", "guide"]) {
+    for (const key of ["label", "title", "before", "afterTitle", "prompt", "guide"]) {
       assert.ok(typeof mission[key] === "string" && mission[key].trim().length >= (key === "label" ? 2 : 4),
         "incomplete scenario " + mission.id + ":" + key);
     }
@@ -75,7 +75,8 @@ test("exactly three mission tabs match the SPEC and have specific short examples
 
 test("short home shows results immediately without pretending to execute AI", () => {
   assert.match(home, /示範情境，不是真實執行/);
-  assert.match(home, /不會真的操作你的專案/);
+  assert.match(home, /這是示範，不會動到你的專案。/);
+  assert.match(home, /想自己動手？[\s\S]*完整手冊從安裝、第一個任務，教到多個 AI 分工。[\s\S]*href="guide\.html#quickstart"[^>]*>(?:<!--\[-->)?從安裝開始 →/);
   assert.match(home, /id="missionResult"(?![^>]*style="display:\s*none)/);
   assert.ok(!home.includes('id="reveal' + 'Mission"'));
   assert.ok(!home.includes('class="' + 'skele' + 'ton"'));
@@ -100,4 +101,17 @@ test("legacy fragment links continue to the full guide, local fragments are vali
   const localLinks = [...home.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length, "homepage ids must be unique");
   for (const id of localLinks) assert.ok(ids.includes(id), "missing homepage anchor #" + id);
+});
+
+test("sample prompts carry their own scenario and keep the three guard rails (LANDING-02)", () => {
+  const [pm, design, team] = missions;
+  for (const mission of missions) {
+    assert.match(mission.prompt, /^這是一(段|個)虛構的/, mission.id);
+    assert.doesNotMatch(mission.prompt, /示範|Repo|Worktree|Worker/, mission.id + " must not rely on things the reader lacks");
+    assert.ok(home.includes(`<p id="missionExpect">`) && home.includes(`<p>${mission.expect}</p>`), mission.id + " expected result without JavaScript");
+  }
+  assert.ok(home.includes(`<p id="missionExpect">${pm.expect}</p>`));
+  assert.match(pm.prompt, /不要修改任何檔案[\s\S]*還沒決定的事不要自己猜/);
+  assert.match(design.prompt, /只檢查、先不要修改程式/);
+  assert.match(team.prompt, /只檢查，不要啟動或停掉任何 AI[\s\S]*沒有回覆不代表已經停了/);
 });
