@@ -497,6 +497,11 @@ for (const device of viewports) {
           await page.locator('[data-guide-stage="0"]').click();
           assert.equal(await page.locator('#roles').isVisible(),true,'topic navigation can jump back directly');
           await page.goto(getPageUrl(path)+'#ch2',{waitUntil:'domcontentloaded'});
+          await page.locator('#ch2-s2').waitFor({state:'visible'});
+          // 第 16 章被篩選藏起來時，第 2 章的連結也要到得了。
+          await page.locator('.filter[data-stage="初階"]').click();
+          assert.equal(await page.locator('#ch16').isHidden(),true);
+          await page.locator('#ch2 a[href="#claude-model-effort"]').click();
           const modelSection=page.locator('#claude-model-effort');
           await modelSection.waitFor({state:'visible'});
           assert.equal(await page.locator('#ch2').getAttribute('open')!==null,true);

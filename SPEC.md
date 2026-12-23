@@ -345,7 +345,7 @@
 - **HUB-18**：明確說明全域指示與 Skill 是提醒而非 DLP 或強制攔截，可能不觸發、不能阻止已提交資料的傳輸；去識別化必須在送出前於本機處理並人工確認殘留與回推風險。三職務練習均使用虛構情境，不要求上傳真實敏感資料。
 - **HUB-19**：產品設定路徑以當前 Anthropic 官方文件和適用版本／方案為準，標示操作示意而非實機截圖。Team／Enterprise 可集中發放指示及技能；Enterprise Inference Hooks 是組織端政策檢查，資料已進入服務，不是端點上傳前 DLP。Code 本機設定與 Hooks 不可描述為所有 Chat／Cowork 的通用防護；部分本機 Cowork 的設備政策須依官方文件及實際環境驗證。實際 Claude Desktop 匯入、觸發、公司管理設定及真人試讀須獨立驗收，未執行列 NOT_RUN，不宣稱安全已生效。官方來源與查證日期留在教材。 官方已把 Chat 與 Cowork 合併成單一入口並分批推出，教材以「提問／交辦」描述做法、以新版為主，舊版的 Chat／Cowork 選項只作對照；Team／Enterprise 依組織設定，不得寫成所有帳號都已是新版，也不得寫官方未公布的推出日或舊版退場日。
 
-- **HUB-20**（#83）：Claude 第 2 章 `#ch2` 增補 `#claude-model-effort` 進階選型教材，含當期 API 規格、App／Code／API Effort、Adaptive Thinking、選擇矩陣、具名 benchmark、費用、Ultracode 與 Agent 調度。查核日期、來源、官方數據及教材建議明確分開；沿用可聚焦表格、原章節索引與自由閱讀，不增加章節、學習追蹤或工具權限。Node／Chromium 驗證靜態內容、章節直達、鍵盤與窄螢幕無頁面溢出；未實機執行的 CLI 及真人試讀標 NOT_RUN。
+- **HUB-20**（#83）：Claude 第 16 章 `#ch16` 收錄 `#claude-model-effort` 進階選型教材，標題為「給 IT 與工程人員：API 規格、跑分、Claude Code 指令與工程分工」，含當期 API 規格、Code／API Effort、Adaptive Thinking、選擇矩陣、具名 benchmark、費用、Ultracode 與 Agent 調度。第 2 章 `#ch2` 只留一般工作的選型說明與自學練習，並以一行連結指向這一節；API 價格、跑分與 CLI 指令不放在初階章。查核日期、來源、官方數據及教材建議明確分開；沿用可聚焦表格、原章節索引與自由閱讀，不增加章節、學習追蹤或工具權限。Node／Chromium 驗證靜態內容、章節直達、鍵盤與窄螢幕無頁面溢出；未實機執行的 CLI 及真人試讀標 NOT_RUN。
 
 ### 資訊架構收斂：導覽層級（#91 A 階段）
 

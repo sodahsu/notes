@@ -96,8 +96,9 @@ function setAllLessonsOpen(open) {
 function openChapter(id) {
   const root = lessonsRef.value;
   if (!root) return;
-  const el = root.querySelector(`#${CSS.escape(id)}`);
-  if (!el || !el.classList.contains('lesson')) return;
+  // 小節錨點可能被篩選藏在某一章裡，要找到所屬章節才能展開。
+  const el = root.querySelector(`#${CSS.escape(id)}`)?.closest('.lesson');
+  if (!el) return;
   if (el.hidden) {
     searchQuery.value = '';
     stage.value = '全部';
