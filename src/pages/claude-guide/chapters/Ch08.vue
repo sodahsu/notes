@@ -27,6 +27,7 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
     <ScreenGuide no="07" title="交辦多步驟工作" :steps="steps07" href="https://academy.claude.com/zh-TW/tutorials/get-started-in-claude-cowork-in-three-steps" />
     <p class="subtitle">官方已把 Chat 和 Cowork 合併：在同一個對話，想問就問，想交辦就交辦，不用先選模式。提問適合由你逐輪引導；交辦適合需要跨步驟或工具的完整工作。交辦時說清楚三件事：要什麼成果、什麼格式、用哪些資料。</p>
     <h3 id="ch8-s1" class="heading-2">1. 提問與交辦有什麼不同？</h3>
+    <p class="normal">向 Claude 提問是由你逐輪引導；交辦是由你訂目標與限制，Claude 執行多步驟工作並回報。</p>
     <LabTable>
       <table>
         <thead>
@@ -88,6 +89,7 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
     <p class="small"><a href="https://academy.claude.com/zh-TW/tutorials/get-started-in-claude-cowork-in-three-steps" rel="noopener noreferrer" target="_blank">官方入門三步驟（舊版 Cowork 畫面）</a></p>
     <div class="v2-block">
       <h3 id="ch8-s5">你的畫面是新版還是舊版？</h3>
+      <p>Claude 畫面沒有 Chat／Cowork 選項的是新版，還看得到這兩個選項的是舊版。</p>
       <div class="compare-grid v2-compare">
         <article class="compare-card">
           <header>

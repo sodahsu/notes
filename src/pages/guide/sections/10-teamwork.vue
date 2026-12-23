@@ -12,6 +12,7 @@ import Flow from "../Flow.vue";
       <Callout><b>AI 不能代簽核准。</b>價值、範圍、業務規則與接受條件，由 PO／業務確認。</Callout>
       <Fold title="各階段誰負責、誰批准" bare>
         <h3>責任矩陣｜誰執行、誰批准、看什麼證據？</h3>
+        <p>用 Orca 交付時，每個階段都有指定的執行角色與人工核准者，並留下可查核的證據。</p>
       <div class="table-scroll">
         <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top">
           <thead><tr><th scope="col">階段</th><th scope="col">主要執行</th><th scope="col">人工決策／核准</th><th scope="col">必要證據與規格同步</th></tr></thead>
@@ -34,6 +35,7 @@ import Flow from "../Flow.vue";
         <p>進度和業務核准，仍以公司原本的系統為準。</p>
         <Callout><b>注意：</b>這是建議做法。不代表你的 Orca 已登入這些服務，或有寫入權限。</Callout>
       <h3>進階功能：何時使用？</h3>
+      <p>用 Orca 時，要固定重複的檢查可用 Skills、MCP；Automations、SSH 需要時才開。</p>
       <div class="grid gap-4 md:gap-6 md:grid-cols-2 my-4">
         <Card><strong>固定做法與外接工具（Skills、MCP）</strong><p>把公司重複的規格、品牌、資安檢查固定下來。先查來源和權限，避免讀到別專案不該看的資料。</p></Card>
         <Card><strong>定時執行與遠端連線（Automations、SSH）</strong><p>需要時才開。先確認何時執行、在哪台電腦、誰授權、會不會改到正在使用的系統。</p></Card>

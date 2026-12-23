@@ -87,6 +87,7 @@ import FlowMap from "../../../components/FlowMap.vue";
           </ol>
           <Callout><b>完成標準：</b>建立了獨立 Worktree；Agent 只修改指定 README；你能從 Feed 找回工作；你親自檢查 Diff；Git working tree 的最終狀態符合預期。Agent 說 Done 不等於練習完成。</Callout>
           <h3>新介面改版：哪些功能值得先認識？</h3>
+        <p>Orca 新介面先認識 Agents Feed：日常回顧各 Worktree 完成與阻塞事件的主要入口。</p>
         <ul>
             <li><b>App rail：</b>新版導覽列可切換主要區域；v1.4.312 起提供導覽體驗，新使用者預設開啟，既有使用者可依導覽選擇保留或關閉。</li>
             <li><b>Agents Feed：</b>左側 Agents 入口集中查看各 Worktree 的完成、阻塞、回覆預覽與新工作區事件；這是日常回顧的主要入口。</li>
@@ -133,6 +134,7 @@ orca orchestration worker-start \
   --agent &lt;verified-agent-id&gt; --json</pre>
           <p>不要把 <code>current</code> 當成安全預設：先以 <code>orca worktree list --json</code> 取得完整 Worktree ID，並用 Git 核對實際路徑、branch、base 與 dirty 狀態。若要建立新工作區，依目前安裝版本的 Skill／wrapper 操作，建立後再次核對 branch 與 registry。多個 Worker 可以接手同一個功能 Worktree，但同一檔案只能有一位主要 Writer；Orca Task 不等於 Git Task，一個可獨立驗收的功能才對應一個功能 Worktree。</p>
         <h3>B｜Worker 怎麼提問、回報心跳與完成？</h3>
+        <p>Orca Worker 用 ask 提問、用 worker_done 回報完成；心跳僅在 preamble 要求時送，並帶 taskId／dispatchId。</p>
         <p><code>orca orchestration send --type</code> 目前列出的訊息類型有 <code>status</code>、<code>question</code>、<code>escalation</code>、<code>worker_done</code>、<code>merge_ready</code>、<code>handoff</code>、<code>decision_gate</code> 與 <code>dispatch</code>。heartbeat 只屬於某次 Dispatch，Worker 只有在目前 preamble 明確要求時才送；平常回報進度，用 <code>task-update --note</code> 就好。心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
           <pre class="code"># Worker 阻塞時，依 preamble 將問題送給所屬 Run
 orca orchestration ask \

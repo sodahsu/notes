@@ -82,6 +82,7 @@ orca agent hooks on --json</pre></Card>
         <p class="note">Orca 沒有在上述官方文件承諾通用的 Worker heartbeat 固定秒數。Watchdog 門檻應由團隊依任務型態、模型延遲與長指令時間設定，不要把 15 秒誤當 Worker 心跳週期。</p>
         <p class="note">官方參考：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration / Worker heartbeat / explicit retry</a>、<a href="https://orca.dev/docs/model/agents-sessions" target="_blank" rel="noopener noreferrer">Agent Dashboard / Restart chip</a>、<a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">Mobile heartbeat troubleshooting</a>、<a href="https://orca.dev/docs/remote-servers" target="_blank" rel="noopener noreferrer">Remote Server Supervisor</a>。</p>
         <h3>B｜長時間等待、手機轉圈或 Agent 已結束，怎麼判斷？</h3>
+        <p>Orca 的 _keepalive 不是 Worker 心跳；手機轉圈先比對桌面狀態，Agent 重啟前先確認程序已退出。</p>
         <ul>
             <li><b>Orchestration check 等待：</b>CLI 在等待期間會每 15 秒把小型 JSON keepalive 行（<code>_keepalive</code>）寫到 stderr；這是 check 命令仍在等待的訊號，不是 Worker 自己的 heartbeat。舊名 <code>_heartbeat</code> 暫時保留相容。</li>
             <li><b>Mobile stuck spinner：</b>先比對桌面狀態；桌面已 Idle 而手機仍顯示 Working，強制刷新 Worktree row。</li>

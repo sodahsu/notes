@@ -33,6 +33,7 @@ const steps03 = [
     <ScreenGuide no="03" title="模型與推理程度" :steps="steps03" href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" />
     <p class="subtitle">選型看工作難度、可靠度與用量，不必每次使用最高規格。</p>
     <h3 id="ch2-s2" class="heading-2">1. 四種模型怎麼選？</h3>
+    <p class="normal">Claude 模型依工作難度選：短通知可用 Haiku，一般行政文件用 Sonnet，複雜文件用 Sonnet 或 Opus，極難長程工作才考慮 Fable。</p>
     <LabTable>
       <table class="model-comparison">
         <thead>

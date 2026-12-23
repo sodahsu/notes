@@ -335,6 +335,7 @@
 - **SEO-05**：主頁各有一段 `application/ld+json`，由建置依 `seo-pages.json` 產生：學習中心為 WebSite，其餘為 LearningResource 加 BreadcrumbList。url 與 canonical、description 與 meta description、image 與 og:image 一致，名稱與對象須出現在頁面可見文字；不寫評分、作者與日期。頁面沒有可見問答時不使用 FAQPage。
 - **SEO-06**：建置由同一份資料產生 `llms.txt`，列出三套教材、適合對象與主頁連結，不列鏡像與轉址頁。GitHub Pages 專案路徑下的 `/notes/llms.txt` 不在網域根目錄，不能宣稱任何 AI 服務一定會讀取。
 - **SEO-07**：title 與 description 以讀者會搜尋的說法說明「這頁教什麼、給誰」，title 以 HUB-25 的專題名稱開頭，不誇大。
+- **SEO-08**：標題是問句時，標題後第一個內容必須是直接回答的一句話，再接表格、流程圖或清單。這一句是結論，不算 HUB-31 說的重複說明；情境式標題（首頁）不在此限。
 
 ### Claude 桌面版安全入門（#25）
 
