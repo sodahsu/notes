@@ -101,3 +101,16 @@ test("legacy fragment links continue to the full guide, local fragments are vali
   assert.equal(new Set(ids).size, ids.length, "homepage ids must be unique");
   for (const id of localLinks) assert.ok(ids.includes(id), "missing homepage anchor #" + id);
 });
+
+test("sample prompts carry their own scenario and keep the three guard rails (LANDING-02)", () => {
+  const [pm, design, team] = missions;
+  for (const mission of missions) {
+    assert.match(mission.prompt, /^這是一(段|個)虛構的/, mission.id);
+    assert.doesNotMatch(mission.prompt, /示範|Repo|Worktree|Worker/, mission.id + " must not rely on things the reader lacks");
+    assert.ok(home.includes(`<p id="missionExpect">`) && home.includes(`<p>${mission.expect}</p>`), mission.id + " expected result without JavaScript");
+  }
+  assert.ok(home.includes(`<p id="missionExpect">${pm.expect}</p>`));
+  assert.match(pm.prompt, /不要修改任何檔案[\s\S]*還沒決定的事不要自己猜/);
+  assert.match(design.prompt, /只檢查、先不要修改程式/);
+  assert.match(team.prompt, /只檢查，不要啟動或停掉任何 AI[\s\S]*沒有回覆不代表已經停了/);
+});

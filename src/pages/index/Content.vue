@@ -97,11 +97,12 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
             <p>複製下方提示詞（Prompt），貼到你有權使用的 AI 或 Orca Agent。請改用不含機敏資訊的練習資料，不要貼入客戶個資。</p>
             <label for="missionPrompt" class="block text-note font-bold">第一句 Prompt</label>
             <textarea id="missionPrompt" ref="promptField" v-model="draft" class="block min-h-28 w-full resize-y border border-ink bg-bg p-3 font-mono text-note" rows="4" spellcheck="false" autocomplete="off" aria-describedby="missionSwap"></textarea>
+            <p id="missionExpect">{{ selected.expect }}</p>
             <p id="missionSwap">{{ selected.swap }}文字框可以直接修改；切換情境會回到原文。</p>
             <div class="flex flex-wrap items-center gap-4"><button type="button" id="copyMission" class="min-h-11 cursor-pointer border border-ink px-4 font-bold" @click="copyPrompt">複製這句話</button><span id="missionCopyStatus" class="text-note" role="status" aria-live="polite">{{ copyStatus }}</span></div>
           </Disclosure>
         </div>
-        <noscript data-allow-mismatch="children"><div class="mt-6"><section class="nojs-missions" aria-label="三個工作情境示範內容"><article v-for="mission in missions" :key="mission.id" class="space-y-2 border-t border-ink py-5"><h3 class="text-lead font-bold">{{ mission.title }}</h3><p>{{ mission.before }}</p><h4 class="font-bold">{{ mission.afterTitle }}</h4><ul><li v-for="([label,text]) in mission.outputs" :key="label">{{ label }}：{{ text }}</li></ul><p>Prompt：{{ mission.prompt }}</p><p>{{ mission.swap }}</p><a class="inline-flex min-h-11 items-center underline" :href="`guide.html?case=${mission.guide}#tutorialLab`">前往 {{ mission.steps }} 完整操作</a></article></section></div></noscript>
+        <noscript data-allow-mismatch="children"><div class="mt-6"><section class="nojs-missions" aria-label="三個工作情境示範內容"><article v-for="mission in missions" :key="mission.id" class="space-y-2 border-t border-ink py-5"><h3 class="text-lead font-bold">{{ mission.title }}</h3><p>{{ mission.before }}</p><h4 class="font-bold">{{ mission.afterTitle }}</h4><ul><li v-for="([label,text]) in mission.outputs" :key="label">{{ label }}：{{ text }}</li></ul><p>Prompt：{{ mission.prompt }}</p><p>{{ mission.expect }}</p><p>{{ mission.swap }}</p><a class="inline-flex min-h-11 items-center underline" :href="`guide.html?case=${mission.guide}#tutorialLab`">前往 {{ mission.steps }} 完整操作</a></article></section></div></noscript>
       </Container>
     </section>
 

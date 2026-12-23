@@ -889,6 +889,7 @@ for (const device of viewports) {
     await open();
     assert.equal(await field.inputValue(), missions[1].prompt);
     assert.ok((await page.locator('#missionSwap').innerText()).startsWith(missions[1].swap));
+    assert.equal(await page.locator('#missionExpect').innerText(), missions[1].expect);
     await tabs.nth(0).click();
     await open();
     assert.equal(await field.inputValue(), missions[0].prompt, 'switching back restores the original');

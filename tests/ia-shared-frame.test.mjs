@@ -99,6 +99,7 @@ test('Codex keeps Luna × UltraCode as its own sections with the HUB-03 distinct
   const luna = sectionFor(codex, 'luna');
   assert.match(luna, /UltraCode 是一種做法：[^。]+。[\s\S]*UltraCode 不是新模型，也不是官方的 Ultra 功能/);
   assert.match(luna, /Luna 不支援 Ultra，能力也不等於 Astra/);
+  assert.match(luna, /<p[^>]*>第一次用 Codex 可以先跳過這節，等小任務變多再回來看。GPT-6 Luna/);
   assert.match(luna, /可能比較快，但不保證更準確/);
   // Luna 的推理程度在第 04 節自成一個收合區，排在適合的任務之後、派工配置之前
   assert.match(luna, /id="luna-tasks"[\s\S]*<details[^>]*id="luna-effort"[\s\S]*Luna 的推理程度怎麼選[\s\S]*Luna 支援到 Max，不支援 Ultra[\s\S]*<\/details>[\s\S]*id="luna-fleet"/);
@@ -106,7 +107,7 @@ test('Codex keeps Luna × UltraCode as its own sections with the HUB-03 distinct
   for (const id of ['luna-tasks', 'luna-effort', 'luna-fleet', 'luna-rules']) sectionFor(codex, id);
   assert.match(sectionFor(codex, 'luna-fleet'), /拆解：Sol High[\s\S]*執行：Luna × UltraCode[\s\S]*審查：Sol High/);
   // 選型建議只留一處：第 01 節的對照表
-  assert.equal(codex.split('切版、畫面、介面操作、局部修正</td>').length - 1, 1);
+  assert.equal(codex.split('切版（把設計稿做成網頁）、畫面、介面操作、局部修正</td>').length - 1, 1);
   assert.doesNotMatch(codex, /以下比較表可用來核對選擇/);
   assert.match(spec, /模型、推理、Ultra、速度及編排分開/);
   assert.match(spec, /Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準/);
