@@ -855,6 +855,17 @@ for (const device of viewports) {
     assert.ok(await page.locator('#role-qa .role-prompt pre').isVisible());
   }));
 
+  test('WEB-02 ' + device.name + ' without JavaScript: every problem case keeps its number', () => onGuide(device, {javaScriptEnabled: false}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
+    const titles = await page.locator('#problemNav button').evaluateAll(buttons => buttons.map(b => b.childNodes[0].textContent.trim()));
+    const cases = page.locator('#problems noscript article');
+    assert.equal(await cases.count(), problemCases.length);
+    for (let i = 0; i < problemCases.length; i++) {
+      assert.match(await cases.nth(i).innerText(), new RegExp('^\\s*痛點 ' + (i + 1) + '\\s'), 'case ' + (i + 1));
+      assert.equal(await cases.nth(i).locator('h3').textContent(), titles[i]);
+    }
+  }));
+
   test('LANDING-04 LANDING-10 ' + device.name + ': edited prompt is what gets copied and resets per scenario', () => onGuide(device, {}, async page => {
     await page.goto(getPageUrl('index.html'), {waitUntil: 'networkidle'});
     const missions = JSON.parse(await page.locator('#missionData').textContent());
