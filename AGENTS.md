@@ -42,6 +42,7 @@
 - `index.html` 與相容入口 HTML 必須 byte-identical；`guide.html` 是完整手冊，不與首頁同步覆寫。
 - 不得把 AI 推測、SA 原型或 Mock 假設寫成已批准的業務規則。
 - 若規格無影響，PR 必須明確寫出理由。
+- 每次發布到 `main` 都要有版號（`package.json`、tag 與 GitHub Release），規則見 `docs/ci-release.md`〈版號〉。
 
 ## 驗證
 
