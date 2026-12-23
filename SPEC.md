@@ -333,7 +333,7 @@
 - **SEO-03**：dev／main PR 於本機建置及驗證站點；main push 由發布 CI 對同一候選產物驗證 metadata、sitemap、robots 和站內連結；負向測試需驗證錯誤會被攔截。required checks 的實際強制狀態需另行確認，正式索引及 Search Console 驗證屬 #30。
 - **SEO-04**：`pages` 列出的主頁各有分享中繼資料：1200×630 PNG 的 `og:image`（絕對網址、80KB 以內）、`og:image:width`／`height`／`alt`、`og:locale`（zh_TW）、`og:site_name`（AI 實務學習中心）與 `twitter:card`（summary_large_image）。圖由 `scripts/og-images.mjs` 以該頁 `HeroArt` 插畫加頁名產生後存於 `public/og/`，不接進建置。轉址頁不附分享圖；鏡像頁是首頁的逐字副本，canonical 仍指向首頁。
 - **SEO-05**：主頁各有一段 `application/ld+json`，由建置依 `seo-pages.json` 產生：學習中心為 WebSite，其餘為 LearningResource 加 BreadcrumbList。url 與 canonical、description 與 meta description、image 與 og:image 一致，名稱與對象須出現在頁面可見文字；不寫評分、作者與日期。頁面沒有可見問答時不使用 FAQPage。
-- **SEO-06**：建置由同一份資料產生 `llms.txt`，列出三套教材、適合對象與主頁連結，不列鏡像與轉址頁。GitHub Pages 專案路徑下的 `/notes/llms.txt` 不在網域根目錄，不能宣稱任何 AI 服務一定會讀取。
+- **SEO-06**：建置由同一份資料產生 `llms.txt`，列出三套教材、適合對象與主頁連結，不列鏡像與轉址頁。網域根目錄的 `https://sodahsu.github.io/llms.txt` 由 `sodahsu/sodahsu.github.io` 提供，只放簡介與連結，教材說明以 `/notes/llms.txt` 為準；教材改名、搬網址或增減專題時兩邊一起改；兩份都不能宣稱任何 AI 服務一定會讀取。
 - **SEO-07**：title 與 description 以讀者會搜尋的說法說明「這頁教什麼、給誰」，title 以 HUB-25 的專題名稱開頭，不誇大。
 - **SEO-08**：標題是問句時，標題後第一個內容必須是直接回答的一句話，再接表格、流程圖或清單。這一句是結論，不算 HUB-31 說的重複說明；情境式標題（首頁）不在此限。
 
