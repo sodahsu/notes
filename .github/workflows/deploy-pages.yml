@@ -14,13 +14,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  guide:
-    uses: ./.github/workflows/verify-guide.yml
+  build:
+    uses: ./.github/workflows/build.yml
     permissions:
       contents: read
 
-  build:
-    uses: ./.github/workflows/nuxt-pilot.yml
+  guide:
+    needs: build
+    uses: ./.github/workflows/verify-guide.yml
     permissions:
       contents: read
 
@@ -43,15 +44,15 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Download verified Nuxt candidate
+      - name: Download verified candidate
         uses: actions/download-artifact@v4
         with:
-          name: notes-nuxt-static-candidate
-          path: pilot/nuxt/site/notes
+          name: notes-static-candidate
+          path: dist
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: pilot/nuxt/site/notes
+          path: dist
 
   deploy:
     needs: [guide, build, seo, baselines, package]
@@ -95,4 +96,4 @@ jobs:
       - name: Extract expected site
         run: mkdir -p /tmp/expected-site && tar -xf /tmp/pages-artifact/artifact.tar -C /tmp/expected-site
       - name: Verify deployed site
-        run: node scripts/verify-live.mjs --format nuxt --base-url "${{ needs.deploy.outputs.page_url }}" --dist /tmp/expected-site
+        run: node scripts/verify-live.mjs --base-url "${{ needs.deploy.outputs.page_url }}" --dist /tmp/expected-site

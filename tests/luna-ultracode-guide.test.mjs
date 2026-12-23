@@ -5,13 +5,13 @@ import { test } from "node:test";
 const path = "luna-ultracode-guide.html";
 const html = readFileSync(path, "utf8");
 const codex = readFileSync("codex-models.html", "utf8");
-const readme = readFileSync("README.md", "utf8");
+const docs = readFileSync("docs/maintaining.md", "utf8");
 const spec = readFileSync("SPEC.md", "utf8");
 const seo = JSON.parse(readFileSync("seo-pages.json", "utf8"));
 const source = readFileSync("src/pages/luna-ultracode/Content.vue", "utf8");
 
 test("old Luna URL is a redirect page into the Codex page (HUB-23)", () => {
-  assert.ok(readme.includes("https://sodahsu.github.io/notes/" + path));
+  assert.ok(docs.includes("https://sodahsu.github.io/notes/" + path));
   assert.ok(spec.includes(path));
   assert.equal(seo.redirects[path], "codex-models.html");
   assert.ok(!seo.pages.includes(path), "redirect pages stay out of the sitemap");

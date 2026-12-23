@@ -1,5 +1,5 @@
 name: Dependency audit and size budget
-# 依賴漏洞／授權與 Nuxt 產出體積預算；見 docs/baselines/README.md。
+# 依賴漏洞／授權與正式站產出體積預算；見 docs/baselines/README.md。
 on:
   workflow_call:
 permissions:
@@ -15,10 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --global pnpm@10.34.9
       - run: npm ci --no-fund
-      - run: pnpm install --frozen-lockfile
-        working-directory: pilot/nuxt
       - name: Audit (high+ fails unless allowlisted) and license inventory
         run: node scripts/dependency-audit.mjs
   size:
@@ -31,11 +28,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Download verified Nuxt candidate
+      - name: Download verified candidate
         uses: actions/download-artifact@v4
         with:
-          name: notes-nuxt-static-candidate
-          path: pilot/nuxt/site/notes
+          name: notes-static-candidate
+          path: dist
       - name: Size budget
         run: node scripts/size-baseline.mjs
       - run: node --test tests/baselines.test.mjs

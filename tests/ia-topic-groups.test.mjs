@@ -14,15 +14,15 @@ test('學習中心只用一種入口：兩組專題卡，不再有任務入口�
   assert.doesNotMatch(spec, /hub-task-entry-contract/);
   const topicStart = hub.indexOf('id="topics"');
   const section = hub.slice(topicStart, hub.indexOf('id="how"'));
-  const groups = [...section.matchAll(/<section class="topic-group"[^>]*><h3 id="group-(\w+)">([^<]+)<\/h3>([\s\S]*?)<\/section>/g)]
-    .map(([, id, title, body]) => ({ id, title, hrefs: [...body.matchAll(/<a href="([^"]+)" class="topic-link">/g)].map(m => m[1]) }));
+  const groups = [...section.matchAll(/<section class="topic-group[^"]*"[^>]*><h3 id="group-(\w+)"[^>]*>([^<]+)<\/h3>([\s\S]*?)<\/section>/g)]
+    .map(([, id, title, body]) => ({ id, title, hrefs: [...body.matchAll(/<a href="([^"]+)" class="topic-link[^"]*">/g)].map(m => m[1]) }));
   assert.deepEqual(groups.map(({ id, title }) => [id, title]), [['office', '辦公應用'], ['dev', 'AI 開發']]);
   assert.deepEqual(groups.flatMap(group => group.hrefs), topics, '專題卡順序與 hub-topic-contract 一致');
   assert.deepEqual(groups[0].hrefs, ['claude-guide.html']);
-  assert.equal((section.match(/<article class="lab-card topic-card">/g) || []).length, topics.length);
-  for (const card of section.split('<article class="lab-card topic-card">').slice(1)) {
+  assert.equal((section.match(/<article class="topic-card[^"]*">/g) || []).length, topics.length);
+  for (const card of section.split('<article class="topic-card').slice(1)) {
     // 卡片先寫讀者手上的工作（問題句），再寫學習成果與行動連結
-    assert.match(card, /<h4>[^<]+<\/h4><p class="question">[^<]+<\/p>[\s\S]*學習成果：[\s\S]*class="topic-link"/);
+    assert.match(card, /<h4[^>]*>[^<]+<\/h4><p class="question[^"]*">[^<]+<\/p>[\s\S]*學習成果：[\s\S]*class="topic-link/);
   }
-  assert.match(hub, /<div class="lab-hero-art" aria-hidden="true"><svg class="hero-art"/);
+  assert.match(hub, /<div class="lab-hero-art[^"]*" aria-hidden="true"><svg class="hero-art"/);
 });

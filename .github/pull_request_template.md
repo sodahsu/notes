@@ -20,8 +20,8 @@
 ## 驗證證據
 
 - 本機驗證 commit SHA：＿＿＿；指令、結果與證據（PASS／FAIL／NOT_RUN／BLOCKED）：＿＿＿
-- `npm ci && npm run build`、`node --test tests/*.test.mjs`、`node --test tests/browser-smoke.mjs`、`node --test tests/browser-readability.mjs`：＿＿＿
-- Nuxt frozen install/build/test、release patch/parity/visual、SEO、audit/size（依變更範圍，未執行說明原因）：＿＿＿
+- `npm ci && npm test`、`node --test tests/browser-smoke.mjs`、`node --test tests/browser-readability.mjs`、`npm run test:navigation`：＿＿＿
+- `node tests/verify-candidate.mjs dist`、SEO、audit/size（依變更範圍，未執行說明原因）：＿＿＿
 - GitHub Actions：PR 不觸發 CI（過渡期間可能仍使用舊設定）；正式發布 main push 才執行，附發布 run 證據。未執行不可標 PASS。
 - 短首頁情境切換／成果展開／複製與回退／舊深連結轉送／手冊角色、教學與問題切換：PASS／FAIL／NOT_RUN／BLOCKED
 - Desktop／Mobile：PASS／FAIL／NOT_RUN／BLOCKED

@@ -1,0 +1,38 @@
+name: Build release candidate
+
+# 整條發布流程只建置一次；後續工作一律下載這份產物驗證與部署。
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build static site
+        run: npm run build
+      - name: Run guide and specification tests
+        run: node --test tests/*.test.mjs
+      - name: Verify standalone candidate over HTTP
+        run: node tests/verify-candidate.mjs dist
+      - name: Save verified static release candidate (not deployed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: notes-static-candidate
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error

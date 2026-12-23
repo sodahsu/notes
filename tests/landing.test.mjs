@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "./helpers.mjs";
 import { test } from "node:test";
 import { missions, oldSections } from "../src/pages/index/data.js";
+import { stripSlotBoundaries } from "./ssr-link-markup.mjs";
 
 const spec = readFileSync("SPEC.md", "utf8");
 const home = readFileSync("index.html", "utf8");
@@ -26,27 +27,29 @@ test("short homepage preserves detailed guide and legacy alias", () => {
   assert.ok(home.length < 32_000, "landing should be dramatically shorter than the original guide");
   assert.ok(home.length * 4 < guide.length, "home should not repeat a long technical article");
   assert.ok(home.includes('href="guide.html"'), "full guide should be one click away");
-  assert.match(home, /<h1>AI 開發協作與工作流程<\/h1>/);
+  assert.match(stripSlotBoundaries(home), /<h1[^>]*>AI 開發協作<wbr>與工作流程<\/h1>/);
   assert.ok(!home.includes('id="watchdog"'), "watchdog belongs in the second level");
   assert.ok(guide.includes('id="watchdog"'), "watchdog guide remains accessible");
   assert.ok(guide.includes('id="tutorialLab"'), "deep interactive tutorial remains accessible");
   assert.ok(guide.includes('href="./"'), "the guide has a route back home");
 });
 
-test("pages expose canonical and text Open Graph metadata", () => {
+test("pages expose canonical and Open Graph metadata", () => {
   for (const page of [home, alias]) {
     assert.match(page, /<link rel="canonical" href="https:\/\/sodahsu\.github\.io\/notes\/">/);
-    assert.match(page, /<meta property="og:title" content="Orca × OpenSpec｜AI 開發協作入門">/);
-    assert.match(page, /<meta property="og:description" content="透過三個工作情境，了解 Orca 在需求整理、介面改善及 AI 開發協作的應用。">/);
+    assert.match(page, /<meta property="og:title" content="Orca × OpenSpec｜AI 開發協作入門教學">/);
+    assert.match(page, /<meta property="og:description" content="給 PM、SA、設計師與工程師的 Orca 入門：從需求整理、手機版介面修改、多 AI 分工三種情境看示範成果，複製第一句 Prompt 練習。">/);
     assert.match(page, /<meta property="og:url" content="https:\/\/sodahsu\.github\.io\/notes\/">/);
     assert.match(page, /<meta property="og:type" content="website">/);
   }
   assert.match(guide, /<link rel="canonical" href="https:\/\/sodahsu\.github\.io\/notes\/guide\.html">/);
-  assert.match(guide, /<meta property="og:title" content="Orca × OpenSpec 完整手冊｜角色、教學與 AI 協作">/);
-  assert.match(guide, /<meta property="og:description" content="Orca 使用指南：從實際工作案例與職能入口開始，學習 AI 開發、Worktree、多 Agent、Worker 心跳、Watchdog 與安全交付。">/);
+  assert.match(guide, /<meta property="og:title" content="Orca × OpenSpec 完整手冊｜AI 協作開發教學">/);
+  assert.match(guide, /<meta property="og:description" content="給 PM、設計師、工程師與主管的 Orca 使用教學：依職能找 Prompt、照案例實作，學 Worktree、多 Agent 協作、Worker 心跳與安全權限。">/);
   assert.match(guide, /<meta property="og:url" content="https:\/\/sodahsu\.github\.io\/notes\/guide\.html">/);
   assert.match(guide, /<meta property="og:type" content="website">/);
-  assert.doesNotMatch(home + guide, /property="og:image"|rel="shortcut icon"/);
+  assert.match(home, /<meta property="og:image" content="https:\/\/sodahsu\.github\.io\/notes\/og\/index\.png">/);
+  assert.match(guide, /<meta property="og:image" content="https:\/\/sodahsu\.github\.io\/notes\/og\/guide\.png">/);
+  assert.doesNotMatch(home + guide, /rel="shortcut icon"/);
   for (const page of [home, alias, guide]) {
     assert.match(page, /<link rel="icon" href="\.\/favicon\.svg" type="image\/svg\+xml">/, "favicon must resolve under the /notes/ base path");
   }

@@ -1,8 +1,24 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
-import { CASES, CHAPTER_GROUPS, ROLE_CHAPTERS, ROLE_KEYS, ROLES } from './data.js';
+import { computed, onMounted, provide, ref, toRef, watch } from 'vue';
+import Disclosure from '../../components/ui/Disclosure.vue';
+import { CASES, CHAPTER_GROUPS, ROLES } from './data.js';
 import { copyPromptFromButton, downloadAsset } from './actions.js';
-import chaptersHtml from './chapters.html?raw';
+import Ch01 from './chapters/Ch01.vue';
+import Ch02 from './chapters/Ch02.vue';
+import Ch03 from './chapters/Ch03.vue';
+import Ch04 from './chapters/Ch04.vue';
+import Ch05 from './chapters/Ch05.vue';
+import Ch06 from './chapters/Ch06.vue';
+import Ch07 from './chapters/Ch07.vue';
+import Ch08 from './chapters/Ch08.vue';
+import Ch09 from './chapters/Ch09.vue';
+import Ch10 from './chapters/Ch10.vue';
+import Ch11 from './chapters/Ch11.vue';
+import Ch12 from './chapters/Ch12.vue';
+import Ch13 from './chapters/Ch13.vue';
+import Ch14 from './chapters/Ch14.vue';
+import Ch15 from './chapters/Ch15.vue';
+import Ch16 from './chapters/Ch16.vue';
 import { includesAll, matchesChapter, readChapter, searchTerms, SUGGESTED_TERMS } from './search.js';
 
 const props = defineProps({
@@ -11,6 +27,10 @@ const props = defineProps({
 
 const emit = defineEmits(['notify', 'reveal', 'go-case', 'zoom']);
 
+// 章節內的職務練習與 Skill 下載依目前職務顯示。
+provide('claudeRole', toRef(props, 'role'));
+
+const CHAPTERS = [Ch01, Ch02, Ch03, Ch04, Ch05, Ch06, Ch07, Ch08, Ch09, Ch10, Ch11, Ch12, Ch13, Ch14, Ch15, Ch16];
 const STAGES = ['全部', '初階', '進階', '參考'];
 const searchQuery = ref('');
 const stage = ref('全部');
@@ -65,37 +85,6 @@ function applyFilter() {
   sectionHits.value = nextHits;
 }
 
-function syncRoleContexts() {
-  const root = lessonsRef.value;
-  if (!root) return;
-  const roleIdx = ROLE_KEYS.indexOf(props.role);
-  const roleObj = ROLES[props.role];
-  root.querySelectorAll('[data-context]').forEach(el => {
-    const ch = el.dataset.context;
-    const caseKey = roleObj.caseKeys[ROLE_CHAPTERS[ch][roleIdx]];
-    const c = CASES[caseKey];
-    const textEl = el.querySelector('.context-text');
-    if (textEl) textEl.textContent = `${roleObj.name}｜${c.title} · ${c.model}。下載素材、操作、比對解答與人工驗收。`;
-    const btn = el.querySelector('.context-go');
-    if (btn) btn.dataset.case = caseKey;
-  });
-  const skillBox = root.querySelector('#skill-downloads');
-  if (skillBox) {
-    const makeBtn = (assetId, label) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn asset-download';
-      btn.dataset.asset = assetId;
-      btn.textContent = label;
-      return btn;
-    };
-    skillBox.replaceChildren(
-      makeBtn(`${props.role}-skill`, `下載${roleObj.name} Skill（ZIP）`),
-      makeBtn(`${props.role}-skill-tests`, '下載三組 Skill 測試資料（TXT）'),
-    );
-  }
-}
-
 function setAllLessonsOpen(open) {
   const root = lessonsRef.value;
   if (!root) return;
@@ -140,53 +129,38 @@ function onLessonsClick(event) {
 }
 
 watch([searchQuery, stage], applyFilter);
-watch(() => props.role, syncRoleContexts);
-onMounted(() => {
-  syncRoleContexts();
-  applyFilter();
-});
+onMounted(applyFilter);
 
 defineExpose({ openChapter });
 </script>
 
 <template>
-  <section class="lab-section claude-collapsible-section">
-    <div class="lab-section-meta">
-      <span>04</span>
-      <small>FULL REFERENCE</small>
-    </div>
-    <details class="lab-accordion library-panel" id="library">
-      <summary>
-        <span class="library-label">
-          <small>參考 / 完整教材</small>
-          <strong>完整圖解教材與功能查詢</strong>
-          <span>16 章完整說明、15 張操作圖、18 組實作案例；依需求查閱。</span>
+  <Disclosure class="library-panel border! border-ink! bg-surface px-4 max-md:-mx-5 max-md:border-x-0! md:px-6" id="library">
+      <template #summary>
+        <span class="library-label min-w-0 py-2">
+          <strong class="block text-card font-bold text-balance">完整圖解教材與功能查詢</strong>
+          <span class="block text-body font-normal text-ink-2">16 章完整說明、15 張操作圖、18 組實作案例；依需求查閱。</span>
         </span>
-      </summary>
+      </template>
 
       <section class="section" id="lessons">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">完整參考</p>
-            <h2>完整圖解教學</h2>
-          </div>
-          <p>點開需要的功能即可，不必一次學完。</p>
-        </div>
+        <h2 class="sr-only">完整圖解教學</h2>
+        <p class="mb-4">點開需要的功能即可，不必一次學完。</p>
 
-        <div class="reader" id="chapter-index">
-          <aside aria-label="章節索引" class="reader-nav">
-            <h3>章節索引</h3>
-            <label class="small" for="search">搜尋功能或關鍵字</label>
-            <input class="search" id="search" ref="searchRef" v-model="searchQuery" placeholder="例如：財務、MCP、排程、Excel" type="search" autocomplete="off" />
-            <p class="search-status small" id="search-status" role="status">{{ statusText }}</p>
-            <div id="case-search-results" :hidden="!matchedCases.length">
-              <h3>職務案例搜尋結果</h3>
-              <div id="case-results-list">
+        <div class="reader scroll-mt-6 lg:grid lg:grid-cols-[216px_minmax(0,1fr)] lg:items-start lg:gap-6" id="chapter-index">
+          <aside aria-label="章節索引" class="reader-nav border-t border-ink py-4 max-lg:mb-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-auto">
+            <h3 class="mb-2 font-bold">章節索引</h3>
+            <label class="small mb-1 block" for="search">搜尋功能或關鍵字</label>
+            <input class="search min-h-11 w-full border border-ink bg-bg px-3 text-body" id="search" ref="searchRef" v-model="searchQuery" placeholder="例如：財務、MCP、排程、Excel" type="search" autocomplete="off" />
+            <p class="search-status small not-empty:mt-2" id="search-status" role="status">{{ statusText }}</p>
+            <div id="case-search-results" class="mt-4 border-t border-ink pt-3" :hidden="!matchedCases.length">
+              <h3 class="font-bold">職務案例搜尋結果</h3>
+              <div id="case-results-list" class="max-h-60 overflow-auto">
                 <button
                   v-for="c in matchedCases"
                   :key="c.key"
                   type="button"
-                  class="case-result"
+                  class="case-result mt-2 block min-h-11 w-full border border-line-soft bg-bg px-3 py-2 text-left text-note hover:border-ink"
                   :data-case="c.key"
                   @click="emit('go-case', c.key)"
                 >
@@ -194,7 +168,7 @@ defineExpose({ openChapter });
                 </button>
               </div>
             </div>
-            <nav aria-label="章節導覽" class="chapter-nav">
+            <nav aria-label="章節導覽" class="chapter-nav mt-4 grid gap-3 md:max-lg:grid-cols-3" :class="{ searching: statusText }">
               <div
                 v-for="group in CHAPTER_GROUPS"
                 :key="group.title"
@@ -222,9 +196,9 @@ defineExpose({ openChapter });
             </nav>
           </aside>
 
-          <div class="reader-main">
-            <div class="toolbar">
-              <div aria-label="章節篩選" class="filters">
+          <div class="reader-main min-w-0">
+            <div class="toolbar mb-4 flex flex-wrap justify-between gap-2">
+              <div aria-label="章節篩選" class="filters flex flex-wrap gap-2">
                 <button
                   v-for="s in STAGES"
                   :key="s"
@@ -237,21 +211,22 @@ defineExpose({ openChapter });
                   {{ s }}
                 </button>
               </div>
-              <div class="expand-actions">
+              <div class="expand-actions flex flex-wrap gap-2">
                 <button class="btn" id="expand" type="button" @click="setAllLessonsOpen(true)">全部展開</button>
                 <button class="btn" id="collapse" type="button" @click="setAllLessonsOpen(false)">全部收合</button>
               </div>
             </div>
-            <div id="empty" class="empty" :hidden="visibleChapterIds.size > 0">
+            <div id="empty" class="empty border-t border-ink py-5 text-ink-2" :hidden="visibleChapterIds.size > 0">
               <p>沒有符合目前篩選的章節。可以少打幾個字、切換階段、查看職務案例搜尋結果，或改搜：</p>
-              <p class="suggest">
+              <p class="suggest mt-3 flex flex-wrap gap-2 [&>.btn]:min-w-11">
                 <button v-for="term in SUGGESTED_TERMS" :key="term" type="button" class="btn" @click="suggest(term)">{{ term }}</button>
               </p>
             </div>
-            <div class="lessons-list" ref="lessonsRef" v-html="chaptersHtml" @click="onLessonsClick" />
+            <div class="lessons-list" ref="lessonsRef" @click="onLessonsClick">
+              <component :is="chapter" v-for="(chapter, i) in CHAPTERS" :key="i" />
+            </div>
           </div>
         </div>
       </section>
-    </details>
-  </section>
+  </Disclosure>
 </template>

@@ -6,10 +6,13 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
+import { navigationHead } from './scripts/navigation-head.mjs';
 
 export default defineConfig({
   base: './',
-  plugins: [vue(), tailwindcss(), {
+  plugins: [
+    // 元件範本裡的註解是給開發者看的，不輸出到網頁
+    vue({ template: { compilerOptions: { comments: false } } }), tailwindcss(), {
     name: 'prerendered-pages-dev',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
@@ -24,7 +27,7 @@ export default defineConfig({
           const css = ['/src/styles/main.css', entry[1].replace(/Page\.vue$/, 'page.css')]
             .filter(path => existsSync(new URL(`.${path}`, import.meta.url)))
             .map(path => `<link rel="stylesheet" href="${path}">`).join('');
-          const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${filename}"><head>${head}${css}</head><body><div id="app">${markup}</div><script type="module" src="/src/client.js"></script></body></html>`;
+          const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${filename}"><head>${head}${navigationHead}${css}</head><body><div id="app">${markup}</div><script type="module" src="/src/client.js"></script></body></html>`;
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.end(await server.transformIndexHtml(req.url, html));
         } catch (error) { next(error); }
