@@ -13,6 +13,7 @@ npm run build     # 產生 dist/
 npm test          # 先建置，再執行 node --test tests/*.test.mjs
 PW_CHANNEL=chrome node --test tests/browser-smoke.mjs
 PW_CHANNEL=chrome node --test tests/browser-readability.mjs
+npm run test:all          # 發布前的完整測試，分組同時跑
 npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋WebKit，不吃 PW_CHANNEL）
 ```
 
