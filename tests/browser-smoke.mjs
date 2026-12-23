@@ -827,18 +827,6 @@ const maxScreens = {desktop: 21.2, mobile: 26};
 for (const device of viewports) {
   test('HUB-22 ' + device.name + ': only 第一次開始 is open and rows stay readable', () => onGuide(device, {}, async page => {
     await page.goto(pageUrl, {waitUntil: 'networkidle'});
-    // 一進來看得到的字：main 內、不展開任何收合區（summary 算）
-    const visible = await page.evaluate(() => {
-      let total = 0;
-      const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) {
-        const parent = walker.currentNode.parentElement;
-        if (parent.closest('script,style,noscript') || (parent.closest('details:not([open])') && !parent.closest('summary'))) continue;
-        if (parent.checkVisibility({checkVisibilityCSS: true})) total += walker.currentNode.data.replace(/\s/g, '').length;
-      }
-      return total;
-    });
-    if (device.name === 'desktop') assert.ok(visible <= 1450, 'visible characters: ' + visible);
     const rows = await page.locator('details.chapter-row > summary').evaluateAll(all => all.map(el => ({
       id: el.parentElement.id, height: el.getBoundingClientRect().height,
       title: el.querySelector('h2').getBoundingClientRect(), text: el.querySelector('span').getBoundingClientRect(),

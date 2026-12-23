@@ -22,7 +22,7 @@ onUnmounted(()=>document.removeEventListener('click',jump));
   <PageHeader title="Orca × OpenSpec 完整手冊" subtitle="依工作情境查步驟、技術細節與提示詞" href="guide.html" :links="[{href:'./',label:'Orca 入門頁'},{href:'#quickstart',label:'第一次開始'},{href:'#problems',label:'遇到問題'},{href:'#reference',label:'速查'}]"/>
   <main class="wrap" :class="content">
     <Hero art="guide" href="#quickstart" cta="從第一個任務開始">
-      <template #title><span class="whitespace-nowrap">Orca × OpenSpec</span><br>完整手冊</template>
+      <template #title><span class="whitespace-nowrap">Orca × OpenSpec</span> <br>完整手冊</template>
       <template #subtitle><span class="break-keep">給 PM、設計師、工程師與主管：<wbr>從一件你想完成的工作開始。</span></template>
       Orca 讓多個 AI 助手分頭做事，再由你檢查。它不是 AI 模型，也不是專案管理工具。
     </Hero>

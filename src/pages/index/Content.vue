@@ -62,7 +62,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
   <main class="index-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
     <Hero id="hero" href="#journey" cta="選擇工作情境" art="orca" title-class="max-w-none text-[length:min(var(--text-display),10.5vw,4.5rem)]!">
-      <template #title><span class="whitespace-nowrap">Orca × OpenSpec</span><br>開發協作入門</template>
+      <template #title><span class="whitespace-nowrap">Orca × OpenSpec</span> <br>開發協作入門</template>
       <template #subtitle><span class="break-keep">Orca 讓多個 AI 分頭做事，<wbr>OpenSpec 先講好怎樣算完成。</span></template>
       <span class="block">點一個你遇過的狀況。</span><span class="whitespace-nowrap">這是示範，不會動到你的專案。</span>
     </Hero>

@@ -7,7 +7,7 @@ const emit = defineEmits(["reveal"]);
 
 <template>
   <Disclosure id="compare" class="chapter-row">
-    <template #summary><h2 class="text-card font-bold text-balance"><span id="compare-title">什麼時候提問，什麼時候交辦？</span></h2>一問一答用提問；檔案多、步驟多用交辦</template>
+    <template #summary><h2><span id="compare-title">什麼時候提問，什麼時候交辦？</span></h2><span>一問一答用提問；檔案多、步驟多用交辦</span></template>
     <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
       <div class="lg:col-span-5 [&_.flow-map]:my-0">
         <FlowMap

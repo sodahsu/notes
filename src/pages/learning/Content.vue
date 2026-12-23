@@ -51,7 +51,7 @@ const keywords = [
     </Hero>
 
     <section id="topics" class="scroll-mt-6" aria-label="學習專題">
-      <Container class="pt-6 pb-16 md:pt-8 md:pb-24">
+      <Container class="pt-6 pb-8 md:pt-8 md:pb-12">
         <SectionTitle title="學習專題" />
         <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
           <section v-for="group in groups" :key="group.id" :class="['topic-group flex min-w-0 flex-col', group.span]" :aria-labelledby="'group-' + group.id">
@@ -65,7 +65,7 @@ const keywords = [
     </section>
 
     <section id="keywords" class="scroll-mt-6" aria-label="依關鍵字找">
-      <Container class="py-16 md:py-24">
+      <Container class="pt-8 pb-16 md:pt-12 md:pb-20">
         <SectionTitle title="依關鍵字找" />
         <ul class="grid md:grid-cols-2 md:gap-x-6 lg:grid-cols-4">
           <li v-for="item in keywords" :key="item.term" class="min-w-0 border-t border-ink">

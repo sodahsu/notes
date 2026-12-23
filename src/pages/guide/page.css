@@ -16,19 +16,6 @@
  .guide-page .label {@apply mb-1 text-note font-bold text-ink-2;}
  .guide-page .badge {@apply inline-block border border-ink px-2 text-note font-semibold;}
 }
-/* 章節列（HUB-22）：細線分隔。手機標題在上、說明在下；768px 起標題左、說明右、「＋」在最右 */
-.guide-page .chapter-row+.chapter-row {border-top:0}
-.guide-page .chapter-row>summary {display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 16px;text-wrap:pretty}
-.guide-page .chapter-row>summary>h2 {grid-column:1;font-size:var(--text-lead);line-height:var(--text-lead--line-height);font-weight:700}
-.guide-page .chapter-row>summary>span {grid-column:1;font-weight:400;color:var(--color-ink-2);text-wrap:balance}
-.guide-page .chapter-row>summary::after {grid-column:2;grid-row:1/span 2;align-self:center}
-@media(min-width:768px) {
- .guide-page .chapter-row>summary {grid-template-columns:14rem minmax(0,1fr) auto;align-items:center}
- .guide-page .chapter-row>summary>span {grid-column:2;grid-row:1}
- .guide-page .chapter-row>summary::after {grid-column:3;grid-row:1}
-}
-.guide-page .chapter-row>div {padding-bottom:32px}
-
 /* 流程方塊與箭頭：箭頭是偽元素，掛在前一格，換行時才不會落在行首 */
 .guide-page .sop li {position:relative;border:1px solid var(--color-ink);background:var(--color-surface);padding:8px 12px;font-weight:600}
 .guide-page .sop li.human {background:var(--color-accent)}

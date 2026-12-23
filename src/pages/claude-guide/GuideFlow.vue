@@ -117,7 +117,7 @@ defineExpose({ setStep });
 
 <template>
   <section id="guide" class="guide-shell scroll-mt-6" aria-labelledby="guide-title">
-    <Container class="border-t border-ink py-8 md:py-12">
+    <Container class="py-8 md:py-12">
       <SectionTitle id="guide-title" title="第一個練習" />
       <div class="callout warning">
         只用公司核准的帳號和本頁的虛構資料，不要放真的公司資料。
@@ -362,7 +362,7 @@ defineExpose({ setStep });
             <img id="guide-image-src" :src="currentStep.image?.src" :alt="currentStep.image?.alt || ''" />
             <span class="absolute right-2 bottom-2 bg-ink px-2 py-1 text-note font-semibold text-white">點圖放大 ↗</span>
           </button>
-          <p class="small mt-2" id="guide-image-caption">{{ '重繪示意，非實機截圖；畫面以你的 App 為準。' }}</p>
+          <p class="small mt-2" id="guide-image-caption">重繪示意，非實機截圖；畫面以你的 App 為準。</p>
         </div>
 
         </div>

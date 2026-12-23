@@ -14,8 +14,6 @@ const rows = [
   { id: 'dispatch', title: '把工作分給多個 AI', description: 'Orca 派工、Luna × UltraCode；第一次用可以先跳過', content: Agents },
   { id: 'sources', title: '官方來源與版本', description: '資料出處，和 12-23 起的改版', content: Sources },
 ];
-// 只用細線分隔；手機標題在上、說明在下，768px 以上一列一行。「＋」固定在最右欄。
-const rowClass = 'scroll-mt-6 [&+details]:border-t-0 [&>summary]:grid [&>summary]:grid-cols-[1fr_auto] [&>summary]:content-center [&>summary]:gap-y-0 md:[&>summary]:grid-cols-[16rem_1fr_auto] lg:[&>summary]:grid-cols-[18rem_1fr_auto] [&>summary::after]:col-start-2 [&>summary::after]:row-start-1 [&>summary::after]:row-span-2 md:[&>summary::after]:col-start-3 md:[&>summary::after]:row-span-1';
 </script>
 <template>
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
@@ -34,10 +32,10 @@ const rowClass = 'scroll-mt-6 [&+details]:border-t-0 [&>summary]:grid [&>summary
     </section>
     <Container class="pb-10 md:pb-16">
       <!-- 章節 id 放在 details 本身：client.js 只會打開目標自己或外層的 details -->
-      <Disclosure v-for="row in rows" :id="row.id" :key="row.id" :class="rowClass">
+      <Disclosure v-for="row in rows" :id="row.id" :key="row.id" class="chapter-row">
         <template #summary>
-          <h2 class="text-card font-bold">{{ row.title }}</h2>
-          <span class="text-body font-normal text-balance text-ink-2">{{ row.description }}</span>
+          <h2>{{ row.title }}</h2>
+          <span>{{ row.description }}</span>
         </template>
         <component :is="row.content" />
       </Disclosure>

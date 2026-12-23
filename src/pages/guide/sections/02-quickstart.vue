@@ -29,7 +29,7 @@ import Container from "../../../components/ui/Container.vue";
         </Tile>
         <Tile as="li" icon="folder" plain>
           <template #before><span class="number block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">3</span></template>
-          <strong class="block text-lead">準備一個弄壞也沒關係的測試專案</strong>
+          <strong class="block break-keep text-lead">準備一個弄壞也沒關係的<wbr>測試專案</strong>
           <p class="mt-3">沒有就請工程師給你一個用 Git 管理的，順便確認你的電腦裝了 Git。</p>
         </Tile>
       </ol>

@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { blockExternal, serveSite } from './site-server.mjs';
 
 // Additional #15/#17 evidence. Full tutorial interactions stay in browser-smoke.mjs.
 const output = resolve(process.env.READABILITY_ARTIFACT_DIR || join(tmpdir(), 'notes-readability'));
@@ -365,4 +366,33 @@ test('readability: body type scale, line length and contrast (HUB-24)', { timeou
       await context.close();
     }
   } finally { await browser.close(); }
+});
+
+// HUB-34：第一眼的份量。算法：1280px、main 內、不展開任何收合區（summary 算），扣掉空白後的字數。
+const firstViewBudget = { 'learning.html': 460, 'index.html': 330, 'claude-guide.html': 800, 'codex-models.html': 700, 'guide.html': 1450 };
+
+test('HUB-34: each page opens within its visible-character budget', { timeout: 120000 }, async () => {
+  // 走 HTTP：file:// 不會掛載 client.js，字數和讀者看到的不同。
+  const server = await serveSite(), browser = await chromium.launch(browserOptions({ headless: true }));
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await blockExternal(context, server.base);
+    const page = await context.newPage();
+    const counts = {};
+    for (const path of Object.keys(firstViewBudget)) {
+      await page.goto(server.base + path, { waitUntil: 'networkidle' });
+      counts[path] = await page.evaluate(() => {
+        let total = 0;
+        const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const parent = walker.currentNode.parentElement;
+          if (parent.closest('script,style,noscript') || (parent.closest('details:not([open])') && !parent.closest('summary'))) continue;
+          if (parent.checkVisibility({ checkVisibilityCSS: true })) total += walker.currentNode.data.replace(/\s/g, '').length;
+        }
+        return total;
+      });
+    }
+    report.firstView = counts;
+    for (const [path, limit] of Object.entries(firstViewBudget)) assert.ok(counts[path] > 0 && counts[path] <= limit, path + ': ' + counts[path] + ' > ' + limit);
+  } finally { await browser.close(); await server.close(); }
 });

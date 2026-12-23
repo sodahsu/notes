@@ -19,7 +19,7 @@ function onReset() {
 
 <template>
   <Disclosure class="library-panel chapter-row" id="quiz-panel">
-      <template #summary><h2 class="text-card font-bold text-balance">確認自己是否學會</h2>13 題觀念測驗，作答後看解答</template>
+      <template #summary><h2>確認自己是否學會</h2><span>13 題觀念測驗，作答後看解答</span></template>
       <section class="section" id="quiz">
         <p class="mb-4">可自由練習並查看參考答案，不評分。觀念練習不代表公司授權或實作通過。</p>
         <form class="quiz-card" id="quiz-form" @submit.prevent="onSubmit" @reset="onReset">
