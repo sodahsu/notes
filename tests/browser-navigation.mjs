@@ -388,13 +388,13 @@ for (const [engine, launcher] of engines) {
         const measure = () => page.evaluate(() => {
           const rect = e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom }; };
           const section = document.querySelector('#journey');
-          return { viewport: innerWidth, overflow: document.documentElement.scrollWidth - innerWidth, heading: rect(section.querySelector('h2')), cards: [...section.querySelectorAll('.mission-tab')].map(e => ({ box: rect(e), number: rect(e.querySelector('.mission-n')), title: rect(e.querySelector('strong')), hint: rect(e.querySelector('small')) })) };
+          return { viewport: innerWidth, overflow: document.documentElement.scrollWidth - innerWidth, heading: rect(section.querySelector('h2')), cards: [...section.querySelectorAll('.mission-tab')].map(e => ({ box: rect(e), number: rect(e.querySelector('.mission-n')), title: rect(e.querySelector('strong')) })) };
         });
         const verify = m => {
           assert.equal(m.cards.length, 3); assert.ok(m.overflow <= 2, 'horizontal overflow');
-          for (const x of [m.heading, ...m.cards.flatMap(c => [c.box, c.number, c.title, c.hint])]) assert.ok(x.x >= -1 && x.right <= m.viewport + 1, 'element outside viewport: ' + JSON.stringify(x));
+          for (const x of [m.heading, ...m.cards.flatMap(c => [c.box, c.number, c.title])]) assert.ok(x.x >= -1 && x.right <= m.viewport + 1, 'element outside viewport: ' + JSON.stringify(x));
           if (width >= 768) {
-            for (const key of ['box', 'number', 'title', 'hint']) {
+            for (const key of ['box', 'number', 'title']) {
               const ys = m.cards.map(c => c[key].y); assert.ok(Math.max(...ys) - Math.min(...ys) <= 2, key + ' row misaligned ' + JSON.stringify(ys));
             }
           } else {

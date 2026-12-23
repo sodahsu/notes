@@ -2,7 +2,7 @@
 import Icon from '../Icon.vue';
 import SiteLink from '../SiteLink.vue';
 // 入口卡：整張可點，但只放一個連結，鍵盤與朗讀器不會聽到重複入口。
-defineProps({ icon: String, title: String, what: String, question: String, audience: String, outcome: String, action: String, href: String });
+defineProps({ icon: String, title: String, what: String, question: String, audience: String, action: String, href: String });
 </script>
 
 <template>
@@ -15,7 +15,6 @@ defineProps({ icon: String, title: String, what: String, question: String, audie
       <!-- 分隔線放外層：段落有 36em 行長上限，線掛在段落上會拉不滿 -->
       <div class="mt-auto border-t border-line-soft pt-4 text-body text-ink-2">
         <p class="audience">{{ audience }}</p>
-        <p class="outcome mt-2 [&_strong]:text-ink"><strong>學習成果：</strong>{{ outcome }}</p>
       </div>
     </div>
     <SiteLink class="topic-link flex min-h-14 items-center justify-between gap-3 bg-ink px-5 text-body font-bold text-white after:absolute after:inset-0 md:px-6" :href="href">{{ action }}<span class="text-2xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></SiteLink>

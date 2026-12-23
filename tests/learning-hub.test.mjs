@@ -30,7 +30,7 @@ test("shared Claude palette, optional font and unified introduction",()=>{
     assert.ok(html.includes('https://fontsapi.zeoseven.com/442/main/result.css'));assert.doesNotMatch(html,/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i);
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
-  assert.match(stripSlotBoundaries(hub),/<h1[^>]*>AI 實務<wbr>學習中心<\/h1>/);assert.equal((hub.match(/學習成果：/g)||[]).length,3);assert.match(hub,/教材使用說明/);
+  assert.match(stripSlotBoundaries(hub),/<h1[^>]*>AI 實務<wbr>學習中心<\/h1>/);assert.doesNotMatch(hub,/學習成果|第一次來，這樣開始|learning-intro/);assert.match(hub,/教材使用說明/);
   const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/第三方靜態資源/);assert.match(readme,/\]\(docs\/maintaining\.md\)/);
   // 字體與分支規範是維護者資訊，由 README 連到的維護文件承載。
   const docs=read("docs/maintaining.md");assert.match(docs,/Noto Sans TC/);assert.match(docs,/Maple Mono NF CN/);assert.match(docs,/`dev`/);
@@ -43,19 +43,18 @@ test("learning entry supports task-first reading and next actions",()=>{
   for(const [i,card] of cards.entries()){
     assert.match(card,/<p class="question[^"]*">[^<]+<\/p>/);
     assert.match(card,/<p class="audience[^"]*">適合：[^<]+<\/p>/);
-    assert.match(card,/<p class="outcome[^"]*"><strong>學習成果：<\/strong>[^<]+<\/p>/);
     assert.ok(card.includes('href="'+rows[i]+'"'),rows[i]);
   }
   assert.match(spec,/HUB-08/);
 });
 
 test("model and orchestration guides provide a first-use example",()=>{
-  assert.match(codex,/Codex 是 OpenAI 的寫程式 AI，/);
-  assert.match(codex,/可選模型依方案而異。<\/p>[\s\S]*現在試一次<\/h3><ol[^>]*><li>[^<]*\/model。<\/li><li>選 GPT-6\.2 Sol 和 Medium。<\/li><li>[^<]*只改這個檔案[^<]*<\/li><li>做完打開修改內容看一遍。<\/li><\/ol>[\s\S]*id="effort"/);
+  assert.match(codex,/Codex 是 OpenAI 的<span[^>]*>寫程式 AI。<\/span><wbr>這頁幫你照手上的工作選模型。/);
+  assert.match(codex,/可選模型依方案而異。<\/p>[\s\S]*現在試一次<\/h3><ol[^>]*><li>[^<]*\/model。還沒裝？<a[^>]*href="https:\/\/learn\.chatgpt\.com\/docs\/codex\/cli"[^>]*>看官方安裝說明 ↗<\/a><\/li><li>選 GPT-6\.1 Terra 和 Low。<\/li><li>[^<]*只改這個檔案[^<]*<\/li><li>打開 README，確認只多了那一句。<\/li><\/ol>[\s\S]*id="effort"/);
   assert.doesNotMatch(codex,/主代理/);
   assert.match(stripSlotBoundaries(hub),/<a[^>]*href="claude-guide\.html#guide"[^>]*>(<!--[^>]*-->)*<span[^>]*>第一次用 AI？<\/span><span[^>]*>先請 Claude 幫你寫一封信 →<\/span>/);
   assert.equal((hub.match(/<p class="what [^"]*">[^<]+<\/p>/g)||[]).length,3);
-  assert.match(codex,/第一次選模型/);
+  assert.match(codex,/找你的工作，照右欄選。/);
   assert.match(codex,/第一次試用/);
 });
 
@@ -152,8 +151,8 @@ test("Office Safety download is a single safe ZIP skill and preserves original p
   assert.equal(central+zip.readUInt32LE(end+12),end);
 });
 
-test("HUB-03 HUB-30: intro steps follow the topic cards and Codex states its check date and terms",()=>{
-  assert.ok(hub.indexOf('class="learning-intro"')>hub.lastIndexOf('<article class="topic-card')&&hub.includes('<article class="topic-card'),'intro steps come after the topic cards');
+test("HUB-03 HUB-13: keywords follow the topic cards and Codex states its check date and terms",()=>{
+  assert.ok(hub.indexOf('id="keywords"')>hub.lastIndexOf('<article class="topic-card')&&hub.includes('<article class="topic-card'),'keyword index comes after the topic cards');
   assert.match(codex,/資料核對日 2026-12-22/);
   assert.match(spec,/資料核對日 2026-12-22/);
   assert.match(codex,/切版（把設計稿做成網頁）、畫面、介面操作、局部修正<\/td><td[^>]*><strong[^>]*>GPT-6\.1 Terra<\/strong>/);

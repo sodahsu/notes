@@ -433,7 +433,6 @@ for (const device of viewports) {
       for (const card of await page.locator('.topic-card').all()) {
         assert.ok(await card.locator('.question').isVisible());
         assert.ok(await card.locator('.audience').isVisible());
-        assert.ok(await card.locator('.outcome').isVisible());
         assert.ok(await card.locator('.topic-link').isVisible());
       }
       for(const path of paths){
@@ -1165,10 +1164,11 @@ for (const device of viewports) {
   test('HUB-23 ' + device.name + ' without JavaScript: collapsed lessons stay readable', () => onGuide(device, {javaScriptEnabled: false}, async page => {
     await page.goto(getPageUrl('codex-models.html'), {waitUntil: 'load'});
     for (const id of codexAnchors) assert.equal(await page.locator('#' + id).count(), 1, id);
+    // 章節列裡還有長表格的內層收合：照 DOM 順序由外往內打開，只點自己的 summary。
     for (const section of await page.locator('main details').all()) {
       const body = section.locator(':scope > :not(summary)').first();
       assert.equal(await body.isVisible(), false, 'collapsed in the static page');
-      await section.locator('summary').click();
+      await section.locator(':scope > summary').click();
       assert.equal(await body.isVisible(), true);
     }
   }));

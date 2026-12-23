@@ -62,7 +62,7 @@ test("exactly three mission tabs match the SPEC and have specific short examples
   assert.equal(buttons.length, missions.length);
   for (const mission of missions) {
     assert.ok(home.includes('id="' + mission.id + '"'), "mission tab id missing");
-    for (const key of ["label", "title", "hint", "before", "afterTitle", "prompt", "guide"]) {
+    for (const key of ["label", "title", "before", "afterTitle", "prompt", "guide"]) {
       assert.ok(typeof mission[key] === "string" && mission[key].trim().length >= (key === "label" ? 2 : 4),
         "incomplete scenario " + mission.id + ":" + key);
     }
@@ -75,7 +75,8 @@ test("exactly three mission tabs match the SPEC and have specific short examples
 
 test("short home shows results immediately without pretending to execute AI", () => {
   assert.match(home, /示範情境，不是真實執行/);
-  assert.match(home, /不會真的操作你的專案/);
+  assert.match(home, /這是示範，不會動到你的專案。/);
+  assert.match(home, /想自己動手？[\s\S]*完整手冊從安裝、第一個任務，教到多個 AI 分工。[\s\S]*href="guide\.html#quickstart"[^>]*>(?:<!--\[-->)?從安裝開始 →/);
   assert.match(home, /id="missionResult"(?![^>]*style="display:\s*none)/);
   assert.ok(!home.includes('id="reveal' + 'Mission"'));
   assert.ok(!home.includes('class="' + 'skele' + 'ton"'));

@@ -1,9 +1,11 @@
 <script setup>
+import ModelReasoningTable from '../../components/ModelReasoningTable.vue';
 import Disclosure from '../../components/ui/Disclosure.vue';
 import FlowMap from '../../components/FlowMap.vue';
 import Icon from '../../components/Icon.vue';
 </script>
 <template>
+<ModelReasoningTable class="mt-0!" model="選哪個 AI 來做。官方建議多數工作先用 Sol，複雜的用 Astra，小型重複的用 Luna，看圖判斷的用 Terra。" reasoning="要它想多久，也叫推理程度（Effort）。強的模型想一下，可能比弱的模型想很久更合適。" collaboration="要不要多個 AI 分頭做。工作能拆成互不干擾的幾份時才適合，最後再整合。" />
 <p>先用 Medium 試一次。結果真的變好，才值得調高。</p>
 <h3 id="ultra" class="mt-8 mb-4 scroll-mt-6 text-lead font-bold">什麼時候需要 Max 或 Ultra？</h3>
 <p class="mb-4">Codex 的 Max 適合要反覆找原因的難題，Ultra 適合能分開調查的工作；簡單的小修改不需要 Ultra。</p>

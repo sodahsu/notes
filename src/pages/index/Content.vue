@@ -64,19 +64,18 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
     <Hero id="hero" href="#journey" cta="選擇工作情境" art="orca" title-class="max-w-none text-[length:min(var(--text-display),10.5vw,4.5rem)]!">
       <template #title><span class="whitespace-nowrap">Orca × OpenSpec</span><br>開發協作入門</template>
       <template #subtitle><span class="break-keep">Orca 讓多個 AI 分頭做事，<wbr>OpenSpec 先講好怎樣算完成。</span></template>
-      <span class="whitespace-nowrap">點一個你遇過的狀況看看。</span><span class="whitespace-nowrap">這是可互動的情境示範，</span><span class="whitespace-nowrap">不會真的操作你的專案。</span><SiteLink class="whitespace-nowrap underline" href="guide.html#quickstart">快速入門 →</SiteLink>
+      <span class="block">點一個你遇過的狀況。</span><span class="whitespace-nowrap">這是示範，不會動到你的專案。</span>
     </Hero>
 
     <section id="journey" class="scroll-mt-6" aria-label="選擇工作情境">
       <Container class="pt-6 pb-16 md:pt-8 md:pb-24">
-        <SectionTitle title="選擇工作情境">不用裝工具。</SectionTitle>
-        <!-- md 以上三張卡共用列高（subgrid）讓角色、標題、說明逐列對齊（LANDING-01）。右下箭頭只是視覺提示，讀屏由 aria-selected 得知。標題在逗號後放 wbr：WebKit 的 keep-all 不會在全形逗號後換行，整句會撐破卡片 -->
+        <SectionTitle title="選擇工作情境" />
+        <!-- md 以上三張卡共用列高（subgrid）讓角色、標題逐列對齊（LANDING-01）。右下箭頭只是視覺提示，讀屏由 aria-selected 得知。標題在逗號後放 wbr：WebKit 的 keep-all 不會在全形逗號後換行，整句會撐破卡片 -->
         <div class="missions grid gap-3 md:grid-cols-3 md:gap-x-6 md:gap-y-0" role="tablist" aria-label="選擇工作情境">
-          <button v-for="(mission, index) in missions" :id="mission.id" :key="mission.id" ref="tabs" :class="['mission-tab group relative block min-w-0 cursor-pointer border border-ink p-4 text-left md:row-span-3 md:grid md:grid-cols-1 md:grid-rows-subgrid md:p-5', selectedId === mission.id ? 'bg-ink text-white' : 'bg-surface']" type="button" role="tab" :aria-selected="selectedId === mission.id" aria-controls="missionPanel" :tabindex="selectedId === mission.id ? 0 : -1" @click="choose(mission.id)" @keydown="moveTab($event,index)">
+          <button v-for="(mission, index) in missions" :id="mission.id" :key="mission.id" ref="tabs" :class="['mission-tab group relative block min-w-0 cursor-pointer border border-ink p-4 text-left md:row-span-2 md:grid md:grid-cols-1 md:grid-rows-subgrid md:p-5', selectedId === mission.id ? 'bg-ink text-white' : 'bg-surface']" type="button" role="tab" :aria-selected="selectedId === mission.id" aria-controls="missionPanel" :tabindex="selectedId === mission.id ? 0 : -1" @click="choose(mission.id)" @keydown="moveTab($event,index)">
             <Icon :name="mission.icon" :class="['absolute top-4 right-4 m-0! lg:size-12!', { 'stroke-white!': selectedId === mission.id }]" />
             <span class="mission-n block pr-14 text-note md:max-lg:min-h-12">{{ mission.label }}</span>
-            <strong class="mt-1 block break-keep text-balance pr-14 md:max-lg:pr-0 text-lead font-bold underline-offset-4 group-hover:underline"><template v-for="part in mission.title.split(/(?<=，)/)" :key="part">{{ part }}<wbr></template></strong>
-            <small class="mt-1 block pr-8 text-note md:mt-3 md:max-lg:pr-0 md:max-lg:pb-7">{{ mission.hint }}</small>
+            <strong class="mt-1 block break-keep text-balance pr-14 pb-2 md:max-lg:pr-0 md:max-lg:pb-7 text-lead font-bold underline-offset-4 group-hover:underline"><template v-for="part in mission.title.split(/(?<=，)/)" :key="part">{{ part }}<wbr></template></strong>
             <span class="absolute right-4 bottom-3 text-2xl/none" aria-hidden="true">{{ selectedId === mission.id ? '↓' : '→' }}</span>
           </button>
         </div>
@@ -108,16 +107,15 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
 
     <section id="learn" class="bg-ink text-white">
       <Container class="py-12 md:flex md:items-center md:justify-between md:gap-8 md:py-16">
-        <div><h2 class="text-title font-bold">完整操作與進階教學</h2><p class="mt-3 text-body">手冊有 12 種職能的用法和 13 步互動教學，從安裝教到多個 AI 分工。</p></div>
+        <div><h2 class="text-title font-bold">想自己動手？</h2><p class="mt-3 text-body">完整手冊從安裝、第一個任務，教到多個 AI 分工。</p></div>
         <!-- 全站焦點框是黑色，黑底上要改成白色才看得見 -->
-        <SiteLink class="mt-6 inline-flex min-h-13 shrink-0 items-center bg-surface px-6 font-bold text-ink focus-visible:outline-white! md:mt-0" href="guide.html">打開完整手冊 →</SiteLink>
+        <SiteLink class="mt-6 inline-flex min-h-13 shrink-0 items-center bg-surface px-6 font-bold text-ink focus-visible:outline-white! md:mt-0" href="guide.html#quickstart">從安裝開始 →</SiteLink>
       </Container>
     </section>
   </main>
-  <Container class="py-10 md:py-16 [&_a+a]:mt-8">
+  <Container class="py-10 md:py-16">
     <NextTopic :links="[
-      {href:'guide.html#quickstart',title:'第一次開始',description:'準備動手時，從安裝 Orca、準備寫程式的 AI、加入既有專案三步開始；第一次先用測試專案或低風險任務。'},
-      {href:'claude-guide.html',title:'Claude App',description:'工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。'}
+      {href:'claude-guide.html',title:'Claude App',description:'工作以行政、財務、人資為主時，從這裡開始。'}
     ]" />
   </Container>
 
