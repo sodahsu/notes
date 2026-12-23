@@ -24,7 +24,7 @@ import Term from "../Term.vue";
         <Tile as="li" icon="chat" plain>
           <template #before><span class="number block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">2</span></template>
           <strong class="block text-lead">準備你的 AI 助手</strong>
-          <p>例如 Claude Code、Codex，裝好並登入。</p>
+          <p>例如 Claude Code、Codex，裝好並登入。<a href="https://code.claude.com/docs/zh-TW/quickstart" target="_blank" rel="noopener noreferrer">Claude Code 安裝 ↗</a> · <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer">Codex 安裝 ↗</a></p>
         </Tile>
         <Tile as="li" icon="folder" plain>
           <template #before><span class="number block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">3</span></template>
@@ -57,7 +57,8 @@ import Term from "../Term.vue";
 
       <div id="git-worktree" class="scroll-mt-4 space-y-4">
         <h3 class="text-lead">先懂兩件事：Git 和工作樹</h3>
-        <p>要讓 AI 改檔案才需要懂這段；只整理文件（路線 A）可以跳過。就像改一份報告：原稿先不動，影印兩份，兩個人各改一份；你看過滿意，才改回原稿。</p>
+        <p>要讓 AI 改檔案才需要懂這段；只整理文件（路線 A）可以跳過。</p>
+        <p>做法就像兩個人改一份報告：原稿先不動，影印兩份，各改一份；你看過滿意，才改回原稿。</p>
         <div class="duo md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
           <FlowMap label="原本的版本先不動，兩個 AI 各在自己的工作樹裡改，你看過才併回去" from="原本的版本|先不動" :items="['AI 一號|工作樹 A 改畫面','AI 二號|工作樹 B 改文件']" to="你|看過才併回去" by-you />
           <div>

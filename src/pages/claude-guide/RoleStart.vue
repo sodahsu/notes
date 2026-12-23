@@ -32,7 +32,7 @@ const icons = { admin: 'doc', finance: 'table', hr: 'people' };
         </li>
       </ul>
       <div class="mt-6 grid items-center gap-4 md:grid-cols-[minmax(0,480px)_1fr] md:gap-8 [&_.flow-map]:my-0">
-        <FlowMap label="你準備核准的資料，交給 Claude 整理，最後由你核對結果" from="你|準備核准的資料" :items="['Claude|整理']" to="你|核對結果" people />
+        <FlowMap label="你準備核准的資料，交給 Claude 整理，最後由你核對結果" from="你|準備核准資料" :items="['Claude|整理']" to="你|核對結果" people />
       </div>
     </Container>
   </section>
