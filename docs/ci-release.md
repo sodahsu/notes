@@ -3,7 +3,9 @@
 ## 開發／審查
 Feature → PR → dev → 人工核准發布 → main。feature/dev push、任何 PR 與排程不啟動自動 Actions。PR 前執行以下驗證，記錄 commit SHA、命令、輸出、PASS／FAIL／NOT_RUN／BLOCKED 及原因；不能將未觸發 CI 當通過。未完成的必要驗證不得宣告已驗收。main/dev branch protection 的 required checks 應由管理者確認相容性；不得擅自解除。
 
-Node 22、Python 3，需繁中 fallback 字體：
+Node 22、Python 3，需繁中 fallback 字體。裝好瀏覽器後，`npm run test:all` 會把下面全部的檢查分組同時跑，約 3 分鐘，並印出 commit SHA 與各組結果，可以直接貼進 PR。
+
+個別指令：
 
 ```sh
 npm ci
@@ -20,7 +22,7 @@ node scripts/size-baseline.mjs
 `test:navigation` 的截圖、畫格紀錄與影片預設寫到系統暫存目錄的 `notes-browser-artifacts/`，可用 `BROWSER_ARTIFACT_DIR` 指定。停止週期稽核後，未發布期間須手動執行 audit，避免忽略新漏洞。測試需真實執行，不能拿舊 commit 的結果充當新版證據。
 
 ## 正式發布
-唯一事件入口 `deploy-pages.yml`：`push branches:[main]`。整條流程只有 `build.yml` 建置一次：`npm run build`、`tests/*.test.mjs`、經 HTTP 驗證候選站，再上傳 `notes-static-candidate`。`guide`（瀏覽器）、`seo`、`baselines`（漏洞／授權／體積）與 `package` 一律下載這份產物，部署的就是驗證過的同一份。任何必要工作失敗、取消或略過都不得發布。僅 deploy job 取得 Pages 寫入及 OIDC 權限。停止 PR CI 前由管理者核對 required checks。
+唯一事件入口 `deploy-pages.yml`：`push branches:[main]`。整條流程只有 `build.yml` 建置一次：`npm run build`、`tests/*.test.mjs`、經 HTTP 驗證候選站，再上傳 `notes-static-candidate`。`guide`（瀏覽器，頁面、導覽、換頁三組各用一台機器同時跑）、`seo`、`baselines`（漏洞／授權／體積）與 `package` 一律下載這份產物，部署的就是驗證過的同一份。任何必要工作失敗、取消或略過都不得發布。僅 deploy job 取得 Pages 寫入及 OIDC 權限。停止 PR CI 前由管理者核對 required checks。
 
 部署後 `verify-live` 逐位元組比對根網址、全部頁面與首頁鏡像，檢查每頁有 SSR 正文與 canonical，並確認 `dist/assets/` 的每個檔案（含動態載入的 chunk）都能取得。
 
