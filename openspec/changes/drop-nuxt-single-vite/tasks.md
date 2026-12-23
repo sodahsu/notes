@@ -7,5 +7,5 @@
 - [x] CI 改為單一建置；移除發布補丁閘門；稽核與體積預算改量根目錄與 `dist/`
 - [x] 移除 `pilot/nuxt` 與 Nuxt 文件，同步 SPEC、AGENTS、README、CI 文件與 PR 範本
 - [ ] 實體 iPhone Safari 與真人試讀：NOT_RUN
-- [ ] main 發布入口實跑（artifact、deploy、verify-live）：待人工核准發布
-- [ ] 根目錄舊 HTML 移除：另開 PR
+- [x] main 發布入口實跑（artifact、deploy、verify-live）：#119 於 2026-12-23 經使用者核准發布，merge `98bc3f0`，Deploy Pages run 51331601370 全部成功（含 verify-live）
+- [x] 根目錄舊 HTML 移除：依 #45 以獨立 PR 移除（使用者 2026-12-23 同意不等真人試讀）

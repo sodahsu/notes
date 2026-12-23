@@ -18,7 +18,8 @@ async function headings(browser, base) {
     await blockExternal(context, base);
     const page = await context.newPage(), map = {};
     for (const route of routes) {
-      await page.goto(base + route); map[route] = (await page.locator('h1').innerText()).replace(/\s+/g, ' ').trim();
+      await page.goto(base + route); // 與下面的逐格取樣同樣讀 textContent：innerText 會把 <br> 算成空白，兩邊就對不起來。
+      map[route] = (await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim();
     }
     assert.equal(new Set(Object.values(map)).size, routes.length, 'headings must identify each page');
     return map;

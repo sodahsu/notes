@@ -31,4 +31,9 @@ document.addEventListener('click', event => {
   const link = event.target.closest?.('a[href]');
   if (link?.hash && link.href === location.href) setTimeout(openForHash);
 });
+// 打開章節列時網址換成那一章（不新增瀏覽紀錄）：重新整理、分享，或按上一頁卻整頁重新載入時，都回到打開的章節。
+document.addEventListener('click', event => {
+  const row = event.target.closest?.('.chapter-row > summary')?.parentElement;
+  if (row?.id && !row.open) history.replaceState(history.state, '', '#' + row.id);
+});
 openForHash();

@@ -29,6 +29,7 @@ npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋We
 - 分享圖在 `public/og/`。插畫（`HeroArt.vue`）、頁名或副標改動後，手動執行 `node scripts/og-images.mjs`（本機可加 `PW_CHANNEL=chrome`），看過圖片再提交；圖片用本機中文字型繪製，在沒有 PingFang TC 的電腦重跑會換字型。
 - 舊網址 https://sodahsu.github.io/notes/luna-ultracode-guide.html 是轉址頁，導向 Codex 模型與派工的對應章節。
 - 正式索引與 Search Console 驗證另由 #30 追蹤；GitHub Pages 專案路徑下的 `robots.txt` 不能取代網域根目錄設定。
+- 網域根目錄的 https://sodahsu.github.io/llms.txt 由另一個 repo [sodahsu/sodahsu.github.io](https://github.com/sodahsu/sodahsu.github.io) 提供，只放簡介與連結；教材說明以 `/notes/llms.txt` 為準。教材改名、搬網址或增減專題時兩邊一起改；兩份都不能宣稱任何 AI 服務一定會讀取。
 
 ## 視覺與字體
 
@@ -42,8 +43,8 @@ npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋We
 
 ## 檔案結構
 
-- `src/`：頁面原始碼（Vue 元件、Tailwind token、頁面登記）。`dist/` 是建置產物，也是正式站的全部內容。
-- 根目錄的 `*.html`：舊版靜態檔，建置不再使用，之後以獨立 PR 移除（#45）。
+- `src/`：頁面原始碼（Vue 元件、Tailwind token、頁面登記）。`dist/` 是建置產物，也是正式站的全部內容；網址裡的 `.html` 就是從這裡來的，版本庫不放。
+- 要退回前一版：用 `git revert` 還原該次發布到 `main` 的合併，再讓 Deploy Pages 重跑。
 - `scripts/`：建置與檢查腳本；`tests/`：驗證。
 
 官方資源：[Claude](https://claude.com/) · [Orca](https://orca.dev/docs) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [OpenAI 開發文件](https://developers.openai.com/)

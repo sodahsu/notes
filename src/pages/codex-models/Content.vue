@@ -1,21 +1,26 @@
 <script setup>
 import NextTopic from '../../components/NextTopic.vue';
+import Disclosure from '../../components/ui/Disclosure.vue';
 import Container from '../../components/ui/Container.vue';
 import Hero from '../../components/ui/Hero.vue';
 import SectionTitle from '../../components/ui/SectionTitle.vue';
 import Models from './models.vue';
 import Effort from './effort.vue';
-import Dispatch from './dispatch.vue';
-import Luna from './luna.vue';
+import Agents from './agents.vue';
 import Sources from './sources.vue';
-const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。' }];
+const next = [{ href:'guide.html#orchestration', title:'多個 AI 協作', description:'要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。' }];
+const rows = [
+  { id: 'effort', title: '調高推理程度', description: '模型、推理、協作差在哪；什麼時候用 Max 或 Ultra', content: Effort },
+  { id: 'dispatch', title: '把工作分給多個 AI', description: 'Orca 派工、Luna × UltraCode；第一次用可以先跳過', content: Agents },
+  { id: 'sources', title: '官方來源與版本', description: '資料出處，和 12-23 起的改版', content: Sources },
+];
 </script>
 <template>
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
   <main class="codex-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
     <Hero id="codex-title" href="#models" cta="選模型" art="codex" keep-backdrop title-class="max-w-[6em]">
       <template #title>Codex 模型<wbr>與派工</template>
-      <template #subtitle><span class="break-keep">給用 Codex 開發的<wbr>人與團隊主管：<wbr>依手上的工作<wbr>選模型與推理程度。</span></template>
+      <template #subtitle><span class="break-keep">Codex 是 OpenAI 的<span class="whitespace-nowrap">寫程式 AI。</span><wbr>這頁幫你照手上的工作選模型。</span></template>
       資料核對日 2026-12-22
     </Hero>
 
@@ -25,30 +30,16 @@ const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', descr
         <Models />
       </Container>
     </section>
-    <section id="effort" class="scroll-mt-6" aria-label="推理程度、Max／Ultra 與成本">
-      <Container class="border-t border-ink pt-10 pb-12 md:pb-16">
-        <SectionTitle title="推理程度、Max／Ultra 與成本" />
-        <Effort />
-      </Container>
-    </section>
-    <section id="dispatch" class="scroll-mt-6" aria-label="Orca 派工建議">
-      <Container class="border-t border-ink pt-10 pb-12 md:pb-16">
-        <SectionTitle title="Orca 派工建議" />
-        <Dispatch />
-      </Container>
-    </section>
-    <section id="luna" class="scroll-mt-6" aria-label="Luna × UltraCode：把小任務分給多個 AI">
-      <Container class="border-t border-ink pt-10">
-        <SectionTitle title="Luna × UltraCode：把小任務分給多個 AI" />
-      </Container>
-      <Luna />
-    </section>
-    <section id="sources" class="scroll-mt-6" aria-label="官方來源">
-      <Container class="border-t border-ink pt-10">
-        <SectionTitle title="官方來源" />
-        <Sources />
-      </Container>
-    </section>
+    <Container class="pb-10 md:pb-16">
+      <!-- 章節 id 放在 details 本身：client.js 只會打開目標自己或外層的 details -->
+      <Disclosure v-for="row in rows" :id="row.id" :key="row.id" class="chapter-row">
+        <template #summary>
+          <h2>{{ row.title }}</h2>
+          <span>{{ row.description }}</span>
+        </template>
+        <component :is="row.content" />
+      </Disclosure>
+    </Container>
   </main>
   <Container class="py-10 md:py-16"><NextTopic :links="next" /></Container>
 </template>

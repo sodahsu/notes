@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | [Claude App](https://sodahsu.github.io/notes/claude-guide.html) | 行政、財務、人資，以及第一次用 AI 的人 | 整理文件、核對資料、認識模型與用量額度，再視需要學習交辦多步驟工作。可先看[辦公安全入門](https://sodahsu.github.io/notes/claude-guide.html#office-safety)與[模型與推理程度怎麼選](https://sodahsu.github.io/notes/claude-guide.html#ch2) |
 | [Orca × OpenSpec](https://sodahsu.github.io/notes/) | PM、SA、設計師、工程師、團隊主管 | 先把需求對齊，再讓 AI 改介面或分工開發，最後由人檢查結果。入門頁之外另有[完整手冊](https://sodahsu.github.io/notes/guide.html) |
-| [Codex 模型與派工](https://sodahsu.github.io/notes/codex-models.html) | 用 Codex 開發的人、團隊主管 | 依工作選模型與推理程度，比較額度成本，把小任務分給多個 AI（[Luna 分工](https://sodahsu.github.io/notes/codex-models.html#luna)） |
+| [Codex 模型與派工](https://sodahsu.github.io/notes/codex-models.html) | 用 Codex 開發的人、團隊主管 | Codex 是 OpenAI 的寫程式 AI。依工作選模型與推理程度，比較額度成本，把小任務分給多個 AI（[Luna 分工](https://sodahsu.github.io/notes/codex-models.html#luna)） |
 
 Orca 是讓 AI 寫程式工具在上面工作的開發環境，本身不是 AI 模型；OpenSpec 是搭配使用的規格整理方法，不是 Orca 內建功能。
 

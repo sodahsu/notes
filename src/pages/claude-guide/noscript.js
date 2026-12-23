@@ -22,11 +22,11 @@ function caseSection(c) {
 
 function roleSection(key) {
   const role = ROLES[key];
-  const { first, follow, verify } = FIRST_PROMPTS[key];
+  const { first, follow, verify, result } = FIRST_PROMPTS[key];
   return `<section class="nojs-role"><h3>${esc(`${role.name}職務練習（${role.en}）`)}</h3><p>${esc(role.intro)}</p>`
     + `<div class="callout warning"><strong>資安限制：</strong>${esc(role.risks)}</div>`
     + `<p class="small">可重複流程：${esc(role.skill)} → ${esc(role.schedule)}</p>`
-    + `<h4>第一次提示詞</h4>${prompt(first)}<h4>修改追問提示詞</h4>${prompt(follow)}`
+    + `<h4>第一次提示詞</h4>${prompt(first)}<p>${esc(result)}</p><h4>修改追問提示詞</h4>${prompt(follow)}`
     + `<p><strong>人工核對要點：</strong>${esc(verify)}</p>`
     + role.caseKeys.map(id => caseSection(CASES[id])).join('')
     + buttons([download(`${key}-skill`, `下載${role.name} Skill（ZIP）`), download(`${key}-skill-tests`, '下載三組 Skill 測試資料（TXT）')])

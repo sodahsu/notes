@@ -8,12 +8,12 @@ defineProps({ href: String, cta: String, art: String, titleClass: { type: String
 
 <template>
   <section class="relative">
-    <Container class="pt-5 pb-4 md:pt-10 md:pb-8">
+    <Container class="pt-5 pb-4 md:pt-8 md:pb-7">
       <!-- 桌機的文字欄寬要扣掉插畫寬與內縮，插畫才不會蓋字（HUB-32） -->
       <div class="md:max-w-[calc(100%-clamp(260px,60vw-190px,540px)-88px)]">
         <h1 :class="['break-keep text-display font-bold tracking-tight', titleClass]"><slot name="title" /></h1>
         <p class="mt-2 text-balance! text-lead font-medium text-ink-2 md:mt-4"><slot name="subtitle" /></p>
-        <p class="mt-2 text-body md:mt-3"><slot /></p>
+        <p v-if="$slots.default" class="mt-2 text-body md:mt-3"><slot /></p>
       </div>
     </Container>
     <div data-hero-band class="flex min-h-[min(31.25vw,125px)] items-end bg-accent md:min-h-24">
