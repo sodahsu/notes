@@ -1348,3 +1348,30 @@ for (const width of [1280, 768, 390]) {
     assert.ok(hero.overflow <= 1, 'horizontal overflow: ' + hero.overflow);
   }));
 }
+
+// HUB-34：打開章節列就把網址換成那一章，整頁重新載入時才回得去。
+for (const device of viewports) {
+  test('HUB-34 ' + device.name + ': opening a row puts its anchor in the URL without new history', () => onGuide(device, {reducedMotion: 'reduce'}, async page => {
+    const openRow = async (file, id) => {
+      await page.goto(getPageUrl(file), {waitUntil: 'networkidle'});
+      const length = await page.evaluate(() => history.length);
+      await page.locator('#' + id + ' > summary').click();
+      await page.waitForFunction(id => location.hash === '#' + id, id);
+      assert.equal(await page.evaluate(() => history.length), length, file + ': no new history entry');
+    };
+    await openRow('claude-guide.html', 'library');
+    await openRow('codex-models.html', 'effort');
+    await openRow('guide.html', 'watchdog');
+    // 章節內文沒有連到別頁的同站連結，從這一章裡用全站導覽離開。
+    await page.locator('#watchdog').evaluate(el => el.scrollIntoView());
+    await page.evaluate(() => { const link = document.querySelector('nav[aria-label="全站導覽"] a[href*="claude-guide"]'); setTimeout(() => link.click()); });
+    await page.waitForURL(url => url.pathname.endsWith('/claude-guide.html'));
+    await page.waitForLoadState('load');
+    await page.goBack({waitUntil: 'networkidle'});
+    assert.equal(await isOpen(page.locator('#watchdog')), true, 'the row is still open after going back');
+    await inView(page, '#watchdog > summary');
+    // 深層連結自動展開外層章節時，網址維持原樣。
+    await page.goto(getPageUrl('guide.html') + '#role-pm', {waitUntil: 'networkidle'});
+    assert.equal(new URL(page.url()).hash, '#role-pm');
+  }));
+}
