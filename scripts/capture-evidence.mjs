@@ -23,7 +23,6 @@ const browser = await chromium.launch(browserOptions({ headless: true }));
 try {
   for (const [label, viewport] of [['desktop', { width: 1280, height: 800 }], ['mobile', { width: 390, height: 844 }]]) {
     const page = await (await browser.newContext({ viewport })).newPage();
-    await page.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     for (const name of names) {
       await page.goto(`http://127.0.0.1:${server.address().port}/${name}.html`, { waitUntil: 'networkidle' });
       await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });

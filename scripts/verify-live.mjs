@@ -9,7 +9,7 @@ function arg(name, fallback) {
 }
 const baseUrl = new URL(arg('--base-url', 'https://sodahsu.github.io/notes/'));
 const distArg = arg('--dist');
-const assetDirs = ['assets/', 'claude-guide-assets/', 'guide-assets/'];
+const assetDirs = ['assets/', 'fonts/', 'claude-guide-assets/', 'guide-assets/'];
 const timeoutSeconds = Number(arg('--timeout-seconds', '600'));
 const initialBackoff = Number(arg('--initial-backoff-ms', '5000'));
 const deadline = Date.now() + timeoutSeconds * 1000;
@@ -62,7 +62,7 @@ async function checkRound() {
       const lab=/\bclass=["'][^"']*\blab-[\w-]+/i.test(html);
       const script = /<script\b[^>]*\bsrc=["']\.\/assets\/[^"']+\.js["']/i.test(html);
       if (!script || !lab) failures.push(`${url.href}: 缺少新版標記`);
-      if (!/<h1\b/i.test(html) || !/<main\b/i.test(html) || !/<link\b[^>]*rel=["']canonical["']/i.test(html)) failures.push(`${url.href}: 缺少 SSR 正文或 canonical`);
+      if (!/<h1\b/i.test(html) || !/<main\b/i.test(html) || !/<link\b[^>]*rel=["']canonical["']/i.test(html)) failures.push(`${url.href}: 缺少 SSR 正文或 canonical；修正：確認 src/pages 該頁的元件有 <main>、<h1>，head.html 有 canonical，重新建置後再發布`);
       if (distArg) {
         const expected = await readFile(join(resolve(distArg), filename));
         if (!bytes.equals(expected)) failures.push(`${url.href}: 與 dist/${filename} 逐位元組不符`);

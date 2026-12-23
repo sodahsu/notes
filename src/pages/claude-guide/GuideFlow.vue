@@ -136,7 +136,7 @@ defineExpose({ setStep });
           @click="onStageClick(idx)"
           @keydown="onStageKeydown($event, idx)"
         >
-          <span class="font-display" aria-hidden="true">{{ idx + 1 }}</span>
+          <span aria-hidden="true">{{ idx + 1 }}</span>
           <strong>{{ label }}</strong>
         </button>
       </div>

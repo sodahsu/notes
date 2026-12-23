@@ -8,6 +8,17 @@ permissions:
 
 jobs:
   browser:
+    # 三組各用一台機器同時跑；任何一組沒過，整關就不過。
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: pages
+            run: node --test --test-concurrency=1 tests/browser-smoke.mjs tests/browser-readability.mjs
+          - suite: navigation
+            run: node --test --test-concurrency=1 tests/browser-navigation.mjs tests/browser-mobile.mjs
+          - suite: transitions
+            run: node --test --test-concurrency=1 tests/browser-transitions.mjs
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -34,27 +45,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
           fc-match 'sans-serif:lang=zh-tw'
-      - name: Check real browser interaction
-        run: node --test tests/browser-smoke.mjs
-      - name: Check reading layout, zoom and font evidence
-        env:
-          READABILITY_ARTIFACT_DIR: artifacts/readability
-        run: node --test tests/browser-readability.mjs
-      - name: Check navigation, mobile and transitions (Chromium and WebKit)
+      - name: Check ${{ matrix.suite }} in real browsers
         env:
           BROWSER_ARTIFACT_DIR: artifacts/browser
-        run: npm run test:navigation
-      - name: Upload navigation evidence
+          READABILITY_ARTIFACT_DIR: artifacts/browser/readability
+        run: ${{ matrix.run }}
+      - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: navigation-evidence
+          name: browser-evidence-${{ matrix.suite }}
           path: artifacts/browser
-          retention-days: 14
-      - name: Upload reading verification evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: readability-evidence
-          path: artifacts/readability
+          if-no-files-found: ignore
           retention-days: 14

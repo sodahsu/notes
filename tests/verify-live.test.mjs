@@ -103,7 +103,7 @@ test('release verifier rejects missing dynamic chunk even if not linked in HTML'
   const x = await shellFixture({ missingChunk: true }); assert.equal(x.code, 1); assert.match(x.output, /lazy\.js: HTTP 404/);
 });
 test('release verifier rejects empty client-only shell', async () => {
-  const x = await shellFixture({ empty: true }); assert.equal(x.code, 1); assert.match(x.output, /缺少 SSR 正文/);
+  const x = await shellFixture({ empty: true }); assert.equal(x.code, 1); assert.match(x.output, /\/notes\/guide\.html: 缺少 SSR 正文或 canonical；修正：.*head\.html/);
 });
 test('release verifier rejects a root response different from index.html', async () => {
   const x = await shellFixture({ wrongRoot: true }); assert.equal(x.code, 1); assert.match(x.output, /dist\/index\.html 逐位元組不符/);
