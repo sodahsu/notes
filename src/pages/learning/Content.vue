@@ -12,11 +12,11 @@ import Disclosure from '../../components/ui/Disclosure.vue';
 // 依讀者的工作分兩組；每張卡先寫讀者手上的工作，再寫這套教材教什麼。
 const groups = [
   { id: 'office', title: '辦公應用', span: '', columns: '', topics: [
-    { icon: 'doc', title: 'Claude App', question: '比對兩版文件、整理會議紀錄、核對報表資料', audience: '適合：行政、財務、人資', outcome: '讓 Claude 整理與核對資料，知道哪些要自己確認。', action: '開始 Claude 入門', href: 'claude-guide.html' },
+    { icon: 'doc', title: 'Claude App', what: '聽得懂中文的 AI 助理', question: '比對兩版文件、整理會議紀錄、核對報表資料', audience: '適合：行政、財務、人資', outcome: '讓 Claude 整理與核對資料，知道哪些要自己確認。', action: '開始 Claude 入門', href: 'claude-guide.html' },
   ] },
   { id: 'dev', title: 'AI 開發', span: 'lg:col-span-2', columns: 'md:grid-cols-2', topics: [
-    { icon: 'people', title: 'Orca × OpenSpec', question: '需求一直改、畫面要調整、多個 AI 同時開工難管理', audience: '適合：PM、SA、設計、工程', outcome: '說清楚要改什麼、交給誰、怎麼驗收。', action: '選擇工作情境', href: 'index.html' },
-    { icon: 'code', title: 'Codex 模型與派工', question: '這個開發任務該用哪個模型？小任務能分給多個 AI 嗎？', audience: '適合：AI 開發使用者、團隊主管', outcome: '替手上的任務選模型和推理程度。', action: '比較模型與派工方式', href: 'codex-models.html' },
+    { icon: 'people', title: 'Orca × OpenSpec', what: '讓多個 AI 分頭做事，再由你檢查', question: '需求一直改、畫面要調整、多個 AI 同時開工難管理', audience: '適合：PM、SA、設計、工程', outcome: '說清楚要改什麼、交給誰、怎麼驗收。', action: '選擇工作情境', href: 'index.html' },
+    { icon: 'code', title: 'Codex 模型與派工', what: 'Codex 是 OpenAI 的寫程式 AI', question: '這個開發任務該用哪個模型？小任務能分給多個 AI 嗎？', audience: '適合：AI 開發使用者、團隊主管', outcome: '替手上的任務選模型和推理程度。', action: '比較模型與派工方式', href: 'codex-models.html' },
   ] },
 ];
 
@@ -33,8 +33,8 @@ const keywords = [
   { term: '排程', hint: '例行工作自動開始。', href: 'claude-guide.html#ch12' },
   { term: '文件比對', hint: '比對文件與試算表。', href: 'claude-guide.html#ch7' },
   { term: '個資與資安', hint: '哪些資料不能給 AI。', href: 'claude-guide.html#office-safety' },
-  { term: 'Worktree', hint: '名詞是什麼意思。', href: 'guide.html#reference' },
-  { term: 'Worker 沒回應', hint: '先查清楚，再停止或重試。', href: 'guide.html#watchdog' },
+  { term: 'Worktree', hint: '給這次工作專用的獨立資料夾。', href: 'guide.html#reference' },
+  { term: 'Worker 沒回應', hint: '派出去的 AI 沒消息，先查再處理。', href: 'guide.html#watchdog' },
   { term: 'OpenSpec', hint: '開工前寫清楚驗收。', href: 'guide.html#openspec' },
   { term: '推理程度（Effort）', hint: '什麼工作選哪一級。', href: 'codex-models.html#effort' },
   { term: 'Ultra／UltraCode', hint: '分工和想更深的差別。', href: 'codex-models.html#luna' },
@@ -48,6 +48,7 @@ const keywords = [
     <Hero id="hub-title" href="#topics" cta="瀏覽學習專題" art="learning">
       <template #title>AI 實務<wbr>學習中心</template>
       <template #subtitle>從手上的工作，選一套教材開始。</template>
+      <SiteLink class="underline" href="claude-guide.html#guide"><span class="whitespace-nowrap">第一次用 AI？</span><span class="whitespace-nowrap">先請 Claude 幫你寫一封信 →</span></SiteLink>
     </Hero>
 
     <section id="topics" class="scroll-mt-6" aria-label="學習專題">
@@ -83,7 +84,7 @@ const keywords = [
 
     <section id="keywords" class="scroll-mt-6" aria-label="依關鍵字找">
       <Container class="py-16 md:py-24">
-        <SectionTitle title="依關鍵字找">知道要查什麼，從這裡直接跳。</SectionTitle>
+        <SectionTitle title="依關鍵字找">從這裡直接跳。</SectionTitle>
         <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,9.5rem),1fr))] gap-x-4 md:gap-x-6 lg:grid-cols-4">
           <li v-for="item in keywords" :key="item.term" class="min-w-0 border-t border-ink">
             <SiteLink class="keyword-link group block h-full min-h-11 py-4" :href="item.href"><strong class="block font-bold underline underline-offset-4 group-hover:decoration-accent-ink">{{ item.term }}</strong><span class="mt-1 block text-note text-balance text-ink-2">{{ item.hint }}</span></SiteLink>

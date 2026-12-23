@@ -8,14 +8,14 @@ import Effort from './effort.vue';
 import Dispatch from './dispatch.vue';
 import Luna from './luna.vue';
 import Sources from './sources.vue';
-const next = [{ href:'guide.html#orchestration', title:'多 Agent 協作', description:'要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。' }];
+const next = [{ href:'guide.html#orchestration', title:'多個 AI 協作', description:'要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。' }];
 </script>
 <template>
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
   <main class="codex-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
     <Hero id="codex-title" href="#models" cta="選模型" art="codex" keep-backdrop title-class="max-w-[6em]">
       <template #title>Codex 模型<wbr>與派工</template>
-      <template #subtitle><span class="break-keep">給用 Codex 開發的<wbr>人與團隊主管：<wbr>依手上的工作<wbr>選模型與推理程度。</span></template>
+      <template #subtitle><span class="break-keep">Codex 是 OpenAI 的寫程式 AI，<wbr>有好幾個模型。<wbr>這頁幫你照手上的工作選，<wbr>不多花額度。</span></template>
       資料核對日 2026-12-22
     </Hero>
 

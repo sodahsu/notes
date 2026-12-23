@@ -50,6 +50,11 @@ test("learning entry supports task-first reading and next actions",()=>{
 });
 
 test("model and orchestration guides provide a first-use example",()=>{
+  assert.match(codex,/Codex 是 OpenAI 的寫程式 AI，/);
+  assert.match(codex,/可選模型依方案而異。<\/p>[\s\S]*現在試一次<\/h3><ol[^>]*><li>[^<]*\/model。<\/li><li>選 GPT-6\.2 Sol 和 Medium。<\/li><li>[^<]*只改這個檔案[^<]*<\/li><li>做完打開修改內容看一遍。<\/li><\/ol>[\s\S]*id="effort"/);
+  assert.doesNotMatch(codex,/主代理/);
+  assert.match(stripSlotBoundaries(hub),/<a[^>]*href="claude-guide\.html#guide"[^>]*>(<!--[^>]*-->)*<span[^>]*>第一次用 AI？<\/span><span[^>]*>先請 Claude 幫你寫一封信 →<\/span>/);
+  assert.equal((hub.match(/<p class="what [^"]*">[^<]+<\/p>/g)||[]).length,3);
   assert.match(codex,/第一次選模型/);
   assert.match(codex,/第一次試用/);
 });
@@ -133,6 +138,6 @@ test("HUB-03 HUB-30: intro steps follow the topic cards and Codex states its che
   assert.match(spec,/資料核對日 2026-12-22/);
   assert.match(codex,/切版、畫面、介面操作、局部修正<\/td><td[^>]*><strong[^>]*>GPT-6\.1 Terra<\/strong>/);
   assert.match(codex,/UltraCode 是一種做法/);
-  assert.doesNotMatch(codex,/Commander/);assert.match(codex,/id="dispatch"[\s\S]*負責分派工作的主代理用 GPT-6\.2 Sol · Medium；其他工作照<a[^>]*href="#models"/);
+  assert.doesNotMatch(codex,/Commander/);assert.match(codex,/id="dispatch"[\s\S]*負責分派工作的 AI 用 GPT-6\.2 Sol · Medium；其他工作照<a[^>]*href="#models"/);
   assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');
 });

@@ -63,8 +63,8 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   <main class="index-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
     <Hero id="hero" href="#journey" cta="選擇工作情境" art="orca" title-class="max-w-none text-[length:min(var(--text-display),10.5vw)]!">
       <template #title><span class="whitespace-nowrap">Orca × OpenSpec</span><br>開發協作入門</template>
-      <template #subtitle><span class="break-keep">給 PM、SA、<wbr>設計師與工程師：<wbr>用三個工作情境<wbr>認識 Orca × OpenSpec。</span></template>
-      <span class="whitespace-nowrap">這是可互動的情境示範，</span><span class="whitespace-nowrap">不會真的操作你的專案。</span><SiteLink class="whitespace-nowrap underline" href="guide.html#quickstart">快速入門 →</SiteLink>
+      <template #subtitle><span class="break-keep">Orca 讓多個 AI 分頭做事，<wbr>OpenSpec 先講好怎樣算完成。</span></template>
+      <span class="whitespace-nowrap">點一個你遇過的狀況看看。</span><span class="whitespace-nowrap">這是可互動的情境示範，</span><span class="whitespace-nowrap">不會真的操作你的專案。</span><SiteLink class="whitespace-nowrap underline" href="guide.html#quickstart">快速入門 →</SiteLink>
     </Hero>
 
     <section id="journey" class="scroll-mt-6" aria-label="選擇工作情境">
@@ -93,7 +93,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
             </div>
           </div>
           <SiteLink id="missionGuide" class="mt-4 inline-flex min-h-11 items-center bg-ink px-5 font-bold text-white" :href="`guide.html?case=${encodeURIComponent(selected.guide)}#tutorialLab`">看完整 {{ selected.steps }} ↗</SiteLink>
-          <Disclosure id="missionPromptDetails" ref="promptDetails" class="mt-4" title="可複製的 AI 指令">
+          <Disclosure id="missionPromptDetails" ref="promptDetails" class="mt-4" title="把這段話貼給你的 AI 試試">
             <p>複製下方提示詞（Prompt），貼到你有權使用的 AI 或 Orca Agent。請改用不含機敏資訊的練習資料，不要貼入客戶個資。</p>
             <label for="missionPrompt" class="block text-note font-bold">第一句 Prompt</label>
             <textarea id="missionPrompt" ref="promptField" v-model="draft" class="block min-h-28 w-full resize-y border border-ink bg-bg p-3 font-mono text-note" rows="4" spellcheck="false" autocomplete="off" aria-describedby="missionSwap"></textarea>
@@ -107,7 +107,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
 
     <section id="learn" class="bg-ink text-white">
       <Container class="py-12 md:flex md:items-center md:justify-between md:gap-8 md:py-16">
-        <div><h2 class="text-title font-bold">完整操作與進階教學</h2><p class="mt-3 text-body">手冊有 12 種職能、13 步教學，含 Worktree、Worker、OpenSpec。</p></div>
+        <div><h2 class="text-title font-bold">完整操作與進階教學</h2><p class="mt-3 text-body">手冊有 12 種職能的用法和 13 步互動教學，從安裝教到多個 AI 分工。</p></div>
         <!-- 全站焦點框是黑色，黑底上要改成白色才看得見 -->
         <SiteLink class="mt-6 inline-flex min-h-13 shrink-0 items-center bg-surface px-6 font-bold text-ink focus-visible:outline-white! md:mt-0" href="guide.html">打開完整手冊 →</SiteLink>
       </Container>
@@ -115,7 +115,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   </main>
   <Container class="py-10 md:py-16 [&_a+a]:mt-8">
     <NextTopic :links="[
-      {href:'guide.html#quickstart',title:'第一次開始',description:'準備動手時，從安裝 Orca、準備 Agent、加入既有專案三步開始；第一次先用測試專案或低風險任務。'},
+      {href:'guide.html#quickstart',title:'第一次開始',description:'準備動手時，從安裝 Orca、準備寫程式的 AI、加入既有專案三步開始；第一次先用測試專案或低風險任務。'},
       {href:'claude-guide.html',title:'Claude App',description:'工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。'}
     ]" />
   </Container>
