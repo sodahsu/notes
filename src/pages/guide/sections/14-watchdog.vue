@@ -6,7 +6,7 @@ import Fold from "../Fold.vue";
 import FlowMap from "../../../components/FlowMap.vue";
 </script>
 <template>
-<Chapter id="watchdog" group="遇到問題查這裡" title="心跳與故障處理" subtitle="不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復">
+<Chapter id="watchdog" title="心跳與故障處理" description="AI 沒回應時先查什麼、什麼時候才能重試">
       <h3 id="watchdog-triage-title">看到什麼，先做什麼</h3>
       <div class="duo-wide max-md:[&>.flow-map]:my-2! xl:flex xl:items-start xl:gap-8 xl:[&>.flow-map]:w-105! xl:[&>.flow-map]:shrink-0 xl:[&>div]:min-w-0">
         <FlowMap label="AI 沒回話時先看狀態：還在跑就等它做完；確定停了才能重試；不確定就繼續查，不要停掉或重派" from="AI 沒回話|先看狀態" :items="['還在跑|等它做完','確定停了|才能重試','不確定|繼續查，不要停掉或重派']" />

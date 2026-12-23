@@ -7,7 +7,7 @@ import Tile from "../Tile.vue";
 import Flow from "../Flow.vue";
 </script>
 <template>
-<Chapter id="teamwork" group="團隊協作" title="從需求到交付" subtitle="每一棒都有負責人、交付物與驗收證據">
+<Chapter id="teamwork" title="從需求到交付" description="每個階段誰負責、誰批准">
       <Flow label="專案端到端交付流程" :steps="['需求登記', 'SA／PO 核准|human', '設計／製作', '測試／資安', '送審／上線|human', '監控／維運']" />
       <Callout><b>AI 不能代簽核准。</b>價值、範圍、業務規則與接受條件，由 PO／業務確認。</Callout>
       <Fold title="各階段誰負責、誰批准" bare>

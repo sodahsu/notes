@@ -2,14 +2,14 @@
 import Callout from "../Callout.vue";
 import Card from "../Card.vue";
 import Chapter from "../Chapter.vue";
-import Fold from "../Fold.vue";
 import Flow from "../Flow.vue";
 </script>
 <template>
-<Chapter id="planning" group="每天怎麼用" title="計畫與規格" subtitle="先把問題與驗收寫清楚，再決定要不要派 AI">
+<Chapter id="planning" title="計畫與規格" description="從需求到驗收的六步，附計畫提示詞">
       <Flow label="AI 計畫審查流程" :steps="['需求與來源', '只讀不改的調查', '草擬計畫', '人工確認|human', '分工執行', '驗收與交接|human']" />
       <Callout><b>橘色步驟由人來做。</b>AI 不能代替 PM、SA 或業務負責人核准。</Callout>
-      <Fold title="三種分工與計畫提示詞">
+      <div class="detail-body max-w-none!">
+        <h3>三種分工與計畫提示詞</h3>
         <Callout><b>重要界線：</b>文件分析不必預設建立 Git Worktree。只有要修改版本控管內容、開發或測試時才依實際權限使用。</Callout>
         <p>Planning 是一種工作方法，不是 Orca 內建的專案管理模組。</p>
         <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
@@ -32,7 +32,7 @@ import Flow from "../Flow.vue";
 把「已確認」「推論」「待確認」分開，不得把 AI 猜測寫成正式規格。
 最後標示：計畫完成，尚未執行。等待人工核准。</pre>
       </div>
-        </Fold>
+      </div>
       </Chapter>
 
 

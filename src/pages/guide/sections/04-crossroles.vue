@@ -5,8 +5,8 @@ import Fold from "../Fold.vue";
 import CopyPrompt from "../CopyPrompt.vue";
 </script>
 <template>
-<Chapter id="crossroles" group="入門" title="依職能找用法" subtitle="先選你要完成的工作，不必先學完整個 Orca">
-    <template #lead><p class="mt-3">這是建議做法，不是 Orca 內建功能。</p></template>
+<Chapter id="crossroles" title="依職能找用法" description="12 種工作各自的做法和提示詞">
+      <p>這是建議做法，不是 Orca 內建功能。</p>
       <Callout>Orca 幫忙協作和留紀錄；決定與品質由人負責。</Callout>
       <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
 

@@ -5,7 +5,7 @@ import Tile from "../Tile.vue";
 import Icon from "../../../components/Icon.vue";
 </script>
 <template>
-<Chapter id="mobile" group="每天怎麼用" title="手機與裝置測試" subtitle="先判斷你要測哪一種手機情境">
+<Chapter id="mobile" title="手機與裝置測試" description="三種手機情境各用哪個工具">
 
       <div class="grid gap-4 md:gap-6 md:grid-cols-3">
         <Tile icon="screen" class="accent"><strong>只想看手機版排版？</strong><p>用瀏覽器模擬手機尺寸，最快。</p></Tile>

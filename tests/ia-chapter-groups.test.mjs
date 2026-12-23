@@ -16,23 +16,6 @@ role-backend role-qa role-security role-devops role-support role-lead teamwork q
 openspec designer frontend problems problemNav problemPanel problemKicker problemTitle
 problemFeature problemPlain problemEngineer problemLocation problemMedia problemSteps
 problemOpenSpec problemPrompt problemVerify orchestration watchdog safety mobile reference`.split(/\s+/);
-const originalSubtitles = new Map([
-  ["why", "什麼時候值得使用 Orca？"],
-  ["journey", "從需求、畫面到程式：三個實際工作案例"],
-  ["crossroles", "先選你要完成的工作，不必先學完整個 Orca"],
-  ["teamwork", "每一棒都有負責人、交付物與驗收證據"],
-  ["quickstart", "裝好 Orca、準備一個練習專案，就能做第一個任務"],
-  ["planning", "先把問題與驗收寫清楚，再決定要不要派 AI"],
-  ["openspec", "Orca 帶 AI 做事，OpenSpec 記下該做成什麼"],
-  ["designer", "不用先變工程師，先學會「指、看、改、驗」"],
-  ["frontend", "每天照這個順序做"],
-  ["problems", "我現在遇到這個問題，要用哪個 Orca 功能？"],
-  ["orchestration", "不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責"],
-  ["watchdog", "不要只知道 AI 在跑；要知道它是否還活著、是否卡住，以及如何安全恢復"],
-  ["safety", "先確認 AI 能做什麼，再決定放手到什麼程度"],
-  ["mobile", "先判斷你要測哪一種手機情境"],
-  ["reference", "看到術語不用怕，先翻成白話"],
-]);
 // g、w、sh 是已刪除的隱藏插畫內部漸層／濾鏡 id，沒有對外錨點用途，故不列入。
 const claudeIds = `main top guide guide-title guide-stages guide-card guide-kicker step-title step-desc
 guide-body roles role-intro practice case-role case-title practice-download case-downloads
@@ -82,51 +65,48 @@ const orcaContract = contract("chapter-group-contract");
 const claudeContract = contract("claude-chapter-group-contract");
 const sectionIds = contract("page-section-contract").map(([id]) => id);
 
-test("Orca chapter index covers the section contract in DOM order within each group", () => {
-  const toc = nav(orca, "chapter-toc");
-  assert.match(toc, /aria-label="本頁目錄"/);
-  // 預設展開：本頁目錄是唯一章節導覽，無 JavaScript 時桌機也要看得到；窄螢幕由腳本收合（HUB-12）
-  assert.match(toc, /<details class="lab-accordion" open(?:="")?>\s*<summary>本頁目錄<\/summary>/);
-  const heroStart = orca.indexOf('data-hero-band');
-  assert.ok(heroStart >= 0, "missing Orca hero");
-  const heroEnd = orca.indexOf("</section>", heroStart);
-  assert.ok(orca.indexOf(toc) > heroEnd && orca.indexOf(toc) < orca.indexOf(`<section id="${sectionIds[0]}"`),
-    "chapter index belongs between the hero and first chapter");
-  assert.deepEqual(orcaContract.map(([id]) => id).sort(), [...sectionIds].sort(), "chapter assignment");
-  const groups = Map.groupBy(orcaContract, ([, group]) => group);
-  const expected = [...groups.values()].flatMap(rows =>
-    rows.toSorted(([left], [right]) => sectionIds.indexOf(left) - sectionIds.indexOf(right)));
-  assert.deepEqual(groupedLinks(toc, "chapter-toc-group"), expected);
-  // 章首不放編號（HUB-12），編號只在目錄，仍須依章節順序 01–15
-  assert.deepEqual([...toc.matchAll(/data-n="(\d+)"/g)].map(([, n]) => n), sectionIds.map((_, i) => String(i + 1).padStart(2, "0")));
+// 章節列就是目錄（HUB-12）：依 DOM 順序讀出組別小標與每一章
+const chapterList = orca.slice(orca.indexOf('id="chapter-toc"'), orca.indexOf("<aside"));
+const chapters = [];
+let currentGroup;
+for (const [, group, tag, attrs] of chapterList.matchAll(/<p class="chapter-group">([^<]+)<\/p>|<(details|section)\b([^>]*\bid="[^"]+"[^>]*)>/g)) {
+  if (group) { currentGroup = group; continue; }
+  const id = attrs.match(/\bid="([^"]+)"/)[1];
+  if (sectionIds.includes(id)) chapters.push({ id, group: currentGroup, tag, attrs });
+}
+
+test("Orca chapter rows cover the section contract in order, grouped, with #chapter-toc around them", () => {
+  assert.ok(orca.includes('id="chapter-toc"'), "missing #chapter-toc");
+  const heroEnd = orca.indexOf("</section>", orca.indexOf("data-hero-band"));
+  assert.ok(heroEnd > 0 && orca.indexOf('id="chapter-toc"') > heroEnd, "chapter list follows the hero");
+  assert.deepEqual(chapters.map(c => c.id), sectionIds, "chapter order");
+  assert.deepEqual(chapters.map(c => [c.id, c.group]), orcaContract.map(([id, group]) => [id, group]));
 });
 
-test("Orca headings and quick links use contract labels and use plain-language subtitles", () => {
-  const headings = new Map([...orca.matchAll(
-    /<section id="([^"]+)" class="section(?: [^"]*)?">\s*<div[^>]*>(?:\s|<!--.?-->)*<div[^>]*>\s*<div>[\s\S]*?<h2[^>]*>([^<]+)<\/h2>[\s\S]*?<p class="chapter-subtitle(?: [^"]*)?">([^<]+)<\/p>/g,
-  )].map(([, id, heading, subtitle]) => [id, { heading, subtitle }]));
-  for (const [id, , label] of orcaContract) {
+test("Orca chapter rows use the contract title and one-line description; only 第一次開始 is open", () => {
+  for (const [id, , label, description] of orcaContract) {
     assert.ok([...label.replace(/\s/g, "")].length <= 10, `#${id} short label exceeds ten characters`);
-    assert.equal(headings.get(id)?.heading, label, `#${id} short label`);
+    const chapter = chapters.find(c => c.id === id);
+    if (id === "quickstart") {
+      assert.equal(chapter.tag, "section", "第一次開始 is laid out open");
+      assert.match(chapterList, new RegExp(`<section id="quickstart"[\\s\\S]{0,400}?<h2[^>]*>${label}</h2>`));
+      continue;
+    }
+    // id 放在 details 本身：client.js 只展開目標自己或外層
+    assert.equal(chapter.tag, "details", `#${id} must be the details element`);
+    assert.doesNotMatch(chapter.attrs, /\sopen\b/, `#${id} starts collapsed`);
+    const row = chapterList.slice(chapterList.indexOf(chapter.attrs)).match(/<summary[^>]*>([\s\S]*?)<\/summary>/)[1].replace(/<!--.*?-->/g, "");
+    assert.equal(row, `<h2>${label}</h2><span>${description}</span>`, `#${id} row`);
+    assert.ok(chapterList.includes(`<a href="#${id}">收起這章 ↑</a>`), `#${id} closes itself`);
   }
-  for (const [id, subtitle] of originalSubtitles) {
-    assert.equal(headings.get(id)?.subtitle, subtitle, `#${id} original subtitle`);
-  }
-
-  const quickLinks = nav(orca, "chapter-quick-links");
-  const lookupGroup = orcaContract.find(([id]) => id === "reference")[1];
-  assert.ok(quickLinks.includes(`aria-label="${lookupGroup}"`));
-  assert.deepEqual(links(quickLinks), orcaContract.filter(([, group]) => group === lookupGroup)
-    .map(([id, , label]) => [id, label]));
-  assert.ok(orca.indexOf(quickLinks) > orca.lastIndexOf("</section>"), "quick links belong below the chapters");
+  assert.doesNotMatch(orca, /chapter-subtitle|chapter-quick-links|data-n=|回本頁目錄|本頁目錄/);
 });
 
-test("Orca chapter index is the only chapter navigation (HUB-21)", () => {
-  assert.doesNotMatch(orca, /<nav[^>]*class="(?:[^"]* )?topnav[ "]/, "duplicate quick navigation must stay removed");
+test("Orca chapter rows are the only chapter navigation (HUB-21)", () => {
+  assert.doesNotMatch(orca, /<nav[^>]*class="(?:[^"]* )?(?:topnav|chapter-toc)[ "]/, "no second chapter index");
   const sectionNavs = [...orca.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)].map(([html]) => html)
     .filter(html => links(html).filter(([id]) => sectionIds.includes(id)).length >= 5);
-  assert.equal(sectionNavs.length, 1, "one navigation lists the chapters");
-  assert.match(sectionNavs[0], /class="chapter-toc/);
+  assert.equal(sectionNavs.length, 0, "no separate navigation lists the chapters");
 });
 
 test("Claude index groups exactly the reference lessons and retains their anchor targets", () => {
@@ -148,7 +128,7 @@ test("Both pages preserve existing IDs and the Orca section order", () => {
       assert.ok(ids.includes(id), `${page} lost #${id}`);
     }
   }
-  assert.deepEqual([...orca.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id), sectionIds);
+  assert.deepEqual(chapters.map(c => c.id), sectionIds);
 });
 
 test("Claude compare row starts closed and opens with no second fold (HUB-21)", () => {

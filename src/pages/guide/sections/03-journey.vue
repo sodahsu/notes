@@ -10,7 +10,7 @@ import tutorials from "../tutorials.json";
 const tutorialDataScript = `<script type="application/json" id="tutorialData">${JSON.stringify(tutorials).replaceAll("<", "\\u003c")}</scr` + `ipt>`;
 </script>
 <template>
-<Chapter id="journey" group="入門" title="看一個任務如何完成" subtitle="從需求、畫面到程式：三個實際工作案例">
+<Chapter id="journey" title="看一個任務如何完成" description="需求、畫面、多個 AI：三個案例照著點一次">
 
       <div class="grid gap-4 md:gap-6 md:grid-cols-3">
         <Tile as="article" icon="doc" class="accent action relative flex flex-col gap-3">

@@ -1,12 +1,10 @@
 @reference "../../styles/main.css";
 /* 本頁重複出現的元件；放 components 層，個別位置仍可用工具類別調整 */
 @layer components {
- :where(.guide-page .section a) {@apply underline underline-offset-4;}
+ :where(.guide-page :is(.section,.chapter-row) a) {@apply underline underline-offset-4;}
  :where(.guide-page .detail-body>*+*) {@apply mt-4;}
- .guide-page .section-card {@apply border-t border-ink pt-6 md:pt-12;}
- :where(.guide-page .section-card>*+*) {@apply mt-4 md:mt-6;}
  .guide-page .chapter-group {@apply text-note font-bold text-accent-ink;}
- .guide-page .chapter-subtitle {@apply mt-2 text-lead text-ink-2;}
+ .guide-page .chapter-list>.ui-page:not(details) {@apply mt-8 mb-2 first:mt-0;}
  .guide-page :is(.role-jump,.chapter-back a) {@apply inline-flex min-h-11 items-center font-bold;}
  .guide-page .btn {@apply inline-flex min-h-11 cursor-pointer items-center border border-ink px-4 py-2 font-semibold no-underline disabled:opacity-45;}
  .guide-page .callout {@apply border-l-2 border-accent-ink pl-4;}
@@ -18,11 +16,18 @@
  .guide-page .label {@apply mb-1 text-note font-bold text-ink-2;}
  .guide-page .badge {@apply inline-block border border-ink px-2 text-note font-semibold;}
 }
-/* 版面寫在元件的工具類別上，這裡只留工具類別不適合表達的規則。
-   目錄編號是偽元素（data-n），目前章節由腳本掛 aria-current */
-.guide-page .chapter-toc li a {display:flex;align-items:center;gap:8px;min-height:44px;line-height:1.4}
-.guide-page .chapter-toc li a::before {content:attr(data-n);flex:none;font-weight:400}
-.guide-page .chapter-toc a[aria-current] {font-weight:700;text-decoration:underline 2px var(--color-accent-ink);text-underline-offset:4px}
+/* 章節列（HUB-22）：細線分隔。手機標題在上、說明在下；768px 起標題左、說明右、「＋」在最右 */
+.guide-page .chapter-row+.chapter-row {border-top:0}
+.guide-page .chapter-row>summary {display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 16px;text-wrap:pretty}
+.guide-page .chapter-row>summary>h2 {grid-column:1;font-size:var(--text-lead);line-height:var(--text-lead--line-height);font-weight:700}
+.guide-page .chapter-row>summary>span {grid-column:1;font-weight:400;color:var(--color-ink-2);text-wrap:balance}
+.guide-page .chapter-row>summary::after {grid-column:2;grid-row:1/span 2;align-self:center}
+@media(min-width:768px) {
+ .guide-page .chapter-row>summary {grid-template-columns:14rem minmax(0,1fr) auto;align-items:center}
+ .guide-page .chapter-row>summary>span {grid-column:2;grid-row:1}
+ .guide-page .chapter-row>summary::after {grid-column:3;grid-row:1}
+}
+.guide-page .chapter-row>div {padding-bottom:32px}
 
 /* 流程方塊與箭頭：箭頭是偽元素，掛在前一格，換行時才不會落在行首 */
 .guide-page .sop li {position:relative;border:1px solid var(--color-ink);background:var(--color-surface);padding:8px 12px;font-weight:600}

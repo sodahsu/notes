@@ -8,7 +8,7 @@ import FlowMap from "../../../components/FlowMap.vue";
 import Jump from "../Jump.vue";
 </script>
 <template>
-<Chapter id="orchestration" group="團隊協作" title="多 Agent 協作" subtitle="不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責">
+<Chapter id="orchestration" title="多 Agent 協作" description="一個 AI 分派、其他 AI 執行；第一次用可以先跳過">
       <div class="duo max-md:[&>.flow-map]:my-2! md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
         <FlowMap label="分派的 AI 拆工作，三個執行的 AI 在授權範圍內分頭做，最後由分派的 AI 驗收" from="分派的 AI|拆工作" :items="['執行的 AI|工作 1','執行的 AI|工作 2','執行的 AI|工作 3']" to="分派的 AI|驗收" />
         <div>

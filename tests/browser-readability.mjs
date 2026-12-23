@@ -24,7 +24,7 @@ const wideContainers = {
   'learning.html': ['main.learning-main #topics > div'],
   'claude-guide.html': ['#start > div', '#office-safety > .on-dark > div'],
   'index.html': ['main.index-main #journey > div'],
-  'guide.html': ['#why > .section-card', '#chapter-toc'],
+  'guide.html': ['#why', '#quickstart > .ui-page'],
   'codex-models.html': ['main.codex-main #models > div'],
 };
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
