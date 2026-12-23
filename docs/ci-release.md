@@ -26,6 +26,13 @@ node scripts/size-baseline.mjs
 
 回復：透過獨立人工核准的 revert PR 恢復原版本，不能以放行失敗 gate 當回復方式。
 
+## 版號
+每個上線版本都要查得到版號。`package.json` 的 `version` 採語意化版號：整站改版升主版號，新教材或新功能升次版號，修正與內容更新升修訂號。第一個有版號的版本是 v1.0.0，更早的發布不回頭補標。
+
+1. 發布前先在 `dev` 更新版號：`npm version X.Y.Z --no-git-tag-version`（會一起改 `package.json` 與 `package-lock.json`）。
+2. 發布 PR（`dev` → `main`）的標題帶版號：`release: vX.Y.Z 這次改了什麼`。
+3. 合併且 Deploy Pages 全部成功後，在 `main` 的合併 commit 打 `vX.Y.Z` tag 並建立 GitHub Release，寫明變更與已知事項。發布失敗不打 tag，修好後改用下一個修訂號。
+
 ## 已知限制
 - 建置與瀏覽器工作固定 `ubuntu-24.04`：固定版本的 Playwright 曾因 `ubuntu-latest` 升到 26.04 而安裝瀏覽器失敗，發布因此中止。升級 runner 前先確認 Playwright 支援。
 - Playwright 連線時 Chromium 會停用 prerender（`PrerenderingDisabledByDevTools`），自動測試只能驗到瀏覽器有依規則嘗試預載，換頁耗時要另用不停用 prerender 的工具量。
