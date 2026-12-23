@@ -8,7 +8,7 @@ defineProps({ href: String, cta: String, art: String, titleClass: { type: String
 
 <template>
   <section class="relative">
-    <Container class="pt-5 pb-4 md:pt-10 md:pb-8">
+    <Container class="pt-5 pb-4 md:pt-8 md:pb-7">
       <!-- 桌機的文字欄寬要扣掉插畫寬與內縮，插畫才不會蓋字（HUB-32） -->
       <div class="md:max-w-[calc(100%-clamp(260px,60vw-190px,540px)-88px)]">
         <h1 :class="['break-keep text-display font-bold tracking-tight', titleClass]"><slot name="title" /></h1>
