@@ -403,7 +403,8 @@
 | 排程 | claude-guide.html#ch12 |
 | 文件比對 | claude-guide.html#ch7 |
 | 個資與資安 | claude-guide.html#office-safety |
-| Worktree | guide.html#reference |
+| Git | guide.html#git-worktree |
+| 工作樹（Worktree） | guide.html#git-worktree |
 | Worker 沒回應 | guide.html#watchdog |
 | OpenSpec | guide.html#openspec |
 | 推理程度（Effort） | codex-models.html#effort |

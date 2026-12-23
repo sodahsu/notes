@@ -1050,12 +1050,13 @@ for (const device of viewports) {
     test('HUB-29 ' + device.name + ' ' + mode + ': every keyword lands on visible content', () => onGuide(device, {javaScriptEnabled}, async page => {
       // 只驗連結與定位，不等外部字體。
       await page.route('https://fontsapi.zeoseven.com/**', route => route.abort());
-      for (const href of keywordTargets) {
+      // 不同關鍵字可能指向同一段（Git 與工作樹），同一目標走一次，每個連結都量高度。
+      for (const href of new Set(keywordTargets)) {
         // 停用 JavaScript 時 domcontentloaded 不等樣式檔，太早量高度會量到無樣式的連結。
         await page.goto(getPageUrl('learning.html'), {waitUntil: 'load'});
         const link = page.locator('#keywords a[href="' + href + '"]');
-        assert.ok(await height(link) >= 44, href);
-        await link.click();
+        for (const item of await link.all()) assert.ok(await height(item) >= 44, href);
+        await link.first().click();
         const [path, id] = href.split('#');
         await page.waitForURL(url => url.pathname.endsWith('/' + path) && url.hash === '#' + id);
         await page.waitForLoadState(javaScriptEnabled ? 'networkidle' : 'load');
