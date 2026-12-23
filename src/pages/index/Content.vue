@@ -61,8 +61,8 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
   ]" class="max-[359px]:[&_nav]:gap-2!" />
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
   <main class="index-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
-    <Hero id="hero" href="#journey" cta="選擇工作情境" art="orca" title-class="max-w-[6em]">
-      <template #title>AI 開發協作<wbr>與工作流程</template>
+    <Hero id="hero" href="#journey" cta="選擇工作情境" art="orca" title-class="max-w-none text-[length:min(var(--text-display),10.5vw)]!">
+      <template #title><span class="whitespace-nowrap">Orca × OpenSpec</span><br>開發協作入門</template>
       <template #subtitle><span class="break-keep">給 PM、SA、<wbr>設計師與工程師：<wbr>用三個工作情境<wbr>認識 Orca × OpenSpec。</span></template>
       <span class="whitespace-nowrap">這是可互動的情境示範，</span><span class="whitespace-nowrap">不會真的操作你的專案。</span><SiteLink class="whitespace-nowrap underline" href="guide.html#quickstart">快速入門 →</SiteLink>
     </Hero>
@@ -97,7 +97,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
             <p>複製下方提示詞（Prompt），貼到你有權使用的 AI 或 Orca Agent。請改用不含機敏資訊的練習資料，不要貼入客戶個資。</p>
             <label for="missionPrompt" class="block text-note font-bold">第一句 Prompt</label>
             <textarea id="missionPrompt" ref="promptField" v-model="draft" class="block min-h-28 w-full resize-y border border-ink bg-bg p-3 font-mono text-note" rows="4" spellcheck="false" autocomplete="off" aria-describedby="missionSwap"></textarea>
-            <p id="missionSwap">{{ selected.swap }}文字框可以直接修改，複製的是框內目前內容；切換情境會回到原文，不會儲存。</p>
+            <p id="missionSwap">{{ selected.swap }}文字框可以直接修改。</p>
             <div class="flex flex-wrap items-center gap-4"><button type="button" id="copyMission" class="min-h-11 cursor-pointer border border-ink px-4 font-bold" @click="copyPrompt">複製這句話</button><span id="missionCopyStatus" class="text-note" role="status" aria-live="polite">{{ copyStatus }}</span></div>
           </Disclosure>
         </div>

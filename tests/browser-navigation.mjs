@@ -183,7 +183,7 @@ for (const [engine, launcher] of engines) {
           await ready(page);
           await page.screenshot({ path: resolve(out, label + '-learning-before.png') });
           const expected = reducedMotion === 'no-preference';
-          const first = await navigateAndSample(page, base, names[1], 'AI 開發協作與工作流程', label + '-to-orca');
+          const first = await navigateAndSample(page, base, names[1], '開發協作入門', label + '-to-orca');
           assert.equal(first, expected, 'view transition must follow prefers-reduced-motion');
           await page.screenshot({ path: resolve(out, label + '-orca.png') });
           const second = await navigateAndSample(page, base, names[0], 'AI 實務學習中心', label + '-to-learning');

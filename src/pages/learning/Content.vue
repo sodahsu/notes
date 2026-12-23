@@ -48,12 +48,11 @@ const keywords = [
     <Hero id="hub-title" href="#topics" cta="瀏覽學習專題" art="learning">
       <template #title>AI 實務<wbr>學習中心</template>
       <template #subtitle>從手上的工作，選一套教材開始。</template>
-      照著範例練習就好。<span class="whitespace-nowrap">不確定怎麼用，</span><span class="whitespace-nowrap">先看<SiteLink class="underline" href="#how">學習方式</SiteLink>。</span>
     </Hero>
 
     <section id="topics" class="scroll-mt-6" aria-label="學習專題">
       <Container class="pt-6 pb-16 md:pt-8 md:pb-24">
-        <SectionTitle title="學習專題">挑最相關的一套，不必依序讀完。</SectionTitle>
+        <SectionTitle title="學習專題" />
         <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
           <section v-for="group in groups" :key="group.id" :class="['topic-group flex min-w-0 flex-col', group.span]" :aria-labelledby="'group-' + group.id">
             <h3 :id="'group-' + group.id" class="mb-3 text-body font-bold">{{ group.title }}</h3>
@@ -103,7 +102,7 @@ const keywords = [
             <p><strong>Orca × OpenSpec：</strong>先選一個常見問題，看整理前後的差異；再到完整手冊學習規格、Worktree、多 Agent 協作與驗收。</p>
             <p><strong>Codex 模型與派工：</strong>比較 Astra、Sol、Terra、Luna，再看推理程度（Effort）、Max、Ultra 與成本；也看 Luna × UltraCode 怎麼分工與驗收。</p>
             <p>可把教材和 AI 工具並排開啟，跟著做再對照預期成果。頁內互動與虛構素材僅供練習，不會直接操作 Claude、Orca 或公司系統。</p>
-            <p>模型能力、額度及功能依版本與帳號而異。網站使用外部靜態字體，不可用時改用系統字體。</p>
+            <p>模型能力、額度及功能依版本與帳號而異。</p>
           </Disclosure>
         </div>
       </Container>

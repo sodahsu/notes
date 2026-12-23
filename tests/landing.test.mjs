@@ -27,7 +27,7 @@ test("short homepage preserves detailed guide and legacy alias", () => {
   assert.ok(home.length < 32_000, "landing should be dramatically shorter than the original guide");
   assert.ok(home.length * 4 < guide.length, "home should not repeat a long technical article");
   assert.ok(home.includes('href="guide.html"'), "full guide should be one click away");
-  assert.match(stripSlotBoundaries(home), /<h1[^>]*>AI 開發協作<wbr>與工作流程<\/h1>/);
+  assert.match(stripSlotBoundaries(home), /<h1[^>]*><span class="whitespace-nowrap">Orca × OpenSpec<\/span><br>開發協作入門<\/h1>/);
   assert.ok(!home.includes('id="watchdog"'), "watchdog belongs in the second level");
   assert.ok(guide.includes('id="watchdog"'), "watchdog guide remains accessible");
   assert.ok(guide.includes('id="tutorialLab"'), "deep interactive tutorial remains accessible");
