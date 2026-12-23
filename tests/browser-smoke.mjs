@@ -1082,7 +1082,7 @@ for (const device of viewports) {
 }
 
 // HUB-23：Codex 頁的長度上限、錨點展開與無 JavaScript 可讀。
-const codexAnchors = ['models', 'effort', 'ultra', 'cost', 'dispatch', 'luna', 'luna-tasks', 'luna-fleet', 'luna-rules', 'sources'];
+const codexAnchors = ['models', 'effort', 'ultra', 'cost', 'dispatch', 'luna', 'luna-tasks', 'luna-effort', 'luna-fleet', 'luna-rules', 'sources'];
 const landed = async (page, id) => {
   await page.waitForFunction(id => {
     const el = document.getElementById(id);

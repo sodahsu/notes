@@ -7,7 +7,7 @@ import PageHeader from '../../components/PageHeader.vue';
 const moved = {
   'definition-title': 'luna',
   'models-title': 'models',
-  'effort-title': 'effort',
+  'effort-title': 'luna-effort',
   'tasks-title': 'luna-tasks',
   'fleet-title': 'luna-fleet',
   'rules-title': 'luna-rules',
@@ -15,7 +15,7 @@ const moved = {
 };
 const links = [
   { href: 'codex-models.html#luna', label: 'Luna × UltraCode 是什麼' },
-  { href: 'codex-models.html#effort', label: 'Luna 的推理程度' },
+  { href: 'codex-models.html#luna-effort', label: 'Luna 的推理程度' },
   { href: 'codex-models.html#luna-tasks', label: '哪些任務適合先交給 Luna' },
   { href: 'codex-models.html#luna-fleet', label: '派工配置：Sol 拆解、Luna 執行、Sol 審查' },
   { href: 'codex-models.html#luna-rules', label: '何時值得開 UltraCode，怎麼證明划算' },

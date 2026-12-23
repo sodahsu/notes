@@ -19,7 +19,7 @@
 
 ### 獨立補充教材
 
-- Luna × UltraCode 派工教材併入 `codex-models.html` 第 04 節（`#luna`、`#luna-tasks`、`#luna-fleet`、`#luna-rules`），Luna 的推理程度用法在 `#effort`；`luna-ultracode-guide.html` 只保留為舊網址轉址頁（見 HUB-23）。不改動短首頁、相容鏡像、完整手冊的章節或導覽契約。
+- Luna × UltraCode 派工教材併入 `codex-models.html` 第 04 節（`#luna`、`#luna-tasks`、`#luna-fleet`、`#luna-rules`），Luna 的推理程度用法在 `#luna-effort`；`luna-ultracode-guide.html` 只保留為舊網址轉址頁（見 HUB-23）。不改動短首頁、相容鏡像、完整手冊的章節或導覽契約。
 - 內容需區分模型、原生推理程度與外部編排方式，字母評級等無實測依據的分級不得出現，適用範圍只能依官方事實（Luna 為小型快速模型、推理最高到 Max、不支援 Ultra）描述，未確認版本支援不得表述為官方 benchmark 或已實測結果。來源及適用範圍併入 Codex 頁的官方來源，支援桌面與手機閱讀。
 
 ## 2. 入門首頁與完整手冊分層契約
@@ -235,7 +235,7 @@
 
 - **HUB-01**：三個獨立專題可從學習中心進入；不新增後端或會員，前端以 Vue 3 + Tailwind CSS 在建置時預先產生靜態 HTML（見 HUB-06）。共用 editorial「lab」風格（淺灰紙面底、近黑文字、橘紅色塊、直角無陰影）、繁中無襯線正文與 Maple Mono NF CN 技術文字字體及系統字體備援，並有返回入口；各頁仍可獨立使用。
 - **HUB-02**：Claude 保留原 v3.0 單頁內容、15 張內嵌操作示意、三職務、引導式流程、內嵌下載素材與測驗；允許改善視覺、站內導覽及教學提示的閱讀性，但不得刪除或改變原教材的事實、互動、素材、答案與核對契約。三專題皆自由閱讀，不記錄學習進度、不設完成勾選或解鎖；練習可直接查看參考答案，不評分。操作示意不是實機截圖，學員自行確認成果。
-- **HUB-03**：Codex 頁根據 2026-12-01 五頁教材整理，並於 2026-12-22 依官方文件與 CLI 更新紀錄核對（模型陣容以 GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna 為準，Luna 支援到 Max、不支援 Ultra）；模型、推理、Ultra、速度及編排分開，官方舊版稽核數據標為特定實測、非通用額度比例；預設/可用性依版本，派工設定是建議。Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準，教材放在同頁第 04 節。Hero 顯示「資料核對日 2026-12-22」，重新核對後與 sources 的記載一起更新。第 01 節的「第一次選模型」對照表中 Terra 那一列含切版，和 `#effort`、`#dispatch` 的建議一致。UltraCode、派工表的 Commander 與推理程度表的 Worker 首次出現處各附一句白話說明。
+- **HUB-03**：Codex 頁根據 2026-12-01 五頁教材整理，並於 2026-12-22 依官方文件與 CLI 更新紀錄核對（模型陣容以 GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna 為準，Luna 支援到 Max、不支援 Ultra）；模型、推理、Ultra、速度及編排分開，官方舊版稽核數據標為特定實測、非通用額度比例；預設/可用性依版本，派工設定是建議。Luna × UltraCode 不是新的模型或保證原生 Ultra，適用範圍以官方事實為準，教材放在同頁第 04 節。Hero 顯示「資料核對日 2026-12-22」，重新核對後與 sources 的記載一起更新。第 01 節的「第一次選模型」對照表中 Terra 那一列含切版，和 `#effort`、`#dispatch` 的建議一致。UltraCode 與 Luna 推理程度表的 Worker 首次出現處各附一句白話說明。`#dispatch` 只寫分派工作的主代理用哪個模型，其他工作指回第 01 節的對照表，不另列一張派工表。
 
 <!-- hub-frame-contract:start -->
 | 頁面 | 放置章節 id |
@@ -357,7 +357,7 @@
 
 ### 資訊架構收斂：Codex 與 Luna 合併為「模型與派工」（#91 C 階段，2026-12-21 重整）
 
-- **HUB-23**：Luna 是 Codex 的四個模型之一，不另成專題。`codex-models.html`「Codex 模型與派工」是模型選擇、推理程度與派工建議的唯一出處，章節依序為：01 選模型（`#models`）、02 推理程度、Max／Ultra 與成本（`#effort`、`#ultra`、`#cost`，含 GPT-6 Luna 各推理程度用法表）、03 Orca 派工建議（`#dispatch`）、04 Luna 分工（`#luna`、`#luna-tasks`、`#luna-fleet`、`#luna-rules`）、05 官方來源（`#sources`，含原 Luna 頁來源與「派工建議不是官方 benchmark」的適用範圍）。長表格（含第 03 節派工表）、來源清單與補充說明收在原生 `<details>`，每段最多一個、預設收合；安全提醒直接可見；進入收合區內的錨點時自動展開。390×844 不超過 9 屏、1280×800 不超過 7 屏。版面沿用 HUB-13 的元件語彙（Hero、整版心章節、提醒框、收合區），不放英文眉標與章節編號。第 01 節先回答「我這件事選哪個模型」：對照表一列一張卡，左格是工作、右格黑底是模型與推理起步；下方直接可見安全提醒，版本細節收合。Max 與 Ultra、Luna 適合的任務以並列卡片呈現，「能拆分、能控制、能驗收」是黑底大數字段落。不新增色彩或字體；同一句選型建議或定義只寫一次。`luna-ultracode-guide.html` 為轉址頁：全站導覽標示 Codex、canonical 與 og:url 指向 `codex-models.html`，載入後把舊錨點對到新章節（`#definition-title`→`#luna`、`#models-title`→`#models`、`#effort-title`→`#effort`、`#tasks-title`→`#luna-tasks`、`#fleet-title`→`#luna-fleet`、`#rules-title`／`#metrics-title`→`#luna-rules`，無錨點時到 `#luna`）並取代目前網址；無 JavaScript 時列出新章節連結。Codex 頁的全站導覽與其他頁相同（`lab-nav`，含 `learn.` 字標）；本頁選單在未滿 768px 時移到頁面名稱下方，依 HUB-15 可在選單內橫向捲動。
+- **HUB-23**：Luna 是 Codex 的四個模型之一，不另成專題。`codex-models.html`「Codex 模型與派工」是模型選擇、推理程度與派工建議的唯一出處，章節依序為：01 選模型（`#models`）、02 推理程度、Max／Ultra 與成本（`#effort`、`#ultra`、`#cost`）、03 Orca 派工建議（`#dispatch`）、04 Luna 分工（`#luna`、`#luna-tasks`、`#luna-effort`、`#luna-fleet`、`#luna-rules`；GPT-6 Luna 各推理程度用法表在 `#luna-effort`，接在適合的任務之後）、05 官方來源（`#sources`，含原 Luna 頁來源與「派工建議不是官方 benchmark」的適用範圍）。長表格、來源清單與補充說明收在原生 `<details>`，預設收合，每段最多一個（第 04 節兩個：Luna 推理程度、驗證方法）；安全提醒直接可見；進入收合區內的錨點時自動展開。390×844 不超過 9 屏、1280×800 不超過 7 屏。版面沿用 HUB-13 的元件語彙（Hero、整版心章節、提醒框、收合區），不放英文眉標與章節編號。第 01 節先回答「我這件事選哪個模型」：對照表一列一張卡，左格是工作、右格黑底是模型與推理起步；下方直接可見安全提醒，版本細節收合。Max 與 Ultra、Luna 適合的任務以並列卡片呈現，「能拆分、能控制、能驗收」是黑底大數字段落。不新增色彩或字體；同一句選型建議或定義只寫一次。`luna-ultracode-guide.html` 為轉址頁：全站導覽標示 Codex、canonical 與 og:url 指向 `codex-models.html`，載入後把舊錨點對到新章節（`#definition-title`→`#luna`、`#models-title`→`#models`、`#effort-title`→`#luna-effort`、`#tasks-title`→`#luna-tasks`、`#fleet-title`→`#luna-fleet`、`#rules-title`／`#metrics-title`→`#luna-rules`，無錨點時到 `#luna`）並取代目前網址；無 JavaScript 時列出新章節連結。Codex 頁的全站導覽與其他頁相同（`lab-nav`，含 `learn.` 字標）；本頁選單在未滿 768px 時移到頁面名稱下方，依 HUB-15 可在選單內橫向捲動。
 
 ### 閱讀字級與行長（#91 D 階段）
 
