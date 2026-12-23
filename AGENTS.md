@@ -47,7 +47,7 @@
 ## 驗證
 
 0. 頁面由 Vue 3 + Tailwind CSS 在 build 時預先產生，驗證都針對 `dist/`：先 `npm ci && npm run build`（`npm test` 已包含 build）。
-1. `node --test tests/*.test.mjs`。
+1. 合併前的完整測試用 `npm run test:all`，分組同時跑（約 3 分鐘）；只驗單元測試用 `node --test tests/*.test.mjs`。
 2. `node --test tests/browser-smoke.mjs` 必須通過桌面 1280×800 與手機 390×844（CI 用 Playwright 自帶瀏覽器，需 `npx playwright install --with-deps chromium webkit`；本機可用 `PW_CHANNEL=chrome` 改用已安裝的 Google Chrome）。跨頁導覽、返回鍵、錨點、手機寬度與換頁另以 `npm run test:navigation` 在 Chromium 與 WebKit 驗證。
 3. 同時驗證短首頁與完整手冊：3 個短情境的切換、鍵盤、成果展開、Prompt 複製成功與失敗回退、導至正確的完整案例；完整手冊的 13 步教學、12 職能、6 痛點、Watchdog、舊錨點轉址、手機版、JS 例外與非預期水平溢出。
 4. PR 使用 `.github/pull_request_template.md`，附本機測試 commit SHA、指令及真實結果。僅 main push 觸發自動 CI；PR、feature/dev push、排程不觸發。正式部署須等全部發布閘門成功。建置、SEO、依賴與體積相關變更的本機指令及證據見 `docs/ci-release.md`。未發布期間的漏洞稽核須手動執行，不以未觸發 CI 視為通過。

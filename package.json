@@ -8,7 +8,8 @@
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
     "test:navigation": "node --test --test-concurrency=1 tests/browser-navigation.mjs tests/browser-mobile.mjs tests/browser-transitions.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:all": "node scripts/test-all.mjs"
   },
   "dependencies": {
     "vue": "^3.5.0"
