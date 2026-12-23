@@ -27,7 +27,7 @@ npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋We
 
 - `seo-pages.json` 是唯一資料來源：正式頁清冊、鏡像與轉址頁、分享圖文字、結構化資料的名稱與對象、`llms.txt` 的教材清單。
 - 各頁的 title 與 description 寫在 `src/pages/<page>/head.html`；Open Graph 圖片中繼資料與 JSON-LD 由 `scripts/seo.mjs` 在建置時補上，sitemap、robots 與 `llms.txt` 由 `scripts/build.mjs` 產生。
-- 分享圖在 `public/og/`。插畫（`HeroArt.vue`）、頁名或副標改動後，手動執行 `node scripts/og-images.mjs`（本機可加 `PW_CHANNEL=chrome`），看過圖片再提交；圖片用本機中文字型繪製，在沒有 PingFang TC 的電腦重跑會換字型。
+- 分享圖在 `public/og/`。插畫（`HeroArt.vue`）、頁名或副標改動後，手動執行 `node scripts/og-images.mjs`（本機可加 `PW_CHANNEL=chrome`），看過圖片再提交；圖片用網站自己的字體，在哪台電腦重跑都一樣。
 - 舊網址 https://sodahsu.github.io/notes/luna-ultracode-guide.html 是轉址頁，導向 Codex 模型與派工的對應章節。
 - 正式索引與 Search Console 驗證另由 #30 追蹤；GitHub Pages 專案路徑下的 `robots.txt` 不能取代網域根目錄設定。
 - 網域根目錄的 https://sodahsu.github.io/llms.txt 由另一個 repo [sodahsu/sodahsu.github.io](https://github.com/sodahsu/sodahsu.github.io) 提供，只放簡介與連結；教材說明以 `/notes/llms.txt` 為準。教材改名、搬網址或增減專題時兩邊一起改；兩份都不能宣稱任何 AI 服務一定會讀取。
@@ -36,7 +36,13 @@ npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋We
 
 完整規定見 SPEC HUB-06。色票：紙面 `#E4E4E2`、卡片與表格底 `#F4F4F2`、主文字 `#111111`、次要文字 `#4A4A48`、弱分隔線 `#C4C4C1`、大面積橘紅 `#FF4A1C`（不作小字顏色）、小字橘色 `#A82C0C`。全站直角、無陰影、無漸層。
 
-正文與操作控制項用 Noto Sans TC、PingFang TC、Microsoft JhengHei 或系統無襯線字體；程式碼、指令與 Prompt 用 [Maple Mono](https://font.subf.dev/en/) 繁中版 Maple Mono NF CN（SIL OFL-1.1），由 [ZeoSeven 網頁字體](https://fonts.zeoseven.com/items/442/)這個第三方靜態資源服務載入，失敗時退回系統字體。除同源打包的 JavaScript 外，沒有第三方 JavaScript。
+全站用同一套字體：[Maple Mono](https://font.subf.dev/en/) 8.0 beta 4 的繁體中文版（SIL OFL-1.1，授權文字在 `public/fonts/LICENSE.txt`）。
+
+- 原檔在 `src/fonts/`，由 `scripts/make-fonts.py` 產生；為了當內文做了哪些調整、怎麼重跑，寫在該檔開頭。8.0 正式版釋出後，換掉來源重跑一次即可。
+- 建置時 `scripts/fonts.mjs` 只留頁面用到的字，改文案不必另外處理字體。原檔沒有的字（例如表情符號）會用讀者電腦的字體顯示；其他字漏掉時，`tests/browser-readability.mjs` 會失敗。
+- 樣式裡的字體名稱是 `Notes Maple`，不叫 Maple Mono：電腦裝過同名字體時，Safari 會混用電腦裡那份。
+
+字體與 JavaScript 都由本站提供，沒有第三方資源。
 
 ## 安全內容的宣稱界線
 

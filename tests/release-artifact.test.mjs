@@ -22,7 +22,7 @@ test('artifact holds only built pages, bundles, SEO files and authored public as
   const files = list(root);
   const expected = [...all, '.nojekyll', 'robots.txt', 'sitemap.xml', 'llms.txt', ...list('public')];
   // 多出來的檔案（含 .vite manifest）一律視為外洩。
-  assert.deepEqual(files.filter(file => !expected.includes(file) && !/^assets\/[\w-]+\.(js|css)$/.test(file)), []);
+  assert.deepEqual(files.filter(file => !expected.includes(file) && !/^(assets\/[\w-]+\.(js|css)|fonts\/[\w-]+\.woff2)$/.test(file)), []);
   assert.deepEqual(expected.filter(file => !files.includes(file)), []);
 });
 
@@ -39,8 +39,9 @@ test('every entry is pre-rendered with canonical, and every referenced bundle ex
     assert.match(html, /<main\b/, name);
     assert.match(html, /<h1\b/, name);
     assert.ok(html.includes(`<link rel="canonical" href="${canonicalOf(name)}">`), name + ' canonical');
-    const refs = [...html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]);
+    const refs = [...html.matchAll(/(?:src|href)="\.\/((?:assets|fonts)\/[^"]+)"/g)].map(m => m[1]);
     assert.ok(refs.some(ref => ref.endsWith('.js')), name + ' has no bundle');
+    assert.equal(refs.filter(ref => ref.endsWith('.woff2')).length, 2, name + ' preloads the two site fonts');
     for (const ref of refs) assert.ok(files.includes(ref), name + ' missing ' + ref);
   }
   assert.ok(readFileSync(join(root, 'index.html')).equals(readFileSync(join(root, mirror))), 'mirror differs');

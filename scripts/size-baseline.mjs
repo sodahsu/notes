@@ -35,6 +35,7 @@ const measured = {
   cssBytes: sum(byExt('.css'), 'bytes'), cssGzip: sum(byExt('.css'), 'gzip'),
   htmlBytes: sum(byExt('.html'), 'bytes'),
   imageBytes: sum(files.filter(f => /\.(png|jpe?g|webp|svg|gif|ico)$/.test(f.path)), 'bytes'),
+  fontBytes: sum(byExt('.woff2'), 'bytes'),
   maxPageJsGzip: Math.max(...Object.values(pages).map(p => p.jsGzip)),
   maxPageCssGzip: Math.max(...Object.values(pages).map(p => p.cssGzip)),
   maxPageHtmlGzip: Math.max(...Object.values(pages).map(p => p.htmlGzip)),

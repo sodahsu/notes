@@ -1,8 +1,9 @@
 import { build, createServer } from 'vite';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { copyFile, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../src/pages.js';
+import { fontHead, writeFonts } from './fonts.mjs';
 import { navigationHead } from './navigation-head.mjs';
 import { llmsText, seoHead } from './seo.mjs';
 
@@ -23,6 +24,7 @@ function closure(key, seen = new Set()) {
 
 const seo = JSON.parse(await readFile('seo-pages.json', 'utf8'));
 const heads = new Map();
+const rendered = [];
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
 try {
@@ -39,10 +41,14 @@ try {
     // 頁面元件是動態 import；先宣告，少等一輪才開始下載。
     const preload = chunks.filter(chunk => chunk.file !== client.file)
       .map(chunk => `<link rel="modulepreload" href="./${chunk.file}">`).join('');
-    const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}${seoHead(seo, name, head)}${navigationHead}${css}${preload}</head><body><div id="app">${markup}</div><script type="module" src="./${client.file}"></script></body></html>`;
-    await writeFile(`dist/${name}`, html);
+    rendered.push([name, fonts => `<!doctype html><html lang="zh-Hant-TW" data-page="${name}"><head>${head}${seoHead(seo, name, head)}${navigationHead}${fonts}${css}${preload}</head><body><div id="app">${markup}</div><script type="module" src="./${client.file}"></script></body></html>`]);
   }
 } finally { await server.close(); }
+// 點選後才出現的字在 JS、裝飾符號在 CSS，要跟頁面一起算，字體才不會缺字。
+const bundles = (await readdir('dist/assets')).filter(file => /\.(js|css)$/.test(file)).map(file => readFile(`dist/assets/${file}`, 'utf8'));
+const text = [...rendered.map(([, page]) => page('')), ...await Promise.all(bundles)].join('');
+const fonts = fontHead(await writeFonts(text, 'dist/fonts'));
+for (const [name, page] of rendered) await writeFile(`dist/${name}`, page(fonts));
 await copyFile('dist/index.html', 'dist/orca-openspec-designer-guide-with-ui.html');
 
 const escapeXml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');

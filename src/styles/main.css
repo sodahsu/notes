@@ -23,10 +23,9 @@
   --text-display:clamp(2.75rem,7vw,5.5rem); --text-display--line-height:1.16;
   /* 版心與邊距，與全站導覽、頁首列對齊 */
   --spacing-gutter:var(--lab-gutter); --container-page:var(--lab-width);
-  /* 字體 */
-  --font-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --font-display:"Avenir Next","Futura","Century Gothic","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --font-mono:"Maple Mono NF CN","Maple Mono CN","Maple Mono",ui-monospace,"Noto Sans TC",monospace;
+  /* 字體（HUB-06）：Notes Maple 由 scripts/fonts.mjs 提供，後面是載不到時的備援 */
+  --font-sans:"Notes Maple","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-mono:"Notes Maple",ui-monospace,"Noto Sans TC",monospace;
   --radius-*:initial; --shadow-*:initial;
 }
 /* 每頁重複十幾次的長類別串收在這裡，HTML 才不會隨元件數量膨脹；放 components 層，工具類別仍可覆蓋 */
@@ -50,12 +49,13 @@
  /* 連著的幾小段、表格與指令框前後；權重壓到最低，元件自己訂的間距優先 */
  main :where(p:not([class]))+:where(p:not([class])) {margin-top:12px}
  main :where(p,ul,ol,.lab-table)+:where(pre),main :where(pre,.lab-table,.data-buttons)+:where(p,ul,ol) {margin-top:12px}
+  /* 字體的空白收窄成 0.3 倍字寬；指令要照打，空白得看得清楚，補回等寬字體的 0.6 倍 */
+ code {word-spacing:.3em}
 }
 :root {
   --lab-gutter:clamp(20px,5vw,64px); --lab-width:1200px; --lab-gap:24px;
   --lab-step-1:8px; --lab-step-2:16px; --lab-step-3:24px; --lab-step-4:32px;
   --lab-step-6:48px; --lab-step-8:64px; --lab-step-12:96px; --lab-step-16:128px; --lab-step-20:160px;
-  --lab-cjk:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   /* 字級分三層：要讀的句子用 body；註解、來源、表頭等輔助文字用 min；12px 只留給全大寫眉標、標籤與導覽。
      行長 36em 約每行 36 個中文字，超過 40 字換行回視時容易跳錯行 */
   --lab-text-body:16px; --lab-text-min:14px; --lab-measure:36em; --lab-leading:1.75;
@@ -71,9 +71,9 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-section>* {grid-column:4 / 13;min-width:0}
 .lab-section>p {grid-column:4 / 11}
 .lab-section>.lab-section-meta {grid-column:1 / 4;grid-row:1}
-.lab-section-meta {display:flex;align-items:baseline;gap:16px;font:600 14px/1.2 var(--lab-cjk)}
-.lab-section-meta small {color:#4a4a48;font:600 12px/1.2 var(--lab-cjk);letter-spacing:.12em;text-transform:uppercase}
-.lab-section-title {font:700 28px/1.2 var(--lab-cjk);letter-spacing:-.01em}
+.lab-section-meta {display:flex;align-items:baseline;gap:16px;font:600 14px/1.2 var(--font-sans)}
+.lab-section-meta small {color:#4a4a48;font:600 12px/1.2 var(--font-sans);letter-spacing:.12em;text-transform:uppercase}
+.lab-section-title {font:700 28px/1.2 var(--font-sans);letter-spacing:-.01em}
 .lab-nav,.lab-page-header {display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 max(var(--lab-gutter),calc((100% - 1200px)/2));border-bottom:1px solid #111}
 .lab-nav>div,.lab-page-header nav {display:flex;overflow-x:auto;white-space:nowrap;gap:16px}
 .lab-nav a,.lab-page-header nav a {display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.12em;font-weight:600;text-decoration:none}
@@ -91,7 +91,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 /* 寬螢幕名稱與說明排成一行，不在 44px 裡疊兩行 */
 @media(min-width:1024px) {.lab-page-header {min-height:44px}.lab-page-header>a {display:flex;align-items:baseline;gap:12px}.lab-page-header small {margin-top:0}}
 .lab-page-header nav a {border:0;background:transparent;text-transform:uppercase}.lab-page-header nav a[href^="http"]::after {content:'↗';margin-left:.45em}
-.lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white;text-decoration:none}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
+.lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white;font-size:24px;text-decoration:none}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
 .lab-button {display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:12px 16px;border:1px solid #111;text-decoration:none;cursor:pointer}.lab-button-secondary {background:transparent;color:#111}
 .lab-accordion {border-top:1px solid #c4c4c1}.lab-accordion:last-of-type {border-bottom:1px solid #c4c4c1}
 .lab-accordion>summary {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;color:#111;font-weight:600;cursor:pointer;list-style:none}
@@ -102,8 +102,8 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-code {background:#111;color:white;padding:16px;font-family:var(--font-mono)}
 .lab-table,.frame-table {position:relative;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;color:#111}.lab-table:focus-visible {outline:2px solid #111;outline-offset:3px}.lab-table table {min-width:36rem;border-collapse:collapse}.lab-table :is(th,td) {background:transparent;border:0;border-bottom:1px solid #c4c4c1;padding:15px 12px;font-size:var(--lab-text-body);line-height:var(--lab-leading);font-variant-numeric:tabular-nums}.lab-table thead {border-top:1px solid #111}.lab-table th {color:#4a4a48;font-size:var(--lab-text-min);font-weight:600;letter-spacing:.04em;text-transform:uppercase}.lab-table td:first-child {font-weight:600}.lab-table :is(th,td) {overflow-wrap:normal}.lab-table td[data-numeric] {text-align:right}
 .table-scroll-hint {display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
-.lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-display)}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px;text-wrap:pretty}
-.lab-footer {display:flex;justify-content:space-between;padding:48px;background:#111;color:white}.lab-footer strong {font:800 4rem/.9 var(--font-display)}
+.lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-sans)}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;font-size:24px;transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px;text-wrap:pretty}
+.lab-footer {display:flex;justify-content:space-between;padding:48px;background:#111;color:white}.lab-footer strong {font:800 4rem/.9 var(--font-sans)}
 @media(max-width:767px) {
  .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
  .lab-page-header {align-items:stretch;flex-direction:column;gap:4px;padding-top:12px}.lab-page-header nav {width:100%}
@@ -128,13 +128,13 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 /* 流程圖：橘色一律代表「由人來做」，黑底是負責分派的 AI */
 .flow-map {display:block;width:100%;max-width:480px;height:auto;margin:24px 0}
 .flow-map path {fill:none;stroke:#111;stroke-width:1.5}.flow-map rect {fill:#f4f4f2;stroke:#111}
-.flow-map text {fill:#111;font:700 15px var(--lab-cjk);text-anchor:middle}.flow-map .sub {font-weight:400;font-size:13px}
+.flow-map text {fill:#111;font:700 15px var(--font-sans);text-anchor:middle}.flow-map .sub {font-weight:400;font-size:13px}
 .flow-map .person rect {fill:#ff4a1c}.flow-map .lead rect {fill:#111}.flow-map .lead text {fill:#fff}
 .lab-icon {display:block;width:40px;height:40px;margin:0 0 12px;fill:none;stroke:#111;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 /* HUB-32 主視覺插畫：站在橘帶上，右緣對齊內容欄；桌機往上凸出橘帶，手機縮在橘帶右側，首屏留給第一個選項 */
 .lab-hero-art {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:1px;width:clamp(230px,32vw,400px);pointer-events:none}
 .hero-art {display:block;width:100%;height:auto}
-.hero-art-name {font-family:var(--font-display);font-weight:800}
+.hero-art-name {font-weight:800}
 @media(max-width:767px) {
  .lab-hero-art {right:0;width:min(50vw,200px)}
  .hero-art-name {display:none}

@@ -1,50 +1,62 @@
 {
-  "note": "node scripts/size-baseline.mjs --write 產生；budget 為實測 ×1.1 並進位到 KiB。2026-12-23 改量 dist/ 時，逐項取新值與舊 Nuxt 預算的較小者（cssGzip、imageBytes 沿用舊值）。",
+  "note": "node scripts/size-baseline.mjs --write 產生；budget 為實測 ×1.1 並進位到 KiB。",
   "measured": {
-    "totalBytes": 2563197,
-    "fileCount": 50,
-    "jsBytes": 585510,
-    "jsGzip": 192400,
-    "cssBytes": 94900,
-    "cssGzip": 21550,
-    "htmlBytes": 477310,
-    "imageBytes": 1404949,
-    "maxPageJsGzip": 125400,
-    "maxPageCssGzip": 10464,
-    "maxPageHtmlGzip": 62406
+    "totalBytes": 2996784,
+    "fileCount": 55,
+    "jsBytes": 498098,
+    "jsGzip": 173955,
+    "cssBytes": 58077,
+    "cssGzip": 13681,
+    "htmlBytes": 488125,
+    "imageBytes": 1473310,
+    "fontBytes": 472160,
+    "maxPageJsGzip": 109580,
+    "maxPageCssGzip": 11099,
+    "maxPageHtmlGzip": 62047
   },
   "budget": {
-    "totalBytes": 2820096,
-    "jsBytes": 644096,
-    "jsGzip": 211968,
-    "cssBytes": 104448,
-    "cssGzip": 22528,
+    "totalBytes": 3297280,
+    "jsBytes": 548864,
+    "jsGzip": 191488,
+    "cssBytes": 64512,
+    "cssGzip": 15360,
     "htmlBytes": 525312,
     "imageBytes": 1505280,
-    "maxPageJsGzip": 138240,
+    "fontBytes": 520192,
+    "maxPageJsGzip": 120832,
     "maxPageCssGzip": 12288,
-    "maxPageHtmlGzip": 69632
+    "maxPageHtmlGzip": 68608
   },
   "largest": [
     {
-      "path": "assets/Page-Bb4hoaMv.js",
-      "bytes": 302947,
-      "gzip": 87997
+      "path": "fonts/maple-regular-d5f2c09f.woff2",
+      "bytes": 237404,
+      "gzip": 237404
     },
     {
       "path": "claude-guide.html",
-      "bytes": 236199,
-      "gzip": 62406
+      "bytes": 237086,
+      "gzip": 62047
+    },
+    {
+      "path": "fonts/maple-bold-ddbc42e7.woff2",
+      "bytes": 234756,
+      "gzip": 234756
+    },
+    {
+      "path": "assets/Page-7DOZchcR.js",
+      "bytes": 222782,
+      "gzip": 71698
     },
     {
       "path": "guide.html",
-      "bytes": 156786,
-      "gzip": 47145
+      "bytes": 148490,
+      "gzip": 43922
     },
     {
-      "path": "assets/Page-D4kTAjUg.js",
-      "bytes": 144057,
-      "gzip": 49796
+      "path": "assets/Page-DUX2t6Hp.js",
+      "bytes": 131227,
+      "gzip": 45685
     },
     {
       "path": "claude-guide-assets/screen-15.png",
@@ -55,74 +67,64 @@
       "path": "claude-guide-assets/screen-07.png",
       "bytes": 103114,
       "gzip": 103114
-    },
-    {
-      "path": "claude-guide-assets/screen-10.png",
-      "bytes": 102359,
-      "gzip": 102359
-    },
-    {
-      "path": "claude-guide-assets/screen-12.png",
-      "bytes": 101798,
-      "gzip": 101798
     }
   ],
   "pages": {
     "claude-guide.html": {
-      "htmlGzip": 62406,
-      "htmlBytes": 236199,
-      "jsBytes": 400121,
-      "jsGzip": 125400,
-      "cssBytes": 47215,
-      "cssGzip": 10464
+      "htmlGzip": 62047,
+      "htmlBytes": 237086,
+      "jsBytes": 321423,
+      "jsGzip": 109580,
+      "cssBytes": 48666,
+      "cssGzip": 11099
     },
     "codex-models.html": {
-      "htmlGzip": 10276,
-      "htmlBytes": 32818,
-      "jsBytes": 115412,
-      "jsGzip": 43033,
-      "cssBytes": 31132,
-      "cssGzip": 7634
+      "htmlGzip": 9791,
+      "htmlBytes": 33521,
+      "jsBytes": 121107,
+      "jsGzip": 45579,
+      "cssBytes": 39376,
+      "cssGzip": 8947
     },
     "guide.html": {
-      "htmlGzip": 47145,
-      "htmlBytes": 156786,
-      "jsBytes": 241479,
-      "jsGzip": 87408,
-      "cssBytes": 28054,
-      "cssGzip": 7431
+      "htmlGzip": 43922,
+      "htmlBytes": 148490,
+      "jsBytes": 229452,
+      "jsGzip": 83261,
+      "cssBytes": 44709,
+      "cssGzip": 10258
     },
     "index.html": {
-      "htmlGzip": 5794,
-      "htmlBytes": 17567,
-      "jsBytes": 106160,
-      "jsGzip": 41734,
-      "cssBytes": 34630,
-      "cssGzip": 8281
+      "htmlGzip": 7184,
+      "htmlBytes": 23793,
+      "jsBytes": 109563,
+      "jsGzip": 42785,
+      "cssBytes": 39376,
+      "cssGzip": 8947
     },
     "learning.html": {
-      "htmlGzip": 4409,
-      "htmlBytes": 12217,
-      "jsBytes": 102289,
-      "jsGzip": 39541,
-      "cssBytes": 25825,
-      "cssGzip": 6873
+      "htmlGzip": 5129,
+      "htmlBytes": 17455,
+      "jsBytes": 103983,
+      "jsGzip": 40096,
+      "cssBytes": 39376,
+      "cssGzip": 8947
     },
     "luna-ultracode-guide.html": {
-      "htmlGzip": 1826,
-      "htmlBytes": 4156,
-      "jsBytes": 81888,
-      "jsGzip": 33250,
-      "cssBytes": 25414,
-      "cssGzip": 6892
+      "htmlGzip": 1665,
+      "htmlBytes": 3987,
+      "jsBytes": 82700,
+      "jsGzip": 33282,
+      "cssBytes": 43454,
+      "cssGzip": 10218
     },
     "orca-openspec-designer-guide-with-ui.html": {
-      "htmlGzip": 5794,
-      "htmlBytes": 17567,
-      "jsBytes": 106160,
-      "jsGzip": 41734,
-      "cssBytes": 34630,
-      "cssGzip": 8281
+      "htmlGzip": 7184,
+      "htmlBytes": 23793,
+      "jsBytes": 109563,
+      "jsGzip": 42785,
+      "cssBytes": 39376,
+      "cssGzip": 8947
     }
   }
 }

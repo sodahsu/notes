@@ -73,7 +73,6 @@ for (const device of viewports) {
         isMobile: Boolean(device.isMobile),
         hasTouch: Boolean(device.isMobile),
       });
-      await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());
       const page = await context.newPage();
       const exceptions = [];
       page.on('pageerror', error => exceptions.push(error.message));
@@ -287,7 +286,6 @@ for (const device of viewports) {
         isMobile: Boolean(device.isMobile),
         hasTouch: Boolean(device.isMobile),
       });
-      await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());
       const page = await context.newPage();
       const exceptions = [];
       page.on('pageerror', error => exceptions.push(error.message));
@@ -378,18 +376,17 @@ for (const device of viewports) {
 }
 
 
-// Verify general typography separately from technical text, including the CDN-offline scenario.
+// 全站同一套字體（HUB-06）；字實際有沒有用它畫出來，由 browser-readability.mjs 驗。
 async function assertReadableTypography(page, path) {
   const families=await page.evaluate(()=>{
     const font=el=>getComputedStyle(el).fontFamily;
     const technical=document.querySelector('#guide-prompt-text, #missionPrompt, .tutorial-prompt textarea, code, pre');
     return {body:font(document.body),heading:font(document.querySelector('h1')),technical:technical?font(technical):null};
   });
-  for(const key of ['body','heading']){
-    assert.ok(families[key].includes('Noto Sans TC'),path+' '+key+' needs a Traditional Chinese sans-serif stack: '+families[key]);
-    assert.ok(!families[key].includes('Maple Mono'),path+' '+key+' must not use monospace');
+  for(const [key,family] of Object.entries(families).filter(([,family])=>family)){
+    assert.ok(family.startsWith('"Notes Maple"'),path+' '+key+' must use the site font: '+family);
+    assert.ok(family.includes('Noto Sans TC'),path+' '+key+' needs a Traditional Chinese fallback: '+family);
   }
-  if(families.technical)assert.ok(families.technical.includes('Maple Mono NF CN'),path+' technical text retains monospace');
 }
 
 // Learning Hub: keep the original Orca browser tests and exercise supplemental entry points.
@@ -399,7 +396,6 @@ for (const device of viewports) {
     const browser=await chromium.launch(browserOptions({headless:true,args:['--allow-file-access-from-files']}));
     try {
       const context=await browser.newContext({viewport:device.viewport,isMobile:Boolean(device.isMobile),hasTouch:Boolean(device.isMobile)});
-      await context.route('https://fontsapi.zeoseven.com/**',route=>route.abort());
       const page=await context.newPage();
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       const local=getPageUrl('learning.html');
@@ -580,7 +576,6 @@ async function onGuide(device, contextOptions, run) {
   const browser = await chromium.launch(browserOptions({headless: true}));
   try {
     const context = await browser.newContext({viewport: device.viewport, isMobile: Boolean(device.isMobile), hasTouch: Boolean(device.isMobile), ...contextOptions});
-    await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     const page = await context.newPage();
     const exceptions = [];
     page.on('pageerror', error => exceptions.push(error.message));
@@ -1092,8 +1087,6 @@ for (const device of viewports) {
   for (const javaScriptEnabled of [true, false]) {
     const mode = javaScriptEnabled ? 'with JavaScript' : 'without JavaScript';
     test('HUB-29 ' + device.name + ' ' + mode + ': every keyword lands on visible content', () => onGuide(device, {javaScriptEnabled}, async page => {
-      // 只驗連結與定位，不等外部字體。
-      await page.route('https://fontsapi.zeoseven.com/**', route => route.abort());
       // 不同關鍵字可能指向同一段（Git 與工作樹），同一目標走一次，每個連結都量高度。
       for (const href of new Set(keywordTargets)) {
         // 停用 JavaScript 時 domcontentloaded 不等樣式檔，太早量高度會量到無樣式的連結。
@@ -1267,7 +1260,6 @@ for (const [width, height] of [[320, 700], [390, 844], [768, 900], [1024, 768], 
 // HUB-06：樣式在 <head> 載入。延遲本站 CSS，逐影格記錄外觀，換頁時不得先畫出無樣式內容。
 for (const device of viewports) {
   test('HUB-06 ' + device.name + ': content is styled from the first painted frame', () => onGuide(device, {}, async page => {
-    await page.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     await page.route(url => url.hostname === '127.0.0.1' && url.pathname.endsWith('.css'), async route => {
       await new Promise(done => setTimeout(done, 400));
       await route.continue();

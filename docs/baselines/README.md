@@ -9,7 +9,7 @@
 - 漏洞：根目錄 `npm audit`。**high 以上**且不在 `security/audit-allowlist.json` 即失敗。allowlist 每項必須有理由與到期日；到期、或 advisory 已消失但項目還在，同樣失敗，避免變成永久豁免。#85 起僅 main push 發布時自動稽核；已取消每週排程。未發布期間請手動執行，新公告不一定即時被發現。
 - 授權：離線讀已安裝套件（含巢狀 `node_modules`）的 `package.json`，不在 `security/license-policy.json` 的 allow 清單即失敗；例外以套件名列出並附理由。唯一例外是弱 copyleft 的 `lightningcss`（MPL-2.0，Tailwind v4 的建置期工具，未修改、不隨站發布）。
 
-2026-12-23 結果（移除 `pilot/nuxt` 後）：62 套件、0 漏洞。
+2026-12-23 結果（移除 `pilot/nuxt` 後）：62 套件、0 漏洞。2026-12-24 加入建置工具 `subset-font` 後：71 套件、0 漏洞。
 
 ## 2. 體積基線（自動化，main 發布入口呼叫 `size` job）
 
@@ -27,6 +27,8 @@
 | 單頁 CSS 最大（gzip） | 19,921 | 10,412 | 22,528 → 12,288 |
 
 CSS 總量略增是因為各頁分檔後 gzip 無法跨檔共用字典；單頁實際下載量約減半。完整數字見 `size-baseline.json`。
+
+2026-12-24 字體改由本站提供，新增 `fontBytes`（實測 472,160 B，預算 520,192 B），站點總大小預算因此放寬為 3,297,280 B，其他項目依新實測收緊或不變。兩個字體檔全站共用，第一次打開任一頁下載一次；改前每頁都要向第三方下載 47 KB 的字體 CSS，手冊頁連字體檔共 383 KB。
 
 ## 3. Lighthouse 基線（手動，不接 CI）
 

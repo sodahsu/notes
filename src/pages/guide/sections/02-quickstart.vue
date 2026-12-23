@@ -17,18 +17,18 @@ import Container from "../../../components/ui/Container.vue";
 
       <ol class="big-steps grid gap-6 bg-ink p-5 text-white md:grid-cols-3 md:p-10 [&_.lab-icon]:stroke-white!">
         <Tile as="li" icon="screen" plain>
-          <template #before><span class="number mb-3 block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">1</span></template>
+          <template #before><span class="number mb-3 block text-6xl/none font-extrabold text-accent" aria-hidden="true">1</span></template>
           <strong class="block text-lead">下載 Orca</strong>
           <div class="cta-row mt-3 flex flex-wrap gap-4"><Btn href="https://orca.dev/download" target="_blank" rel="noopener noreferrer" inverted>官方下載 ↗</Btn></div>
         </Tile>
         <Tile as="li" icon="chat" plain>
-          <template #before><span class="number mb-3 block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">2</span></template>
+          <template #before><span class="number mb-3 block text-6xl/none font-extrabold text-accent" aria-hidden="true">2</span></template>
           <strong class="block text-lead">裝好並登入 Claude Code 或 Codex</strong>
           <div class="cta-row mt-3 flex flex-wrap gap-4"><Btn href="https://code.claude.com/docs/zh-TW/quickstart" target="_blank" rel="noopener noreferrer" inverted>Claude Code 安裝 ↗</Btn><Btn href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener noreferrer" inverted>Codex 安裝 ↗</Btn></div>
           <p class="mt-3">Claude Code 要付費方案或 API 帳號；Codex 用 ChatGPT 帳號登入。</p>
         </Tile>
         <Tile as="li" icon="folder" plain>
-          <template #before><span class="number mb-3 block font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">3</span></template>
+          <template #before><span class="number mb-3 block text-6xl/none font-extrabold text-accent" aria-hidden="true">3</span></template>
           <strong class="block break-keep text-lead">準備一個弄壞也沒關係的<wbr>測試專案</strong>
           <p class="mt-3">沒有就請工程師給你一個用 Git 管理的，順便確認你的電腦裝了 Git。</p>
         </Tile>

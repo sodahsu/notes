@@ -1,26 +1,28 @@
 // 產生分享預覽圖 public/og/<頁>.png（1200×630）。插畫沿用 HeroArt.vue，改插畫、頁名或副標後手動重跑：
 //   node scripts/og-images.mjs        （本機沒有 Playwright 瀏覽器時加 PW_CHANNEL=chrome）
-// 產出隨 repo 版控，不接進 npm run build：建置機器不需要瀏覽器與中文字型。
+// 產出隨 repo 版控，不接進 npm run build：建置機器不需要瀏覽器。字體用網站自己的那一份，在哪台電腦重跑都一樣。
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { crc32, deflateSync } from 'node:zlib';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
+import { fontHead } from './fonts.mjs';
 
 // 圖片體積預算所剩不多（docs/baselines），全彩 PNG 放不下，壓成索引色。
 const COLORS = 24;
 const seo = JSON.parse(await readFile('seo-pages.json', 'utf8'));
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
-const card = (meta, art) => `<!doctype html><meta charset="utf-8"><style>
+const FONTS = 'https://fonts.test/';
+const card = (meta, art) => `<!doctype html><meta charset="utf-8">${fontHead(name => FONTS + name)}<style>
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;position:relative;background:#e4e4e2;color:#111;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
-.brand{position:absolute;left:64px;top:52px;font:800 34px "Avenir Next",Futura,"PingFang TC",sans-serif}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#e4e4e2;color:#111;font-family:"Notes Maple",sans-serif}
+.brand{position:absolute;left:64px;top:52px;font-size:34px;font-weight:800}
 h1{position:absolute;left:64px;top:150px;font-size:${Math.max(...meta.ogLines.map(line => line.length)) > 12 ? 62 : 84}px;line-height:1.25;white-space:nowrap}
 .art{position:absolute;right:40px;bottom:120px;width:560px}
 .art svg{display:block;width:100%;height:auto}
-.hero-art-name{font-family:"Avenir Next",Futura,sans-serif;font-weight:800}
+.hero-art-name{font-weight:800}
 .band{position:absolute;left:0;right:0;bottom:0;height:120px;background:#ff4a1c;padding:0 64px;display:flex;align-items:center;font-size:40px;font-weight:600}
 </style><div class="brand">learn.</div><h1>${meta.ogLines.map(escape).join('<br>')}</h1><div class="art">${art}</div><div class="band">${escape(meta.ogNote)}</div>`;
 
@@ -62,9 +64,13 @@ const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undef
 try {
   const HeroArt = (await server.ssrLoadModule('/src/components/HeroArt.vue')).default;
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.route(FONTS + '*', async route => route.fulfill({
+    body: await readFile(`src/fonts/${route.request().url().slice(FONTS.length)}.woff2`), contentType: 'font/woff2', headers: { 'access-control-allow-origin': '*' },
+  }));
   await mkdir('public/og', { recursive: true });
   for (const [name, meta] of Object.entries(seo.meta)) {
     await page.setContent(card(meta, await renderToString(createSSRApp(HeroArt, { name: meta.art }))));
+    await page.evaluate(() => document.fonts.ready);
     const shot = (await page.screenshot()).toString('base64');
     const pixels = await page.evaluate(async source => {
       const image = new Image();

@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
+import { fontHead } from './scripts/fonts.mjs';
 import { navigationHead } from './scripts/navigation-head.mjs';
 
 export default defineConfig({
@@ -27,7 +28,7 @@ export default defineConfig({
           const css = ['/src/styles/main.css', entry[1].replace(/Page\.vue$/, 'page.css')]
             .filter(path => existsSync(new URL(`.${path}`, import.meta.url)))
             .map(path => `<link rel="stylesheet" href="${path}">`).join('');
-          const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${filename}"><head>${head}${navigationHead}${css}</head><body><div id="app">${markup}</div><script type="module" src="/src/client.js"></script></body></html>`;
+          const html = `<!doctype html><html lang="zh-Hant-TW" data-page="${filename}"><head>${head}${navigationHead}${fontHead(name => `/src/fonts/${name}.woff2`)}${css}</head><body><div id="app">${markup}</div><script type="module" src="/src/client.js"></script></body></html>`;
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.end(await server.transformIndexHtml(req.url, html));
         } catch (error) { next(error); }

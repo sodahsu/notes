@@ -39,5 +39,5 @@ node scripts/size-baseline.mjs
 - 建置與瀏覽器工作固定 `ubuntu-24.04`：固定版本的 Playwright 曾因 `ubuntu-latest` 升到 26.04 而安裝瀏覽器失敗，發布因此中止。升級 runner 前先確認 Playwright 支援。
 - Playwright 連線時 Chromium 會停用 prerender（`PrerenderingDisabledByDevTools`），自動測試只能驗到瀏覽器有依規則嘗試預載，換頁耗時要另用不停用 prerender 的工具量。
 - DOM／畫格取樣只是代理指標，不能證明實際像素；版面或換頁變更仍需人工看截圖與影片。
-- 版面比對要在相同瀏覽器、同樣擋掉外部字體、同樣停用動畫下進行，任何無法解釋的差異都不放行。
+- 版面比對要在相同瀏覽器、同一版字體、同樣停用動畫下進行，任何無法解釋的差異都不放行。
 - 實體 iPhone Safari 與真人試讀沒有自動化替代，未做就標 NOT_RUN。
