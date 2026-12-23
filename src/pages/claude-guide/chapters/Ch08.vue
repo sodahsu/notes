@@ -93,7 +93,7 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
       <div class="compare-grid v2-compare">
         <article class="compare-card">
           <header>
-            <h4>新版：沒有 Chat／Cowork 選項</h4>
+            <h4>新版</h4>
           </header>
           <div class="v2-pad">
             <p>從新對話直接描述工作；簡短文書就提問，跨工具任務交代交付物、資料範圍與停止點。原本的 Cowork 任務、專案、連接器與 Skill 會保留，一起列在 Recents。</p>
@@ -102,7 +102,7 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
         </article>
         <article class="compare-card">
           <header>
-            <h4>舊版：還看得到兩個選項</h4>
+            <h4>舊版</h4>
           </header>
           <div class="v2-pad">
             <p>官方分批推出，不用自己啟用；Team、Enterprise 要看公司是否開啟。在那之前照舊使用：提問選 Chat，交辦選 Cowork；交辦時選專用練習資料夾，再確認權限模式、提出計畫、執行與查看成果。</p>

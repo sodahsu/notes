@@ -1,4 +1,4 @@
-// SPEC SEO-08：標題是問句時，標題後第一個內容必須是一段直接回答的文字。
+// SPEC SEO-08：標題是問句時，標題後第一個內容必須直接回答：一段文字，或附文字替代說明的流程圖。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from './helpers.mjs';
@@ -57,6 +57,8 @@ function unanswered(html) {
     if (first?.type === 'open' && first.tag === 'p') {
       for (let j = at + 1; j < list.length && !(list[j].type === 'close' && list[j].tag === 'p'); j++) answer += list[j].text ?? '';
     }
+    // 流程圖要有非空的 aria-label 才算回答；aria-hidden 的圖在 tokens() 就略過了。
+    if (first?.tag === 'svg' && /\srole="img"/.test(first.attrs) && /\saria-label="[^"]*[^"\s][^"]*"/.test(first.attrs)) continue;
     if (!answer.trim()) {
       const id = attrs.match(/\sid="([^"]*)"/)?.[1];
       failures.push(`${title}${id ? ` #${id}` : ''} → ${first?.tag ?? `文字「${first?.text.trim().slice(0, 20)}」`}`);
@@ -64,6 +66,13 @@ function unanswered(html) {
   }
   return { questions, failures };
 }
+
+test('通則：有文字替代說明的流程圖算回答，沒說明或隱藏的不算', () => {
+  const page = svg => `<h2>可以嗎？</h2><div>${svg}</div><table></table>`;
+  assert.deepEqual(unanswered(page('<svg role="img" aria-label="可以，直接做"></svg>')).failures, []);
+  for (const svg of ['<svg role="img"></svg>', '<svg role="img" aria-label=" "></svg>', '<svg aria-label="可以"></svg>',
+    '<svg role="img" aria-label="可以" aria-hidden="true"></svg>']) assert.equal(unanswered(page(svg)).failures.length, 1, svg);
+});
 
 test('通則：抓得到表格、卡片文字與下一個標題，放行段落', () => {
   const bad = ['<table></table>', '<div><strong>卡片</strong></div>', '<h3>下一節</h3>', '<p> </p>'];

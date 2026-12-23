@@ -90,7 +90,7 @@ import FlowMap from "../../../components/FlowMap.vue";
         <p>Orca 新介面先認識 Agents Feed：日常回顧各 Worktree 完成與阻塞事件的主要入口。</p>
         <ul>
             <li><b>App rail：</b>新版導覽列可切換主要區域；v1.4.312 起提供導覽體驗，新使用者預設開啟，既有使用者可依導覽選擇保留或關閉。</li>
-            <li><b>Agents Feed：</b>左側 Agents 入口集中查看各 Worktree 的完成、阻塞、回覆預覽與新工作區事件；這是日常回顧的主要入口。</li>
+            <li><b>Agents Feed：</b>左側 Agents 入口集中查看各 Worktree 的完成、阻塞、回覆預覽與新工作區事件。</li>
             <li><b>Activity Center：</b>另一個實驗性收件匣，需同時啟用 Settings → Experimental 的 App rail 與 Activity Center。它整理完成回合、Needs you、Bot 權限請求；不包含仍在執行中的工作與已派發子 Worker，不可當作完整執行看板。</li>
             <li><b>Chat UI：</b>在 Settings → Chat UI 或 Settings → Agents，逐個 Agent 選 Chat／CLI。Structured Chat 支援 inline visuals、slash skills、queued follow-ups、subagent 視圖與 terminal handoff；部分 SSH／WSL 或不支援的 Agent 仍使用 terminal-backed Chat／Terminal。</li>
             <li><b>Agent 與模型切換：</b>支援的 Chat 可在 Composer 內切換 Agent；Bot 可在 Bot Settings 設定專屬模型與 Effort。每個 Worker／Bot 的模型設定不應被誤認為整個 Orca 全域設定。</li>
@@ -134,7 +134,7 @@ orca orchestration worker-start \
   --agent &lt;verified-agent-id&gt; --json</pre>
           <p>不要把 <code>current</code> 當成安全預設：先以 <code>orca worktree list --json</code> 取得完整 Worktree ID，並用 Git 核對實際路徑、branch、base 與 dirty 狀態。若要建立新工作區，依目前安裝版本的 Skill／wrapper 操作，建立後再次核對 branch 與 registry。多個 Worker 可以接手同一個功能 Worktree，但同一檔案只能有一位主要 Writer；Orca Task 不等於 Git Task，一個可獨立驗收的功能才對應一個功能 Worktree。</p>
         <h3>B｜Worker 怎麼提問、回報心跳與完成？</h3>
-        <p>Orca Worker 用 ask 提問、用 worker_done 回報完成；心跳僅在 preamble 要求時送，並帶 taskId／dispatchId。</p>
+        <p>Orca Worker 用 ask 提問、用 worker_done 回報完成；心跳只在 preamble 要求時才送。</p>
         <p><code>orca orchestration send --type</code> 目前列出的訊息類型有 <code>status</code>、<code>question</code>、<code>escalation</code>、<code>worker_done</code>、<code>merge_ready</code>、<code>handoff</code>、<code>decision_gate</code> 與 <code>dispatch</code>。heartbeat 只屬於某次 Dispatch，Worker 只有在目前 preamble 明確要求時才送；平常回報進度，用 <code>task-update --note</code> 就好。心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
           <pre class="code"># Worker 阻塞時，依 preamble 將問題送給所屬 Run
 orca orchestration ask \

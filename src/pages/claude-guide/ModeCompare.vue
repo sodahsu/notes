@@ -11,7 +11,7 @@ const emit = defineEmits(["reveal"]);
   <section id="compare" class="scroll-mt-6" aria-labelledby="compare-title">
     <span id="compare-title" class="sr-only">什麼時候提問，什麼時候交辦？</span>
     <Container class="py-10 md:py-14">
-    <SectionTitle title="什麼時候提問，什麼時候交辦？">用 Claude 時，一問一答就直接提問；檔案多、步驟多，就交辦整件工作。</SectionTitle>
+    <SectionTitle title="什麼時候提問，什麼時候交辦？" />
     <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
       <div class="lg:col-span-5 [&_.flow-map]:my-0">
       <FlowMap
