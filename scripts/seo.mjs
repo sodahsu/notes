@@ -8,7 +8,7 @@ function description(head, name) {
   const tag = head.match(/<meta\b[^>]*name="description"[^>]*>/)?.[0];
   const value = tag?.match(/content="([^"]*)"/)?.[1];
   // 不解 HTML 實體：出現時寧可讓建置失敗，避免 JSON-LD 與頁面寫法不同。
-  if (!value || value.includes('&')) throw new Error(`${name}: description missing or contains an entity`);
+  if (!value || value.includes('&')) throw new Error(`${name}: description missing or contains an entity；修正：在 src/pages 中該頁的 head.html 填寫不含 & 實體的 meta description`);
   return value;
 }
 

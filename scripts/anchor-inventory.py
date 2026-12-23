@@ -52,6 +52,8 @@ def main():
             print(f'{page}: missing {kind}: {count}')
             for value, occurrences in sorted(missing.items()):
                 print(f'  {value!r}: {occurrences}')
+            if count:
+                print(f'  {page}: 修正：補回上列 {kind}（src/pages、src/components）；確定是刻意移除並經核准，才更新基線 {args.baseline}')
     print(f'Total missing: {total}')
     if total:
         raise SystemExit(1)

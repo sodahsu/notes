@@ -62,7 +62,7 @@ async function checkRound() {
       const lab=/\bclass=["'][^"']*\blab-[\w-]+/i.test(html);
       const script = /<script\b[^>]*\bsrc=["']\.\/assets\/[^"']+\.js["']/i.test(html);
       if (!script || !lab) failures.push(`${url.href}: 缺少新版標記`);
-      if (!/<h1\b/i.test(html) || !/<main\b/i.test(html) || !/<link\b[^>]*rel=["']canonical["']/i.test(html)) failures.push(`${url.href}: 缺少 SSR 正文或 canonical`);
+      if (!/<h1\b/i.test(html) || !/<main\b/i.test(html) || !/<link\b[^>]*rel=["']canonical["']/i.test(html)) failures.push(`${url.href}: 缺少 SSR 正文或 canonical；修正：確認 src/pages 該頁的元件有 <main>、<h1>，head.html 有 canonical，重新建置後再發布`);
       if (distArg) {
         const expected = await readFile(join(resolve(distArg), filename));
         if (!bytes.equals(expected)) failures.push(`${url.href}: 與 dist/${filename} 逐位元組不符`);
