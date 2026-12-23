@@ -1,12 +1,9 @@
-import { pagePath, pageUrl, browserOptions } from './helpers.mjs';
+import { pageUrl, browserOptions } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
-import { createServer } from 'node:http';
-import { once } from 'node:events';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, extname, join, resolve, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { blockExternal, serveSite } from './site-server.mjs';
 
@@ -48,31 +45,22 @@ async function saveScreen(page, file, timeout = 5000) {
   await page.screenshot({ path: join(output, file), animations: 'disabled', timeout });
 }
 
-async function chineseBodyFonts(page, context) {
-  const sample = await page.evaluate(() => {
-    const element = [...document.querySelectorAll('main p, .hero p')].find(el =>
-      el.getClientRects().length && [...el.childNodes].some(node =>
-        node.nodeType === Node.TEXT_NODE && /[\u3400-\u9fff]/.test(node.textContent)));
-    if (!element) return null;
-    element.setAttribute('data-reading-font-sample', '');
-    return element.textContent.trim().slice(0, 80);
-  });
-  assert.ok(sample, 'A visible Chinese paragraph is required for font evidence');
-  const cdp = await context.newCDPSession(page);
+// 宣告的 font-family 不能當證據；問瀏覽器這段文字實際用哪些字體畫出來。
+async function drawnFonts(page, selector) {
+  const cdp = await page.context().newCDPSession(page);
   try {
     await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
     const root = (await cdp.send('DOM.getDocument')).root.nodeId;
-    const nodeId = (await cdp.send('DOM.querySelector', { nodeId: root, selector: '[data-reading-font-sample]' })).nodeId;
-    return { sample, fonts: (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts };
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root, selector });
+    return (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts;
   } finally { await cdp.detach(); }
 }
 
-test('readability: five pages at seven widths with font CDN unavailable', { timeout: 180000 }, async () => {
-  const browser = await chromium.launch(browserOptions({ headless: true }));
+test('readability: five pages at seven widths with the site font', { timeout: 180000 }, async () => {
+  const server = await serveSite(), browser = await chromium.launch(browserOptions({ headless: true }));
   report.browser = browser.version();
   try {
     const context = await browser.newContext();
-    await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -83,13 +71,10 @@ test('readability: five pages at seven widths with font CDN unavailable', { time
         const result = { path, requestedWidth: width, status: 'NOT_RUN' };
         report.layout.push(result);
         try {
-          await page.goto(pageUrl(path), { waitUntil: 'domcontentloaded', timeout: 5000 });
-          await page.evaluate(() => document.fonts.ready);
+          await page.goto(server.base + path, { waitUntil: 'load', timeout: 5000 });
           Object.assign(result, await measurements(page));
-          result.chineseText = await chineseBodyFonts(page, context);
-          assert.ok(result.chineseText.fonts.some(font =>
-            /CJK|Noto Sans TC|PingFang|JhengHei|Heiti|Hiragino|WenQuanYi/i.test(font.familyName) && font.glyphCount > 0),
-          `${path}: no actual Chinese system-font glyphs; install a CJK sans-serif font before judging the layout`);
+          assert.deepEqual(await page.evaluate(() => document.fonts.ready.then(all => [...all].map(font => font.status))), ['loaded', 'loaded'],
+            `${path}: site fonts must load before judging the layout`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
           // Hero alignment: art sits 64px inside the content container's right edge and the band reaches the viewport edge.
           // The band enters with a scaleX animation; measure its settled geometry.
@@ -156,11 +141,64 @@ test('readability: five pages at seven widths with font CDN unavailable', { time
     await context.close();
     const failures = report.layout.filter(result => result.status !== 'PASS');
     assert.deepEqual(failures, [], 'Readability matrix has failures; see JSON and screenshots.');
-  } finally { await browser.close(); }
+  } finally { await browser.close(); await server.close(); }
+});
+
+// HUB-06：每台機器都要看到同一套字體，所以字體放本站、不連第三方，頁面用到的字也不能漏。
+test('readability: every character is drawn by the site font, with no third-party request', { timeout: 60000 }, async () => {
+  const server = await serveSite(), browser = await chromium.launch(browserOptions({ headless: true }));
+  report.font = { status: 'FAIL', pages: {} };
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const outside = [];
+    page.on('request', request => { if (!request.url().startsWith(server.base) && !request.url().startsWith('data:')) outside.push(request.url()); });
+    for (const [path] of pages) {
+      await page.goto(server.base + path, { waitUntil: 'networkidle' });
+      for (const [name, weight] of [['regular', 400], ['bold', 700]]) {
+        await page.evaluate(async weight => {
+          document.querySelector('#font-probe')?.remove();
+          const probe = document.createElement('p');
+          probe.id = 'font-probe'; probe.style.fontWeight = weight;
+          // 表情符號本來就用讀者電腦的字體。
+          probe.textContent = [...new Set(document.querySelector('main').textContent.replace(/\s|\p{Emoji_Presentation}/gu, ''))].join('');
+          document.body.append(probe);
+          await document.fonts.ready;
+          await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+        }, weight);
+        const fonts = await drawnFonts(page, '#font-probe');
+        report.font.pages[`${path} ${name}`] = fonts;
+        assert.ok(fonts.length && fonts.every(font => font.isCustomFont), `${path} ${name}: 有字不是用網站的字體畫的 ${JSON.stringify(fonts)}`);
+      }
+    }
+    assert.deepEqual(outside, []);
+    report.font.status = 'PASS';
+  } finally { await browser.close(); await server.close(); }
+});
+
+// 字體載不到時會換成讀者電腦的字體，寬度各不相同。用偏寬的 Verdana／DejaVu Sans 量，
+// 在哪台機器跑結果都一樣，不會等到上線才發現標題撐出畫面。
+test('readability: pages still fit when the site font fails and the fallback is wide', { timeout: 60000 }, async () => {
+  const server = await serveSite(), browser = await chromium.launch(browserOptions({ headless: true }));
+  try {
+    const page = await browser.newPage();
+    await page.route('**/fonts/*.woff2', route => route.abort());
+    const overflows = [];
+    for (const [path] of pages) {
+      await page.goto(server.base + path, { waitUntil: 'load' });
+      await page.addStyleTag({ content: ':root{--font-sans:Verdana,"DejaVu Sans",sans-serif;--font-mono:Verdana,"DejaVu Sans",monospace}' });
+      await page.evaluate(() => document.querySelectorAll('main details').forEach(detail => { detail.open = true; }));
+      for (const width of [320, 390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 844 });
+        const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (extra > 1) overflows.push(`${path} ${width}px 超出 ${extra}px`);
+      }
+    }
+    assert.deepEqual(overflows, []);
+  } finally { await browser.close(); await server.close(); }
 });
 
 test('readability: actual Chromium browser zoom at 200 percent', { timeout: 60000 }, async t => {
-  const profile = mkdtempSync(join(tmpdir(), 'notes-zoom-'));
+  const server = await serveSite(), profile = mkdtempSync(join(tmpdir(), 'notes-zoom-'));
   mkdirSync(join(profile, 'Default'));
   // Chrome's browser preference: no CSS zoom, device-scale override or emulated viewport.
   writeFileSync(join(profile, 'Default', 'Preferences'), JSON.stringify({
@@ -171,14 +209,13 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
     context = await chromium.launchPersistentContext(profile, browserOptions({
       channel: 'chromium', headless: true, viewport: null, args: ['--window-size=1280,900'],
     }));
-    await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
     const page = context.pages()[0] || await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     report.zoom = { status: 'NOT_RUN', method: 'Chromium default_zoom_level preference; 1280px window, viewport:null', pages: [] };
     for (const [path, action] of pages) {
       errors.length = 0;
-      await page.goto(pageUrl(path), { waitUntil: 'domcontentloaded' });
+      await page.goto(server.base + path, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       const result = { path, ...await measurements(page), errors: [...errors] };
       report.zoom.pages.push(result);
@@ -226,87 +263,9 @@ test('readability: actual Chromium browser zoom at 200 percent', { timeout: 6000
     throw error;
   } finally {
     if (context) await context.close();
+    await server.close();
     rmSync(profile, { recursive: true, force: true });
   }
-});
-
-test('readability: report real HTTP font loading separately from fallback', { timeout: 35000 }, async t => {
-  // Serve the real dist/ tree: answering every URL with guide.html would hand the page HTML in place of its own
-  // stylesheet, so pre.code would render in the browser default (Courier) and never request Maple Mono.
-  const distRoot = dirname(pagePath('guide.html'));
-  const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
-  const server = createServer((request, response) => {
-    const file = resolve(distRoot, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
-    if (!file.startsWith(distRoot + sep)) { response.writeHead(403).end(); return; }
-    try {
-      const body = readFileSync(file);
-      response.writeHead(200, { 'Content-Type': contentTypes[extname(file)] || 'application/octet-stream' }).end(body);
-    } catch { response.writeHead(404).end(); }
-  });
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  let browser;
-  const result = report.font = { status: 'BLOCKED', requests: [], responses: [], failures: [], fontFaces: [], actualFonts: [] };
-  const started = Date.now();
-  try {
-    browser = await chromium.launch(browserOptions({ headless: true }));
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-    const page = await context.newPage();
-    page.on('request', r => { if (/fontsapi\.zeoseven\.com/.test(r.url())) result.requests.push(r.url()); });
-    page.on('response', r => { if (/fontsapi\.zeoseven\.com/.test(r.url())) result.responses.push({ url: r.url(), status: r.status() }); });
-    page.on('requestfailed', r => result.failures.push({ url: r.url(), error: r.failure()?.errorText }));
-    const url = `http://127.0.0.1:${server.address().port}/guide.html`;
-    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 8000 });
-    // Wait for the imported stylesheet to register Maple before requesting its glyphs.
-    // An empty FontFaceSet before CSS arrives must not be mistaken for a font failure.
-    await page.waitForFunction(() => [...document.fonts].some(f => /Maple Mono/i.test(f.family)), null, { timeout: 5000 });
-    const prompt = page.locator('pre.code').first();
-    await prompt.waitFor({ state: 'attached', timeout: 8000 });
-    const fullText = await prompt.evaluate(el => {
-      for (let p = el.parentElement; p; p = p.parentElement) if (p.matches('details')) p.open = true;
-      return el.textContent;
-    });
-    result.sample = fullText.slice(0, 80);
-    // The CDN splits Maple into unicode-range subsets, so request the element's own text rather than a generic sample.
-    result.load = await page.evaluate(async text => {
-      try {
-        return await Promise.race([
-          document.fonts.load('16px "Maple Mono NF CN"', text).then(faces => ({ faces: faces.map(f => ({ family: f.family, status: f.status })) })),
-          new Promise(resolve => setTimeout(() => resolve({ timeout: true }), 7000)),
-        ]);
-      } catch (error) { return { error: String(error) }; }
-    }, fullText);
-    // Let the layout that follows the font swap settle before asking CDP which fonts produced glyphs.
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    result.fontFaces = await page.evaluate(() => [...document.fonts].map(f => ({ family: f.family, status: f.status })));
-    // CDP reports fonts that actually produced glyphs, unlike computed font-family declarations.
-    const cdp = await context.newCDPSession(page);
-    await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
-    const root = (await cdp.send('DOM.getDocument')).root.nodeId;
-    const nodeId = (await cdp.send('DOM.querySelector', { nodeId: root, selector: 'pre.code' })).nodeId;
-    // Re-layout after the swap is not synchronous with the rAF; poll briefly (bounded) instead of trusting the first answer.
-    const mapleGlyphs = fonts => fonts.some(f => /Maple Mono/i.test(f.familyName) && f.glyphCount > 0 && f.isCustomFont);
-    for (const delay of [0, 250, 250, 500, 500, 1000]) {
-      await page.waitForTimeout(delay);
-      result.actualFonts = (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts;
-      if (mapleGlyphs(result.actualFonts)) break;
-    }
-    await cdp.detach();
-    const usedMaple = mapleGlyphs(result.actualFonts);
-    const loadedMaple = result.fontFaces.some(f => /Maple Mono/i.test(f.family) && f.status === 'loaded');
-    result.status = usedMaple && loadedMaple ? 'PASS' : 'BLOCKED';
-    result.reason = result.status === 'PASS' ? 'Loaded Maple Mono FontFace and actual custom-font glyphs confirmed.' : 'Maple Mono actual rendering was not confirmed; inspect network/font evidence. Fallback matrix remains separate.';
-    try { await prompt.screenshot({ path: join(output, 'font-http-prompt.png'), timeout: 3000 }); }
-    catch (error) { result.screenshot = { status: 'NOT_RUN', reason: error.message }; }
-    await context.close();
-  } catch (error) {
-    result.reason = error.message;
-  } finally {
-    result.elapsedMs = Date.now() - started;
-    if (browser) await browser.close();
-    server.close(); await once(server, 'close');
-  }
-  t.diagnostic(`Maple Mono actual rendering: ${result.status}. See readability-results.json; diagnostic completion is not font PASS.`);
 });
 
 // HUB-24：要讀的句子 16px 以上、每行不超過 40 個中文字、對比至少 4.5:1。
@@ -352,7 +311,6 @@ test('readability: body type scale, line length and contrast (HUB-24)', { timeou
   try {
     for (const width of [390, 1280]) {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
-      await context.route('https://fontsapi.zeoseven.com/**', route => route.abort());
       const page = await context.newPage();
       for (const [path] of pages) {
         await page.goto(pageUrl(path), { waitUntil: 'domcontentloaded' });

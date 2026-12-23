@@ -2,7 +2,7 @@
    放進 components 層，讓工具類別蓋得過，不必到處加 ! */
 @layer components {
   html { scroll-behavior: smooth; }
-  body { background: var(--color-bg); color: var(--color-ink); font: 400 var(--lab-text-body)/1.8 var(--lab-cjk); }
+  body { background: var(--color-bg); color: var(--color-ink); font: 400 var(--lab-text-body)/1.8 var(--font-sans); }
   img { max-width: 100%; height: auto; }
   button, summary { cursor: pointer; }
   button:disabled { opacity: .45; cursor: default; }
@@ -32,7 +32,7 @@
   .claude-page .prompt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--lab-text-min); font-weight: 600; }
   .claude-page .prompt .copy { border-color: white; color: white; white-space: nowrap; }
   .claude-page .prompt .copy:hover { background: white; color: var(--color-ink); }
-  .claude-page .prompt pre { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--notes-mono); font-size: var(--lab-text-body); line-height: 1.75; }
+  .claude-page .prompt pre { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--lab-text-body); line-height: 1.75; }
   .claude-page .prompt :focus-visible, .claude-page .on-dark :focus-visible { outline-color: white; }
 
   /* 黑底段落裡的同一套元件要反白 */
@@ -97,7 +97,7 @@
   .claude-page .chapter-back a { display: inline-flex; align-items: center; min-height: 44px; }
 
   /* 章節標題列與操作圖重複出現十幾次，寫成樣式比逐一掛工具類別省頁面體積 */
-  .claude-page .lesson-index { flex: none; width: 28px; font-family: var(--font-display); font-weight: 600; }
+  .claude-page .lesson-index { flex: none; width: 28px; font-weight: 600; }
   .claude-page .lesson-label { flex: 1; min-width: 0; }
   .claude-page .lesson-stage { display: block; font-size: var(--lab-text-min); font-weight: 400; color: var(--color-ink-2); }
   .claude-page .lesson h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
@@ -124,7 +124,7 @@
   /* legend 浮動後才不會騎在分隔線上 */
   .claude-page .quiz-item legend { float: left; width: 100%; font-weight: 700; }
   .claude-page .quiz-item legend + label { clear: both; }
-  .claude-page .quiz-item legend b { margin-right: 4px; font-family: var(--font-display); color: var(--color-ink-2); }
+  .claude-page .quiz-item legend b { margin-right: 4px; color: var(--color-ink-2); }
   .claude-page .quiz-item label { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 8px 0; cursor: pointer; }
   .claude-page .quiz-item input { flex: none; width: 16px; height: 16px; margin-top: 6px; accent-color: var(--color-ink); }
   .claude-page .quiz-feedback { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--color-ink); }
@@ -136,7 +136,7 @@
   .claude-page .searching .chapter-nav-group { grid-template-columns: minmax(0, 1fr); }
   .claude-page .chapter-nav-group > p { grid-column: 1 / -1; border-bottom: 1px solid var(--color-line-soft); font-size: var(--lab-text-min); font-weight: 600; color: var(--color-ink-2); }
   .claude-page .chapter-link { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; font-size: var(--lab-text-min); line-height: 1.4; }
-  .claude-page .chapter-link > span { flex: none; font-family: var(--font-display); font-weight: 600; color: var(--color-ink-2); }
+  .claude-page .chapter-link > span { flex: none; font-weight: 600; color: var(--color-ink-2); }
   .claude-page .chapter-link:hover, .claude-page .section-link { text-decoration: underline; }
   .claude-page .section-hits { grid-column: 1 / -1; padding-left: 16px; border-left: 1px solid var(--color-line-soft); }
   .claude-page .section-link { display: flex; align-items: center; min-height: 44px; font-size: var(--lab-text-min); }

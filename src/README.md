@@ -23,4 +23,4 @@
 遷移時優先把導覽、Hero、章節標題、三欄模型表和互動轉為共用 Vue 元件；長篇靜態教材可依章拆成受版本控制的 HTML 片段，以 `v-html` 放進章節容器，並保留原有 ID、連結與無 JavaScript 可讀性。`v-html` 僅接受本 repo 自有可信教材，不會執行片段中的 script，也不提供 Vue 互動；含動態控制的內容必須改寫為 Vue 元件或保留經明確驗證的同源互動。樣式放頁面自己的 `page.css`，不得混入共用 token 檔。
 
 ## 建置與換頁
-`scripts/build.mjs` 產出的 `dist/` 就是正式站：預渲染頁面、sitemap、robots、`.nojekyll` 與 `public/` 資產。每頁只連結全站樣式與自己的 `page.css`。Hero 沒有進場動畫（HUB-15）。跨頁換頁靠 `scripts/navigation-head.mjs` 注入的 speculation rules 與跨文件 view transition，不使用 client router。
+`scripts/build.mjs` 產出的 `dist/` 就是正式站：預渲染頁面、sitemap、robots、`.nojekyll` 與 `public/` 資產。每頁只連結全站樣式與自己的 `page.css`；字體由 `scripts/fonts.mjs` 依所有頁面用到的字產生到 `dist/fonts/`（見 `docs/maintaining.md`）。Hero 沒有進場動畫（HUB-15）。跨頁換頁靠 `scripts/navigation-head.mjs` 注入的 speculation rules 與跨文件 view transition，不使用 client router。

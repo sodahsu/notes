@@ -9,7 +9,7 @@ function arg(name, fallback) {
 }
 const baseUrl = new URL(arg('--base-url', 'https://sodahsu.github.io/notes/'));
 const distArg = arg('--dist');
-const assetDirs = ['assets/', 'claude-guide-assets/', 'guide-assets/'];
+const assetDirs = ['assets/', 'fonts/', 'claude-guide-assets/', 'guide-assets/'];
 const timeoutSeconds = Number(arg('--timeout-seconds', '600'));
 const initialBackoff = Number(arg('--initial-backoff-ms', '5000'));
 const deadline = Date.now() + timeoutSeconds * 1000;

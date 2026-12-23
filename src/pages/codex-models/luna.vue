@@ -23,7 +23,7 @@ const rules = [
     <p class="mt-4">任務能拆分、能控制、能驗收，三項都符合才值得開 UltraCode；簡單的事交給一個 AI 通常更快。</p>
     <ol class="mt-6 grid gap-6 md:mt-8 md:grid-cols-3">
       <li v-for="(rule, index) in rules" :key="rule.title" class="flex gap-4 md:block">
-        <span class="block md:mb-3 font-display text-6xl/none font-extrabold text-accent" aria-hidden="true">{{ index + 1 }}</span>
+        <span class="block md:mb-3 text-6xl/none font-extrabold text-accent" aria-hidden="true">{{ index + 1 }}</span>
         <div><strong class="block text-lead font-bold">{{ rule.title }}</strong><p class="mt-1">{{ rule.text }}</p></div>
       </li>
     </ol>

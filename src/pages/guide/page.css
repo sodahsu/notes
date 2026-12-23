@@ -26,6 +26,7 @@
 .guide-page .sop li:not(:last-child)::after {content:'→';position:absolute;left:100%;width:28px;text-align:center;font-weight:400}
 
 /* 手寫長文裡的指令與提示詞區塊 */
+.guide-page :not(.role-prompt)>pre.code {word-spacing:.3em}
 .guide-page :is(pre,textarea) {display:block;width:100%;background:var(--color-ink);color:#fff;padding:16px;font-family:var(--font-mono);white-space:pre-wrap}
 
 /* HUB-31：窄螢幕圖示放在文字左側，不讓每張卡多佔一列高度 */
