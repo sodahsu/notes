@@ -114,11 +114,13 @@ for (const page of pages) {
   test(page + ": current Orca orchestration and safe dispatch boundaries remain visible", () => {
     const html = readFileSync(page, "utf8");
     for (const label of ["模型中立的協調者", "禁止雙重派工", "Orca Task 不等於 Git Task",
-      "verified.sh", "Hook Trust Preflight", "quota pacer",
-      "不是 Orca 原生 pre-dispatch hook", "consumer_fenced", "outcome_unknown",
+      "先確認 Codex 的 hooks 來自你信任的來源", "不要略過 hooks 硬啟動", "查不到就先不派新工作", "不能合併計算",
+      "consumer_fenced", "outcome_unknown",
       "不得直接 release、stop 或 retry"]) {
       assert.ok(html.includes(label), page + " missing current Orca guidance: " + label);
     }
+    // 站主自己的腳本與內部單號只屬於維護端，公開手冊只寫通用原則
+    assert.doesNotMatch(html, /Ai-agent|scripts\/orca|quota[- ]pacer|dispatch-workers|verified\.sh|#1516|#1539/i);
     assert.match(spec, /PLAN-07[\s\S]*?外部 dispatcher/);
     assert.match(spec, /FLOW-05[\s\S]*?Git branch/);
     assert.match(spec, /FLOW-06[\s\S]*?Hook Trust Preflight/);

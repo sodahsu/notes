@@ -234,7 +234,7 @@ for (const device of viewports) {
       }
       const orchestration = page.locator('#orchestration');
       for (const term of ['模型中立的協調者', '禁止雙重派工', 'Orca Task 不等於 Git Task',
-        'verified.sh', 'Hook Trust Preflight', '不是 Orca 原生 pre-dispatch hook']) {
+        '先確認 Codex 的 hooks 來自你信任的來源', '不要略過 hooks 硬啟動', '查不到就先不派新工作', '不能合併計算']) {
         assert.ok(uiGuideText.includes(term), 'orchestration missing ' + term);
       }
       const orchestrationSize = await orchestration.evaluate(el => ({

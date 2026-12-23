@@ -18,16 +18,13 @@ import Term from "../Term.vue";
       </div>
 
 
-      <Fold title="其餘 16 個名詞與常用指令">
+      <Fold title="其餘 13 個名詞與常用指令">
         <p class="note">前六個名詞的工程定義：<b>Worktree</b>：功能專用工作目錄。一個完整功能一張工作桌。<b>Branch</b>：這份工作的版本線。Worktree 通常會對應自己的功能 branch。<b>Agent</b>：幫你執行工作的 AI，例如 Claude Code、Codex。<b>Commander</b>：協調者：派工、回答 Worker 問題、驗收與整合。<b>Worker</b>：接下 Task 的執行者，透過 ask 提問、worker_done 回報。<b>Run / Task / Dispatch</b>：協調空間與收件匣／工作項目／一次實際執行；每次回報都要關聯正確的 Task 與 Dispatch。</p>
         <p>正式技術名稱保留，旁邊補白話。這樣設計師看得懂，工程師也不會失去精確度。</p>
         <div class="glossary grid gap-x-6 md:grid-cols-3">
         <Term name="Coordinator">模型中立的 Orca 主 Agent，負責拆解、派工、監督、處理訊息與驗收；編排模式不親自實作。</Term>
         <Term name="worker_done">Worker 對本次 Dispatch 的結果回報，不代表 Git Diff、測試、PR 或整體需求已驗收。</Term>
-        <Term name="Verified startup">Codex 新啟動前先檢查 Worktree registry 與 Hook Trust Preflight 的受控入口；未知來源即停止。</Term>
-        <Term name="Hook Trust Preflight">確認待審 Hook 的來源、帳號與狀態；不可用自動信任未知 Hook 或繞過檢查。</Term>
         <Term name="consumer_fenced / outcome_unknown">收件匣消費者被隔離／執行結果未知；不是 Worker 已停止或 Dispatch 已撤銷的證據。</Term>
-        <Term name="Quota pacer">依可信額度證據提供派工前唯讀建議；目前不是 Orca 原生 pre-dispatch hook。</Term>
         <Term name="Diff">這次到底改了哪些程式。AI 說 Done 之後先看它；Git／PR 才是程式交付狀態的事實來源。</Term>
         <Term name="OpenSpec">專案需求與現行可觀察行為的可追溯規格，待變更與已驗證版本需分開。</Term>
         <Term name="Issue／Task">工作追蹤項目，不等於 Agent 的工作狀態。</Term>

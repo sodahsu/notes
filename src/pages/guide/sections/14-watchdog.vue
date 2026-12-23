@@ -40,7 +40,7 @@ orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50 --json
 orca orchestration worker-stop --dispatch &lt;dispatchId&gt; --json
 
 # 只有確認前一個 Dispatch 已安全結束，才明確重試
-# Codex 不可裸啟動：改走 11 章「Codex Worker 的啟動前安全檢查」的 verified 啟動入口
+# Codex 不可裸啟動：先做「多 Agent 協作」章的「啟動前檢查：Codex hooks 與額度」
 # 其他 Agent：使用已查證的完整 Worktree ID 與 Agent ID
 orca orchestration worker-start \
   --task &lt;taskId&gt; --retry-of &lt;dispatchId&gt; \

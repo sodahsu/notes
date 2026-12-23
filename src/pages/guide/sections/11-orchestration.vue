@@ -105,7 +105,7 @@ import FlowMap from "../../../components/FlowMap.vue";
       <Fold title="指令派工、監督與安全檢查（CLI）">
         <Callout><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</Callout>
         <Callout><b>角色與責任：</b>Coordinator 是模型中立的協調者，負責拆解、派工、監督、處理提問與最終驗收，不親自實作；Worker 在授權範圍內修改、測試與回報。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</Callout>
-        <Callout><b>禁止雙重派工：</b>同一 Task 不可同時交給 Orca 與 <code>dispatch-workers.py</code> 或其他外部 dispatcher。</Callout>
+        <Callout><b>禁止雙重派工：</b>同一 Task 不可同時交給 Orca 與其他外部 dispatcher。</Callout>
         <p class="note">官方操作文件：<a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration</a>、<a href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca Skills</a>。指令隨版本演進，執行前以 <code>orca skills get orchestration --full</code> 為準。</p>
         <p>依每個子任務分別選 Provider／Model／Effort，不能把 Coordinator 的模型或推理程度直接套給所有 Worker。</p>
         <p>Orca Run 中的 Task、Dispatch、Worker 與訊息由 Orca 原生編排管理。不要為了補功能再建立第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</p>
@@ -169,18 +169,9 @@ orca orchestration worker-release --dispatch &lt;dispatchId&gt;
 # 想留著終端除錯，就改成保持開啟
 orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;</pre>
           <p>檢查 Diff、測試與規格後，再決定是否完成。只有需要長時間等待收件匣時才使用 wait 模式；不要把 check 命令自己的等待訊號（<code>_keepalive</code>）誤認為 Worker heartbeat。</p>
-        <h3>D｜Codex Worker 的啟動前安全檢查</h3>
-        <p>透過 Orca 新啟動 Codex Worker 時，不能直接呼叫裸的 <code>worker-start --agent codex</code>。現行 Ai-agent 工作流以 <code>scripts/orca/orca-worker-start-verified.sh</code> 作為唯一啟動入口；它會先確認 Worktree registry 與 Codex Hook Trust Preflight，再執行原生派工。</p>
-          <pre class="code">bash scripts/orca/orca-worker-start-verified.sh \
-  --agent codex --task &lt;taskId&gt; \
-  --worktree "id:&lt;repo-id&gt;::&lt;absolute-worktree-path&gt;" --json</pre>
-          <p>Hook Trust 自動恢復只適用於能證明來源屬於目前 active Codex home 的 plugin cache，或符合登記／追蹤／整合線比對條件的 repo-local hook。來源混合、未知、狀態不符、畫面或回執無法驗證，一律停止；不可寫入 trusted hash、略過 hooks 或改走裸派工。這是本專案目前的安全入口，不代表所有 Orca 安裝都內建相同 wrapper；其他環境須先確認是否具備等效驗證。</p>
-        <h3>E｜額度與多帳號：派工前先確認，不要假設已自動整合</h3>
-        <p>Ai-agent 的 weekly quota pacer 目前由 Coordinator 在每次 <code>worker-start</code> 前手動執行唯讀檢查；它不是 Orca 原生 pre-dispatch hook。證據需指定帳號，並可能因 usage 狀態過期、沒有活躍 session 或來源屬 proxy 而回報 unknown。<code>hold</code>／<code>unknown</code> 代表暫停新增派工，不代表停止已執行中的 Worker。</p>
-          <pre class="code">python3 scripts/orca/quota-pacer-check.py \
-  --account &lt;verified-account-id&gt; \
-  --pending &lt;pending-task-count&gt; --from-orca --run &lt;run_id&gt;</pre>
-          <p>目前共享額度池、API Credits 與訂閱升級治理仍由 Ai-agent #1516／PR #1539 追蹤，需等待人工核准及實機證據；不得把提案寫成已整合功能。公司與個人帳號、不同計費來源及不同重置窗口不可混算；付費重置、API 超額與方案升級均須人工核准。</p>
+        <h3>啟動前檢查：Codex hooks 與額度</h3>
+        <p>啟動 Codex Worker 前，先確認 Codex 的 hooks 來自你信任的來源。來源不明、狀態不符或無法確認，就停下來，不要略過 hooks 硬啟動。</p>
+        <p>派工前先確認要用的帳號還剩多少額度；查不到就先不派新工作，已在執行的 Worker 不用停。公司與個人帳號、不同計費來源、不同重置時間不能合併計算；付費重置、API 超額與升級方案都要由人核准。</p>
         <div class="prompt">
         <div class="label">Coordinator 監督規則（可複製）</div>
         <pre>請使用 Orca 官方 Orchestration，不要用文字模擬 Worker。
