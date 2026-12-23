@@ -16,7 +16,7 @@ const groups = [
   ] },
   { id: 'dev', title: 'AI 開發', span: 'lg:col-span-2', columns: 'md:grid-cols-2', topics: [
     { icon: 'people', title: 'Orca × OpenSpec', what: '讓多個 AI 分頭做事，再由你檢查', question: '需求一直改、畫面要調整、多個 AI 同時開工難管理', audience: '適合：PM、SA、設計、工程', action: '選擇工作情境', href: 'index.html' },
-    { icon: 'code', title: 'Codex 模型與派工', what: 'Codex 是 OpenAI 的寫程式 AI', question: '這個開發任務該用哪個模型？小任務能分給多個 AI 嗎？', audience: '適合：AI 開發使用者、團隊主管', action: '比較模型與派工方式', href: 'codex-models.html' },
+    { icon: 'code', title: 'Codex 模型與派工', what: 'Codex 是 OpenAI 的寫程式 AI', question: '這個開發任務該用哪個模型？', audience: '適合：AI 開發使用者、團隊主管', action: '比較模型與派工方式', href: 'codex-models.html' },
   ] },
 ];
 
