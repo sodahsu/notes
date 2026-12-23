@@ -145,7 +145,7 @@ defineExpose({ openChapter });
       </template>
 
       <section class="section" id="lessons">
-        <h2 class="sr-only">完整圖解教學</h2>
+        <h2 class="sr-only">16 章完整教材（可搜尋）</h2>
         <p class="mb-4">共 15 張操作圖、18 組實作案例。操作圖依官方文件重繪，位置及外觀非實機截圖。</p>
 
         <div class="reader scroll-mt-6 lg:grid lg:grid-cols-[216px_minmax(0,1fr)] lg:items-start lg:gap-6" id="chapter-index">
