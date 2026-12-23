@@ -46,8 +46,25 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
               const targets = [...document.querySelectorAll('main button,main summary,main a[href]')].filter(visible).map(e => { const r = e.getBoundingClientRect(); return { text: e.textContent.trim().slice(0, 60), w: r.width, h: r.height, tag: e.tagName }; }).filter(x => x.w < 24 || x.h < 24);
               const blocks = [...document.querySelectorAll('main table,main pre')].filter(visible).map(e => { let box = e; while (box.parentElement && box !== document.body && !/auto|scroll/.test(getComputedStyle(box).overflowX)) box = box.parentElement; return { tag: e.tagName, width: e.scrollWidth, contained: box !== document.body }; });
               const images = [...document.querySelectorAll('main img')].map(e => ({ src: e.getAttribute('src')?.slice(0, 100), loading: e.loading, width: e.getAttribute('width'), height: e.getAttribute('height'), ratio: getComputedStyle(e).aspectRatio, complete: e.complete, naturalWidth: e.naturalWidth }));
+              // 「接著學」末行不得只剩一兩個字（含標點）：逐字量位置才看得出實際換行。
+              const orphans = [...document.querySelectorAll('.lab-next a :is(strong,span)')].filter(visible).map(element => {
+                const lines = [], walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), range = document.createRange();
+                let top = null;
+                for (let node; (node = walker.nextNode());) {
+                  let offset = 0;
+                  for (const char of node.data) {
+                    range.setStart(node, offset); range.setEnd(node, offset += char.length);
+                    const rect = [...range.getClientRects()].pop();
+                    if (!rect?.width) continue;
+                    if (top === null || rect.top - top > rect.height / 2) { lines.push(''); top = rect.top; }
+                    lines[lines.length - 1] += char;
+                  }
+                }
+                const last = [...(lines.at(-1) || '').trim()];
+                return lines.length > 1 && last.length <= 2 ? last.join('') : null;
+              }).filter(Boolean);
               const p = window.__mobilePerf;
-              return { viewport: innerWidth, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth, nav, smallTargets: targets, blocks, images, lcp: p.lcp, cls: p.cls, supported: p.supported, mainText: document.querySelector('main')?.textContent.trim().length || 0 };
+              return { viewport: innerWidth, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth, nav, smallTargets: targets, orphans, blocks, images, lcp: p.lcp, cls: p.cls, supported: p.supported, mainText: document.querySelector('main')?.textContent.trim().length || 0 };
             });
             // 實驗室樣本，不是現場數據：用真的觸控點跨專題導覽連結。
             const target = filename === 'learning.html' ? 'codex-models.html' : 'learning.html';
@@ -58,6 +75,7 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
             report.push({ filename, ...metrics, tapToSettledMs: Date.now() - before, errors });
             if (metrics.documentWidth > metrics.viewport + 2) failures.push(filename + ' horizontal overflow: ' + metrics.documentWidth + ' > ' + metrics.viewport);
             if (metrics.mainText < 100 || errors.length) failures.push(filename + ' missing content or browser error');
+            if (metrics.orphans.length) failures.push(filename + ' next-topic orphan line: ' + metrics.orphans.join('、'));
             if (metrics.nav.length < 4) failures.push(filename + ' missing navigation');
           } catch (e) { failures.push(filename + ': ' + String(e.stack || e)); }
           finally { await context.close(); }
