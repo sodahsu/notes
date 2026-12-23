@@ -81,6 +81,9 @@
   /* 章節內文 */
   .claude-page .lesson-body { min-width: 0; padding: 8px 0 24px; border-top: 1px solid var(--color-line-soft); }
   .claude-page .lesson-body p { margin: 12px 0; overflow-wrap: anywhere; }
+  .claude-page .lesson-body li { overflow-wrap: anywhere; }
+  /* 儲存格裡的段落跟著儲存格走，不然英文單字會被拆開 */
+  .claude-page .lesson-body :is(th, td) p { overflow-wrap: inherit; }
   .claude-page .lesson-body h3 { margin: 32px 0 12px; font-size: 1.25rem; font-weight: 700; line-height: 1.4; scroll-margin-top: 24px; }
   .claude-page .lesson-body h4 { margin: 20px 0 8px; font-weight: 700; }
   .claude-page .lesson-body :is(li, td) > p { margin: 0; }
@@ -135,7 +138,7 @@
   .claude-page .chapter-nav-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); align-content: start; gap: 4px 12px; }
   .claude-page .searching .chapter-nav-group { grid-template-columns: minmax(0, 1fr); }
   .claude-page .chapter-nav-group > p { grid-column: 1 / -1; border-bottom: 1px solid var(--color-line-soft); font-size: var(--lab-text-min); font-weight: 600; color: var(--color-ink-2); }
-  .claude-page .chapter-link { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; font-size: var(--lab-text-min); line-height: 1.4; }
+  .claude-page .chapter-link { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; font-size: var(--lab-text-min); line-height: 1.4; text-wrap: balance; }
   .claude-page .chapter-link > span { flex: none; font-weight: 600; color: var(--color-ink-2); }
   .claude-page .chapter-link:hover, .claude-page .section-link { text-decoration: underline; }
   .claude-page .section-hits { grid-column: 1 / -1; padding-left: 16px; border-left: 1px solid var(--color-line-soft); }
