@@ -102,7 +102,7 @@ const keywords = [
             <p><strong>Orca × OpenSpec：</strong>先選一個常見問題，看整理前後的差異；再到完整手冊學習規格、Worktree、多 Agent 協作與驗收。</p>
             <p><strong>Codex 模型與派工：</strong>比較 Astra、Sol、Terra、Luna，再看推理程度（Effort）、Max、Ultra 與成本；也看 Luna × UltraCode 怎麼分工與驗收。</p>
             <p>可把教材和 AI 工具並排開啟，跟著做再對照預期成果。頁內互動與虛構素材僅供練習，不會直接操作 Claude、Orca 或公司系統。</p>
-            <p>模型能力、額度及功能依版本與帳號而異。</p>
+            <p>模型能力、額度及功能依版本與帳號而異。網站使用外部靜態字體，不可用時改用系統字體。</p>
           </Disclosure>
         </div>
       </Container>
