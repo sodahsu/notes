@@ -30,7 +30,6 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
   >
     <p class="path"><strong>介面對照</strong> 自訂 → Skills（技能）；部分版本由外掛程式篩選</p>
     <ScreenGuide no="09" title="Skill：新增、啟用及停用" :steps="steps09" href="https://academy.claude.com/zh-TW/tutorials/teach-claude-your-way-of-working-using-skills" />
-    <p class="subtitle">把已驗證的行政作業方式整理成技能，讓相同類型的工作有一致的產出。</p>
     <h3 id="ch10-s1" class="heading-2">1. Skill、提示詞與專案的差別</h3>
     <LabTable>
       <table>
@@ -67,8 +66,7 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
     <p class="step">4. 需要自訂技能時，先請 Claude 協助整理規則、範例與測試案例，檢查後依介面建立或上傳技能 ZIP。</p>
     <h3 id="ch10-s3" class="heading-2">3. 實作｜行政週報技能</h3>
     <PromptBox :text="prompt1" />
-    <p class="normal">驗收：用正常、資訊不完整、內容矛盾三組虛構資料測試。確認技能在適當情境被使用，且產出符合格式。</p>
-    <p class="small">自訂技能可能包含可執行程式或引用資料。只使用經核准的來源，不把機密或密碼寫進技能。新版外掛程式介面正分批推出，選單可能不同。</p>
+    <p class="small">自訂技能可能包含可執行程式或引用資料。只使用經核准的來源，不把機密或密碼寫進技能。</p>
     <div class="v2-block">
       <h3 id="ch10-s4">Skill 實際建立、安裝、測試與停用</h3>
       <p>本頁提供三職務的無程式碼示範 Skill ZIP 與三組測試文字。先由 IT 核准 ZIP 內容（僅 SKILL.md），在自訂 → Skills → ＋ → 建立技能 → 上傳技能（依版本），選取 ZIP，確認開關。若公司禁用或找不到入口，將 SKILL.md 的文字當一般提示詞練習，不自行更改設定。</p>

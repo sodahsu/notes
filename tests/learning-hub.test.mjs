@@ -62,7 +62,7 @@ test("model and orchestration guides provide a first-use example",()=>{
 test("Claude entrance and practice explain the first action and manual verification",()=>{
   assert.match(claude,/從第一次操作開始/);
   assert.match(claude,/查看參考答案（可直接查看）/);
-  assert.match(claude,/先閱讀 Claude 的回答或產出檔案，再開啟參考答案。逐項核對結果。/);
+  assert.match(claude,/先看 Claude 的結果，再逐項核對。/);
   assert.match(claude,/依工作需要選學進階功能/);
 });
 

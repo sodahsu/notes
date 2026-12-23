@@ -10,11 +10,11 @@ const emit = defineEmits(['reveal']);
     <template #summary>
       <span class="library-label min-w-0 py-2">
         <strong class="block text-card font-bold text-balance">依工作需要選學進階功能</strong>
-        <span class="block text-body font-normal text-ink-2">依工作需求選擇功能，不必先完成初階。</span>
+        <span class="block text-body font-normal text-ink-2">不必先完成初階。</span>
       </span>
     </template>
     <div class="advanced-content">
-      <p>先選一個工作上需要的功能，閱讀操作圖解及資安提醒。再跟著章內練習操作，對照參考成果核對。不必一次學完。</p>
+      <p>先選一個工作上需要的功能，閱讀操作圖解及資安提醒。再跟著章內練習操作，對照參考成果核對。</p>
       <div class="advanced-grid my-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4" id="advanced-grid">
         <a
           v-for="topic in ADVANCED_TOPICS"

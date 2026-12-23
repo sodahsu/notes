@@ -51,7 +51,7 @@ const steps04 = [
         </tbody>
       </table>
     </LabTable>
-    <p class="normal">例如：上午 09:00 開始使用，12:00 用完 5 小時額度，14:00 才會重設。若每週額度也已用完，仍須等待每週重設。</p>
+    <p class="normal">例如：上午 09:00 開始使用，12:00 用完 5 小時額度，14:00 才會重設。</p>
     <h3 id="ch3-s2" class="heading-2">2. 查看自己的使用量</h3>
     <p class="step">1. 開啟 Claude 的 設定（Settings）→ 使用量（Usage）。</p>
     <p class="step">2. 當次工作階段（Current session）看當次已使用百分比與重設倒數；每週額度（Weekly limits）看每週已使用百分比及重設時間。</p>
@@ -59,7 +59,6 @@ const steps04 = [
     <p class="normal">提問、交辦與 Claude Code 在同一訂閱下共用使用額度，不是各自獨立。不同方案與席位的額度不同，也沒有固定可發送的訊息數。</p>
     <h3 id="ch3-s3" class="heading-2">3. 行政人員如何避免額度不足</h3>
     <p class="normal">・一般文書使用 Sonnet＋中，簡單任務使用 Haiku 或較低推理程度。<br />・不同主題另開新對話；只提供必要附件與資料，避免長對話及重複要求。<br />・交辦長任務或使用 Code 前先查看額度；先用小量測試資料，確認後再執行完整任務。<br />・額度不足時依畫面顯示的重設時間安排工作；額外付費使用額度須先經公司核准。</p>
-    <p class="small">適用範圍：一般付費方案可能有 5 小時與每週限制；部分方案另有不同限制或例外。以自己帳號的「使用量」頁面為準。</p>
     <p class="small">官方參考：<a href="https://support.claude.com/en/articles/11647753" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/11647753</a></p>
     <p class="small">節省額度：<a href="https://support.claude.com/en/articles/9797557" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/9797557</a></p>
     <div class="v2-block">

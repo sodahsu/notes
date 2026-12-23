@@ -1,7 +1,6 @@
 <script setup>
 import Chapter from './Chapter.vue';
 import PromptBox from './PromptBox.vue';
-import RoleContext from './RoleContext.vue';
 import ScreenGuide from './ScreenGuide.vue';
 
 const steps08 = [
@@ -29,6 +28,7 @@ const prompt1 = '請先規劃一個離線 HTML 小工具，讓我手動選取練
     <p class="normal">當工作需要反覆執行同樣的檔案處理，且交辦 Claude 或現有 Excel 功能不足時，才考慮請 Claude Code 建立可重複使用的小工具。例如 CSV 欄位檢查、檔名格式檢查或離線 HTML 清單。一般行政文書在對話裡提問或交辦就夠。</p>
     <h3 id="ch9-s2" class="heading-2">2. 第一次使用桌面版 Code</h3>
     <p class="step">1. 確認公司 IT 核准與付費方案。開啟 Claude Desktop 側邊欄的 Code 分頁；不需另外安裝 CLI。</p>
+    <p class="data-buttons"><strong>先下載測試用 CSV</strong> <button class="btn asset-download" data-asset="code-zip" type="button">下載 Code CSV 測試包（ZIP）</button></p>
     <p class="step">2. 建立獨立的練習資料夾，放入虛構的 CSV 測試資料。選本機（Local）與該資料夾。</p>
     <p class="step">3. 在權限選單先選規劃（Plan）或手動核准（Manual）；模型選 Sonnet、推理程度先用中。</p>
     <p class="step">4. 要求 Claude 說明計畫、將新增的檔案、執行命令及測試方法。先由 IT 或技術同仁確認，再核准執行。</p>
@@ -39,8 +39,7 @@ const prompt1 = '請先規劃一個離線 HTML 小工具，讓我手動選取練
     <p class="small">不要選取整個磁碟、公司正式資料夾或正式系統專案，也不要自行核准不理解的命令。Code 可執行程式及修改檔案，不應當成一般聊天工具。</p>
     <div class="v2-block">
       <h3 id="ch9-s4">Code 專用四份驗收素材</h3>
-      <p><button class="btn asset-download" data-asset="code-zip" type="button">下載 Code CSV 測試包（ZIP）</button> 解壓到專用資料夾。由 IT 審查工具，逐一測試：normal.csv 應無錯；missing-column.csv 缺 qty；blank-value.csv 第 2 列 qty 空白；bad-format.csv 第 2 列 qty 為 abc、非數字。不能接受靜默略過錯誤。若 Code 不可用，請停止在規劃階段。</p>
+      <p>解壓到專用資料夾。由 IT 審查工具，逐一測試：normal.csv 應無錯；missing-column.csv 缺 qty；blank-value.csv 第 2 列 qty 空白；bad-format.csv 第 2 列 qty 為 abc、非數字。不能接受靜默略過錯誤。若 Code 不可用，請停止在規劃階段。</p>
     </div>
-    <RoleContext chapter="9" />
   </Chapter>
 </template>

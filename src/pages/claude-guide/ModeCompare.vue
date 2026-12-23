@@ -27,7 +27,7 @@ const emit = defineEmits(["reveal"]);
       </p>
       <Disclosure id="compare-table" title="展開比較表：目的、主導權、資料、交付與額度（含舊版對照）">
           <p>官方已把 Chat 和 Cowork 合併成單一入口，分批推出：Pro、Max、Ultra 換到新版後不能切回；Team、Enterprise 要看公司是否開啟。畫面以自己的帳號為準。兩種做法都可能使用工具及產出檔案，差別在你交代多少、AI 自己做多少。</p>
-          <p><strong>選用原則：</strong>先從提問開始；資料多、步驟多或需要實際操作檔案，再交辦整件工作。若需建立可重複執行的程式工具，評估 Claude Code 並交 IT 審查。</p>
+          <p><strong>選用原則：</strong>先從提問開始。若需建立可重複執行的程式工具，評估 Claude Code 並交 IT 審查。</p>
           <div class="compare-grid">
             <article class="compare-card">
               <header><h3>提問</h3><span>逐輪引導 · 舊版選 Chat</span></header>

@@ -25,7 +25,6 @@ const emit = defineEmits(['notify', 'reveal', 'zoom', 'open-advanced']);
 const stepTitleRef = ref(null);
 const helpRef = ref(null);
 const caseAnswerRef = ref(null);
-const coworkNotesRef = ref(null);
 const stageButtonsRef = ref([]);
 
 const currentRole = computed(() => ROLES[props.state.role]);
@@ -39,9 +38,6 @@ const showInstructions = computed(() => props.state.guideStep !== 0 && !isPracti
 
 watch(currentCaseKey, () => {
   if (caseAnswerRef.value) caseAnswerRef.value.$el.open = false;
-});
-watch(() => props.state.mode, () => {
-  if (coworkNotesRef.value) coworkNotesRef.value.$el.open = false;
 });
 
 function selectRole(roleKey) {
@@ -245,20 +241,19 @@ defineExpose({ setStep });
                         <button type="button" data-mode="chat" :aria-pressed="String(state.mode === 'chat')" @click="selectMode('chat')">提問（上傳附件）</button>
                         <button type="button" data-mode="cowork" :aria-pressed="String(state.mode === 'cowork')" @click="selectMode('cowork')">交辦（授權資料夾）</button>
                       </div>
-                      <Disclosure id="cowork-notes" class="border-b-0!" ref="coworkNotesRef" :hidden="state.mode !== 'cowork'" title="進階：交辦用的資料夾與工作流程">
+                      <div id="cowork-notes" :hidden="state.mode !== 'cowork'">
                           <div class="callout warning">
                             交辦（舊版選 Cowork）：解壓 ZIP，僅授權該 <strong>claude-practice-…</strong> 父資料夾。input 為來源副本（不得修改）；output 為成果。先用手動核准、確認計畫，禁止讀取其他位置及正式系統。提問則上傳 input 內相同素材。
                           </div>
                           <div aria-label="可重複工作流程" class="flex flex-wrap items-center gap-2 text-note [&>span]:border [&>span]:border-line-soft [&>span]:bg-surface [&>span]:px-3 [&>span]:py-1 [&>i]:not-italic">
                             <span>核准資料</span><i aria-hidden="true">→</i><span id="role-skill">{{ currentRole.skill }}</span><i aria-hidden="true">→</i><span>人工驗收</span><i aria-hidden="true">→</i><span id="role-schedule">{{ currentRole.schedule }}</span>
                           </div>
-                      </Disclosure>
+                      </div>
                   </Disclosure>
                 </div>
 
                 <div class="practice-substep" id="practice-prompt" :hidden="state.guideStep !== 8">
-                  <p class="guide-instruction mb-4">回到 Claude，依下方步驟加入練習資料，再複製提示詞貼上並送出。</p>
-                  <p class="small" id="mode-help">
+                  <p class="guide-instruction mb-4" id="mode-help">
                     {{ state.mode === 'chat'
                       ? '開啟 Claude 新對話，按 ＋ 上傳剛下載的檔案，再貼上指令。'
                       : '解壓 ZIP，只授權練習資料夾。先看執行計畫，再確認輸出；不要修改 input 原檔。' }}
@@ -274,7 +269,7 @@ defineExpose({ setStep });
                 </div>
 
                 <div class="practice-substep" id="practice-check" :hidden="state.guideStep !== 9">
-                  <p class="guide-instruction mb-4">先閱讀 Claude 的回答或產出檔案，再開啟參考答案。逐項核對結果。</p>
+                  <p class="guide-instruction mb-4">先看 Claude 的結果，再逐項核對。</p>
                   <aside class="case-side">
                     <h4 class="mb-2 font-bold">3. 核對成果</h4>
                     <ul id="role-checks" class="mb-4 list-disc space-y-1 pl-5">
@@ -385,7 +380,7 @@ defineExpose({ setStep });
         </Disclosure>
       </article>
 
-      <p class="guide-footnote small mt-4">可自由切換教學；本頁不讀取 Claude 對話。</p>
+      <p class="guide-footnote small mt-4">本頁不讀取 Claude 對話。</p>
     </Container>
   </section>
 </template>

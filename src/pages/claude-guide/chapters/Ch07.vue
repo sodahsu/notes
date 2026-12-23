@@ -21,23 +21,22 @@ const prompt4 = '依已確認的內容製作一份正式行政報告，包含標
     check="能從兩份練習文件列出差異並核對原文位置。"
   >
     <p class="path"><strong>介面對照</strong> 聊天 → ＋ → 選取核准附件</p>
-    <p class="subtitle">進階的價值不是寫得更長，而是讓工作成果更容易查核與交付。</p>
-    <h4 class="heading-3">情境 A｜比對兩份文件</h4>
+    <h3 id="ch7-s2" class="heading-2">情境 A｜比對兩份文件</h3>
     <PromptBox :text="prompt1" />
     <p class="normal">驗收：抽查變更前後的原文，確認頁碼、條款與差異方向。不要把 AI 的解讀當成主管決議。</p>
-    <h4 class="heading-3">情境 B｜整理 Excel 或 CSV 資料</h4>
+    <h3 id="ch7-s3" class="heading-2">情境 B｜整理 Excel 或 CSV 資料</h3>
     <PromptBox :text="prompt2" />
     <p class="normal">驗收：在 Excel 開啟檔案，核對總筆數、合計、欄位及公式；注意日期格式、前導零與重複資料。不要直接覆蓋原檔。</p>
-    <h4 class="heading-3">情境 C｜查詢公開規定與最新資訊</h4>
+    <h3 id="ch7-s4" class="heading-2">情境 C｜查詢公開規定與最新資訊</h3>
     <PromptBox :text="prompt3" />
     <p class="normal">驗收：點開官方來源，確認生效日期及適用範圍。若無法啟用網路搜尋，請自行提供官方資料，不讓 Claude 猜測最新規定。</p>
-    <h4 class="heading-3">情境 D｜產出 Word、Excel、簡報或 PDF</h4>
+    <h3 id="ch7-s5" class="heading-2">情境 D｜產出 Word、Excel、簡報或 PDF</h3>
     <PromptBox :text="prompt4" />
     <p class="normal">驗收：下載後用原生軟體開啟，檢查版面、資料完整性與公式。依公司規定儲存、命名及送審。</p>
-    <p class="small">進階功能受帳號、工具設定及公司權限限制；遇到功能不可用，可改用純文字、CSV 或手動整理。</p>
+    <p class="small">功能不能用時，改用純文字、CSV 或手動整理。</p>
     <div class="v2-block">
       <h3 id="ch7-s1">可下載的文件與試算表實作</h3>
-      <p>下方職務捷徑會帶你到同一頁的實作區。下載對應兩個版本／兩份 CSV，再複製提示詞；比對原文段落或欄位，查看參考答案。</p>
+      <p>下載對應兩個版本／兩份 CSV，再複製提示詞；比對原文段落或欄位，查看參考答案。</p>
     </div>
     <RoleContext chapter="7" />
   </Chapter>

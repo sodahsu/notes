@@ -504,7 +504,7 @@ for (const device of viewports) {
           await page.locator('#ch2 a[href="#claude-model-effort"]').click();
           const modelSection=page.locator('#claude-model-effort');
           await modelSection.waitFor({state:'visible'});
-          assert.equal(await page.locator('#ch2').getAttribute('open')!==null,true);
+          assert.equal(await page.locator('#ch16').getAttribute('open')!==null,true);
           const matrix=modelSection.locator('[aria-labelledby="claude-effort-matrix"]');
           await matrix.focus();
           assert.equal(await matrix.evaluate(el=>document.activeElement===el),true);
