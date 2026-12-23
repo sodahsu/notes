@@ -136,16 +136,10 @@ defineExpose({ openChapter });
 </script>
 
 <template>
-  <Disclosure class="library-panel border! border-ink! bg-surface px-4 max-md:-mx-5 max-md:border-x-0! md:px-6" id="library">
-      <template #summary>
-        <span class="library-label min-w-0 py-2">
-          <strong class="block text-card font-bold text-balance">16 章完整教材（可搜尋）</strong>
-          <span class="block text-body font-normal text-ink-2">依需要查，不用從頭讀。</span>
-        </span>
-      </template>
+  <Disclosure class="library-panel chapter-row" id="library">
+      <template #summary><h2 class="text-card font-bold text-balance">16 章完整教材（可搜尋）</h2>依需要查，不用從頭讀</template>
 
       <section class="section" id="lessons">
-        <h2 class="sr-only">16 章完整教材（可搜尋）</h2>
         <p class="mb-4">共 15 張操作圖、18 組實作案例。操作圖依官方文件重繪，位置及外觀非實機截圖。</p>
 
         <div class="reader scroll-mt-6 lg:grid lg:grid-cols-[216px_minmax(0,1fr)] lg:items-start lg:gap-6" id="chapter-index">

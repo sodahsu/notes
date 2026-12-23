@@ -26,11 +26,11 @@ const next = [
   {
     href: 'codex-models.html',
     title: 'Codex 模型與派工',
-    description: '要做網頁畫面、寫程式或抓程式錯誤時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調思考程度。',
+    description: '要做網頁、寫程式時再讀。',
   },
 ];
 
-const state = reactive({ role: 'admin', selection: {}, mode: 'chat', guideStep: 0 });
+const state = reactive({ role: 'admin', selection: {}, mode: 'chat', guideStep: 3 });
 const guideRef = ref(null);
 const libraryRef = ref(null);
 const dialogRef = ref(null);
@@ -65,12 +65,6 @@ function reveal(id) {
     return;
   }
   if (id === 'guide') return;
-  // 比較表預設收合；從本頁選單進入代表讀者就是要比較，直接展開。
-  if (id === 'compare') {
-    const table = document.getElementById('compare-table');
-    if (table) table.open = true;
-    return;
-  }
   const target = document.getElementById(id);
   if (target) {
     let parent = target.parentElement;
@@ -157,7 +151,7 @@ onUnmounted(() => {
         <Hero href="#start" cta="先試一次" art="claude">
           <template #title>Claude App</template>
           <template #subtitle>辦公應用入門</template>
-          Claude 是聽得懂中文的 AI 助理，會寫信、整理表格、讀文件。選你的職務，馬上試第一句。
+          Claude 是聽得懂中文的 AI 助理，會寫信、整理表格、讀文件。
         </Hero>
       </div>
 
@@ -176,9 +170,9 @@ onUnmounted(() => {
 
       <Container><noscript v-html="fallbackHtml" /></Container>
 
-      <ModeCompare @reveal="reveal" />
+      <Container class="py-6 md:py-10 [&>details+details]:border-t-0">
+        <ModeCompare @reveal="reveal" />
 
-      <Container class="space-y-4 border-t border-ink py-10 md:py-14">
         <AdvancedPanel @reveal="reveal" />
 
         <LibrarySection

@@ -6,13 +6,8 @@ const emit = defineEmits(['reveal']);
 </script>
 
 <template>
-  <Disclosure class="library-panel advanced-panel border! border-ink! bg-surface px-4 max-md:-mx-5 max-md:border-x-0! md:px-6" id="advanced">
-    <template #summary>
-      <span class="library-label min-w-0 py-2">
-        <strong class="block text-card font-bold text-balance">依工作需要選學進階功能</strong>
-        <span class="block text-body font-normal text-ink-2">不必先完成初階。</span>
-      </span>
-    </template>
+  <Disclosure class="library-panel advanced-panel chapter-row" id="advanced">
+    <template #summary><h2 class="text-card font-bold text-balance">依工作需要選學進階功能</h2>不必先完成初階</template>
     <div class="advanced-content">
       <p>先選一個工作上需要的功能，閱讀操作圖解及資安提醒。再跟著章內練習操作，對照參考成果核對。</p>
       <div class="advanced-grid my-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4" id="advanced-grid">

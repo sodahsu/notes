@@ -151,18 +151,22 @@ test("Both pages preserve existing IDs and the Orca section order", () => {
   assert.deepEqual([...orca.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id), sectionIds);
 });
 
-test("Claude compare table starts collapsed below the visible selection rule (HUB-21)", () => {
-  const section = claude.match(/<section id="compare"[\s\S]*?<\/section>/)?.[0] ?? "";
-  const table = section.match(/<details\b[^>]*\sid="compare-table"[^>]*>/)?.[0];
-  assert.ok(table, "#compare-table exists inside #compare");
-  assert.doesNotMatch(table, /\sopen\b/, "#compare-table is collapsed by default");
-  const rule = section.indexOf('class="flow-map"');
-  assert.ok(rule > -1 && rule < section.indexOf(table), "selection diagram stays visible above the table");
+test("Claude compare row starts closed and opens with no second fold (HUB-21)", () => {
+  const start = claude.indexOf('id="compare"');
+  const open = claude.slice(claude.lastIndexOf("<", start), claude.indexOf(">", start) + 1);
+  assert.match(open, /^<details\b/, "#compare is the chapter row itself");
+  assert.doesNotMatch(open, /\sopen\b/, "#compare is closed by default");
+  const row = claude.slice(start, claude.lastIndexOf("<details", claude.indexOf('id="advanced"')));
+  assert.doesNotMatch(row, /<details\b/, "nothing inside is folded again");
+  assert.match(row, /<summary\b[^>]*><!--\[--><h2\b[\s\S]*?<\/h2>\s*一問一答用提問；檔案多、步驟多用交辦/);
+  const table = row.indexOf('id="compare-table"');
+  assert.ok(table > -1 && row.indexOf("compare-grid") > table, "both cards are in #compare-table");
+  const rule = row.indexOf('class="flow-map"');
+  assert.ok(rule > -1 && rule < table, "selection diagram comes before the table");
   for (const phrase of ["一問一答", "直接提問", "檔案多、步驟多", "交辦整件工作", "要寫程式", "交給 IT 評估 Claude Code"]) {
-    assert.ok(section.slice(rule, section.indexOf(table)).includes(phrase), phrase);
+    assert.ok(row.slice(rule, table).includes(phrase), phrase);
   }
-  assert.ok(section.indexOf('class="callout"') < section.indexOf(table), "Cowork lesson link stays above the table");
-  assert.ok(section.indexOf("compare-grid") > section.indexOf(table), "both cards stay inside the collapsed table");
+  assert.ok(row.indexOf('class="callout"') < table, "Cowork lesson link stays above the table");
 });
 
 test("Claude chapter index runs 01–16 in order and its groups match each chapter's difficulty (HUB-12)", () => {

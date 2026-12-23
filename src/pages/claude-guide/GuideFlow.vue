@@ -117,11 +117,10 @@ defineExpose({ setStep });
 
 <template>
   <section id="guide" class="guide-shell scroll-mt-6" aria-labelledby="guide-title">
-    <span id="guide-title" class="sr-only">從第一次操作開始</span>
-    <Container class="border-t border-ink py-10 md:py-14">
-      <SectionTitle title="從第一次操作開始">初階約 50 分鐘，不必依序完成。</SectionTitle>
+    <Container class="border-t border-ink py-8 md:py-12">
+      <SectionTitle id="guide-title" title="第一個練習" />
       <div class="callout warning">
-        先用公司核准的帳號和本頁的虛構資料練習，真的公司資料先不要放。圖是重繪示意，非實機截圖，畫面以你的 App 為準。
+        只用公司核准的帳號和本頁的虛構資料，不要放真的公司資料。
       </div>
 
       <div aria-label="教學主題" class="guide-stages my-6 grid grid-cols-2 gap-2 md:grid-cols-5 [&>:last-child]:col-span-2 md:[&>:last-child]:col-span-1" id="guide-stages">
@@ -311,7 +310,7 @@ defineExpose({ setStep });
 
             <template v-else-if="state.guideStep === 3">
               <ol class="guide-actions-list list-decimal space-y-2 pl-6">
-                <li>打開 <a class="simple-link" href="https://claude.ai" rel="noopener noreferrer" target="_blank">Claude 網頁版 ↗</a> 或桌面版，按「新對話」。</li>
+                <li>打開 <a class="simple-link" href="https://claude.ai" rel="noopener noreferrer" target="_blank">Claude 網頁版 ↗</a> 或桌面版，登入後按「新對話」。看到 Chat、Cowork 兩個選項就選 Chat。</li>
                 <li>按「複製提示詞」，貼進訊息框，送出。</li>
                 <li id="guide-result">{{ currentFirstPrompt.result }}這是練習，先不要拿去正式使用。</li>
               </ol>
@@ -351,8 +350,7 @@ defineExpose({ setStep });
         </div>
 
         <div class="prompt" id="guide-prompt" :hidden="!currentStep.prompt">
-          <div class="prompt-head">
-            <span>複製後貼到 Claude</span>
+          <div class="prompt-head justify-end!">
             <button class="copy" type="button" @click="onCopy">複製提示詞</button>
           </div>
           <pre id="guide-prompt-text">{{ currentStep.prompt ? currentFirstPrompt[currentStep.prompt] : '' }}</pre>
@@ -364,7 +362,7 @@ defineExpose({ setStep });
             <img id="guide-image-src" :src="currentStep.image?.src" :alt="currentStep.image?.alt || ''" />
             <span class="absolute right-2 bottom-2 bg-ink px-2 py-1 text-note font-semibold text-white">點圖放大 ↗</span>
           </button>
-          <p class="small mt-2" id="guide-image-caption">{{ currentStep.image?.caption || '操作介面示意｜非實機截圖；點圖放大。' }}</p>
+          <p class="small mt-2" id="guide-image-caption">{{ '重繪示意，非實機截圖；畫面以你的 App 為準。' }}</p>
         </div>
 
         </div>
@@ -377,10 +375,10 @@ defineExpose({ setStep });
         <Disclosure class="guide-help mt-5" id="guide-help" ref="helpRef" title="遇到操作問題？查看提示">
             <p id="guide-help-text">{{ currentStep.help }}</p>
             <a class="simple-link" :href="'#' + currentStep.ref" id="guide-reference" @click="emit('reveal', currentStep.ref)">打開 16 章完整教材（可搜尋） →</a>
+            <p class="guide-footnote small">本頁不讀取 Claude 對話。</p>
         </Disclosure>
       </article>
 
-      <p class="guide-footnote small mt-4">本頁不讀取 Claude 對話。</p>
     </Container>
   </section>
 </template>

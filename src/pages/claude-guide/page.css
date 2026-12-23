@@ -41,6 +41,8 @@
   .claude-page .on-dark .btn:hover { background: var(--color-ink-2); }
   .claude-page .on-dark .btn.primary { background: white; color: var(--color-ink); }
   .claude-page .on-dark .prompt { border: 1px solid var(--color-ink-2); }
+  /* 全站表格是淺底黑字，放在黑底上要自己帶底色。 */
+  .claude-page .on-dark .lab-table { padding: 4px 8px; background: var(--color-surface); }
 
   .claude-page .case-swap { margin: 8px 0 16px; }
   /* 320px 時「接著學」的標題會剩一個字在第二行 */
@@ -48,6 +50,14 @@
   .claude-page .prompt-fold > summary { padding: 10px 0; font-size: var(--lab-text-min); line-height: 24px; }
 
   /* 提問／交辦對照卡：比較表與第 08 章共用 */
+  /* 收合的章節列：只用細線分隔；手機標題上、說明下，768px 以上一列。 */
+  .claude-page .chapter-row > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; font-weight: 400; color: var(--color-ink-2); }
+  .claude-page .chapter-row > summary h2 { color: var(--color-ink); }
+  .claude-page .chapter-row > summary::after { grid-column: 2; grid-row: 1 / span 2; }
+  @media (min-width: 768px) {
+    .claude-page .chapter-row > summary { display: flex; }
+    .claude-page .chapter-row > summary h2 { margin-right: auto; }
+  }
   .claude-page .compare-grid { display: grid; gap: 24px; margin-top: 16px; }
   .claude-page .compare-card { min-width: 0; padding: 20px; border: 1px solid var(--color-ink); background: var(--color-surface); }
   .claude-page .compare-card header { padding-bottom: 12px; border-bottom: 1px solid var(--color-ink); }

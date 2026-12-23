@@ -444,19 +444,27 @@ for (const device of viewports) {
         await assertReadableTypography(page,path);
         assert.ok(size.s<=size.w+2,path+' overflows '+JSON.stringify(size));
         if(path==='claude-guide.html'){
-          const compareTable=page.locator('#compare-table');
-          assert.equal(await compareTable.evaluate(el=>el.open),false,'compare table collapsed by default');
-          assert.equal(await page.locator('#compare .flow-map').isVisible(),true,'selection diagram visible while collapsed');
-          assert.equal(await page.locator('#compare .callout').isVisible(),true,'Cowork lesson link visible while collapsed');
+          const compare=page.locator('#compare');
+          const isOpen=locator=>locator.evaluate(el=>el.open);
+          for(const id of ['compare','advanced','library','quiz-panel']){
+            const row=page.locator('#'+id);
+            assert.equal(await isOpen(row),false,id+' starts as one row');
+            assert.ok((await row.locator(':scope > summary').boundingBox()).height>=56,id+' row height');
+          }
+          assert.equal(await page.locator('#compare .flow-map').isVisible(),false);
           await page.locator('.lab-page-header nav a[href="#compare"]').click();
           await page.waitForURL(/#compare$/);
-          assert.equal(await compareTable.evaluate(el=>el.open),true,'page menu opens compare table');
+          assert.equal(await isOpen(compare),true,'page menu opens the compare row');
+          for(const part of ['.flow-map','.callout','#compare-table .compare-card.cowork'])
+            assert.equal(await page.locator('#compare '+part).isVisible(),true,'no second fold: '+part);
           await page.locator('.lab-page-header nav a[href="#office-safety"]').click();
           await page.waitForURL(/#office-safety$/);
           assert.equal(await page.locator('#office-safety h2').isVisible(),true);
-          assert.match(await page.locator('#office-safety').innerText(),/不是強制阻擋/);
-          for(const rule of ['只用公司核准的帳號','不連接沒核准的服務','時只選專用資料夾','看得到「電腦控制」就先關掉','須由權責人員覆核','送出後收不回','去識別化要在上傳前完成','只換掉姓名不算匿名'])
+          for(const rule of ['不要貼、不要上傳','送出後收不回','只用公司核准的帳號和服務','看得到就關掉','只換姓名不算匿名','要由負責的人覆核'])
             assert.ok((await page.locator('#office-safety').innerText()).includes(rule),'visible without expanding: '+rule);
+          assert.ok((await page.locator('#guide > div > .callout').innerText()).includes('不要放真的公司資料'),'reminder above the first exercise');
+          await page.locator('#office-safety summary').first().click();
+          assert.match(await page.locator('#office-safety').innerText(),/不是強制阻擋/);
           const promptFold=page.locator('#office-safety .prompt-fold');
           assert.equal(await promptFold.evaluate(el=>el.open),false,'safety instructions collapsed by default');
           await promptFold.locator('summary').click();
@@ -482,9 +490,7 @@ for (const device of viewports) {
           assert.equal(download.suggestedFilename(),'office-safety.zip');
           const asset=(await import('../src/pages/claude-guide/office-safety-asset.js')).OFFICE_SAFETY_ASSET;
           assert.deepEqual(readFileSync(await download.path()),Buffer.from(asset.b64,'base64'));
-          await page.locator('#office-safety-practice summary').click();
           assert.match(await page.locator('#office-safety-practice').innerText(),/全部使用下列虛構情境文字/);
-          await page.locator('#office-safety-it summary').click();
           assert.match(await page.locator('#office-safety-it').innerText(),/資料已進入 Anthropic 服務/);
           const safetySize=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
           assert.ok(safetySize.s<=safetySize.w+2,'office safety section overflows '+JSON.stringify(safetySize));
@@ -509,6 +515,11 @@ for (const device of viewports) {
           assert.equal(await page.locator('#guide-next').isEnabled(),true);
           await page.locator('[data-guide-stage="3"]').click();
           await page.locator('#practice').waitFor({state:'visible'});
+          // 交辦的資料夾與權限提醒，要在切到交辦的當下看得到。
+          await page.locator('#practice .guide-options > summary').click();
+          await page.locator('#practice [data-mode="cowork"]').click();
+          assert.match(await page.locator('#cowork-notes').innerText(),/僅授權[\s\S]*手動核准/);
+          await page.locator('#practice [data-mode="chat"]').click();
           await page.locator('#guide-next').click();
           await page.locator('#guide-next').click();
           const answer=page.locator('#case-answer');
@@ -531,6 +542,18 @@ for (const device of viewports) {
           assert.equal(await matrix.evaluate(el=>document.activeElement===el),true);
           const modelSize=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
           assert.ok(modelSize.s<=modelSize.w+2,'Claude model comparison overflows '+JSON.stringify(modelSize));
+          // 重新整理或從別頁帶錨點進來：收合的目標要展開，而且在畫面內。
+          for(const id of ['compare','advanced','library','quiz-panel','quiz','office-safety-setup','office-safety-it']){
+            const fresh=await context.newPage();
+            await fresh.goto(getPageUrl(path)+'#'+id,{waitUntil:'networkidle'});
+            await fresh.waitForFunction(target=>{
+              const el=document.getElementById(target);
+              for(let d=el.closest('details');d;d=d.parentElement.closest('details')) if(!d.open) return false;
+              const box=el.getBoundingClientRect();
+              return box.height>0&&box.top>=-40&&box.top<innerHeight;
+            },id,{timeout:5000}).catch(()=>assert.fail('deep link #'+id));
+            await fresh.close();
+          }
           await page.locator('.lab-page-header nav a[href="#guide"]').click();
           await page.locator('#step-title').waitFor({state:'visible'});
           const before=await page.locator('#step-title').innerText();

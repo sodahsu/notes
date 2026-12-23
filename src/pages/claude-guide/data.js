@@ -33,10 +33,10 @@ export const FIRST_PROMPTS = {
 };
 
 export const GUIDE_STEPS = [
-  { title: '先選擇你的職務', desc: '選一個職務，接下來的示範和實作會跟著調整。', help: '選錯也沒關係，回到這一步就能切換。', ref: 'ch1', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖', title: '第一次對話畫面', caption: '第一次對話的畫面｜重繪示意，非實機截圖；點圖放大。' } },
+  { title: '先選擇你的職務', desc: '選一個職務，接下來的示範和實作會跟著調整。', help: '選錯也沒關係，回到這一步就能切換。', ref: 'ch1', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖', title: '第一次對話畫面' } },
   { title: '開啟 Claude 桌面版', desc: '先安裝並登入，Claude 才能接你交代的工作。', image: { src: './claude-guide-assets/screen-01.png', alt: '切換繁體中文介面：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到中文選項時，先更新官方版本；不要安裝第三方漢化工具。若登入或安裝失敗，請公司 IT 協助。', ref: 'ch1' },
   { title: '先確認哪些資料可以使用', desc: '第一次練習不需要任何公司真實資料。', help: '不確定文件能否上傳，就不要先貼給 AI 判斷；請詢問資料權責人員或 IT。', ref: 'ch14' },
-  { title: '送出你的第一個提示詞', desc: '把下面這段話貼給 Claude。這段話叫「提示詞」，就是你要交代的工作，用平常講話的方式寫就好。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '如果畫面出現工具或權限要求，這次練習不需要額外工具。先取消，回到一般對話。若無法送出，查看網路、登入及用量。', ref: 'ch4' },
+  { title: '送出你的第一個提示詞', desc: '把這段話貼給 Claude。這段話叫「提示詞」，就是你要交代的工作。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '如果畫面出現工具或權限要求，這次練習不需要額外工具。先取消，回到一般對話。若無法送出，查看網路、登入及用量。', ref: 'ch4' },
   { title: '不用重來，直接請 Claude 修改', desc: '留在原本的對話，像跟同事溝通一樣，提出更明確的修改要求。', prompt: 'follow', help: '若結果不符合需求，直接指出哪一段不對，再要求重新調整。不要因為回答看起來有自信就直接採用。', ref: 'ch4' },
   { title: '選擇適合的模型', desc: 'Claude 有幾種「模型」可選，不必每次用最強的。簡單工作先用比較省額度的。', image: { src: './claude-guide-assets/screen-03.png', alt: '模型與推理程度：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到選單可能與版本、方案或公司管理員設定有關。不必為了練習升級方案；使用帳號可用模型即可。模型也不能取代人工查核。', ref: 'ch2' },
   { title: '查看使用量，不要等到額度用完', desc: '一般付費方案可能同時有 5 小時與每週的用量限制。', image: { src: './claude-guide-assets/screen-04.png', alt: '額度查看：依官方說明重繪的操作介面，非實機截圖' }, help: '額度用完時，先保留草稿，依實際重設時間再使用。不要為了練習自行購買額外用量。方案例外與模型額度詳見完整教材。', ref: 'ch3' },

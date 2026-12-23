@@ -59,7 +59,7 @@ test("model and orchestration guides provide a first-use example",()=>{
 });
 
 test("Claude entrance and practice explain the first action and manual verification",()=>{
-  assert.match(claude,/從第一次操作開始/);
+  assert.match(claude,/第一個練習/);
   assert.match(claude,/查看參考答案（可直接查看）/);
   assert.match(claude,/先看 Claude 的結果，再逐項核對。/);
   assert.match(claude,/依工作需要選學進階功能/);
@@ -87,10 +87,24 @@ test("Claude safety entrance preserves freely accessible teaching and states its
   assert.ok(claude.indexOf(section)<claude.indexOf('id="guide"'));
   assert.ok(claude.includes('href="#office-safety"'));
   for(const id of ["office-safety-copy","office-safety-instructions","office-safety-download","office-safety-practice","office-safety-it"])assert.ok(section.includes('id="'+id+'"'),id);
-  for(const phrase of ["不是強制阻擋","送出後收不回","去識別化要在上傳前完成","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-23"])assert.ok(section.includes(phrase),phrase);
+  for(const phrase of ["不是強制阻擋","送出後收不回","只換姓名不算匿名","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-23"])assert.ok(section.includes(phrase),phrase);
   // 上傳前一定要知道的規則不能藏在收合區裡。
-  const visible=section.replace(/<details\b[\s\S]*?<\/details>/g,"").replace(/<[^>]+>/g,"");
-  for(const phrase of ["這些不要貼，也不要上傳：個資、薪資、銀行帳號、密碼、正式帳冊、機密合約","送出後收不回","不是強制阻擋","去識別化要在上傳前完成：在自己的電腦上","只換掉姓名不算匿名","不要上傳原始資料請 Claude 處理"])assert.ok(visible.includes(phrase),"visible: "+phrase);
+  const visible=section.replace(/<details\b[\s\S]*<\/details>/g,"").replace(/<[^>]+>/g,"");
+  for(const phrase of [
+    "不要貼、不要上傳：個資、薪資、銀行帳號、密碼、正式帳冊、機密合約。送出後收不回。",
+    "只用公司核准的帳號和服務。桌面版到「設定 → 功能（或系統）→ 電腦控制」，看得到就關掉。",
+    "要用公司資料，先取得核准，並在自己的電腦拿掉姓名、證號、電話、帳號；只換姓名不算匿名。再檢查隱藏工作表、修訂紀錄、檔案屬性，和幾個欄位合起來會不會認出人。",
+    "人事、財務、稅務、法律的結果，要由負責的人覆核。",
+  ])assert.ok(visible.includes(phrase),"visible: "+phrase);
+  // 職務卡會越過安全區直接跳到練習，練習最上面要自己提醒一次。
+  const practice=claude.slice(claude.indexOf('id="guide"'),claude.indexOf('id="guide-stages"'));
+  assert.ok(practice.includes("只用公司核准的帳號和本頁的虛構資料，不要放真的公司資料。"));
+  // 交辦的資料夾與權限，用到的那一步要看得到。
+  const notes=claude.slice(claude.indexOf('id="cowork-notes"'),claude.indexOf('id="role-skill"'));
+  for(const phrase of ["僅授權","父資料夾","手動核准"])assert.ok(notes.includes(phrase),"practice: "+phrase);
+  const ch8=claude.slice(claude.indexOf('id="ch8-s3"'),claude.indexOf('id="ch8-s4"'));
+  for(const phrase of ["僅授權練習資料夾","手動（Manual）"])assert.ok(ch8.includes(phrase),"ch8: "+phrase);
+  for(const phrase of ["只選專用資料夾","手動（Manual）"])assert.ok(section.includes(phrase),"full settings: "+phrase);
   assert.match(section,/data-asset="office-safety"/);
   assert.doesNotMatch(section,/<input[^>]*type="checkbox"|<progress\b|<form\b/);
   assert.match(spec,/HUB-16/);
@@ -99,12 +113,16 @@ test("Claude safety entrance preserves freely accessible teaching and states its
 });
 
 test("Claude first screen says what Claude is and what each role will get (HUB-33)",async()=>{
-  const at=id=>claude.indexOf('<section id="'+id+'"');
-  assert.ok(at("start")<at("office-safety")&&at("office-safety")<at("guide")&&at("guide")<at("compare"));
+  const at=id=>claude.indexOf(' id="'+id+'"');
+  const sequence=["start","office-safety","guide","compare","advanced","library","quiz-panel"].map(at);
+  assert.ok(sequence.every((v,i)=>v>=0&&(i===0||v>sequence[i-1])),"page order "+sequence);
+  // 章節 id 要在 <details> 本身，從連結進來才會展開。
+  for(const id of ["compare","advanced","library","quiz-panel"])assert.match(claude,new RegExp('<details\\b[^>]*\\sid="'+id+'"'),id);
   const menu=claude.match(/<header class="lab-page-header[\s\S]*?<\/header>/)?.[0]??claude;
   const order=["#office-safety","#guide","#compare","#advanced","#library"].map(href=>menu.indexOf('href="'+href+'"'));
   assert.ok(order.every((at,i)=>at>=0&&(i===0||at>order[i-1])),"page menu order "+order);
-  assert.ok(claude.includes("Claude 是聽得懂中文的 AI 助理，會寫信、整理表格、讀文件。選你的職務，馬上試第一句。"));
+  assert.ok(claude.includes("Claude 是聽得懂中文的 AI 助理，會寫信、整理表格、讀文件。"));
+  assert.match(claude,/id="step-title"[^>]*>送出你的第一個提示詞</,"the first prompt is open on arrival");
   assert.match(claude,/先試一次/);
   assert.doesNotMatch(claude,/接著開始辦公應用教學|開始學習|上市優惠規則|完整圖解教學/);
   const {FIRST_PROMPTS}=await import("../src/pages/claude-guide/data.js");
