@@ -90,8 +90,8 @@ test("Claude safety entrance preserves freely accessible teaching and states its
   for(const id of ["office-safety-copy","office-safety-instructions","office-safety-download","office-safety-practice","office-safety-it"])assert.ok(section.includes('id="'+id+'"'),id);
   for(const phrase of ["不是強制阻擋","送出後收不回","去識別化要在上傳前完成","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-23"])assert.ok(section.includes(phrase),phrase);
   // 上傳前一定要知道的規則不能藏在收合區裡。
-  const visible=section.replace(/<details\b[\s\S]*?<\/details>/g,"");
-  for(const phrase of ["送出後收不回","不是強制阻擋","去識別化要在上傳前完成，而且在自己的電腦上做","只換掉姓名不算匿名","不要上傳原始資料請 Claude 處理"])assert.ok(visible.includes(phrase),"visible: "+phrase);
+  const visible=section.replace(/<details\b[\s\S]*?<\/details>/g,"").replace(/<[^>]+>/g,"");
+  for(const phrase of ["這些不要貼，也不要上傳：個資、薪資、銀行帳號、密碼、正式帳冊、機密合約","送出後收不回","不是強制阻擋","去識別化要在上傳前完成：在自己的電腦上","只換掉姓名不算匿名","不要上傳原始資料請 Claude 處理"])assert.ok(visible.includes(phrase),"visible: "+phrase);
   assert.match(section,/data-asset="office-safety"/);
   assert.doesNotMatch(section,/<input[^>]*type="checkbox"|<progress\b|<form\b/);
   assert.match(spec,/HUB-16/);

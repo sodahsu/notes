@@ -445,7 +445,7 @@ for (const device of viewports) {
           await page.waitForURL(/#office-safety$/);
           assert.equal(await page.locator('#office-safety h2').isVisible(),true);
           assert.match(await page.locator('#office-safety').innerText(),/不是強制阻擋/);
-          for(const rule of ['只用公司核准帳號','不連接未核准服務','交辦工作只選專用資料夾','電腦控制有此選項就先關閉','須由權責人員覆核','送出後收不回','去識別化要在上傳前完成','只換掉姓名不算匿名'])
+          for(const rule of ['只用公司核准的帳號','不連接沒核准的服務','時只選專用資料夾','看得到「電腦控制」就先關掉','須由權責人員覆核','送出後收不回','去識別化要在上傳前完成','只換掉姓名不算匿名'])
             assert.ok((await page.locator('#office-safety').innerText()).includes(rule),'visible without expanding: '+rule);
           const promptFold=page.locator('#office-safety .prompt-fold');
           assert.equal(await promptFold.evaluate(el=>el.open),false,'safety instructions collapsed by default');
