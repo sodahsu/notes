@@ -43,8 +43,8 @@ npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋We
 
 ## 檔案結構
 
-- `src/`：頁面原始碼（Vue 元件、Tailwind token、頁面登記）。`dist/` 是建置產物，也是正式站的全部內容。
-- 根目錄的 `*.html`：舊版靜態檔，建置不再使用，之後以獨立 PR 移除（#45）。
+- `src/`：頁面原始碼（Vue 元件、Tailwind token、頁面登記）。`dist/` 是建置產物，也是正式站的全部內容；網址裡的 `.html` 就是從這裡來的，版本庫不放。
+- 要退回前一版：用 `git revert` 還原該次發布到 `main` 的合併，再讓 Deploy Pages 重跑。
 - `scripts/`：建置與檢查腳本；`tests/`：驗證。
 
 官方資源：[Claude](https://claude.com/) · [Orca](https://orca.dev/docs) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [OpenAI 開發文件](https://developers.openai.com/)

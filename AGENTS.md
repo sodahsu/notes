@@ -1,6 +1,6 @@
 # AGENTS.md — Orca 使用指南維護規範
 
-此 repo 是 GitHub Pages 教學網站，以 Vite + Vue 3 + Tailwind CSS 預先產生靜態 HTML 到 `dist/`，正式站部署的就是這份產物（根目錄舊 HTML 已不被建置使用，之後以獨立 PR 移除）。`learning.html` 是跨專題學習中心；Orca 部分仍是「短首頁 + 完整手冊」兩層教學。先讀 `SPEC.md`，再修改任何內容。規格有影響時，同一 PR 同步修改規格、網站與測試。第一層用短情境激發探索意願，第二層才放完整技術知識；不得把長文章再塞回首頁。
+此 repo 是 GitHub Pages 教學網站，以 Vite + Vue 3 + Tailwind CSS 預先產生靜態 HTML 到 `dist/`，正式站部署的就是這份產物。下面提到的 `index.html`、`guide.html` 等都是 `dist/` 裡的頁面，原始碼在 `src/`，版本庫不放建置後的 HTML。`learning.html` 是跨專題學習中心；Orca 部分仍是「短首頁 + 完整手冊」兩層教學。先讀 `SPEC.md`，再修改任何內容。規格有影響時，同一 PR 同步修改規格、網站與測試。第一層用短情境激發探索意願，第二層才放完整技術知識；不得把長文章再塞回首頁。
 
 ## 真相來源
 
