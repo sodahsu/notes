@@ -114,6 +114,14 @@ async function run(launcher, viewport, label) {
       const others = routes.filter(name => name !== current);
       const seq = [others[i % others.length], others[(i + 1) % others.length], others[(i + 2) % others.length]];
       await page.evaluate(seq => { seq.forEach((name, n) => setTimeout(() => location.assign(name), 25 * (n + 1))); }, seq);
+      // 這裡不能直接用 waitForURL：前兩次本來就會被取消，而任何一次導覽失敗都會讓它 reject（不比對網址）。
+      // 網址相符後 arrive() 裡的 waitForURL 只等 load，不再監看導覽事件。
+      const target = server.base + seq[2], deadline = Date.now() + 30000;
+      while (page.url() !== target) {
+        if (Date.now() > deadline) throw new Error('rapid-' + i + ': expected ' + target + ', still at ' + page.url());
+        await new Promise(r => setTimeout(r, 25));
+      }
+      await page.waitForLoadState('load');
       await arrive(page, server.base, seq[2], expected, failures, 'rapid-' + i);
       current = seq[2];
     }

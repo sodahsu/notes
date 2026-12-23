@@ -78,6 +78,8 @@ async function exerciseInternal(page, base, errors, label) {
   await page.locator('.topic-link[href$="codex-models.html"]').click();
   await page.waitForURL(base + 'codex-models.html');
   await page.locator('#luna-tasks').waitFor();
+  // 掛載完成前離開，WebKit 會把被取消的模組載入回報成 pageerror。
+  await ready(page);
   await page.goBack();
   await page.waitForURL(base + names[0]);
   await page.locator('.learning-main').waitFor();
@@ -216,6 +218,8 @@ for (const [engine, launcher] of engines) {
         await assertShell(page);
         await page.goBack(); await page.waitForURL(base + 'codex-models.html');
         await page.locator('#models').waitFor();
+        // 下一步是整頁導覽，同樣要等掛載完成。
+        await ready(page);
         assert.deepEqual(errors, []);
         const expected = base + 'codex-models.html?sample=1#models';
         await page.goto(expected); await checkUrl(page, expected);
