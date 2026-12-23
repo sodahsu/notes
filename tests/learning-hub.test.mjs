@@ -101,9 +101,9 @@ test("Claude safety entrance preserves freely accessible teaching and states its
   assert.ok(practice.includes("只用公司核准的帳號和本頁的虛構資料，不要放真的公司資料。"));
   // 交辦的資料夾與權限，用到的那一步要看得到。
   const notes=claude.slice(claude.indexOf('id="cowork-notes"'),claude.indexOf('id="role-skill"'));
-  for(const phrase of ["僅授權","父資料夾","手動核准"])assert.ok(notes.includes(phrase),"practice: "+phrase);
+  for(const phrase of ["僅授權","父資料夾","手動核准","只是提醒，不是強制阻擋"])assert.ok(notes.includes(phrase),"practice: "+phrase);
   const ch8=claude.slice(claude.indexOf('id="ch8-s3"'),claude.indexOf('id="ch8-s4"'));
-  for(const phrase of ["僅授權練習資料夾","手動（Manual）"])assert.ok(ch8.includes(phrase),"ch8: "+phrase);
+  for(const phrase of ["僅授權練習資料夾","手動（Manual）","只是提醒，不是強制阻擋"])assert.ok(ch8.includes(phrase),"ch8: "+phrase);
   for(const phrase of ["只選專用資料夾","手動（Manual）"])assert.ok(section.includes(phrase),"full settings: "+phrase);
   assert.match(section,/data-asset="office-safety"/);
   assert.doesNotMatch(section,/<input[^>]*type="checkbox"|<progress\b|<form\b/);

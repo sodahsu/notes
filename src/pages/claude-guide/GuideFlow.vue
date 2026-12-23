@@ -242,7 +242,7 @@ defineExpose({ setStep });
                       </div>
                       <div id="cowork-notes" :hidden="state.mode !== 'cowork'">
                           <div class="callout warning">
-                            交辦（舊版選 Cowork）：解壓 ZIP，僅授權該 <strong>claude-practice-…</strong> 父資料夾。input 為來源副本（不得修改）；output 為成果。先用手動核准、確認計畫，禁止讀取其他位置及正式系統。提問則上傳 input 內相同素材。
+                            交辦（舊版選 Cowork）：解壓 ZIP，僅授權該 <strong>claude-practice-…</strong> 父資料夾。input 為來源副本（不得修改）；output 為成果。先用手動核准、確認計畫，禁止讀取其他位置及正式系統。提問則上傳 input 內相同素材。安全指示和 Skill 只是提醒，不是強制阻擋。
                           </div>
                           <div aria-label="可重複工作流程" class="flex flex-wrap items-center gap-2 text-note [&>span]:border [&>span]:border-line-soft [&>span]:bg-surface [&>span]:px-3 [&>span]:py-1 [&>i]:not-italic">
                             <span>核准資料</span><i aria-hidden="true">→</i><span id="role-skill">{{ currentRole.skill }}</span><i aria-hidden="true">→</i><span>人工驗收</span><i aria-hidden="true">→</i><span id="role-schedule">{{ currentRole.schedule }}</span>
