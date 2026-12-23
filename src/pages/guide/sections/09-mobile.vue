@@ -18,9 +18,6 @@ import Icon from "../../../components/Icon.vue";
 
 
       <Fold title="操作步驟與手機檢查提示詞">
-        <p class="note"><b>只想看手機版排版？</b>用瀏覽器的手機尺寸模擬。最快，適合前端與設計師。<b>要測手機 App？</b>用手機模擬器（iOS、Android）。可測鍵盤、旋轉、手勢、權限。<b>人在外面看 AI？</b>用 Orca 手機版。它是遙控器，不是測試工具。</p>
-        <p><b>工程用語：</b>Browser Device Emulation、iOS / Android Emulator、App / WebView、Mobile Companion。</p>
-        <p>這章是進階驗證。只是看 RWD，先用 Browser Device Emulation；真的要測 App / WebView / 手勢，再進 Emulator。</p>
         <h3>A｜Browser Device Emulation：RWD 最常用</h3>
         同一個 localhost，只把 viewport 切成手機尺寸。適合檢查：horizontal overflow、CTA、中文字換行、表格 / Modal、sticky / fixed、touch target、spacing。
           <pre class="code">orca status --json

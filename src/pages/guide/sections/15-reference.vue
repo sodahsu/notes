@@ -19,8 +19,7 @@ import Term from "../Term.vue";
 
 
       <Fold title="其餘 13 個名詞與常用指令">
-        <p class="note">前六個名詞的工程定義：<b>Worktree</b>：功能專用工作目錄。一個完整功能一張工作桌。<b>Branch</b>：這份工作的版本線。Worktree 通常會對應自己的功能 branch。<b>Agent</b>：幫你執行工作的 AI，例如 Claude Code、Codex。<b>Commander</b>：協調者：派工、回答 Worker 問題、驗收與整合。<b>Worker</b>：接下 Task 的執行者，透過 ask 提問、worker_done 回報。<b>Run / Task / Dispatch</b>：協調空間與收件匣／工作項目／一次實際執行；每次回報都要關聯正確的 Task 與 Dispatch。</p>
-        <p>正式技術名稱保留，旁邊補白話。這樣設計師看得懂，工程師也不會失去精確度。</p>
+        <p class="note">Worktree 通常會對應自己的功能 branch。</p>
         <div class="glossary grid gap-x-6 md:grid-cols-3">
         <Term name="Coordinator">模型中立的 Orca 主 Agent，負責拆解、派工、監督、處理訊息與驗收；編排模式不親自實作。</Term>
         <Term name="worker_done">Worker 對本次 Dispatch 的結果回報，不代表 Git Diff、測試、PR 或整體需求已驗收。</Term>

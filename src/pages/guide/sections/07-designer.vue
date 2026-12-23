@@ -12,10 +12,6 @@ import Flow from "../Flow.vue";
       <Callout><b>橘色步驟別交給 AI。</b>哪些修改能收，由你決定。</Callout>
       <div class="cta-row mt-3 flex flex-wrap gap-4"><Btn href="#mobile">手機與裝置測試指南 →</Btn></div>
       <Fold title="設計師最常用的 4 個功能">
-        <p class="note"><b>完整步驟：</b>開一個獨立工作資料夾（Worktree）。讓 AI 先看懂目前畫面與規格（OpenSpec）。用瀏覽器打開本機預覽。開 Design Mode，點要改的地方。看畫面是否符合需求。看修改前後對照（Diff），確認 AI 沒順手亂改。用手機尺寸再看一次。</p>
-        <p class="note">設計師的工作不是「相信 AI」。你要定需求、看畫面、挑問題，決定哪些修改能收。</p>
-        <p><b>工程用語：</b>Browser 打開 localhost。</p>
-        <p>設計師最有感的是 Browser、Design Mode、Diff Review、手機 QA。你負責判斷結果，AI 負責動程式。</p>
         <div class="role">
           
           <ol>

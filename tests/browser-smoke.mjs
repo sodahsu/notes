@@ -111,11 +111,13 @@ for (const device of viewports) {
       const examples = journey.locator('article.card');
       assert.equal(await examples.count(), 3, 'three practical task examples');
       await page.locator('#tutorial-practice > summary').click();
-      const caseSteps = journey.locator('#tutorial-practice .case-steps > .card');
+      // 三個案例的步驟只在互動教學留一份，順序與案例卡一致
+      const walkthroughs = JSON.parse(await page.locator('#tutorialData').textContent());
       for (let i = 0; i < 3; i++) {
         const text = await examples.nth(i).innerText();
         assert.ok(text.includes('成果：'), 'example must show an output');
-        assert.ok((text + await caseSteps.nth(i).innerText()).length > 150, 'example must explain the work, not just name a feature');
+        assert.ok(text.includes('適合：'), 'example must say when it fits');
+        assert.ok(walkthroughs[i].steps.length >= 3 && (text + JSON.stringify(walkthroughs[i].steps)).length > 150, 'example must explain the work, not just name a feature');
       }
       const levels = journey.locator('.grid.four a.entry');
       assert.equal(await levels.count(), 4, 'four progressive learning levels');
@@ -199,13 +201,10 @@ for (const device of viewports) {
         assert.ok((await page.locator('#problemPrompt').innerText()).length > 10);
       }
 
-      await page.locator('#crossroles summary', {hasText: '12 種職能各負責什麼'}).click();
-      const roleLinks = page.locator('#crossroles a.role-jump[href^="#role-"]');
-      assert.equal(await roleLinks.count(), roles.length, 'all contracted role cards');
+      const roleFolds = page.locator('#crossroles details[id^="role-"]');
+      assert.equal(await roleFolds.count(), roles.length, 'all contracted roles');
       for (let i = 0; i < roles.length; i++) {
-        const link = page.locator('#crossroles a.role-jump[href="#' + roles[i] + '"]');
-        assert.equal(await link.count(), 1);
-        await link.click();
+        await page.locator('#' + roles[i] + ' > summary').click();
         assert.equal(await page.locator('#' + roles[i]).evaluate(el => el.open), true);
         assert.ok((await page.locator('#' + roles[i] + ' pre.code').innerText()).length > 20);
       }
@@ -229,7 +228,7 @@ for (const device of viewports) {
       for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select']) {
         assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
       }
-      for (const term of ['Threads view', 'Agent Launcher', 'App rail 與 Activity Center 兩項實驗設定同時開啟', 'New folder']) {
+      for (const term of ['Threads view', 'Agent Launcher', '需同時啟用 Settings → Experimental 的 App rail 與 Activity Center', 'New folder']) {
         assert.ok(uiGuideText.includes(term), 'orchestration chapter missing ' + term);
       }
       const orchestration = page.locator('#orchestration');

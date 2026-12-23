@@ -1,24 +1,8 @@
 <script setup>
-import Card from "../Card.vue";
-import Fold from "../Fold.vue";
 import Container from "../../../components/ui/Container.vue";
 import NextTopic from "../../../components/NextTopic.vue";
 </script>
 <template>
-<section class="section mt-3 md:mt-6">
-    <Container class="section-card">
-      <Fold title="最後記住三種責任">
-        <p class="note"><a href="#reference">需要查指令或術語？前往名詞與指令速查 →</a></p>
-        <p class="note"><b>一句話：</b>Orca 帶 AI 做事，OpenSpec 記規格，定期回報讓你早點發現卡住。</p>
-        <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
-        <Card><strong>PM／PO／SA</strong><p>來源 → 計畫 → 核准規則 → Scenario → 變更可追溯</p></Card>
-        <Card><strong>設計／工程／QA</strong><p>規格 → 原型／實作 → 測試證據 → Diff → 人工驗收</p></Card>
-        <Card><strong>資安／維運／主管</strong><p>權限與風險 → 上線 Gate → 回復方案 → 維運交接</p></Card>
-      </div>
-        </Fold>
-    </Container>
-  </section>
-
 <Container class="guide-tail guide-narrow">
 <nav class="chapter-quick-links mt-6 border-t border-ink pt-6" aria-label="遇到問題查這裡">
     <p class="font-bold">遇到問題查這裡</p>

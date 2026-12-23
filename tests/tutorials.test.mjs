@@ -80,7 +80,7 @@ for (const file of pages) {
       "keyboard tab navigation missing");
     assert.ok(!/localStorage|sessionStorage|fetch\s*\(/.test(tutorialScript),
       "tutorial must remain local-only and nonpersistent");
-    assert.ok(html.includes("不會連線或執行 Orca"), "simulation boundary missing");
+    assert.ok(html.includes("不會連線 Orca、不會執行 Agent"), "simulation boundary missing");
   });
 }
 

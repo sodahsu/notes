@@ -53,13 +53,12 @@ import Flow from "../Flow.vue";
       </div>
 
       <Fold title="完整步驟與進階用法">
-        <p class="note"><b>準備：</b>先做完一件小事就好，設定可能超過五分鐘。只整理會議紀錄，不一定需要 Orca。選你有權限的專案資料夾（Repo）。先用測試專案或低風險的事。AI 助手要先裝好指令工具（CLI）並登入。</p>
-        <p class="note"><b>路線 A：</b>把資料交給 AI，要它只讀、不改。要它分成已確認、推論、待確認，並附出處。拿到流程、情境、需求差異與驗收草稿。由 PO／業務／SA 核准，再決定要不要寫進規格。要改專案檔案、規格或程式時，才需要獨立工作資料夾。</p>
-        <p class="note"><b>路線 B：</b>從團隊指定的版本，開一個獨立工作資料夾（Worktree）。先讀規格（OpenSpec），確認哪些可以改。啟動 AI 助手，需要時打開預覽畫面。看畫面、手機版和修改前後對照（Diff），再跑測試。人看過沒問題，才存檔、上傳、送審。一個完整功能，一個工作資料夾；畫面、假資料、互動與驗收放在一起。</p>
-        <p class="note"><b>路線 B 工程細節：</b>從正確的整合分支建立一個功能 Worktree。先讀相關 SPEC／OpenSpec，確認允許修改的範圍。啟動 Agent 與必要的 dev server／Browser。檢查畫面、RWD、Diff、lint／test／build。人工 Review 後再 Commit、Push、開 PR。</p>
+        <p class="note"><b>準備：</b>設定可能超過五分鐘。只整理會議紀錄，不一定需要 Orca。選你有權限的專案資料夾（Repo）。AI 助手要先裝好指令工具（CLI）並登入。</p>
+        <p class="note"><b>路線 A：</b>把資料交給 AI，要它只讀、不改。要它分成已確認、推論、待確認，並附出處。拿到流程、情境、需求差異與驗收草稿。由 PO／業務／SA 核准，再決定要不要寫進規格。</p>
+        <p class="note"><b>路線 B：</b>從團隊指定的整合分支開一個功能 Worktree，一個完整功能一個，畫面、假資料、互動與驗收放在一起。先讀相關 SPEC／OpenSpec，確認哪些可以改；啟動 AI 助手，需要時開 dev server 與 Browser 預覽。檢查畫面、手機版、Diff，跑 lint／test／build，人看過沒問題才 Commit、Push、開 PR。</p>
         <Card class="soft">
         
-        <p>當你有多個獨立任務、長時間 Worker 或需要協調多個 Agent，才開始學 Orchestration、Heartbeat、Watchdog。不要為了使用 Orca 而刻意把簡單工作複雜化。</p>
+        <p>當你有多個獨立任務、長時間 Worker 或需要協調多個 Agent，才開始學 Orchestration、Heartbeat、Watchdog。</p>
         <div class="cta-row mt-3 flex flex-wrap gap-4"><Btn href="#orchestration">學多 Agent 協作 →</Btn><Btn href="#watchdog">學心跳與故障恢復 →</Btn></div>
       </Card>
         </Fold>

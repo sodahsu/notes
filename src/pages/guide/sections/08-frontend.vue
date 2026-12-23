@@ -16,9 +16,8 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
       </div>
 
       <Fold title="工程流程與開新功能的第一段話">
-        <Flow :steps="['工作整合分支', 'Feature Worktree', 'OpenSpec', 'npm run dev', 'AI 實作', 'typecheck / test', 'Diff', 'Stage / Commit / Push', '整合回工作整合分支']" />
-        <p class="note"><b>工程用語原文：</b>以「可獨立驗收的完整功能」為單位。會員管理一個、報名流程一個。UI / Mock / Interaction 通常留在同一個功能 Worktree。同一功能可以換很多 AI，但功能生命週期跟著 Worktree / Git，不跟著某個聊天 session。不是 Agent 說 Done。至少要有：OpenSpec 對齊、相關 typecheck / test / build、Browser 驗證、Diff Review。</p>
-        <p>工程師不需要另外一套教學。白話層往下一層，就是 branch、worktree、dev server、test、diff、commit。</p>
+        <pre class="code">工作整合分支 → Feature Worktree → OpenSpec → npm run dev → AI 實作 → typecheck / test → Diff → Stage / Commit / Push → 整合回工作整合分支</pre>
+        <p class="note"><b>工程用語原文：</b>以「可獨立驗收的完整功能」為單位。會員管理一個、報名流程一個。UI / Mock / Interaction 通常留在同一個功能 Worktree。同一功能可以換很多 AI，但功能生命週期跟著 Worktree / Git，不跟著某個聊天 session。完成至少要有：OpenSpec 對齊、相關 typecheck／test／build、Browser 驗證、Diff Review。</p>
         <div class="prompt">
         <div class="label">開新功能時，先這樣跟 AI 說</div>
         <CodeBlock :code="promptText" />

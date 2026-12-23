@@ -78,7 +78,7 @@ for (const page of pages) {
     const journeyStart = html.indexOf('<section id="journey"');
     const journeyEnd = html.indexOf('<section id="crossroles"', journeyStart);
     const journey = html.slice(journeyStart, journeyEnd);
-    for (const label of ["PM / SA", "UX / DESIGN", "ENGINEERING", "成果：", "LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"]) {
+    for (const label of ["PM／SA", "UX／Design", "Engineering", "成果：", "適合：", "LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"]) {
       assert.ok(journey.includes(label), "journey missing: " + label);
     }
     assert.ok(journey.includes('href="#role-sa"'));
@@ -94,7 +94,8 @@ for (const page of pages) {
     assert.ok(quickstart.includes("路線 A · PM／PO／SA"));
     assert.ok(quickstart.includes("路線 B · 設計與開發"));
     assert.ok(quickstart.includes("這條路徑不需要獨立工作資料夾（Worktree）"));
-    assert.ok(quickstart.includes("開一個獨立工作資料夾（Worktree）"));
+    assert.ok(quickstart.includes("開獨立資料夾"));
+    assert.ok(quickstart.includes("開一個功能 Worktree"));
   });
 
   test(page + ": every contracted role has a scenario, prompt and human reviewer", () => {
@@ -107,7 +108,13 @@ for (const page of pages) {
         assert.ok(content.includes(label), id + " missing: " + label);
       }
       assert.match(content, /<pre class="code">[\s\S]*?<\/pre>/, id + " missing reusable prompt");
-      assert.ok(html.includes('href="#' + id + '"'), id + " missing role jump link");
+    }
+    // 職能收合區本身就是入口，不再另列第二份索引；其他章節的職能捷徑必須指到存在的職能
+    const shortcuts = [...html.matchAll(/<a class="role-jump[^"]*" href="#(role-[^"]+)"/g)].map(m => m[1]);
+    assert.ok(shortcuts.length >= 2);
+    for (const id of shortcuts) assert.ok(roles.includes(id), "shortcut to unknown role: " + id);
+    for (const fact of ["不讓 AI 自行承諾時程", "Mock、API 整合", "共用元件與工程品質", "資料最小化與供應商資料處理界線", "維運交接"]) {
+      assert.ok(html.includes(fact), "role responsibility lost: " + fact);
     }
   });
 
@@ -172,7 +179,7 @@ for (const page of pages) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
     }
     // 下列說明寫在同一章相鄰的「Activity／Bots」折疊區，不在圖解區塊內。
-    for (const label of ["Threads view", "Agent Launcher", "App rail 與 Activity Center 兩項實驗設定同時開啟", "New folder"]) {
+    for (const label of ["Threads view", "Agent Launcher", "需同時啟用 Settings → Experimental 的 App rail 與 Activity Center", "New folder"]) {
       assert.ok(html.includes(label), "chapter missing: " + label);
     }
     assert.match(spec, /HUB-26[\s\S]*?官方介面圖/);

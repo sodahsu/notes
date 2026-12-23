@@ -43,7 +43,7 @@ import Flow from "../Flow.vue";
           <p><b>Issue／Projects 狀態：</b>代表工作是否完成與誰負責。<br><b>Worktree／PR／CI：</b>代表程式版本、審查與測試證據。<br>
           <b>Agent Dashboard（若你的版本有）的 Working／Done／Needs You：</b>代表代理的執行或等待狀態，<b>不等於 PM 驗收或正式交付完成</b>。</p>
         </Card>
-        <Callout><b>版本與連線注意：</b>此流程是整合工作法，不代表所有提供者在你的 Orca 都已登入或已取得寫入權限。官方參考：<a href="https://orca.dev/docs/review/github" target="_blank" rel="noopener noreferrer">GitHub Tasks／PR／Actions</a>、<a href="https://orca.dev/docs/review/jira" target="_blank" rel="noopener noreferrer">Jira</a>、<a href="https://orca.dev/docs/model/worktrees" target="_blank" rel="noopener noreferrer">Worktree 與 Issue 關聯</a>。</Callout>
+        <p class="note">官方參考：<a href="https://orca.dev/docs/review/github" target="_blank" rel="noopener noreferrer">GitHub Tasks／PR／Actions</a>、<a href="https://orca.dev/docs/review/jira" target="_blank" rel="noopener noreferrer">Jira</a>、<a href="https://orca.dev/docs/model/worktrees" target="_blank" rel="noopener noreferrer">Worktree 與 Issue 關聯</a>。</p>
         <Card class="accent">
           <strong>PM 實務：從 Issue 走到可驗收交付</strong>
           <p>1. 在公司既有 GitHub Projects／GitHub Issues、GitLab、Linear 或 Jira 建立工作項目。<br>
@@ -51,7 +51,7 @@ import Flow from "../Flow.vue";
           3. 在實際連接任務來源的 Orca 中，將 Issue 關聯到正確 Repo 的功能 Worktree。<br>
           4. 追蹤 PR、CI、驗收、風險及上線 Gate；由 PM 關閉已完成的交付項目。</p>
         </Card>
-        <Card><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目；仍須以 Issue、Git 與驗收證據作為實際交付依據。</p></Card>
+        <Card><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目。</p></Card>
         </Fold>
       </Chapter>
 
