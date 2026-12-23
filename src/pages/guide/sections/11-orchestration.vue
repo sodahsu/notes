@@ -12,11 +12,11 @@ import Jump from "../Jump.vue";
       <div class="duo max-md:[&>.flow-map]:my-2! md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
         <FlowMap label="分派的 AI 拆工作，三個執行的 AI 在授權範圍內分頭做，最後由分派的 AI 驗收" from="分派的 AI|拆工作" :items="['執行的 AI|工作 1','執行的 AI|工作 2','執行的 AI|工作 3']" to="分派的 AI|驗收" />
         <div>
-          <Callout><b>這是實驗功能（Orchestration）。</b>由一個 AI 分派工作，其他 AI 執行。</Callout>
+          <Callout><b>這是實驗功能（Orchestration）。</b>由一個 AI（協調者）分派工作，其他 AI（Worker）執行。</Callout>
           <Callout><b>禁止雙重派工：</b>同一件事不要派兩次。</Callout>
         </div>
       </div>
-      <p class="note">第一個任務和 15–20 分鐘練習在<Jump href="#orca-ui-first-loop">「第一次開始」</Jump>。</p>
+      <p class="note">第一次用 Orca 可以先跳過這章，做完<Jump href="#orca-ui-first-loop">「第一次開始」的任務</Jump>再回來。</p>
       <Fold id="orca-ui-visual-guide" title="介面截圖與新版功能">
           <p><b>最新穩定版：v1.4.319（2026-12-22）。</b>圖片取自官方 Repo（v1.4.316）與 First Session 文件，屬概念參考；各平台入口可能不同，以官方 Changelog 為準。</p>
 

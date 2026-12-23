@@ -14,10 +14,11 @@ import FlowMap from "../../../components/FlowMap.vue";
         <Callout><b>Orca 不會替你</b>核准需求、保證品質，或救回每個停掉的 AI。</Callout>
       </div>
         <div class="grid gap-4 md:gap-6 md:grid-cols-2">
-        <Card><strong>Orca 是什麼？</strong><p>一個 AI coding-agent 開發環境，把 Worktree、Agent Terminal、Browser、Diff、Git 與 CLI 放在一起。你仍使用自己已經有的 Claude Code、Codex 等 Agent。</p></Card>
-        <Card><strong>OpenSpec 是什麼？</strong><p>與 Orca 搭配使用的規格方法／工具，不是 Orca 內建的 PM 功能。用來記錄需求意圖、驗收條件與已驗證行為，避免每次換 Agent 都重新解釋。</p></Card>
+        <Card><strong>Orca 是什麼？</strong><p>一個桌面程式，也就是給寫程式的 AI（coding agent）用的開發環境。你可以同時開好幾個 AI，讓它們各自在獨立資料夾做事，再到同一個畫面看進度、檢查修改。AI 用你原本就有的 Claude Code 或 Codex。</p></Card>
+        <Card><strong>OpenSpec 是什麼？</strong><p>一套寫規格的方法和工具：動工前先寫下要做什麼、怎樣算完成，換一個 AI 接手也不用重講。它和 Orca 搭配使用，不是 Orca 內建的功能。</p></Card>
       </div>
       <Fold title="Orca 解決哪三件事與官方文件">
+        <p>Orca 把 Worktree、Agent Terminal、Browser、Diff、Git 與 CLI 放在一起。</p>
         <Callout><b>適合：</b>已經使用 Claude Code、Codex 等 coding agent，且需要多工、隔離、Review、驗收或遠端工作的人。<b>不適合：</b>只想做甘特圖、純 no-code 原型。</Callout>
         <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
         <Card class="accent"><strong>多個功能，不再互相踩檔案</strong><p>每個可獨立驗收的功能使用自己的 Git Worktree。Agent 有自己的工作目錄、終端機與瀏覽器上下文。</p></Card>

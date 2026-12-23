@@ -188,7 +188,7 @@ for (const device of viewports) {
       assert.ok((await page.locator("#tutorialStepIndex").innerText()).includes("1 / 4"));
 
       const quickstart = page.locator('#quickstart');
-      assert.ok((await quickstart.innerText()).includes('路線 A · PM／PO／SA'));
+      assert.ok((await quickstart.innerText()).includes('路線 A · PM／PO（業務負責人）／SA（系統分析）'));
       assert.ok((await quickstart.innerText()).includes('路線 B · 設計與開發'));
       assert.ok((await quickstart.innerText()).includes('這條路徑不需要獨立工作資料夾（Worktree）'));
 
@@ -212,7 +212,11 @@ for (const device of viewports) {
       const uiGuide = page.locator('#orchestration');
       const uiGuideText = await uiGuide.textContent();
       const quickstartText = await page.locator('#quickstart').textContent();
-      for (const term of ['第一個任務：用介面做一輪', 'Add Repo', 'Workspace Launcher', '15–20 分鐘練習', 'Agent 說 Done 不等於練習完成']) {
+      const firstTask = await page.locator('#orca-ui-first-loop').innerText();
+      for (const term of ['第一個任務', '15–20 分鐘', 'Add Repo', 'orca-ui-practice', '只在 README 新增一個小節', 'AI 說完成不算完成']) {
+        assert.ok(firstTask.includes(term), 'first task must be visible without expanding: ' + term);
+      }
+      for (const term of ['每一步的細節', 'Workspace Launcher', '不是即時執行看板']) {
         assert.ok(quickstartText.includes(term), 'quickstart first task missing ' + term);
       }
       for (const term of ['Agents Feed', 'Annotate AI Diff', 'Activity Center', 'Structured Chat']) {
@@ -677,8 +681,14 @@ for (const device of viewports) {
         await inView(page, target + ' > summary');
       }
     };
-    await follow(page.locator('#quickstart a[href="#orca-ui-first-loop"]'), '#orca-ui-first-loop');
-    assert.match(await page.locator('#orca-ui-first-loop > summary').innerText(), /第一個任務：用介面做一輪/);
+    // 第一個任務直接攤開，連結只需把它帶進視窗
+    await page.locator('#quickstart a[href="#orca-ui-first-loop"]').click();
+    await inView(page, '#orca-ui-first-loop h3');
+    assert.match(await page.locator('#orca-ui-first-loop h3').innerText(), /第一個任務：請 AI 幫測試專案寫一段說明/);
+    assert.equal(await page.locator('#orca-ui-first-loop').evaluate(el => Boolean(el.closest('details'))), false, 'first task is not folded');
+    const copy = page.locator('#orca-ui-first-loop .role-prompt button');
+    await copy.click();
+    assert.match(await page.locator('#orca-ui-first-loop .role-prompt [role="status"]').innerText(), /已複製提示詞|已選取文字，請手動複製/);
 
     const commandLink = page.locator('#problemPanel a[href="#watchdog-check-commands"]');
     const buttons = page.locator('#problemNav button');
@@ -715,13 +725,17 @@ for (const device of viewports) {
 
   test('PLAN-09 WATCH-05 ' + device.name + ': direct links work without JavaScript', () => onGuide(device, {javaScriptEnabled: false}, async page => {
     await page.goto(pageUrl, {waitUntil: 'domcontentloaded'});
-    for (const [from, target] of [['#quickstart', '#orca-ui-first-loop'], ['#problems', '#watchdog-check-commands']]) {
-      await page.locator(from).locator('a[href="' + target + '"]').first().click();
-      await page.waitForURL(url => url.hash === target);
-      await inView(page, target + ' > summary');
-      await page.locator(target + ' > summary').click();
-      assert.equal(await isOpen(page.locator(target)), true, target + ' opens without JavaScript');
-    }
+    await page.locator('#quickstart a[href="#orca-ui-first-loop"]').click();
+    await page.waitForURL(url => url.hash === '#orca-ui-first-loop');
+    await inView(page, '#orca-ui-first-loop h3');
+    assert.ok(await page.locator('#orca-ui-first-loop .role-prompt pre').isVisible(), 'prompt readable without JavaScript');
+    assert.equal(await page.locator('#orca-ui-first-loop button').count(), 0);
+    const target = '#watchdog-check-commands';
+    await page.locator('#problems a[href="' + target + '"]').first().click();
+    await page.waitForURL(url => url.hash === target);
+    await inView(page, target + ' > summary');
+    await page.locator(target + ' > summary').click();
+    assert.equal(await isOpen(page.locator(target)), true, target + ' opens without JavaScript');
   }));
 }
 

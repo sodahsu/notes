@@ -21,7 +21,7 @@ const originalSubtitles = new Map([
   ["journey", "從需求、畫面到程式：三個實際工作案例"],
   ["crossroles", "先選你要完成的工作，不必先學完整個 Orca"],
   ["teamwork", "每一棒都有負責人、交付物與驗收證據"],
-  ["quickstart", "第一次使用：選擇需求整理或程式開發"],
+  ["quickstart", "裝好 Orca、準備一個練習專案，就能做第一個任務"],
   ["planning", "先把問題與驗收寫清楚，再決定要不要派 AI"],
   ["openspec", "Orca 帶 AI 做事，OpenSpec 記下該做成什麼"],
   ["designer", "不用先變工程師，先學會「指、看、改、驗」"],

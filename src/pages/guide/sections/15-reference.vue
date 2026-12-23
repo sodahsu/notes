@@ -12,7 +12,7 @@ import Term from "../Term.vue";
         <Term name="Worktree">功能專用的工作資料夾。一個功能一個。</Term>
         <Term name="Branch">這份工作自己的版本線。</Term>
         <Term name="Agent">幫你做事的 AI，例如 Claude Code、Codex。</Term>
-        <Term name="Coordinator（協調者）">分派工作、回答問題、最後驗收的 AI。模型中立，負責拆解、監督與處理訊息；編排模式不親自實作。</Term>
+        <Term name="Coordinator（協調者）">分派工作、回答問題、最後驗收的 AI，自己不動手做。</Term>
         <Term name="Worker">接下工作、做完回報的 AI。</Term>
         <Term name="Run / Task / Dispatch">一批工作／一件工作／派出去的一次。回報要對得上。</Term>
       </div>

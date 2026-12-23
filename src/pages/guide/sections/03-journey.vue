@@ -17,7 +17,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
           
           <h3 class="text-lead">把一堆需求討論，整理成可以開發的工作</h3>
           <Callout><b>成果：</b>需求與規格草稿，仍要人核准。</Callout>
-          <p class="note">適合：需求反覆、SA 原型不一致、前後端對流程理解不同。</p>
+          <p class="note">適合：需求反覆、SA 原型不符、前後端理解不同。</p>
           <Jump href="#role-sa" class="mt-auto justify-between bg-ink px-4 text-white no-underline after:absolute after:inset-0 after:content-['']">看 SA 範例提示詞 →</Jump>
         </Tile>
 
@@ -25,7 +25,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
           
           <h3 class="text-lead">把「這個畫面不順」變成改得動的問題</h3>
           <Callout><b>成果：</b>改好的畫面，和看得懂的修改紀錄。</Callout>
-          <p class="note">適合：AI 產生的 HTML 雛形品質不一、畫面需要快速迭代。</p>
+          <p class="note">適合：AI 做的網頁雛形好壞不一、畫面常改。</p>
           <Jump href="#role-ux" class="mt-auto justify-between bg-ink px-4 text-white no-underline after:absolute after:inset-0 after:content-['']">看設計師範例提示詞 →</Jump>
         </Tile>
 
@@ -33,7 +33,7 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
           
           <h3 class="text-lead">幾個功能一起做，仍知道誰在做、怎麼驗收</h3>
           <Callout><b>成果：</b>功能分開改好，附測試結果。</Callout>
-          <p class="note">適合：多個 Agent 同時開發、任務容易互相踩檔或需要長時間執行。</p>
+          <p class="note">適合：多個 AI 同時做、容易改到同一批檔案或要跑很久。</p>
           <Jump href="#orchestration" class="mt-auto justify-between bg-ink px-4 text-white no-underline after:absolute after:inset-0 after:content-['']">看多 AI 協作方式 →</Jump>
         </Tile>
       </div>

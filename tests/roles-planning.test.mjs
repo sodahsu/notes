@@ -91,7 +91,7 @@ for (const page of pages) {
     const start = html.indexOf('<section id="quickstart"');
     const end = html.indexOf("</section>", start);
     const quickstart = html.slice(start, end);
-    assert.ok(quickstart.includes("路線 A · PM／PO／SA"));
+    assert.ok(quickstart.includes("路線 A · PM／PO（業務負責人）／SA（系統分析）"));
     assert.ok(quickstart.includes("路線 B · 設計與開發"));
     assert.ok(quickstart.includes("這條路徑不需要獨立工作資料夾（Worktree）"));
     assert.ok(quickstart.includes("開獨立資料夾"));
@@ -154,9 +154,16 @@ for (const page of pages) {
     }
     // 第一個任務與練習在「第一次開始」做得完，多 Agent 章只留連回去的一行
     const quickstart = html.slice(html.indexOf('<section id="quickstart"'), html.indexOf('<section id="journey"'));
-    for (const label of ['id="orca-ui-first-loop"', "第一個任務：用介面做一輪", "Add Repo", "Workspace Launcher",
-      "15–20 分鐘練習：安全完成一個小任務", "不需要 Push、開 PR 或部署", "Agent 說 Done 不等於練習完成"]) {
-      assert.ok(quickstart.includes(label), "quickstart missing first task: " + label);
+    // 第一個任務不收合：在第一個收合區之外看得到步驟、提示詞與成功判斷
+    const task = quickstart.slice(quickstart.indexOf('id="orca-ui-first-loop"'), quickstart.indexOf("<details", quickstart.indexOf('id="orca-ui-first-loop"')));
+    for (const label of ["第一個任務：請 AI 幫測試專案寫一段說明（15–20 分鐘）", "Add Repo", "orca-ui-practice", "Manual／Ask",
+      "只在 README 新增一個小節，說明這個專案的用途。不要安裝套件、不要執行部署、不要修改其他檔案。",
+      "第一次不用上傳，也不用部署", "AI 說完成不算完成"]) {
+      assert.ok(task.includes(label), "first task must stay visible: " + label);
+    }
+    for (const label of ["每一步的細節", "Workspace Launcher", "不要用正式專案或含客戶資料的資料夾", "origin/dev",
+      "CLI 適合需要完整終端控制", "三個介面位置先記住", "不是即時執行看板", "確認無未提交成果後才清理", "不需要 Push、開 PR 或部署"]) {
+      assert.ok(quickstart.includes(label), "quickstart lost a first-task fact: " + label);
     }
     const orchestration = html.slice(html.indexOf('<section id="orchestration"'), html.indexOf('<section id="safety"'));
     assert.match(orchestration, /href="#orca-ui-first-loop"/);
