@@ -99,6 +99,23 @@ test("Claude safety entrance preserves freely accessible teaching and states its
   assert.match(read("README.md"),/claude-guide\.html#office-safety/);
 });
 
+test("Claude first screen says what Claude is and what each role will get (HUB-33)",async()=>{
+  const at=id=>claude.indexOf('<section id="'+id+'"');
+  assert.ok(at("start")<at("office-safety")&&at("office-safety")<at("guide")&&at("guide")<at("compare"));
+  const menu=claude.match(/<header class="lab-page-header[\s\S]*?<\/header>/)?.[0]??claude;
+  const order=["#office-safety","#guide","#compare","#advanced","#library"].map(href=>menu.indexOf('href="'+href+'"'));
+  assert.ok(order.every((at,i)=>at>=0&&(i===0||at>order[i-1])),"page menu order "+order);
+  assert.ok(claude.includes("Claude 是聽得懂中文的 AI 助理，會寫信、整理表格、讀文件。選你的職務，馬上試第一句。"));
+  assert.match(claude,/先試一次/);
+  assert.doesNotMatch(claude,/接著開始辦公應用教學|開始學習|上市優惠規則|完整圖解教學/);
+  const {FIRST_PROMPTS}=await import("../src/pages/claude-guide/data.js");
+  for(const [role,{cta,result}] of Object.entries(FIRST_PROMPTS)){
+    const card=claude.match(new RegExp('data-start-role="'+role+'"[\\s\\S]*?</a>'))?.[0]??"";
+    assert.equal(card.split(cta).length-1,2,role+" card states the outcome for narrow and wide screens");
+    assert.ok(claude.includes("<p>"+result+"</p>"),role+" expected result without JavaScript");
+  }
+});
+
 test("Office Safety download is a single safe ZIP skill and preserves original practice assets",async()=>{
   const {ASSETS:original}=await import("../src/pages/claude-guide/data.js");
   assert.equal(Object.keys(original).length,49);

@@ -478,7 +478,18 @@ for (const device of viewports) {
           assert.match(await page.locator('#office-safety-it').innerText(),/資料已進入 Anthropic 服務/);
           const safetySize=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
           assert.ok(safetySize.s<=safetySize.w+2,'office safety section overflows '+JSON.stringify(safetySize));
-          await page.locator('#office-safety a[href="#guide"]').click();
+          // 安全入門的下一段就是引導式操作（HUB-33）。
+          assert.equal(await page.locator('#office-safety').evaluate(el=>el.nextElementSibling?.id),'guide');
+          for(const [role,result] of [['admin','有主旨、有期限'],['finance','合計應該是 950 元'],['hr','寫著「待確認」']]){
+            const card=page.locator('[data-start-role="'+role+'"]');
+            assert.match(await card.innerText(),/請 Claude (寫|算)一/,role+' card says what you get');
+            await card.click();
+            await page.locator('#guide-result').waitFor({state:'visible'});
+            assert.equal((await page.locator('#step-title').innerText()).trim(),'送出你的第一個提示詞');
+            assert.ok((await page.locator('#guide-result').innerText()).includes(result),role+' expected result');
+            assert.equal(await page.locator('#guide-instructions a[href="https://claude.ai"]').isVisible(),true);
+          }
+          await page.locator('.lab-page-header nav a[href="#guide"]').click();
           await page.waitForURL(/#guide$/);
           await page.locator('#step-title').waitFor({state:'visible'});
           assert.ok((await page.locator('#step-title').innerText()).trim());

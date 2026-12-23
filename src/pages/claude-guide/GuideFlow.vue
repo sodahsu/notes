@@ -119,9 +119,9 @@ defineExpose({ setStep });
   <section id="guide" class="guide-shell scroll-mt-6" aria-labelledby="guide-title">
     <span id="guide-title" class="sr-only">從第一次操作開始</span>
     <Container class="border-t border-ink py-10 md:py-14">
-      <SectionTitle title="從第一次操作開始" />
+      <SectionTitle title="從第一次操作開始">初階約 50 分鐘，不必依序完成。</SectionTitle>
       <div class="callout warning">
-        <strong>先確認資料安全：</strong>使用公司核准帳號及本頁虛構素材。勿上傳未核准資料。圖解為重繪示意，非實機截圖；請以實際 App 為準。
+        先用公司核准的帳號和本頁的虛構資料練習，真的公司資料先不要放。圖是重繪示意，非實機截圖，畫面以你的 App 為準。
       </div>
 
       <div aria-label="教學主題" class="guide-stages my-6 grid grid-cols-2 gap-2 md:grid-cols-5 [&>:last-child]:col-span-2 md:[&>:last-child]:col-span-1" id="guide-stages">
@@ -255,12 +255,12 @@ defineExpose({ setStep });
                 <div class="practice-substep" id="practice-prompt" :hidden="state.guideStep !== 8">
                   <p class="guide-instruction mb-4" id="mode-help">
                     {{ state.mode === 'chat'
-                      ? '開啟 Claude 新對話，按 ＋ 上傳剛下載的檔案，再貼上指令。'
-                      : '解壓 ZIP，只授權練習資料夾。先看執行計畫，再確認輸出；不要修改 input 原檔。' }}
+                      ? '打開 Claude 新對話，按 ＋ 傳上剛下載的檔案，貼上提示詞，送出。'
+                      : '解壓縮 ZIP，只授權練習資料夾。先看 Claude 列的計畫，再確認成果；不要改 input 資料夾裡的原檔。' }}
                   </p>
                   <div class="prompt">
                     <div class="prompt-head">
-                      <span>貼到 Claude 的指令</span>
+                      <span>貼到 Claude 的提示詞</span>
                       <button class="copy" type="button" @click="onCopy">複製</button>
                     </div>
                     <pre id="role-prompt">{{ currentCase[state.mode] }}</pre>
@@ -271,7 +271,7 @@ defineExpose({ setStep });
                 <div class="practice-substep" id="practice-check" :hidden="state.guideStep !== 9">
                   <p class="guide-instruction mb-4">先看 Claude 的結果，再逐項核對。</p>
                   <aside class="case-side">
-                    <h4 class="mb-2 font-bold">3. 核對成果</h4>
+                    <h4 class="mb-2 font-bold">核對成果</h4>
                     <ul id="role-checks" class="mb-4 list-disc space-y-1 pl-5">
                       <li v-for="item in currentCase.checks" :key="item">{{ item }}</li>
                     </ul>
@@ -303,23 +303,23 @@ defineExpose({ setStep });
             <template v-else-if="state.guideStep === 2">
               <div class="guide-safety">
                 <strong>練習用：本頁虛構資料</strong>
-                <p>正式文件先確認公司核准範圍；個資、薪資、未公開財務或合約不得自行上傳。密碼、API Key、登入憑證不可貼入對話。</p>
+                <p>正式文件先確認公司核准範圍；個資、薪資、未公開財務或合約不得自行上傳。密碼、API Key（讓程式登入用的金鑰）、登入憑證不可貼入對話。</p>
                 <p id="guide-role-risk">{{ currentRole.risks }}</p>
               </div>
-              <p class="small">使用 Claude 不代表取得公司資料授權；不將資料用於模型訓練，也不等於資料沒有傳送至外部服務。</p>
+              <p class="small">能用 Claude，不代表公司同意你放資料。就算不拿資料訓練 AI，資料一樣傳到了公司外面的服務。</p>
             </template>
 
             <template v-else-if="state.guideStep === 3">
               <ol class="guide-actions-list list-decimal space-y-2 pl-6">
-                <li>開啟「新對話」，使用一般對話工作方式。</li>
-                <li>複製下方練習指令，貼入訊息框，按送出。</li>
-                <li>閱讀 Claude 的回答，先不要拿去正式使用。</li>
+                <li>打開 <a class="simple-link" href="https://claude.ai" rel="noopener noreferrer" target="_blank">Claude 網頁版 ↗</a> 或桌面版，按「新對話」。</li>
+                <li>按「複製提示詞」，貼進訊息框，送出。</li>
+                <li id="guide-result">{{ currentFirstPrompt.result }}這是練習，先不要拿去正式使用。</li>
               </ol>
             </template>
 
             <template v-else-if="state.guideStep === 4">
               <ol class="guide-actions-list list-decimal space-y-2 pl-6">
-                <li>把下方指令貼到同一個對話，再送出。</li>
+                <li>把下面這段話貼到同一個對話，再送出。</li>
                 <li>比較修改前後的回答。</li>
                 <li id="guide-verify-first">{{ currentFirstPrompt.verify }}</li>
               </ol>
@@ -330,9 +330,9 @@ defineExpose({ setStep });
                 <div><strong>Haiku</strong><span>快速問答、簡單翻譯</span></div>
                 <div class="guide-recommended"><strong>Sonnet</strong><span>日常主力：Email、文件、表格</span></div>
                 <div><strong>Opus</strong><span>複雜比對、深度分析</span></div>
-                <div><strong>Fable</strong><span>特別複雜的長程工作（如可用）</span></div>
+                <div><strong>Fable</strong><span>特別複雜、要做很久的工作（如可用）</span></div>
               </div>
-              <p class="mt-4">在對話輸入框附近的模型選單，若可選擇，先選 Sonnet；「推理程度（Effort）」先使用預設值（介面上標示為「努力程度」）。不是每個方案都有所有模型或程度。</p>
+              <p class="mt-4">在對話輸入框附近的模型選單，若可選擇，先選 Sonnet；「推理程度（Effort，Claude 花多少心力思考）」先使用預設值（介面上標示為「努力程度」）。不是每個方案都有所有模型或程度。</p>
             </template>
 
             <template v-else-if="state.guideStep === 6">
@@ -340,11 +340,11 @@ defineExpose({ setStep });
                 <div><strong>5 小時額度</strong><p>短時間內的使用量，依帳號顯示的時間重設。</p></div>
                 <div><strong>每週額度</strong><p>整週累積用量；短期額度恢復，不代表每週額度也恢復。</p></div>
               </div>
-              <p class="mt-4">打開設定 → 使用量（Usage），查看剩餘用量與重設時間。提問、交辦與 Code 可能共用訂閱用量；不同方案另有例外。</p>
+              <p class="mt-4">打開設定 → 使用量（Usage），查看剩餘用量與重設時間。提問、交辦與 Code（寫程式的功能）可能共用訂閱用量；不同方案另有例外。</p>
             </template>
 
             <template v-else-if="state.guideStep === 10">
-              <p>依工作需求選讀進階功能，不必一次學完。</p>
+              <p>接下來依工作需要，挑一個進階功能，不必一次學完。</p>
               <a href="#advanced" class="btn mt-4" @click="emit('reveal', 'advanced')">直接查看進階選學 →</a>
             </template>
           </div>
@@ -376,7 +376,7 @@ defineExpose({ setStep });
 
         <Disclosure class="guide-help mt-5" id="guide-help" ref="helpRef" title="遇到操作問題？查看提示">
             <p id="guide-help-text">{{ currentStep.help }}</p>
-            <a class="simple-link" :href="'#' + currentStep.ref" id="guide-reference" @click="emit('reveal', currentStep.ref)">打開完整圖解教學 →</a>
+            <a class="simple-link" :href="'#' + currentStep.ref" id="guide-reference" @click="emit('reveal', currentStep.ref)">打開 16 章完整教材（可搜尋） →</a>
         </Disclosure>
       </article>
 
