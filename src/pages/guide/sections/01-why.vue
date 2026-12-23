@@ -14,7 +14,7 @@ import FlowMap from "../../../components/FlowMap.vue";
         <Callout><b>Orca 不會替你</b>核准需求、保證品質，或救回每個停掉的 AI。</Callout>
       </div>
         <div class="grid gap-4 md:gap-6 md:grid-cols-2">
-        <Card><strong>Orca 是什麼？</strong><p>一個桌面程式，也就是給寫程式的 AI（coding agent）用的開發環境。你可以同時開好幾個 AI，讓它們各自在獨立資料夾做事，再到同一個畫面看進度、檢查修改。AI 用你原本就有的 Claude Code 或 Codex。</p></Card>
+        <Card><strong>Orca 是什麼？</strong><p>一個桌面程式，也就是給寫程式的 AI（coding agent）用的開發環境。你可以同時開好幾個 AI，讓它們各自在工作樹（Worktree，這份工作專用的獨立資料夾）做事，再到同一個畫面看進度、檢查修改。AI 用你原本就有的 Claude Code 或 Codex。</p></Card>
         <Card><strong>OpenSpec 是什麼？</strong><p>一套寫規格的方法和工具：動工前先寫下要做什麼、怎樣算完成，換一個 AI 接手也不用重講。它和 Orca 搭配使用，不是 Orca 內建的功能。</p></Card>
       </div>
       <Fold title="Orca 解決哪三件事與官方文件">

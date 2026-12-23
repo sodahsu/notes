@@ -9,7 +9,7 @@ const promptText = "這個 Worktree 只處理「會員管理」。\n先讀相關
 <template>
 <Chapter id="frontend" group="每天怎麼用" title="前端工程流程" subtitle="每天照這個順序做">
 
-      <Flow :steps="['開獨立資料夾', '讀規格', 'AI 製作', '自動測試', '人看修改對照|human', '存檔並上傳', '併回團隊版本']" />
+      <Flow :steps="['開工作樹（Worktree，這份工作專用的獨立資料夾）', '讀規格', 'AI 製作', '自動測試', '人看修改對照|human', '存檔並上傳', '併回團隊版本']" />
 
       <div>
         <Tile><strong>什麼叫完成？</strong><p>AI 說做好了還不算。規格、測試、畫面和修改對照都過了才算。</p></Tile>

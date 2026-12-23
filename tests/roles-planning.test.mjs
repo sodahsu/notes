@@ -93,8 +93,8 @@ for (const page of pages) {
     const quickstart = html.slice(start, end);
     assert.ok(quickstart.includes("路線 A · PM／PO（業務負責人）／SA（系統分析）"));
     assert.ok(quickstart.includes("路線 B · 設計與開發"));
-    assert.ok(quickstart.includes("這條路徑不需要獨立工作資料夾（Worktree）"));
-    assert.ok(quickstart.includes("開獨立資料夾"));
+    assert.ok(quickstart.includes("這條路徑不需要工作樹（Worktree，這份工作專用的獨立資料夾）"));
+    assert.ok(quickstart.includes("開工作樹"));
     assert.ok(quickstart.includes("開一個功能 Worktree"));
   });
 
@@ -154,6 +154,18 @@ for (const page of pages) {
     }
     // 第一個任務與練習在「第一次開始」做得完，多 Agent 章只留連回去的一行
     const quickstart = html.slice(html.indexOf('<section id="quickstart"'), html.indexOf('<section id="journey"'));
+    // 第一個任務之前先教 Git 與工作樹，且不收合
+    const lessonAt = quickstart.indexOf('id="git-worktree"');
+    const taskAt = quickstart.indexOf('id="orca-ui-first-loop"');
+    assert.ok(lessonAt > -1 && lessonAt < taskAt, "Git lesson comes before the first task");
+    const lesson = quickstart.slice(lessonAt, taskAt);
+    assert.doesNotMatch(lesson, /<details/, "Git lesson is not folded");
+    assert.doesNotMatch(quickstart.slice(0, lessonAt), /<details(?![\s\S]*<\/details>)/, "Git lesson is not inside a fold");
+    for (const label of ["先懂兩件事：Git 和工作樹", "幫專案記下每一次修改的工具。看得到改了什麼，改壞了也能回到之前存下的版本。",
+      "同一個專案，多開一個獨立的資料夾。每個 AI 在自己的資料夾裡改，不會互相蓋掉。", "分支（Branch）", "修改對照（Diff）", "存檔（Commit）", "合併（Merge）",
+      "工作樹不是保護措施。", "擋不住 AI 碰到電腦裡的其他資料", "合併時會衝突，要由人決定留哪一個", 'href="#safety"']) {
+      assert.ok(lesson.includes(label), "Git lesson missing: " + label);
+    }
     // 第一個任務不收合：在第一個收合區之外看得到步驟、提示詞與成功判斷
     const task = quickstart.slice(quickstart.indexOf('id="orca-ui-first-loop"'), quickstart.indexOf("<details", quickstart.indexOf('id="orca-ui-first-loop"')));
     for (const label of ["第一個任務：請 AI 幫測試專案寫一段說明（15–20 分鐘）", "Add Repo", "orca-ui-practice", "Manual／Ask",

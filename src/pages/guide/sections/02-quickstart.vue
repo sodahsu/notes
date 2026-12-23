@@ -8,6 +8,8 @@ import Fold from "../Fold.vue";
 import Jump from "../Jump.vue";
 import Tile from "../Tile.vue";
 import Flow from "../Flow.vue";
+import FlowMap from "../../../components/FlowMap.vue";
+import Term from "../Term.vue";
 </script>
 <template>
 <Chapter id="quickstart" group="入門" title="第一次開始" subtitle="裝好 Orca、準備一個練習專案，就能做第一個任務">
@@ -36,7 +38,7 @@ import Flow from "../Flow.vue";
           <p class="eyebrow text-note font-bold text-accent-ink">路線 A · PM／PO（業務負責人）／SA（系統分析）</p>
           <h3 class="text-lead">我只要整理文件</h3>
           <Flow label="整理文件的步驟，橘色由人核准" :steps="['AI 只讀不改', '分清確定與猜測', '整理成草稿', '人核准再寫入|human']" />
-          <Callout><b>這條路徑不需要獨立工作資料夾（Worktree）。</b></Callout>
+          <Callout><b>這條路徑不需要工作樹（Worktree，這份工作專用的獨立資料夾）。</b></Callout>
           <Jump href="#role-pm">PM 計畫提示詞 →</Jump>
           <span> · </span>
           <Jump href="#role-sa">SA 規格提示詞 →</Jump>
@@ -45,7 +47,7 @@ import Flow from "../Flow.vue";
         <Tile>
           <p class="eyebrow text-note font-bold text-accent-ink">路線 B · 設計與開發</p>
           <h3 class="text-lead">我要改畫面或程式</h3>
-          <Flow label="改畫面或程式的步驟，橘色由人來做" :steps="['開獨立資料夾', '讀規格', 'AI 製作', '看修改、跑測試', '人看過才送審|human']" />
+          <Flow label="改畫面或程式的步驟，橘色由人來做" :steps="['開工作樹', '讀規格', 'AI 製作', '看修改、跑測試', '人看過才送審|human']" />
           <p class="first-loop"><Jump href="#orca-ui-first-loop">做第一個任務 →</Jump></p>
           <Jump href="#frontend">前端開發步驟 →</Jump>
           <span> · </span>
@@ -53,19 +55,39 @@ import Flow from "../Flow.vue";
         </Tile>
       </div>
 
+      <div id="git-worktree" class="scroll-mt-4 space-y-4">
+        <h3 class="text-lead">先懂兩件事：Git 和工作樹</h3>
+        <p>要讓 AI 改檔案才需要懂這段；只整理文件（路線 A）可以跳過。就像改一份報告：原稿先不動，影印兩份，兩個人各改一份；你看過滿意，才改回原稿。</p>
+        <div class="duo md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
+          <FlowMap label="原本的版本先不動，兩個 AI 各在自己的工作樹裡改，你看過才併回去" from="原本的版本|先不動" :items="['AI 一號|工作樹 A 改畫面','AI 二號|工作樹 B 改文件']" to="你|看過才併回去" by-you />
+          <div>
+            <Term name="Git">幫專案記下每一次修改的工具。看得到改了什麼，改壞了也能回到之前存下的版本。</Term>
+            <Term name="工作樹（Worktree）">同一個專案，多開一個獨立的資料夾。每個 AI 在自己的資料夾裡改，不會互相蓋掉。</Term>
+          </div>
+        </div>
+        <p class="label">接下來會碰到：</p>
+        <div class="glossary grid gap-x-6 md:grid-cols-4">
+          <Term name="分支（Branch）">這份工作自己的版本線，每個工作樹用一條。</Term>
+          <Term name="修改對照（Diff）">改之前和改之後的差別。</Term>
+          <Term name="存檔（Commit）">把這次的修改存成一個可以回去的版本。</Term>
+          <Term name="合併（Merge）">把你看過的修改放回原本的版本。</Term>
+        </div>
+        <Callout><b>工作樹不是保護措施。</b>它只把檔案分開，擋不住 AI 碰到電腦裡的其他資料。<Jump href="#safety">看安全與權限 →</Jump></Callout>
+        <Callout>兩個 AI 改到同一個地方，合併時會衝突，要由人決定留哪一個。所以同一份檔案不要同時交給兩個 AI。</Callout>
+      </div>
       <div id="orca-ui-first-loop" class="scroll-mt-4 space-y-4">
         <h3 class="text-lead">第一個任務：請 AI 幫測試專案寫一段說明（15–20 分鐘）</h3>
         <ol class="list-decimal space-y-2 pl-6">
           <li><b>加入專案：</b>在左側邊欄按 <code>Add Repo</code>，選你的測試專案（別放機密或客戶資料）。</li>
-          <li><b>開一個工作資料夾：</b>按專案名稱旁的 <code>+</code>，取名 <code>orca-ui-practice</code>。這是這次工作專用的資料夾（Worktree），和原本的版本分開。</li>
-          <li><b>叫 AI 開始：</b>選 Claude Code 或 Codex，再選 Chat；權限選會先問你的那種（Manual／Ask）。貼上下面這段話（README 是說明檔），送出。
+          <li><b>開一個工作樹：</b>按專案名稱旁的 <code>+</code>，取名 <code>orca-ui-practice</code>。AI 會在這個資料夾裡改，原本的版本先不動。</li>
+          <li><b>叫 AI 開始：</b>選 Claude Code 或 Codex，再選 Chat；權限選會先問你的那種（Manual／Ask）。貼上下面這段話，送出。
             <div class="role-prompt mt-2">
               <pre class="code">只在 README 新增一個小節，說明這個專案的用途。不要安裝套件、不要執行部署、不要修改其他檔案。</pre>
               <CopyPrompt />
             </div>
           </li>
           <li><b>看它做：</b>Chat 會列出它做了哪些步驟。離開後，可以從 Agents Feed（AI 的動態清單）點回來。</li>
-          <li><b>檢查修改：</b>打開修改對照（Diff），確認只改了 README。不滿意就在那一行留言，請它重改。</li>
+          <li><b>檢查修改：</b>打開修改對照（Diff），確認只改了 README（專案的說明檔）。不滿意就在那一行留言，請它重改。</li>
           <li><b>決定要不要留：</b>滿意再存檔（Commit）。第一次不用上傳，也不用部署。</li>
         </ol>
         <Callout><b>怎樣算成功：</b>AI 只改了 README，而且你親自看過修改內容。AI 說完成不算完成。</Callout>

@@ -190,7 +190,12 @@ for (const device of viewports) {
       const quickstart = page.locator('#quickstart');
       assert.ok((await quickstart.innerText()).includes('路線 A · PM／PO（業務負責人）／SA（系統分析）'));
       assert.ok((await quickstart.innerText()).includes('路線 B · 設計與開發'));
-      assert.ok((await quickstart.innerText()).includes('這條路徑不需要獨立工作資料夾（Worktree）'));
+      assert.ok((await quickstart.innerText()).includes('這條路徑不需要工作樹（Worktree，這份工作專用的獨立資料夾）'));
+      const lesson = page.locator('#git-worktree');
+      assert.equal(await lesson.isVisible(), true, 'Git lesson visible without expanding');
+      assert.equal(await lesson.evaluate(el => Boolean(el.closest('details'))), false);
+      assert.equal(await lesson.locator('.flow-map').isVisible(), true);
+      assert.equal(await lesson.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('#orca-ui-first-loop')) & Node.DOCUMENT_POSITION_FOLLOWING)), true, 'lesson precedes the first task');
 
       const problemButtons = page.locator('#problemNav button');
       assert.equal(await problemButtons.count(), problemCases.length);
@@ -688,6 +693,7 @@ for (const device of viewports) {
     assert.equal(await page.locator('#orca-ui-first-loop').evaluate(el => Boolean(el.closest('details'))), false, 'first task is not folded');
     const copy = page.locator('#orca-ui-first-loop .role-prompt button');
     await copy.click();
+    await page.locator('#orca-ui-first-loop .role-prompt [role="status"]').filter({hasText: /./}).waitFor();
     assert.match(await page.locator('#orca-ui-first-loop .role-prompt [role="status"]').innerText(), /已複製提示詞|已選取文字，請手動複製/);
 
     const commandLink = page.locator('#problemPanel a[href="#watchdog-check-commands"]');
