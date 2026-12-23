@@ -15,11 +15,12 @@ import FlowMap from "../../../components/FlowMap.vue";
       <div class="lab-table watchdog-triage [&_table]:w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top [&_td_code]:text-note [&_code.cmd]:block [&_code.cmd+code.cmd]:mt-2 [&_code_span]:whitespace-nowrap" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
         <thead><tr><th scope="col">看到什麼</th><th scope="col">先做什麼</th></tr></thead>
         <tbody>
+          <tr><td data-label="看到什麼">Worker 沒回應，超過團隊自訂的觀察門檻沒有 heartbeat</td><td data-label="先做什麼">查 Worker／Dispatch 狀態與 Terminal 最近輸出。沒有心跳不等於已停止。</td></tr>
           <tr><td data-label="看到什麼">看不到 AI 的狀態或看板</td><td data-label="先做什麼">看板是實驗功能，改用查看指令。</td></tr>
           <tr><td data-label="看到什麼">電腦顯示閒置，手機還顯示工作中</td><td data-label="先做什麼">以電腦為準，手機那一列重新整理。</td></tr>
         </tbody>
       </table></div>
-      <p class="note">Orca 沒有保證會自動停止、重啟或重派。指令在 <Jump href="#watchdog-check-commands">A｜先檢查再恢復</Jump>。</p>
+      <p class="note">Orca 沒有保證會自動停止、重啟或重派。指令在 <Jump href="#watchdog-check-commands">A｜AI 卡住：先查再恢復（含指令）</Jump>。</p>
         </div>
       </div>
       <Fold id="watchdog-check-commands" title="A｜AI 卡住：先查再恢復（含指令）" bare>
@@ -27,7 +28,7 @@ import FlowMap from "../../../components/FlowMap.vue";
         <thead><tr><th scope="col">症狀</th><th scope="col">先查什麼</th><th scope="col">指令</th></tr></thead>
         <tbody>
           <tr><td data-label="症狀">Worker 沒回應，超過團隊自訂的觀察門檻沒有 heartbeat</td><td data-label="先查什麼">Worker／Dispatch 狀態與 Terminal 最近輸出。沒有心跳不等於已停止。</td><td data-label="指令"><code class="cmd">orca orchestration worker-show <span>--dispatch &lt;dispatchId&gt;</span> <span>--json</span></code><code class="cmd">orca orchestration worker-read <span>--dispatch &lt;dispatchId&gt;</span> <span>--limit 50</span> <span>--json</span></code></td></tr>
-          <tr><td data-label="症狀"><code>outcome_unknown</code>、遠端失聯或 <code>consumer_fenced</code></td><td data-label="先查什麼">Worker liveness、收件匣競爭、Dispatch 與終端輸出。不得直接 release、stop 或 retry。</td><td data-label="指令">同上列的 <code>worker-show</code>、<code>worker-read</code></td></tr>
+          <tr><td data-label="症狀"><code>outcome_unknown</code>（執行結果未知）、遠端失聯或 <code>consumer_fenced</code>（收件匣消費者被隔離）</td><td data-label="先查什麼">Worker liveness、收件匣競爭、Dispatch 與終端輸出。不得直接 release、stop 或 retry。</td><td data-label="指令">同上列的 <code>worker-show</code>、<code>worker-read</code></td></tr>
           <tr><td data-label="症狀">看不到 Agent 狀態或看板</td><td data-label="先查什麼">Agent Dashboard 是實驗功能，你的版本不一定有；檢查 Agent status hooks，再用 <code>worker-show</code> 查狀態。</td><td data-label="指令"><code class="cmd">orca agent hooks status <span>--json</span></code></td></tr>
           <tr><td data-label="症狀">桌面已 Idle，手機仍顯示 Working</td><td data-label="先查什麼">先比對桌面狀態。</td><td data-label="指令">沒有指令：強制刷新 Worktree row</td></tr>
         </tbody>

@@ -211,8 +211,11 @@ for (const device of viewports) {
 
       const uiGuide = page.locator('#orchestration');
       const uiGuideText = await uiGuide.textContent();
-      for (const term of ['先用介面完成一輪', 'Add Repo', 'Workspace Launcher',
-        'Agents Feed', 'Annotate AI Diff', 'Activity Center', 'Structured Chat']) {
+      const quickstartText = await page.locator('#quickstart').textContent();
+      for (const term of ['第一個任務：用介面做一輪', 'Add Repo', 'Workspace Launcher', '15–20 分鐘練習', 'Agent 說 Done 不等於練習完成']) {
+        assert.ok(quickstartText.includes(term), 'quickstart first task missing ' + term);
+      }
+      for (const term of ['Agents Feed', 'Annotate AI Diff', 'Activity Center', 'Structured Chat']) {
         assert.ok(uiGuideText.includes(term), 'current Orca UI guide missing ' + term);
       }
       const visualGuide = page.locator('#orca-ui-visual-guide');
@@ -225,7 +228,7 @@ for (const device of viewports) {
           .some(prefix => imgSrc.startsWith(prefix)),
           'Orca screenshots must use official, version-pinned media sources');
       }
-      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', '15–20 分鐘新手練習', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select']) {
+      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select']) {
         assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
       }
       for (const term of ['Threads view', 'Agent Launcher', '需同時啟用 Settings → Experimental 的 App rail 與 Activity Center', 'New folder']) {
@@ -675,7 +678,7 @@ for (const device of viewports) {
       }
     };
     await follow(page.locator('#quickstart a[href="#orca-ui-first-loop"]'), '#orca-ui-first-loop');
-    assert.match(await page.locator('#orca-ui-first-loop > summary').innerText(), /先用介面完成一輪/);
+    assert.match(await page.locator('#orca-ui-first-loop > summary').innerText(), /第一個任務：用介面做一輪/);
 
     const commandLink = page.locator('#problemPanel a[href="#watchdog-check-commands"]');
     const buttons = page.locator('#problemNav button');

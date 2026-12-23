@@ -17,7 +17,7 @@ import Icon from "../../../components/Icon.vue";
 
 
 
-      <Fold title="操作步驟與手機檢查提示詞">
+      <Fold title="瀏覽器、iOS、Android 指令與手機驗收條件">
         <h3>A｜Browser Device Emulation：RWD 最常用</h3>
         同一個 localhost，只把 viewport 切成手機尺寸。適合檢查：horizontal overflow、CTA、中文字換行、表格 / Modal、sticky / fixed、touch target、spacing。
           <pre class="code">orca status --json

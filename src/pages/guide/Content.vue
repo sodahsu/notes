@@ -6,7 +6,7 @@ import S00 from './sections/00-hero.vue';import S01 from './sections/01-why.vue'
 const content = [
   'wrap-anywhere text-body text-ink [body:has(&)]:bg-bg',
   // ui/Hero 沒有開放標題與按鈕文字的樣式
-  '[&_h1]:max-w-[8em] [&_h1]:text-[length:clamp(2.125rem,10.5vw,2.75rem)] md:[&_h1]:text-[length:clamp(2.5rem,5vw,4rem)]',
+  '[&_h1]:max-w-none [&_h1]:text-[length:clamp(1.75rem,8.5vw,2.75rem)] md:[&_h1]:text-[length:clamp(2.5rem,5vw,4rem)]',
   '[&_.lab-arrow+span]:text-balance max-[380px]:[&_.lab-arrow+span]:max-w-[4.5em]',
   'subhead:mb-2 subhead:font-bold',
   '[&_summary]:text-balance',
@@ -24,8 +24,8 @@ onUnmounted(()=>{media?.removeEventListener('change',sync);window.removeEventLis
   <PageHeader title="Orca × OpenSpec 完整手冊" subtitle="依工作情境查步驟、技術細節與提示詞" href="guide.html" :links="[{href:'./',label:'Orca 入門頁'},{href:'#quickstart',label:'第一次開始'},{href:'#problems',label:'遇到問題'},{href:'#reference',label:'速查'}]"/>
   <main class="wrap" :class="content">
     <Hero art="guide" href="#quickstart" cta="從第一個任務開始">
-      <template #title>從一件<wbr>你想完成的<wbr>工作開始</template>
-      <template #subtitle><span class="break-keep">給 PM、設計師、工程師與主管的<wbr> <span class="whitespace-nowrap">Orca × OpenSpec</span> 使用手冊。</span></template>
+      <template #title><span class="whitespace-nowrap">Orca × OpenSpec</span><br>完整手冊</template>
+      <template #subtitle><span class="break-keep">給 PM、設計師、工程師與主管：<wbr>從一件你想完成的工作開始。</span></template>
       <b>先說清楚：</b>Orca 讓多個 AI 助手分頭做事，再由你檢查。它不是 AI 模型，也不是專案管理工具。
     </Hero>
     <Container><S00/></Container>

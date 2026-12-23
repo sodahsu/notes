@@ -14,7 +14,7 @@ import NextTopic from "../../../components/NextTopic.vue";
   </nav>
 
 
-<NextTopic class="next-topic" :links="[{href:'codex-models.html#dispatch',title:'Orca 派工建議',description:'分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。'}]" />
+<NextTopic class="next-topic" :links="[{href:'codex-models.html#models',title:'選 Codex 模型',description:'分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。'}]" />
 <div class="sources mt-3 mb-6 text-note text-ink-2 [&_a]:underline [&_a]:underline-offset-4">介面圖來自 Orca 官網與官方文件，換班案例是中文介面截圖。功能隨版本與授權而異。</div>
 </Container>
 </template>

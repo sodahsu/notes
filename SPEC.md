@@ -57,7 +57,7 @@
 | journey | 以 PM／SA、設計、工程三個案例說明任務前後差異與可交付成果，並提供四階學習路徑 |
 | crossroles | 12 種職能入口與可複製 Prompt |
 | planning | 唯讀調查、計畫與人工核准 |
-| openspec | Change 與現行 Spec 的界線 |
+| openspec | Change 與現行 Spec 的界線、規格同步步驟 |
 | designer | 設計師的 Browser／Design Mode 工作法 |
 | frontend | 前端工程流程 |
 | mobile | 手機 companion、RWD、Emulator 與 WebView |
@@ -161,7 +161,7 @@
 - **PLAN-06**：驗收狀態使用 PASS、FAIL、NOT_RUN、BLOCKED。Git 破壞性操作、正式部署、資料異動與個資揭露保留人工 Gate。
 - **PLAN-07**：Orca 原生編排是 Run／Task／Dispatch／Worker／訊息的唯一狀態管理來源；同一 Task 不得同時交由 Orca 與外部 dispatcher 執行，不建立第二套 dispatcher。
 - **PLAN-08**：Coordinator 模型中立，負責拆解、選路由、派工、監督與最終驗收；編排模式不親自實作。Worker 在授權範圍內修改、測試與回報。Provider／Model／Effort 逐 Worker 依任務、風險與當前 host 能力確認，不繼承 Coordinator 設定。
-- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。「第一次開始」的程式／介面路徑提供直達 `#orca-ui-first-loop`（多 Agent 協作章的「先用介面完成一輪」實作步驟）的連結；目標折疊區預設收合，點擊即展開，重複點擊同一連結也一樣；無 JavaScript 時連結到達標題列、點開可讀。
+- **PLAN-09**：Orca 手冊以 UI-first 作為新手預設路徑：Add Repo → Create Worktree → Workspace Launcher 選 Agent／Chat 或 CLI → Agents Feed／通知追蹤 → Diff／Annotate AI Diff 審查 → 測試與 Git 交付。CLI／Orchestration 作為進階路徑，不可讓新手先從命令列開始。「第一次開始」章末有兩個收合區：「第一個任務：用介面做一輪」（`#orca-ui-first-loop`，介面實作步驟）與「15–20 分鐘練習：安全完成一個小任務」，不必跳到進階章節；多 Agent 協作章開頭留一行連回。程式／介面路徑提供直達 `#orca-ui-first-loop` 的連結；目標折疊區預設收合，點擊即展開，重複點擊同一連結也一樣；無 JavaScript 時連結到達標題列、點開可讀。
 - **PLAN-10**：教材需區分 Sidebar、App rail、Agents Feed、實驗性 Activity Center、Structured Chat、Terminal 與 Mobile Home 的責任；標註版本／平台／Experimental 限制，不以舊截圖或舊選單路徑當作通用介面。
 
 ## 5. 任務管理與端到端交付
@@ -270,7 +270,7 @@
 | --- | --- | --- | --- |
 | `claude-guide.html` | `codex-models.html` | Codex 模型與派工 | 要做網頁畫面、寫程式或抓程式錯誤時再讀：這是另一套工具 Codex，說明怎麼依工作選模型、調思考程度。 |
 | `codex-models.html` | `guide.html#orchestration` | 多個 AI 協作 | 要讓多個 AI 分頭做事時，看 Orca 怎麼分派工作、追蹤進度與回報。 |
-| `guide.html` | `codex-models.html#dispatch` | Orca 派工建議 | 分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。 |
+| `guide.html` | `codex-models.html#models` | 選 Codex 模型 | 分派 AI 前，查每種工作建議用哪個 Codex 模型、想多深。 |
 | `index.html` | `guide.html#quickstart` | 第一次開始 | 準備動手時，從安裝 Orca、準備寫程式的 AI、加入既有專案三步開始；第一次先用測試專案或低風險任務。 |
 | `index.html` | `claude-guide.html` | Claude App | 工作以行政、財務、人資事務為主時，從 Claude App 的第一次對話開始練習。 |
 <!-- hub-next-topic-contract:end -->
@@ -370,7 +370,7 @@
 
 ### Orca 新版介面圖解與新手練習（#102）
 
-- **HUB-26**：Orca 完整手冊的多 Agent 章節以 UI-first 教學為主，包含可追溯的官方介面圖、繁體中文操作目的／下一步／常見誤區，以及 15–20 分鐘的安全新手練習。官方圖片需提供 alt、caption、原始文件來源與版本限制；優先採用 Orca 官方 Repo README／Feature Wall 中固定 commit 的主介面、Chat／Terminal、Diff 與新版 Mobile 圖片，不能以舊版手機圖冒充新版 Home 畫面。教材須追蹤最新穩定桌面版（2026-12-22 為 v1.4.319）；v1.4.316 新增的 Experimental Threads view 與 Agent Launcher 差異須明確區分 Agents Feed／Activity Center，不把不同入口混為一談。當前教材素材固定於 Orca v1.4.316 release commit 2c4d6387ff75d332e5c5189f6b1e575cd877dfef（2026-12-20），來源 URL 不使用浮動 main。Agents Feed 是跨 Worktree 事件回顧，需說明 Cmd/Ctrl+F 篩選與右鍵／多選操作；Activity Center 是 Experimental 待處理收件匣，需同時啟用 Experimental App rail 與 Activity Center 兩項設定，需說明 Unreads／Select／清除限制與 Bot popover 回覆，不包含執行中的工作與已派發子 Worker；通知鈴鐺不被兩者取代。Structured Chat 的支援 Agent、平台與權限模式依官方文件標示，不把不支援的 WSL／SSH／Agent 描述為原生 Structured Chat。新手練習使用無機密、可丟棄的測試 Repo，要求建立獨立 Worktree、只修改單一 README、觀察 Feed、檢查 Diff；預設不 Push、不開 PR、不部署。官方圖片如非當前版本截圖，必須明確標註為概念參考，不可宣稱逐像素一致。
+- **HUB-26**：Orca 完整手冊以 UI-first 教學為主：「第一次開始」章放第一個任務的介面步驟與 15–20 分鐘的安全新手練習，多 Agent 章節包含可追溯的官方介面圖與繁體中文操作目的／下一步／常見誤區。官方圖片需提供 alt、caption、原始文件來源與版本限制；優先採用 Orca 官方 Repo README／Feature Wall 中固定 commit 的主介面、Chat／Terminal、Diff 與新版 Mobile 圖片，不能以舊版手機圖冒充新版 Home 畫面。教材須追蹤最新穩定桌面版（2026-12-22 為 v1.4.319）；v1.4.316 新增的 Experimental Threads view 與 Agent Launcher 差異須明確區分 Agents Feed／Activity Center，不把不同入口混為一談。當前教材素材固定於 Orca v1.4.316 release commit 2c4d6387ff75d332e5c5189f6b1e575cd877dfef（2026-12-20），來源 URL 不使用浮動 main。Agents Feed 是跨 Worktree 事件回顧，需說明 Cmd/Ctrl+F 篩選與右鍵／多選操作；Activity Center 是 Experimental 待處理收件匣，需同時啟用 Experimental App rail 與 Activity Center 兩項設定，需說明 Unreads／Select／清除限制與 Bot popover 回覆，不包含執行中的工作與已派發子 Worker；通知鈴鐺不被兩者取代。Structured Chat 的支援 Agent、平台與權限模式依官方文件標示，不把不支援的 WSL／SSH／Agent 描述為原生 Structured Chat。新手練習使用無機密、可丟棄的測試 Repo，要求建立獨立 Worktree、只修改單一 README、觀察 Feed、檢查 Diff；預設不 Push、不開 PR、不部署。官方圖片如非當前版本截圖，必須明確標註為概念參考，不可宣稱逐像素一致。
 
 ### 拿到 Prompt 之後怎麼換成自己的
 

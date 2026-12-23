@@ -40,10 +40,12 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
 
 <div v-html="tutorialDataScript"></div>
 
-      <Fold id="tutorial-practice" title="案例步驟、互動實作與四階路線" bare>
+      <Fold id="tutorial-practice" title="照著做一次：三個案例的互動教學" bare>
         <div class="detail-body">
         <Tutorial />
-        <h3>依你的熟悉程度，逐步學習</h3>
+        </div>
+      </Fold>
+      <Fold title="依熟悉程度學：四個階段">
         <div class="grid four gap-4 md:gap-6 md:grid-cols-4 my-4">
         <Card as="a" class="entry block no-underline" href="#quickstart"><strong><span class="badge">LEVEL 1</span> 先完成一件事</strong><p>一個 Agent、一個任務。先學會開始、看成果與驗收。</p></Card>
         <Card as="a" class="entry block no-underline" href="#designer"><strong><span class="badge">LEVEL 2</span> 日常工作流</strong><p>Browser、Design Mode、Worktree、Diff 與測試。</p></Card>
@@ -51,7 +53,6 @@ const tutorialDataScript = `<script type="application/json" id="tutorialData">${
         <Card as="a" class="entry block no-underline" href="#watchdog"><strong><span class="badge">LEVEL 4</span> 團隊治理</strong><p>Watchdog、Recovery、資安權限、規格同步與交付 Gate。</p></Card>
       </div>
         <p class="note">依工作需要從任一級進入即可。</p>
-        </div>
       </Fold>
       </Chapter>
 

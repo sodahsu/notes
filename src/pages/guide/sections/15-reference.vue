@@ -12,16 +12,15 @@ import Term from "../Term.vue";
         <Term name="Worktree">功能專用的工作資料夾。一個功能一個。</Term>
         <Term name="Branch">這份工作自己的版本線。</Term>
         <Term name="Agent">幫你做事的 AI，例如 Claude Code、Codex。</Term>
-        <Term name="Commander">分派工作、回答問題、最後驗收的 AI。</Term>
+        <Term name="Coordinator（協調者）">分派工作、回答問題、最後驗收的 AI。模型中立，負責拆解、監督與處理訊息；編排模式不親自實作。</Term>
         <Term name="Worker">接下工作、做完回報的 AI。</Term>
         <Term name="Run / Task / Dispatch">一批工作／一件工作／派出去的一次。回報要對得上。</Term>
       </div>
 
 
-      <Fold title="其餘 13 個名詞與常用指令">
+      <Fold title="其餘 12 個名詞與常用指令">
         <p class="note">Worktree 通常會對應自己的功能 branch。</p>
         <div class="glossary grid gap-x-6 md:grid-cols-3">
-        <Term name="Coordinator">模型中立的 Orca 主 Agent，負責拆解、派工、監督、處理訊息與驗收；編排模式不親自實作。</Term>
         <Term name="worker_done">Worker 對本次 Dispatch 的結果回報，不代表 Git Diff、測試、PR 或整體需求已驗收。</Term>
         <Term name="consumer_fenced / outcome_unknown">收件匣消費者被隔離／執行結果未知；不是 Worker 已停止或 Dispatch 已撤銷的證據。</Term>
         <Term name="Diff">這次到底改了哪些程式。AI 說 Done 之後先看它；Git／PR 才是程式交付狀態的事實來源。</Term>

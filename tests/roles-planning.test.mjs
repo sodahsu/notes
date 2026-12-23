@@ -149,11 +149,17 @@ for (const page of pages) {
 
   test(page + ": UI-first Orca onboarding reflects current desktop workflow", () => {
     const html = readFileSync(page, "utf8");
-    for (const label of ["先用介面完成一輪", "Add Repo", "Workspace Launcher",
-      "Agents Feed", "Annotate AI Diff", "Activity Center", "Structured Chat",
-      "手機新 Home"]) {
+    for (const label of ["Agents Feed", "Annotate AI Diff", "Activity Center", "Structured Chat", "手機新 Home"]) {
       assert.ok(html.includes(label), page + " missing current UI workflow: " + label);
     }
+    // 第一個任務與練習在「第一次開始」做得完，多 Agent 章只留連回去的一行
+    const quickstart = html.slice(html.indexOf('<section id="quickstart"'), html.indexOf('<section id="journey"'));
+    for (const label of ['id="orca-ui-first-loop"', "第一個任務：用介面做一輪", "Add Repo", "Workspace Launcher",
+      "15–20 分鐘練習：安全完成一個小任務", "不需要 Push、開 PR 或部署", "Agent 說 Done 不等於練習完成"]) {
+      assert.ok(quickstart.includes(label), "quickstart missing first task: " + label);
+    }
+    const orchestration = html.slice(html.indexOf('<section id="orchestration"'), html.indexOf('<section id="safety"'));
+    assert.match(orchestration, /href="#orca-ui-first-loop"/);
     assert.match(spec, /PLAN-09[\s\S]*?UI-first/);
     assert.match(spec, /PLAN-10[\s\S]*?Activity Center/);
   });
@@ -174,11 +180,10 @@ for (const page of pages) {
     assert.equal((section.match(/alt="/g) || []).length, 5, "every image needs alt text");
     assert.equal((section.match(/<figcaption>/g) || []).length, 5, "every image needs a caption");
     assert.equal((section.match(/<\/figcaption>/g) || []).length, 5, "every image caption must close");
-    for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "15–20 分鐘新手練習",
-      "不需要 Push、開 PR 或部署", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "v1.4.316", "Cmd+F", "Unreads", "Select", "popover"]) {
+    for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "v1.4.316", "Cmd+F", "Unreads", "Select", "popover"]) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
     }
-    // 下列說明寫在同一章相鄰的「Activity／Bots」折疊區，不在圖解區塊內。
+    // 下列說明寫在同一收合區的「新版功能」清單。
     for (const label of ["Threads view", "Agent Launcher", "需同時啟用 Settings → Experimental 的 App rail 與 Activity Center", "New folder"]) {
       assert.ok(html.includes(label), "chapter missing: " + label);
     }

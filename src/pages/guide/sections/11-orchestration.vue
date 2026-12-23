@@ -5,6 +5,7 @@ import Chapter from "../Chapter.vue";
 import Fold from "../Fold.vue";
 import Flow from "../Flow.vue";
 import FlowMap from "../../../components/FlowMap.vue";
+import Jump from "../Jump.vue";
 </script>
 <template>
 <Chapter id="orchestration" group="團隊協作" title="多 Agent 協作" subtitle="不只同時開很多 AI，還要知道每個 AI 在做什麼、誰負責">
@@ -15,23 +16,8 @@ import FlowMap from "../../../components/FlowMap.vue";
           <Callout><b>禁止雙重派工：</b>同一件事不要派兩次。</Callout>
         </div>
       </div>
-      <Fold id="orca-ui-first-loop" title="先用介面完成一輪（推薦新手）">
-          <p>多數日常工作用桌面介面就夠；需要 Coordinator／Worker 任務生命週期、跨 Agent 派工或自動化時，再用下方的 CLI 與原生 Orchestration。</p>
-          <ol>
-            <li><b>加入專案：</b>在左側 Sidebar 選 <code>Add Repo</code>，指定本機 Git checkout。Orca 讀取 Git 狀態，並以預設 branch 作為新 Worktree 的 base。</li>
-            <li><b>建立工作區：</b>在 Repo 名稱旁按 <code>+</code>，輸入清楚的任務名稱；選擇起始 ref（通常是 <code>origin/dev</code> 或團隊指定基線），Orca 會建立真正的 Git Worktree 與 branch。</li>
-            <li><b>啟動 Agent：</b>在 Workspace Launcher 選 Claude Code、Codex 等 Agent，並選 Chat 或 CLI。Chat 適合閱讀對話、追蹤工具步驟與排隊追加指令；CLI 適合需要完整終端控制的情境。新舊工作階段不會因切換偏好而自動轉換介面。</li>
-            <li><b>查看進度：</b>從 Sidebar 的 Agent 狀態、Agents Feed 或通知鈴鐺回到對應 Worktree。Agents Feed 可跨 Worktree 查看完成、阻塞問題、回覆摘要與新 Worktree 事件；選取事件會直接跳到對應工作區與 Pane。</li>
-            <li><b>審查結果：</b>開啟 Worktree 的 Diff，逐檔檢查變更；可用 Annotate AI Diff 在行內留言，再送回 Agent 修正。不要只看 Agent 說完成。</li>
-            <li><b>交付：</b>確認測試與 Git 狀態後，再由 Orca Commit／Push 或回到既有 GitHub PR 流程。未採用的實驗分支／Worktree，確認無未提交成果後才清理。</li>
-          </ol>
-          <Callout><b>三個介面位置先記住：</b>Sidebar 管專案與 Worktree；中央 Tabs／Panes 管 Chat、Terminal、Editor、Browser 與 Diff；Agents Feed／通知鈴鐺管跨工作區的待處理事件。</Callout>
-        </Fold>
-
-
-
-
-      <Fold id="orca-ui-visual-guide" title="新版介面圖解與改版功能">
+      <p class="note">第一個任務和 15–20 分鐘練習在<Jump href="#orca-ui-first-loop">「第一次開始」</Jump>。</p>
+      <Fold id="orca-ui-visual-guide" title="介面截圖與新版功能">
           <p><b>最新穩定版：v1.4.319（2026-12-22）。</b>圖片取自官方 Repo（v1.4.316）與 First Session 文件，屬概念參考；各平台入口可能不同，以官方 Changelog 為準。</p>
 
           <div class="figures md:grid md:grid-cols-2 md:gap-6 md:[&>figure:first-child]:col-span-full">
@@ -61,7 +47,7 @@ import FlowMap from "../../../components/FlowMap.vue";
           </figure>
           </div>
 
-          <h4>三個容易混淆的入口</h4>
+          <h3>三個容易混淆的入口</h3>
           <ol>
             <li><b>Agents Feed</b>
               <ul>
@@ -79,7 +65,7 @@ import FlowMap from "../../../components/FlowMap.vue";
             </li>
             <li><b>通知鈴鐺：</b>系統通知與 header bell 仍存在。</li>
           </ol>
-          <h4>新版功能</h4>
+          <h3>新版功能</h3>
           <ul>
             <li><b>App rail：</b>新版導覽列可切換主要區域；v1.4.312 起提供導覽體驗，新使用者預設開啟，既有使用者可依導覽選擇保留或關閉。</li>
             <li><b>Agent 與模型切換：</b>支援的 Chat 可在 Composer 內切換 Agent；Bot 可在 Bot Settings 設定專屬模型與 Effort。每個 Worker／Bot 的模型設定不應被誤認為整個 Orca 全域設定。</li>
@@ -91,26 +77,15 @@ import FlowMap from "../../../components/FlowMap.vue";
           </ul>
           <p class="note">Agents Feed 預設開啟。找不到入口時，先確認桌面版本、手機 App／Host 相容性及 Experimental 設定，不要照舊截圖硬找。官方未提供可確認版本的 Agents Feed／Activity Center 完整截圖，本節不以插件畫面或生成圖代替。</p>
 
-          <h4>Structured Chat：Chat 或 CLI 怎麼選</h4>
+          <h3>Structured Chat：Chat 或 CLI 怎麼選</h3>
           <ul>
             <li><b>優先選 Chat：</b>需要看對話、工具執行步驟、檔案連結、inline visuals、slash skills、排隊追加訊息、追蹤 subagent／background tasks，或在需要時 handoff 到 Terminal。</li>
             <li><b>選 CLI：</b>需要完整終端互動與 CLI 輸出、依賴 terminal TUI、操作 shell pipeline，或該 Agent／平台尚未支援 Structured Chat。</li>
             <li><b>支援限制：</b>Structured Chat 僅適用於支援的 Agent 與相容環境；不支援的 Agent，以及 WSL／SSH 工作階段可能使用 terminal-backed Chat 或 Terminal。切換設定不會把既有 terminal-backed session 轉換成 Structured Chat。</li>
             <li><b>權限提示：</b>Manual／Auto／Yolo 等模式會影響新工作階段的操作授權；既有 Chat 保留啟動時的模式。不要為了方便將不熟悉的專案直接設為 Yolo。</li>
           </ul>
-
-          <h4>15–20 分鐘新手練習：安全完成一個小任務</h4>
-          <ol>
-            <li><b>第 1–3 分鐘｜準備測試 Repo：</b>選一個沒有機密、可丟棄的測試 Git Repo，確認 working tree clean，記下目前 branch。不要用正式專案或含客戶資料的資料夾。</li>
-            <li><b>第 4–6 分鐘｜建立 Worktree：</b>在 Sidebar 加入 Repo，建立名稱如 <code>orca-ui-practice</code> 的新 Workspace，起始 ref 選測試 Repo 的指定基線。</li>
-            <li><b>第 7–10 分鐘｜啟動 Agent：</b>選支援的 Agent 與 Chat，使用 Manual／Ask 類權限，交辦「只新增一個 README 小節，說明這個測試 Repo 的用途；不要安裝套件、不要執行部署、不要修改其他檔案」。</li>
-            <li><b>第 11–13 分鐘｜追蹤工作：</b>在 Chat 觀察工具步驟；切到 Agents Feed 找到完成或阻塞事件，點擊回到對應 Workspace。若使用 Activity Center，確認它是待處理收件匣，不是即時執行看板。</li>
-            <li><b>第 14–17 分鐘｜審查 Diff：</b>檢查只改 README；若內容不清楚，用 Annotate AI Diff 留下具體修正要求。確認沒有新增依賴、設定檔或不預期檔案。</li>
-            <li><b>第 18–20 分鐘｜完成交付：</b>執行 Repo 已有的 Markdown／基本測試（若有），確認 Git Diff 與狀態，再自行決定 Commit。第一次練習不需要 Push、開 PR 或部署。</li>
-          </ol>
-          <Callout><b>完成標準：</b>建立了獨立 Worktree；Agent 只修改指定 README；你能從 Feed 找回工作；你親自檢查 Diff；Git working tree 的最終狀態符合預期。Agent 說 Done 不等於練習完成。</Callout>
         </Fold>
-      <Fold title="指令派工、監督與安全檢查（CLI）">
+      <Fold title="派工：建立 Run、Task，再啟動 Worker">
         <Callout><b>啟用前：</b>Orchestration 目前列為 Experimental。先在 Settings → Experimental 啟用，確認 <code>orca status --json</code> 正常，再讀取目前安裝版本的完整指令。舊的 <code>orca orchestration run</code>、<code>run-stop</code>、<code>coordinator-start/stop</code> 已退役，不會執行預期動作。</Callout>
         <Callout>Coordinator 是模型中立的協調者，不親自實作。模型 ID、Effort 與 host 支援都必須以目標機器的即時證據確認，未知就停止或明確降級為不需該能力的任務，不可靜默換帳號或模型。</Callout>
         <Callout><b>禁止雙重派工：</b>同一 Task 不可同時交給 Orca 與其他外部 dispatcher，也不要另建第二套派工器。Orca 不支援的 Provider 必須明確標示為外部 fallback，不得偽稱 Orca Worker。</Callout>
@@ -123,7 +98,7 @@ import FlowMap from "../../../components/FlowMap.vue";
         <Card><strong>Run / Task / Dispatch</strong><p>Run 是協調空間與收件匣；Task 是工作項目；Dispatch 是一次實際執行。</p></Card>
       </div>
         <Flow label="Orchestration 執行流程" :steps="['Run', 'Task', 'Dispatch / Worker', 'Heartbeat / Ask', 'Worker Done', 'Review / Gate']" />
-        <h3>A｜建立 Run、Task，再啟動 Worker（目前官方流程）</h3>
+        <h3>指令（目前官方流程）</h3>
         <pre class="code"># 先確認目前安裝版本、實際能力與可用 Worktree
 orca status --json
 orca skills get orchestration --full
@@ -140,7 +115,8 @@ orca orchestration worker-start \
   --task &lt;taskId&gt; --worktree "id:&lt;repo-id&gt;::&lt;worktree-path&gt;" \
   --agent &lt;verified-agent-id&gt; --json</pre>
           <p>不要把 <code>current</code> 當成安全預設：先以 <code>orca worktree list --json</code> 取得完整 Worktree ID，並用 Git 核對實際路徑、branch、base 與 dirty 狀態。若要建立新工作區，依目前安裝版本的 Skill／wrapper 操作，建立後再次核對 branch 與 registry。多個 Worker 可以接手同一個功能 Worktree，但同一檔案只能有一位主要 Writer；Orca Task 不等於 Git Task，一個可獨立驗收的功能才對應一個功能 Worktree。</p>
-        <h3>B｜Worker 怎麼提問、回報心跳與完成？</h3>
+        </Fold>
+      <Fold title="Worker 怎麼提問、回報心跳與完成">
         <p>Orca Worker 用 ask 提問、用 worker_done 回報完成；心跳只在 preamble 要求時才送。</p>
         <p><code>orca orchestration send --type</code> 目前列出的訊息類型有 <code>status</code>、<code>question</code>、<code>escalation</code>、<code>worker_done</code>、<code>merge_ready</code>、<code>handoff</code>、<code>decision_gate</code> 與 <code>dispatch</code>。心跳與完成回報都要帶 <code>taskId</code>、<code>dispatchId</code>，避免舊 Dispatch 的回報污染重試任務。</p>
           <pre class="code"># Worker 阻塞時，依 preamble 將問題送給所屬 Run
@@ -162,7 +138,8 @@ orca orchestration send --type worker_done \
   --task-id &lt;taskId&gt; --dispatch-id &lt;dispatchId&gt; \
   --outcome succeeded --files-modified "src/pages/registration"</pre>
           <p>Worker 用 <code>ask</code> 提問後會立刻回傳，這時結束本輪，Orca 會在 Coordinator 回答後喚醒 Worker。若一定要停在原地等，可加 <code>--wait</code> 或稍後用 <code>--resume</code>（單次最長 30 分鐘，逾時問題仍保持待回答）。Coordinator 用 <code>orchestration reply --id &lt;message_id&gt;</code> 回答。<code>worker_done</code> 必須帶 <code>--outcome succeeded|failed</code>。不要把 Worker 的 Done 當成整個需求已驗收。</p>
-        <h3>C｜Coordinator 如何監督與驗收？</h3>
+        </Fold>
+      <Fold title="協調者怎麼監督與驗收">
         <p>目前官方建議採用事件喚醒式協作：Worker 回報、提問或停止時，Orca 會喚醒 Coordinator。派工後先結束本輪，不必讓 Coordinator 永遠輪詢；收到喚醒後再執行 <code>check --run</code>，逐則處理回傳訊息。目前版本的 check 會取出最舊一批未讀郵件並標記已處理，不必再 ack；舊版若回傳 deliveryId，才依該版本要求 ack。</p>
           <pre class="code"># Coordinator 被 Orca 喚醒後
 orca orchestration check --run &lt;runId&gt; --json
@@ -176,9 +153,6 @@ orca orchestration worker-release --dispatch &lt;dispatchId&gt;
 # 想留著終端除錯，就改成保持開啟
 orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;</pre>
           <p>檢查 Diff、測試與規格後，再決定是否完成。只有需要長時間等待收件匣時才使用 wait 模式；不要把 check 命令自己的等待訊號（<code>_keepalive</code>）誤認為 Worker heartbeat。</p>
-        <h3>啟動前檢查：Codex hooks 與額度</h3>
-        <p>啟動 Codex Worker 前，先確認 Codex 的 hooks 來自你信任的來源。來源不明、狀態不符或無法確認，就停下來，不要略過 hooks 硬啟動。</p>
-        <p>派工前先確認要用的帳號還剩多少額度；查不到就先不派新工作，已在執行的 Worker 不用停。公司與個人帳號、不同計費來源、不同重置時間不能合併計算；付費重置、API 超額與升級方案都要由人核准。</p>
         <div class="prompt">
         <div class="label">Coordinator 監督規則（可複製）</div>
         <pre>請使用 Orca 官方 Orchestration，不要用文字模擬 Worker。
@@ -191,6 +165,10 @@ Worker 回報、提問或停止時，依 Orca 喚醒訊號執行 check --run &lt
 不要因為沒有新訊息就認定 Worker 已死亡；先檢查 Dispatch、Worker 輸出與實際程序。
 Worker 完成後檢查 Diff、測試與規格，再決定 release、keep-open 或明確 retry。</pre>
       </div>
+        </Fold>
+      <Fold title="啟動前檢查：Codex hooks 與額度">
+        <p>啟動 Codex Worker 前，先確認 Codex 的 hooks 來自你信任的來源。來源不明、狀態不符或無法確認，就停下來，不要略過 hooks 硬啟動。</p>
+        <p>派工前先確認要用的帳號還剩多少額度；查不到就先不派新工作，已在執行的 Worker 不用停。公司與個人帳號、不同計費來源、不同重置時間不能合併計算；付費重置、API 超額與升級方案都要由人核准。</p>
         </Fold>
       
       </Chapter>
