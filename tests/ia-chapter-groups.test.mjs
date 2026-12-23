@@ -138,7 +138,7 @@ test("Claude compare row starts closed and opens with no second fold (HUB-21)", 
   assert.doesNotMatch(open, /\sopen\b/, "#compare is closed by default");
   const row = claude.slice(start, claude.lastIndexOf("<details", claude.indexOf('id="advanced"')));
   assert.doesNotMatch(row, /<details\b/, "nothing inside is folded again");
-  assert.match(row, /<summary\b[^>]*><!--\[--><h2\b[\s\S]*?<\/h2>\s*一問一答用提問；檔案多、步驟多用交辦/);
+  assert.match(row, /<summary\b[^>]*><!--\[--><h2\b[\s\S]*?<\/h2><span>一問一答用提問；檔案多、步驟多用交辦<\/span>/);
   const table = row.indexOf('id="compare-table"');
   assert.ok(table > -1 && row.indexOf("compare-grid") > table, "both cards are in #compare-table");
   const rule = row.indexOf('class="flow-map"');

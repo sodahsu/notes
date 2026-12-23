@@ -50,6 +50,9 @@ function unanswered(html) {
     questions++;
     // 緊接在標題後的裸文字（沒有任何元素包著）本身就是一段回答。
     if (list[end + 1]?.type === 'text') continue;
+    // 章節列：標題在 summary 裡、緊接著的 span 說明就是回答。
+    const inSummary = list.slice(0, i).findLast(t => t.tag === 'summary')?.type === 'open';
+    if (inSummary && list[end + 1]?.type === 'open' && list[end + 1].tag === 'span' && list[end + 2]?.text?.trim()) continue;
     const next = list.slice(end + 1).findIndex(t => t.type === 'text' || (t.type === 'open' && (t.tag === 'p' || BLOCK.has(t.tag))));
     const at = next < 0 ? -1 : end + 1 + next;
     const first = list[at];
@@ -77,6 +80,8 @@ test('通則：有文字替代說明的流程圖算回答，沒說明或隱藏�
 test('通則：抓得到表格、卡片文字與下一個標題，放行段落', () => {
   const bad = ['<table></table>', '<div><strong>卡片</strong></div>', '<h3>下一節</h3>', '<p> </p>'];
   for (const body of bad) assert.equal(unanswered(`<h2>可以嗎？</h2>${body}`).failures.length, 1, body);
+  assert.deepEqual(unanswered('<summary><h2>可以嗎？</h2><span>可以。</span></summary>').failures, []);
+  assert.equal(unanswered('<h2>可以嗎？</h2><span>卡片</span>').failures.length, 1);
   assert.deepEqual(unanswered('<h2>可以嗎？</h2><div><svg aria-hidden="true"></svg><p>可以。</p></div>').failures, []);
 });
 
