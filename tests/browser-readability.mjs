@@ -395,3 +395,40 @@ test('HUB-35: opened sections stay readable on a phone', { timeout: 120000 }, as
     assert.deepEqual(problems, []);
   } finally { await browser.close(); await server.close(); }
 });
+
+// 指令被斷在兩個連字號中間時，--json 會看成上一行的「-」接下一行的「-json」，照著打就打錯。
+test('readability: guide commands never split "--" across lines', { timeout: 60000 }, async () => {
+  const server = await serveSite(), browser = await chromium.launch(browserOptions({ headless: true }));
+  try {
+    const page = await browser.newPage();
+    await page.goto(server.base + 'guide.html', { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const split = [];
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      split.push(...await page.evaluate(width => {
+        const found = [];
+        document.querySelectorAll('main details').forEach(detail => { detail.open = true; });
+        for (const element of document.querySelectorAll('main pre, main code')) {
+          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            const node = walker.currentNode;
+            for (const match of node.data.matchAll(/--(?=\w)/g)) {
+              const top = offset => {
+                const range = document.createRange();
+                range.setStart(node, offset); range.setEnd(node, offset + 1);
+                return range.getBoundingClientRect().top;
+              };
+              // 第二個連字號或選項第一個字掉到下一行都算斷開。
+              if ([1, 2].some(step => Math.abs(top(match.index + step) - top(match.index)) > 8)) {
+                found.push(`${width}px ${node.data.slice(match.index).split(/\s/)[0]}`);
+              }
+            }
+          }
+        }
+        return found;
+      }, width));
+    }
+    assert.deepEqual(split, []);
+  } finally { await browser.close(); await server.close(); }
+});

@@ -9,9 +9,21 @@ import { renderToString } from 'vue/server-renderer';
 import { fontHead } from './scripts/fonts.mjs';
 import { navigationHead } from './scripts/navigation-head.mjs';
 
+// 指令裡的 --選項 包成不換行：瀏覽器會在兩個連字號中間斷行，照著打就打錯。
+const keepFlagsTogether = {
+  name: 'keep-flags-together',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!id.endsWith('.vue')) return;
+    return code.replace(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/g, block => block.replace(/<[^>]+>|--[a-z][\w-]*/g,
+      hit => hit.startsWith('<') ? hit : `<span class="whitespace-nowrap">${hit}</span>`));
+  }
+};
+
 export default defineConfig({
   base: './',
   plugins: [
+    keepFlagsTogether,
     // 元件範本裡的註解是給開發者看的，不輸出到網頁
     vue({ template: { compilerOptions: { comments: false } } }), tailwindcss(), {
     name: 'prerendered-pages-dev',
