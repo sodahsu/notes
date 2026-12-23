@@ -129,7 +129,7 @@ import CopyPrompt from "../CopyPrompt.vue";
 4. 對應的 lint／typecheck／test／build／Browser 驗證
 5. 一個功能 Worktree 的實作與提交計畫
 API 未確認時不得自行新增業務規則。
-計畫核准後才實作，完成後先審查 Diff，再整合至 soda。</pre>
+計畫核准後才實作，完成後先審查 Diff，再合併到團隊的整合分支。</pre>
           <CopyPrompt />
           </div>
           <p><b>人工驗收：</b>測試有實際執行證據，Diff 僅含需求修改；不得將未完成測試報成通過。</p>
