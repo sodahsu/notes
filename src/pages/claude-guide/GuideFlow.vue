@@ -271,7 +271,7 @@ defineExpose({ setStep });
                   <p class="guide-instruction mb-4">先看 Claude 的結果，再逐項核對。</p>
                   <aside class="case-side">
                     <h4 class="mb-2 font-bold">核對成果</h4>
-                    <ul id="role-checks" class="mb-4 list-disc space-y-1 pl-5">
+                    <ul id="role-checks" class="mb-4 list-disc space-y-3 pl-5">
                       <li v-for="item in currentCase.checks" :key="item">{{ item }}</li>
                     </ul>
                     <Disclosure id="case-answer" ref="caseAnswerRef" title="查看參考答案（可直接查看）">
@@ -290,7 +290,7 @@ defineExpose({ setStep });
 
           <div id="guide-instructions" :hidden="!showInstructions">
             <template v-if="state.guideStep === 1">
-              <ol class="guide-actions-list list-decimal space-y-2 pl-6">
+              <ol class="guide-actions-list list-decimal space-y-3 pl-6">
                 <li>使用官方安裝程式，依公司規定安裝 Claude Desktop。</li>
                 <li>開啟程式，以公司核准的帳號登入。</li>
                 <li>若介面提供繁體中文：點左下角帳號 → 語言 → 中文（繁體）。</li>
@@ -309,7 +309,7 @@ defineExpose({ setStep });
             </template>
 
             <template v-else-if="state.guideStep === 3">
-              <ol class="guide-actions-list list-decimal space-y-2 pl-6">
+              <ol class="guide-actions-list list-decimal space-y-3 pl-6">
                 <li>打開 <a class="simple-link" href="https://claude.ai" rel="noopener noreferrer" target="_blank">Claude 網頁版 ↗</a> 或桌面版，登入後按「新對話」。看到 Chat、Cowork 兩個選項就選 Chat。</li>
                 <li>按「複製提示詞」，貼進訊息框，送出。</li>
                 <li id="guide-result">{{ currentFirstPrompt.result }}這是練習，先不要拿去正式使用。</li>
@@ -317,7 +317,7 @@ defineExpose({ setStep });
             </template>
 
             <template v-else-if="state.guideStep === 4">
-              <ol class="guide-actions-list list-decimal space-y-2 pl-6">
+              <ol class="guide-actions-list list-decimal space-y-3 pl-6">
                 <li>把下面這段話貼到同一個對話，再送出。</li>
                 <li>比較修改前後的回答。</li>
                 <li id="guide-verify-first">{{ currentFirstPrompt.verify }}</li>

@@ -20,7 +20,7 @@ const prompt4 = '依已確認的內容製作一份正式行政報告，包含標
     title="文件比對、試算表與資料查證"
     check="能從兩份練習文件列出差異並核對原文位置。"
   >
-    <p class="path"><strong>介面對照</strong> 聊天 → ＋ → 選取核准附件</p>
+    <p class="path"><strong>介面對照：</strong>聊天 → ＋ → 選取核准附件</p>
     <h3 id="ch7-s2" class="heading-2">情境 A｜比對兩份文件</h3>
     <PromptBox :text="prompt1" />
     <p class="normal">驗收：抽查變更前後的原文，確認頁碼、條款與差異方向。不要把 AI 的解讀當成主管決議。</p>

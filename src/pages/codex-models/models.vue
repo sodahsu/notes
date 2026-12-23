@@ -8,5 +8,5 @@ import Callout from '../../components/ui/Callout.vue';
 <Callout class="mt-6"><p>成果都要自己檢查，AI 也不能自行取得權限。高風險的決定不要只交給 Luna；整套系統改寫不要沒檢查就交給 Terra。</p></Callout>
 <p class="mt-4 mb-4">團隊建議，非官方規定或預設值。可選模型依方案而異。</p>
 <h3 class="mt-6 mb-2 text-lead font-bold">現在試一次</h3>
-<ol class="list-decimal space-y-1 pl-6"><li>打開一個練習用的專案，在 Codex 輸入 /model。還沒裝？<a class="underline" href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener noreferrer">看官方安裝說明 ↗</a></li><li>選 GPT-6.1 Terra 和 Low。</li><li>貼上這段話：「在 README（專案說明檔）最後加一句話，說明這個專案的用途。只改這個檔案，改完列出改了哪裡。」</li><li>打開 README，確認只多了那一句。</li></ol>
+<ol class="list-decimal space-y-3 pl-6"><li>打開一個練習用的專案，在 Codex 輸入 /model。還沒裝？<a class="underline" href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener noreferrer">看官方安裝說明 ↗</a></li><li>選 GPT-6.1 Terra 和 Low。</li><li>貼上這段話：「在 README（專案說明檔）最後加一句話，說明這個專案的用途。只改這個檔案，改完列出改了哪裡。」</li><li>打開 README，確認只多了那一句。</li></ol>
 </template>

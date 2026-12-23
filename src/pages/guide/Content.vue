@@ -10,7 +10,7 @@ const content = [
   '[&_.lab-arrow+span]:text-balance max-[380px]:[&_.lab-arrow+span]:max-w-[4.5em]',
   'subhead:mb-2 subhead:font-bold',
   '[&_summary]:text-balance',
-  'body-ul:list-disc body-ul:pl-6 body-ol:list-decimal body-ol:pl-6 [&_.detail-body_li+li:not(.node)]:mt-1',
+  'body-ul:list-disc body-ul:pl-6 body-ol:list-decimal body-ol:pl-6 [&_.detail-body_li+li:not(.node)]:mt-3',
   'figure-img:w-full figure-img:border figure-img:border-ink [&_figcaption]:mt-2 [&_figcaption]:text-note',
 ];
 // 站內捷徑在瀏覽器捲動前先展開目標外層的收合區；直接進入與重新整理由 client.js 處理。

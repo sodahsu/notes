@@ -954,7 +954,7 @@ for (const device of viewports) {
     const field = page.locator('#missionPrompt');
     const open = () => page.locator('#missionPromptDetails').evaluate(el => { el.open = true; });
     await open();
-    assert.equal((await page.locator('#missionSwap').innerText()).startsWith(missions[0].swap), true);
+    assert.equal((await page.locator('#missionSwap').innerText()).replace(/\n+/g, '').startsWith(missions[0].swap), true);
     await field.fill('請整理【我的專案】的需求');
     await tabs.nth(0).click();
     await open();
@@ -969,7 +969,7 @@ for (const device of viewports) {
     await tabs.nth(1).click();
     await open();
     assert.equal(await field.inputValue(), missions[1].prompt);
-    assert.ok((await page.locator('#missionSwap').innerText()).startsWith(missions[1].swap));
+    assert.ok((await page.locator('#missionSwap').innerText()).replace(/\n+/g, '').startsWith(missions[1].swap));
     assert.equal(await page.locator('#missionExpect').innerText(), missions[1].expect);
     await tabs.nth(0).click();
     await open();
@@ -988,7 +988,7 @@ for (const device of viewports) {
     const tabs = page.locator('#tutorialLab [role="tab"]');
     for (let i = 0; i < data.length; i++) {
       await tabs.nth(i).click();
-      assert.equal(await page.locator('#tutorialSwap').innerText(), data[i].swap);
+      assert.equal((await page.locator('#tutorialSwap').innerText()).replace(/\n+/g, ''), data[i].swap);
       assert.equal(await page.locator('#tutorialPrompt').inputValue(), data[i].steps[0].prompt);
       assert.equal(await page.locator('#tutorialPrompt').getAttribute('readonly'), '');
     }

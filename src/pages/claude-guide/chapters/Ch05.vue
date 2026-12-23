@@ -22,13 +22,15 @@ const prompt1 = '請只依這份附件整理：① 文件目的；② 三個重�
     title="附件、資料安全與基本驗收"
     check="能用核准的測試附件整理重點，核對原文並辨識敏感資料。"
   >
-    <p class="path"><strong>介面對照</strong> 聊天 → ＋（附件）→ 新增測試檔案</p>
+    <p class="path"><strong>介面對照：</strong>聊天 → ＋（附件）→ 新增測試檔案</p>
     <ScreenGuide no="05" title="上傳檔案與查核" :steps="steps05" href="https://support.claude.com/en/articles/8241126" />
     <p class="subtitle">Claude 是協助整理與起草的工具，最後仍由行政人員確認。</p>
     <h3 id="ch5-s1" class="heading-2">1. 讓 Claude 閱讀附件</h3>
-    <p class="step">1. 先確認檔案可以上傳至外部 AI 服務，必要時使用去識別化副本。</p>
-    <p class="step">2. 在聊天輸入框按「＋」，選擇新增檔案或相片，或把檔案拖到對話中。</p>
-    <p class="step">3. 確認附件已加入後，清楚指定希望 Claude 如何閱讀與輸出。</p>
+    <ol class="steps">
+      <li>先確認檔案可以上傳至外部 AI 服務，必要時使用去識別化副本。</li>
+      <li>在聊天輸入框按「＋」，選擇<b>新增檔案或相片</b>，或把檔案拖到對話中。</li>
+      <li>確認附件已加入後，清楚指定希望 Claude 如何閱讀與輸出。</li>
+    </ol>
     <PromptBox :text="prompt1" />
     <p class="normal">常用格式：PDF、DOCX、CSV、TXT、圖片等。XLSX 須視帳號的程式碼執行與檔案建立功能而定。掃描文件、圖片及圖表可能辨識不完整，務必回看原檔。</p>
     <h3 id="ch5-s2" class="heading-2">2. 上傳前先判斷資料是否可以使用</h3>
@@ -70,7 +72,12 @@ const prompt1 = '請只依這份附件整理：① 文件目的；② 三個重�
     </ul>
     <div class="v2-block">
       <h3 id="ch5-s4">附件失敗怎麼辦</h3>
-      <p>上傳前看支援格式、大小與數量，以<a href="https://support.claude.com/en/articles/8241126" rel="noopener noreferrer" target="_blank">官方附件限制</a>及帳號畫面為準。若失敗，先檢查檔案是否損毀、格式是否支援、網路與額度；不要改用私人帳號或不明轉檔網站。可用核准的本機工具轉成 CSV/TXT，或先用更小的虛構檔案練習。</p>
+      <ul>
+        <li>上傳前看支援格式、大小與數量，以<a href="https://support.claude.com/en/articles/8241126" rel="noopener noreferrer" target="_blank">官方附件限制</a>及帳號畫面為準。</li>
+        <li>若失敗，先檢查檔案是否損毀、格式是否支援、網路與額度。</li>
+        <li>不要改用私人帳號或不明轉檔網站。</li>
+        <li>可用核准的本機工具轉成 CSV/TXT，或先用更小的虛構檔案練習。</li>
+      </ul>
     </div>
     <RoleContext chapter="5" />
   </Chapter>

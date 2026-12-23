@@ -22,7 +22,7 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
     title="交辦工作：讓 Claude 完成多步驟任務"
     check="能說明提問與交辦的差別；用同一組虛構資料比較兩種方式；核對輸出、原檔及權限紀錄。"
   >
-    <p class="path"><strong>介面對照</strong> 從新對話交辦（舊版先選 Cowork） → 選擇專案／資料夾 → 檢查權限與執行紀錄</p>
+    <p class="path"><strong>介面對照：</strong>從新對話交辦（舊版先選 Cowork） → 選擇專案／資料夾 → 檢查權限與執行紀錄</p>
     <ScreenGuide no="07" title="交辦多步驟工作" :steps="steps07" href="https://academy.claude.com/zh-TW/tutorials/get-started-in-claude-cowork-in-three-steps" />
     <p class="subtitle">交辦時說清楚三件事：要什麼成果、什麼格式、用哪些資料。</p>
     <h3 id="ch8-s1" class="heading-2">1. 提問與交辦有什麼不同？</h3>
@@ -34,11 +34,13 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
     <p class="small">交辦也不能保證成功，不會因為選擇較強模型就獲得更多資料權限。</p>
     <p class="small"><a href="https://academy.claude.com/zh-TW/tutorials/choosing-between-claude-cowork-or-chat" rel="noopener noreferrer" target="_blank">官方比較教學（舊版 Chat 與 Cowork）</a></p>
     <h3 id="ch8-s3" class="heading-2">2. 第一次交辦工作</h3>
-    <p class="step">1. 開啟公司核准的付費帳號，從新對話描述完整任務。若訊息框還有 Chat、Cowork 兩個選項，先選 Cowork。</p>
-    <p class="step">2. 首次使用可依畫面引導設定（官方也提供 /setup-claude）。本機檔案請使用桌面版，在提示欄選擇專案或資料夾，僅授權練習資料夾並備份原檔。</p>
-    <p class="step">3. 在訊息框把權限設為手動（Manual），讓 Claude 動作前先問你。設定會套用整個對話，個人方案與 Team 的預設正逐步改為自動（Auto），開始前先看一眼。在指令中明訂交付物、資料範圍、不可操作事項及必須停下確認的步驟。</p>
-    <p class="step">4. 檢查計畫、側邊活動紀錄及任何權限要求；超出範圍、覆寫、外傳或刪除時停止，不任意核准。</p>
-    <p class="step">5. 完成後查看實際輸出位置，開啟報表，核對來源、筆數、重複資料、公式及原始檔是否完整。</p>
+    <ol class="steps">
+      <li><p>開啟公司核准的付費帳號，從新對話描述完整任務。</p><p>若訊息框還有 Chat、Cowork 兩個選項，先選 Cowork。</p></li>
+      <li><p>首次使用可依畫面引導設定（官方也提供 /setup-claude）。</p><p>本機檔案請使用桌面版，在提示欄選擇專案或資料夾。</p><p>僅授權練習資料夾並備份原檔。</p></li>
+      <li><p>在訊息框把權限設為<b>手動（Manual）</b>，讓 Claude 動作前先問你。</p><p>設定會套用整個對話，個人方案與 Team 的預設正逐步改為自動（Auto），開始前先看一眼。</p><p>在指令中明訂交付物、資料範圍、不可操作事項及必須停下確認的步驟。</p></li>
+      <li><p>檢查計畫、側邊活動紀錄及任何權限要求。</p><p>超出範圍、覆寫、外傳或刪除時停止，不任意核准。</p></li>
+      <li>完成後查看實際輸出位置，開啟報表，核對來源、筆數、重複資料、公式及原始檔是否完整。</li>
+    </ol>
     <p class="small">安全指示和 Skill 只是提醒，不是強制阻擋。</p>
     <h3 id="ch8-s4" class="heading-2">3. 實作｜多份到貨資料整理</h3>
     <PromptBox :text="prompt1" />
@@ -53,7 +55,8 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
             <h4>新版</h4>
           </header>
           <div class="v2-pad">
-            <p>從新對話直接描述工作；簡短文書就提問，跨工具任務交代交付物、資料範圍與停止點。原本的 Cowork 任務、專案、連接器與 Skill 會保留，一起列在 Recents。</p>
+            <p>從新對話直接描述工作；簡短文書就提問，跨工具任務交代交付物、資料範圍與停止點。</p>
+            <p>原本的 Cowork 任務、專案、連接器與 Skill 會保留，一起列在 Recents。</p>
             <p>在訊息框檢查權限，練習選 Manual。Auto 有自動安全檢查，但仍可能漏掉有風險的動作；工具設為 Always allow 時會直接執行。</p>
           </div>
         </article>
@@ -62,13 +65,20 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
             <h4>舊版</h4>
           </header>
           <div class="v2-pad">
-            <p>官方分批推出，不用自己啟用；Team、Enterprise 要看公司是否開啟。交辦時選專用練習資料夾，再確認權限模式、提出計畫、執行與查看成果。</p>
+            <p>官方分批推出，不用自己啟用；Team、Enterprise 要看公司是否開啟。</p>
+            <p>交辦時選專用練習資料夾，再確認權限模式、提出計畫、執行與查看成果。</p>
             <p>沒有對應功能或資料夾權限時，改用附件＋逐輪對話，不繞過管理員設定。</p>
           </div>
         </article>
       </div>
       <p><a href="https://support.claude.com/en/articles/16761823" rel="noopener noreferrer" target="_blank">官方：Chat 與 Cowork 合併說明</a></p>
-      <p><strong>實作：</strong> 在本頁職務案例下載 ZIP 並解壓，只授權解壓後的專用父資料夾，內含 input 與 output。不要只授權 input 然後要求寫入同層 output。若無法安全授權，停止並改用上傳附件提問。確認原檔筆數、內容及輸出位置；完成後撤銷不再需要的資料夾權限（依 App／作業系統提供方式）。</p>
+      <p><strong>實作：</strong></p>
+      <ol class="steps">
+        <li>在本頁職務案例下載 ZIP 並解壓。</li>
+        <li><p>只授權解壓後的專用父資料夾，內含 input 與 output。不要只授權 input 然後要求寫入同層 output。</p><p>若無法安全授權，停止並改用上傳附件提問。</p></li>
+        <li>確認原檔筆數、內容及輸出位置。</li>
+        <li>完成後撤銷不再需要的資料夾權限（依 App／作業系統提供方式）。</li>
+      </ol>
     </div>
     <RoleContext chapter="8" />
   </Chapter>

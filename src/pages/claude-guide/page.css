@@ -58,7 +58,7 @@
   .claude-page .compare-card dl > div { padding: 12px 0; border-bottom: 1px solid var(--color-line-soft); }
   .claude-page .compare-card dl > div:last-child { border-bottom: 0; }
   .claude-page .compare-card dt { font-weight: 700; }
-  .claude-page .compare-card dd { color: var(--color-ink-2); }
+  .claude-page .compare-card dd { margin-top: 2px; color: var(--color-ink-2); }
   @media (min-width: 768px) { .claude-page .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* 引導步驟的模型與額度小卡，無 JavaScript 版共用同一組 class */
@@ -83,8 +83,10 @@
   .claude-page .lesson-body p { margin: 12px 0; overflow-wrap: anywhere; }
   .claude-page .lesson-body h3 { margin: 32px 0 12px; font-size: 1.25rem; font-weight: 700; line-height: 1.4; scroll-margin-top: 24px; }
   .claude-page .lesson-body h4 { margin: 20px 0 8px; font-weight: 700; }
-  .claude-page .lesson-body ul { padding-left: 1.25em; list-style: disc; }
-  .claude-page .lesson-body ol { padding-left: 1.5em; list-style: decimal; }
+  .claude-page .lesson-body :is(li, td) > p { margin: 0; }
+  .claude-page .lesson-body :is(li, td) > p + p { margin-top: 6px; }
+  .claude-page .lesson-body li > .data-buttons { margin-top: 12px; }
+  .claude-page .lesson-body :is(ul, ol) + p { margin-top: 20px; }
   .claude-page .path { padding: 10px 14px; border-left: 2px solid var(--color-ink); background: var(--color-surface); }
   .claude-page .subtitle { color: var(--color-ink-2); }
   .claude-page :is(.v2-block, .role-context) { margin: 24px 0; padding: 16px; border-top: 1px solid var(--color-ink); background: var(--color-surface); overflow-wrap: anywhere; }
@@ -107,8 +109,8 @@
   .claude-page .zoom-image { display: block; width: 100%; border: 1px solid var(--color-ink); background: var(--color-surface); cursor: zoom-in; }
   .claude-page .zoom-image img { width: 100%; }
   .claude-page .screen-guide figcaption { padding-top: 12px; }
-  .claude-page .screen-guide ol { display: grid; gap: 8px; margin-bottom: 12px; padding: 0; list-style: none; }
-  .claude-page .screen-guide li { display: flex; align-items: flex-start; gap: 8px; }
+  .claude-page .screen-guide ol { display: grid; gap: 12px; margin-bottom: 12px; padding: 0; list-style: none; }
+  .claude-page .screen-guide li { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
   .claude-page .screen-guide b { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-top: 2px; background: var(--color-ink); color: white; font-size: var(--lab-text-min); }
   /* 桌機圖與步驟並排，不必上下來回看 */
   @media (min-width: 1024px) {
@@ -130,7 +132,7 @@
 
   /* 章節索引：群組與連結的 class 名稱由規格測試比對，不掛工具類別 */
   /* 手機兩欄省長度；搜尋時小節清單要跟著所屬章節，改回單欄 */
-  .claude-page .chapter-nav-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); align-content: start; column-gap: 12px; }
+  .claude-page .chapter-nav-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); align-content: start; gap: 4px 12px; }
   .claude-page .searching .chapter-nav-group { grid-template-columns: minmax(0, 1fr); }
   .claude-page .chapter-nav-group > p { grid-column: 1 / -1; border-bottom: 1px solid var(--color-line-soft); font-size: var(--lab-text-min); font-weight: 600; color: var(--color-ink-2); }
   .claude-page .chapter-link { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; font-size: var(--lab-text-min); line-height: 1.4; }

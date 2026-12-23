@@ -56,7 +56,7 @@ test('TUTORIAL-12: every tutorial case says what is fictional and what to replac
     assert.match(item.swap, /換成/, item.id);
     assert.ok(guide.includes(`<p>${item.swap}</p>`), item.id + ' no-JS hint');
   }
-  assert.match(guide, new RegExp(`id="tutorialSwap"[^>]*>${tutorials[0].swap.slice(0, 12)}`));
+  assert.match(guide, new RegExp(`id="tutorialSwap"[^>]*>(?:<!--\\[-->)?<p>${tutorials[0].swap.slice(0, 12)}`));
 });
 
 test('HUB-27: all 18 guided cases list the files and fields to replace, from one data source', () => {

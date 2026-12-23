@@ -97,7 +97,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
             <label for="missionPrompt" class="block text-note font-bold">第一句 Prompt</label>
             <textarea id="missionPrompt" ref="promptField" v-model="draft" class="block min-h-28 w-full resize-y border border-ink bg-bg p-3 font-mono text-note" rows="4" spellcheck="false" autocomplete="off" aria-describedby="missionSwap"></textarea>
             <p id="missionExpect">{{ selected.expect }}</p>
-            <p id="missionSwap">{{ selected.swap }}文字框可以直接修改；切換情境會回到原文。</p>
+            <div id="missionSwap" class="space-y-2"><p v-for="line in selected.swap.match(/[^。]+。/g)" :key="line">{{ line }}</p><p>文字框可以直接修改；切換情境會回到原文。</p></div>
             <div class="flex flex-wrap items-center gap-4"><button type="button" id="copyMission" class="min-h-11 cursor-pointer border border-ink px-4 font-bold" @click="copyPrompt">複製這句話</button><span id="missionCopyStatus" class="text-note" role="status" aria-live="polite">{{ copyStatus }}</span></div>
           </Disclosure>
         </div>

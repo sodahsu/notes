@@ -27,14 +27,16 @@ const prompt1 = `你是行政文書助手。請使用台灣繁體中文，語氣
     title="建立自己的工作助手"
     check="能建立專案或固定提示詞，確認可見性及使用範圍。"
   >
-    <p class="path"><strong>介面對照</strong> 專案（Projects）→ 新增專案</p>
+    <p class="path"><strong>介面對照：</strong>專案（Projects）→ 新增專案</p>
     <ScreenGuide no="06" title="專案與固定指示" :steps="steps06" href="https://support.claude.com/en/articles/9519177" />
     <h3 id="ch6-s1" class="heading-2">1. 使用專案（Projects）整理同類工作</h3>
     <p class="normal">例如建立「行政通知與會議紀錄」專案，把可使用的公告範本、會議紀錄格式、核准的作業流程放在同一個工作區。</p>
-    <p class="step">1. 在側邊選單進入 專案（Projects），或開啟 <a href="https://claude.ai/projects" rel="noopener noreferrer" target="_blank">https://claude.ai/projects</a>。</p>
-    <p class="step">2. 新增專案，命名為「行政通知與會議紀錄」，先確認專案的可見性與分享權限。</p>
-    <p class="step">3. 若介面提供專案指示，加入下方規則；沒有該功能時，將規則貼在每次新對話的第一則訊息。</p>
-    <p class="step">4. 上傳公司已核准的範本；日後在該專案中開新對話處理同類任務。</p>
+    <ol class="steps">
+      <li>在側邊選單進入<b>專案（Projects）</b>，或開啟 <a href="https://claude.ai/projects" rel="noopener noreferrer" target="_blank">https://claude.ai/projects</a>。</li>
+      <li>新增專案，命名為「行政通知與會議紀錄」，先確認專案的可見性與分享權限。</li>
+      <li><p>若介面提供專案指示，加入下方規則。</p><p>沒有該功能時，將規則貼在每次新對話的第一則訊息。</p></li>
+      <li><p>上傳公司已核准的範本。</p><p>日後在該專案中開新對話處理同類任務。</p></li>
+    </ol>
     <PromptBox :text="prompt1" />
     <p class="small">專案是整理工作的工具，不代表資料自動獲得上傳或分享授權。</p>
     <h3 id="ch6-s2" class="heading-2">2. 建立可重複使用的提示詞範本</h3>
@@ -70,8 +72,21 @@ const prompt1 = `你是行政文書助手。請使用台灣繁體中文，語氣
     <p class="normal">先請 Claude 整理事實，再產出草稿，最後檢查結果。若第一步就有錯誤，先修正再繼續，避免錯誤一路帶入正式文件。</p>
     <div class="v2-block">
       <h3 id="ch6-s4">新版 Projects、記憶與分享</h3>
-      <p>新版專案（Beta）逐步開放：以一個主對話拆出平行工作執行緒，共用專案指示；雲端執行緒可使用專案記憶與檔案。新版專案目前為建立者私人使用；舊版專案的分享能力依方案而異。舊版可在專案頁 Memory 關閉 Use account memory（使用帳號記憶），或在新對話第一則訊息前從「＋」關閉 Memory（如提供）。開新任務前確認實際專案知識、指示與記憶設定。不得將機密放在未核准的共享區。<a href="https://support.claude.com/en/articles/9517075" rel="noopener noreferrer" target="_blank">官方 Projects</a> · <a href="https://support.claude.com/en/articles/9519177" rel="noopener noreferrer" target="_blank">記憶與管理</a>。</p>
-      <p>練習：以本職務一個案例建立專案，加入虛構附件與固定輸出規則；舊版開兩個新對話，新版則交辦兩項獨立任務，檢查是否都使用指定規則。缺少專案功能時，改用新對話貼同樣的指示。</p>
+      <ul>
+        <li><b>新版專案（Beta）</b>逐步開放：以一個主對話拆出平行工作執行緒，共用專案指示；雲端執行緒可使用專案記憶與檔案。</li>
+        <li>新版專案目前為建立者私人使用；舊版專案的分享能力依方案而異。</li>
+        <li>舊版可在專案頁 Memory 關閉 Use account memory（使用帳號記憶），或在新對話第一則訊息前從「＋」關閉 Memory（如提供）。</li>
+        <li>開新任務前確認實際專案知識、指示與記憶設定。</li>
+        <li>不得將機密放在未核准的共享區。</li>
+      </ul>
+      <p><a href="https://support.claude.com/en/articles/9517075" rel="noopener noreferrer" target="_blank">官方 Projects</a> · <a href="https://support.claude.com/en/articles/9519177" rel="noopener noreferrer" target="_blank">記憶與管理</a>。</p>
+      <p>練習：</p>
+      <ol class="steps">
+        <li>以本職務一個案例建立專案，加入虛構附件與固定輸出規則。</li>
+        <li>舊版開兩個新對話，新版則交辦兩項獨立任務。</li>
+        <li>檢查是否都使用指定規則。</li>
+      </ol>
+      <p>缺少專案功能時，改用新對話貼同樣的指示。</p>
     </div>
     <RoleContext chapter="6" />
   </Chapter>
