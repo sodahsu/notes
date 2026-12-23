@@ -75,8 +75,6 @@
   .claude-page .lab-table { margin: 16px 0; }
   .claude-page .lab-table table { width: 100%; }
   .claude-page .lab-table :is(th, td) { text-align: left; vertical-align: top; }
-  .claude-page .frame-table { contain: inline-size; }
-  .claude-page .frame-table #frame-title { margin: 0 0 8px; }
 
   /* 章節內文 */
   .claude-page .lesson-body { min-width: 0; padding: 8px 0 24px; border-top: 1px solid var(--color-line-soft); }

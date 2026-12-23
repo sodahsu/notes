@@ -17,20 +17,9 @@ const steps03 = [
     stage="初階"
     title="選擇模型與推理程度"
     check="能按工作難度選擇模型與推理程度，說明各模型的限制，並核對輸出。"
-  ><div class="frame-table lab-table" role="region" tabindex="0" aria-labelledby="frame-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><h3 id="frame-title">模型、推理、協作：三件不同的事</h3><table aria-label="模型、推理、協作：三件不同的事"><thead>
-      <tr>
-        <th scope="col">模型</th>
-        <th scope="col">推理</th>
-        <th scope="col">協作</th>
-      </tr>
-    </thead><tbody>
-      <tr>
-        <td data-label="模型">行政日常以 Sonnet 為主；官方一般知識工作建議可從 Opus 開始。依工作難度及結果品質選擇，不是模型越貴越好。</td>
-        <td data-label="推理">模型決定能力上限；推理程度決定投入多少思考。較高等級通常更慢、耗額度，並不會新增工具權限，也不保證正確。</td>
-        <td data-label="協作">提問適合由你逐輪引導；交辦適合需要跨步驟或工具的完整工作。如果工作需要獨立分工，可要求 Claude 在功能支援時使用子代理人；由主代理人彙整結果。</td>
-      </tr>
-    </tbody></table></div><p class="path"><strong>介面對照</strong> 輸入框 → 模型選單 → 努力程度（Effort）</p>
+  ><p class="path"><strong>介面對照</strong> 輸入框 → 模型選單 → 努力程度（Effort）</p>
     <ScreenGuide no="03" title="模型與推理程度" :steps="steps03" href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" />
+    <span id="frame-title"></span>
     <h3 id="ch2-s2" class="heading-2">1. 四種模型怎麼選？</h3>
     <p class="normal">Claude 模型依工作難度選：短通知用 Haiku（低），一般行政文件用 Sonnet（中），複雜文件用 Sonnet（高）或 Opus（中／高），極難的長程工作才考慮 Fable（高）；括號是推理程度。</p>
     <LabTable>

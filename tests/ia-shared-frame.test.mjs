@@ -7,7 +7,6 @@ const spec = read('SPEC.md');
 const title = '模型、推理、協作：三件不同的事';
 const headings = ['模型', '推理', '協作'];
 const sourceSections = {
-  'claude-guide.html': [['ch2'], ['ch2'], ['ch8', 'ch11']],
   'codex-models.html': [['models'], ['effort'], ['ultra']],
 };
 
@@ -92,6 +91,17 @@ for (const [, path, id] of pages) {
     }
   });
 }
+
+test('Claude states the three framework points in its own chapters instead of a table (HUB-14)', () => {
+  const claude = read('claude-guide.html');
+  assert.doesNotMatch(claude, /class="[^"]*\bframe-table\b/);
+  const said = (id, sentence) => assert.ok(plainText(sectionFor(claude, id)).includes(sentence), `#${id}: ${sentence}`);
+  said('ch2', '依工作難度及結果品質選擇，不是模型越貴越好。');
+  said('ch2', '模型決定能力上限；推理程度決定投入多少思考。');
+  said('ch2', '並不會新增工具權限，也不保證正確。');
+  said('ch8', '向 Claude 提問是由你逐輪引導；交辦是由你訂目標與限制，Claude 執行多步驟工作並回報。');
+  said('ch11', '可要求 Claude 在功能支援時使用子代理人；由主代理人彙整結果。');
+});
 
 test('Codex keeps Luna × UltraCode as its own sections with the HUB-03 distinctions (HUB-23)', () => {
   const codex = read('codex-models.html');
