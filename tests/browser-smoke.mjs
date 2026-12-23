@@ -445,7 +445,7 @@ for (const device of viewports) {
           await page.waitForURL(/#office-safety$/);
           assert.equal(await page.locator('#office-safety h2').isVisible(),true);
           assert.match(await page.locator('#office-safety').innerText(),/不是強制阻擋/);
-          for(const rule of ['只用公司核准帳號','不連接未核准服務','交辦工作只選專用資料夾','電腦控制有此選項就先關閉','須由權責人員覆核','送出後收不回'])
+          for(const rule of ['只用公司核准帳號','不連接未核准服務','交辦工作只選專用資料夾','電腦控制有此選項就先關閉','須由權責人員覆核','送出後收不回','去識別化要在上傳前完成','只換掉姓名不算匿名'])
             assert.ok((await page.locator('#office-safety').innerText()).includes(rule),'visible without expanding: '+rule);
           const promptFold=page.locator('#office-safety .prompt-fold');
           assert.equal(await promptFold.evaluate(el=>el.open),false,'safety instructions collapsed by default');
@@ -473,7 +473,7 @@ for (const device of viewports) {
           const asset=(await import('../src/pages/claude-guide/office-safety-asset.js')).OFFICE_SAFETY_ASSET;
           assert.deepEqual(readFileSync(await download.path()),Buffer.from(asset.b64,'base64'));
           await page.locator('#office-safety-practice summary').click();
-          assert.match(await page.locator('#office-safety-practice').innerText(),/去識別化要在上傳前完成/);
+          assert.match(await page.locator('#office-safety-practice').innerText(),/全部使用下列虛構情境文字/);
           await page.locator('#office-safety-it summary').click();
           assert.match(await page.locator('#office-safety-it').innerText(),/資料已進入 Anthropic 服務/);
           const safetySize=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
