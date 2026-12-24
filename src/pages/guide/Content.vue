@@ -6,7 +6,7 @@ import S01 from './sections/01-why.vue';import S02 from './sections/02-quickstar
 const content = [
   'wrap-anywhere text-body text-ink [body:has(&)]:bg-bg',
   // ui/Hero 沒有開放標題與按鈕文字的樣式
-  '[&_h1]:max-w-none [&_h1]:text-[length:clamp(1.75rem,8.5vw,2.75rem)] md:[&_h1]:text-[length:clamp(2.25rem,4.7vw,4rem)]',
+  '[&_h1]:max-w-none [&_h1]:text-[length:min(var(--text-display),9.8vw)]',
   '[&_.lab-arrow+span]:text-balance max-[380px]:[&_.lab-arrow+span]:max-w-[4.5em]',
   'subhead:mb-2 subhead:font-bold',
   '[&_summary]:text-balance',

@@ -3,34 +3,33 @@ import Callout from "../Callout.vue";
 import Card from "../Card.vue";
 import Chapter from "../Chapter.vue";
 import Fold from "../Fold.vue";
-import Tile from "../Tile.vue";
-import Flow from "../Flow.vue";
+import Relay from "../Relay.vue";
 </script>
 <template>
 <Chapter id="teamwork" title="從需求到交付" description="每個階段誰負責、誰批准">
-      <Flow label="專案端到端交付流程" :steps="['需求登記', 'SA／PO 核准|human', '設計／製作', '測試／資安', '送審／上線|human', '監控／維運']" />
-      <Callout><b>AI 不能代簽核准。</b>價值、範圍、業務規則與接受條件，由 PO／業務確認。</Callout>
-      <Fold title="各階段誰負責、誰批准" bare>
-        <h3>責任矩陣｜誰執行、誰批准、看什麼證據</h3>
+      <Relay />
+      <div class="callout-pair md:grid md:grid-cols-2 md:items-start md:gap-x-6">
+      <Callout><b>AI 不能代簽核准。</b>值不值得做、範圍、規則和怎樣算過，由 PO 或業務確認。</Callout>
+      <Callout><b>AI 說做完，不代表驗收過了。</b></Callout>
+      </div>
+      <Fold title="各階段要交什麼證據" bare>
+        <h3>每一站要留下什麼</h3>
       <div class="table-scroll">
         <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top">
-          <thead><tr><th scope="col">階段</th><th scope="col">主要執行</th><th scope="col">人工決策／核准</th><th scope="col">必要證據與規格同步</th></tr></thead>
+          <thead><tr><th scope="col">階段</th><th scope="col">要留下什麼</th></tr></thead>
           <tbody>
-            <tr><td data-label="階段">需求／變更</td><td data-label="主要執行">PM、PO</td><td data-label="人工決策／核准">PO／業主</td><td data-label="必要證據與規格同步">範圍、決策、Issue、待確認規則；新增需求先進 Change 草稿</td></tr>
-            <tr><td data-label="階段">流程／契約</td><td data-label="主要執行">SA、UX/UI、後端</td><td data-label="人工決策／核准">SA／業務權責</td><td data-label="必要證據與規格同步">流程、角色、狀態、Scenario、OpenAPI 與 Mock 差異；確認意圖再更新規格</td></tr>
-            <tr><td data-label="階段">設計／實作</td><td data-label="主要執行">前端設計、前後端工程</td><td data-label="人工決策／核准">技術與設計負責人</td><td data-label="必要證據與規格同步">功能 Worktree、Diff、元件／契約檢查、測試；需求改動時連同 Change 同步</td></tr>
-            <tr><td data-label="階段">品質／風險</td><td data-label="主要執行">QA、資安</td><td data-label="人工決策／核准">QA／資安／業務</td><td data-label="必要證據與規格同步">Scenario、測試矩陣、缺陷與風險複驗；未執行項目標 NOT_RUN／BLOCKED</td></tr>
-            <tr><td data-label="階段">上線／維運</td><td data-label="主要執行">DevOps、客服／系統管理</td><td data-label="人工決策／核准">有權責的上線主管</td><td data-label="必要證據與規格同步">PR、核准、部署、回復方案、監控、交接；已驗證現況才成為現行 Spec</td></tr>
+            <tr><td data-label="階段">需求／變更</td><td data-label="要留下什麼">範圍、決定、Issue 和待確認的規則。新需求先寫進變更草稿（Change）。</td></tr>
+            <tr><td data-label="階段">流程／契約</td><td data-label="要留下什麼">流程、角色、狀態、情境（Scenario），以及 API 文件（OpenAPI）和假資料的差異。確認原意後才改規格。</td></tr>
+            <tr><td data-label="階段">設計／實作</td><td data-label="要留下什麼">功能工作樹、修改對照、元件和格式檢查、測試。需求一改，變更草稿也跟著改。</td></tr>
+            <tr><td data-label="階段">品質／風險</td><td data-label="要留下什麼">情境、測試表、缺陷和風險複驗。沒測的標 NOT_RUN 或 BLOCKED（卡住）。</td></tr>
+            <tr><td data-label="階段">上線／維運</td><td data-label="要留下什麼">PR、核准、部署、回復方法、監控和交接。驗證過的做法才寫成正式規格。</td></tr>
           </tbody>
         </table></div>
       </div>
       </Fold>
-      <div>
-        <Tile>
-          <strong>AI 顯示完成，不等於工作已驗收。</strong>
-        </Tile>
-      </div>
-      <Fold title="進階功能、PM 實務與官方參考">
+      <Fold title="進階功能、PM 實務與官方參考" bare>
+        <div class="grid items-start gap-x-8 lg:grid-cols-2">
+        <div class="detail-body min-w-0 max-w-none!">
         <p>進度和業務核准，仍以公司原本的系統為準。</p>
         <Callout><b>注意：</b>這是建議做法。不代表你的 Orca 已登入這些服務，或有寫入權限。</Callout>
       <h3>進階功能</h3>
@@ -41,24 +40,25 @@ import Flow from "../Flow.vue";
         <Card>
           <strong>狀態不能混為一談</strong>
           <ul>
-            <li><b>Issue／Projects 狀態：</b>代表工作是否完成與誰負責。</li>
-            <li><b>Worktree／PR／CI：</b>代表程式版本、審查與測試證據。</li>
-            <li><b>Agent Dashboard（若你的版本有）的 Working／Done／Needs You：</b>代表代理的執行或等待狀態，<b>不等於 PM 驗收或正式交付完成</b>。</li>
+            <li><b>工作項目（Issue、Projects）：</b>做完沒、誰負責。</li>
+            <li><b>工作樹、PR、CI：</b>版本、審查和測試的證據。</li>
+            <li><b>AI 看板（Agent Dashboard，若你的版本有）：</b>只代表 AI 在跑、做完或在等你。</li>
           </ul>
         </Card>
         <p class="note">官方參考：<a href="https://orca.dev/docs/review/github" target="_blank" rel="noopener noreferrer">GitHub Tasks／PR／Actions</a>、<a href="https://orca.dev/docs/review/jira" target="_blank" rel="noopener noreferrer">Jira</a>、<a href="https://orca.dev/docs/model/worktrees" target="_blank" rel="noopener noreferrer">Worktree 與 Issue 關聯</a>。</p>
+        </div>
+        <div class="detail-body min-w-0 max-w-none!">
         <Card class="accent">
           <strong>PM 實務：從 Issue 走到可驗收交付</strong>
           <ol class="steps">
-            <li>在公司既有 GitHub Projects／GitHub Issues、GitLab、Linear 或 Jira 建立工作項目。</li>
-            <li>由 SA 附上可驗收 Scenario、已批准決策與待確認事項。</li>
-            <li>在實際連接任務來源的 Orca 中，將 Issue 關聯到正確 Repo 的功能 Worktree。</li>
-            <li>追蹤 PR、CI、驗收、風險及上線 Gate；由 PM 關閉已完成的交付項目。</li>
+            <li>在公司原本的工具開工作項目，例如 GitHub、GitLab、Linear 或 Jira。</li>
+            <li>SA 附上驗收情境、已批准的決定和待確認的事。</li>
+            <li>在接好任務來源的 Orca 裡，把 Issue 連到正確專案的功能工作樹。</li>
+            <li>追蹤 PR、CI、驗收、風險和上線關卡。做完的項目由 PM 關掉。</li>
           </ol>
         </Card>
-        <Card><strong>Agent Dashboard／Checkpoint</strong><p>適合監督多個 Agent、紀錄已完成／未完成／卡住項目。</p></Card>
-        </Fold>
+        </div>
+        </div>
+      </Fold>
       </Chapter>
-
-
 </template>

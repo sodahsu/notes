@@ -5,7 +5,8 @@
     "learning.html",
     "guide.html",
     "claude-guide.html",
-    "codex-models.html"
+    "codex-models.html",
+    "workflow.html"
   ],
   "aliases": {
     "orca-openspec-designer-guide-with-ui.html": "index.html"
@@ -91,6 +92,20 @@
       "audience": [
         "團隊"
       ]
+    },
+    "workflow.html": {
+      "name": "我的 AI 工作流程",
+      "type": "LearningResource",
+      "parent": "learning.html",
+      "ogLines": [
+        "我的 AI",
+        "工作流程"
+      ],
+      "ogNote": "一個人帶多個 AI，從一句話做到上線",
+      "art": "workflow",
+      "audience": [
+        "一個人帶多個 AI"
+      ]
     }
   },
   "llms": {
@@ -116,6 +131,13 @@
         "audience": "用 Codex 開發的人與團隊主管",
         "pages": [
           "codex-models.html"
+        ]
+      },
+      {
+        "name": "我的 AI 工作流程",
+        "audience": "想同時用多個 AI 代理人做事的人",
+        "pages": [
+          "workflow.html"
         ]
       }
     ]

@@ -62,6 +62,13 @@ const matchedCases = computed(() => {
   });
 });
 
+const plainLabel = label => label.replaceAll('|', '');
+// 冒號前是名稱、後是說明，分兩層排；各自再依 | 切開放 <wbr>。
+function labelLayers(label) {
+  const [name, desc] = label.split('：');
+  return { name: name.split('|'), desc: desc?.split('|') };
+}
+
 function isGroupVisible(group) {
   return group.items.some(item => visibleChapterIds.value.has(item.id));
 }
@@ -137,7 +144,7 @@ defineExpose({ openChapter });
 
 <template>
   <Disclosure class="library-panel chapter-row" id="library">
-      <template #summary><h2>16 章完整教材（可搜尋）</h2><span>依需要查，不用從頭讀</span></template>
+      <template #summary><h2>16 章完整教材（可搜尋）</h2><span>依需要查</span></template>
 
       <section class="section" id="lessons">
         <p class="mb-4">共 15 張操作圖、18 組實作案例。操作圖依官方文件重繪，位置及外觀非實機截圖。</p>
@@ -163,7 +170,7 @@ defineExpose({ openChapter });
                 </button>
               </div>
             </div>
-            <nav aria-label="章節導覽" class="chapter-nav mt-4 grid gap-3 md:max-lg:grid-cols-3" :class="{ searching: statusText }">
+            <nav aria-label="章節導覽" class="chapter-nav mt-4 grid gap-6 md:max-lg:grid-cols-3 md:max-lg:gap-x-4" :class="{ searching: statusText }">
               <div
                 v-for="group in CHAPTER_GROUPS"
                 :key="group.title"
@@ -179,9 +186,17 @@ defineExpose({ openChapter });
                     :hidden="!visibleChapterIds.has(ch.id)"
                     @click="emit('reveal', ch.id)"
                   >
-                    <span>{{ ch.num }}</span>{{ ch.label }}
+                    <span class="chapter-num">{{ ch.num }}</span>
+                    <span class="chapter-title">
+                      <template v-for="layer in [labelLayers(ch.label)]" :key="ch.id">
+                        <span class="chapter-name"><template v-for="(part, i) in layer.name" :key="i"><wbr v-if="i" />{{ part }}</template></span>
+                        <template v-if="layer.desc">
+                          <span class="sr-only">：</span><span class="chapter-desc max-md:sr-only"><template v-for="(part, i) in layer.desc" :key="i"><wbr v-if="i" />{{ part }}</template></span>
+                        </template>
+                      </template>
+                    </span>
                   </a>
-                  <ul v-if="sectionHits[ch.id]?.length" class="section-hits" :aria-label="ch.label + '命中的小節'">
+                  <ul v-if="sectionHits[ch.id]?.length" class="section-hits" :aria-label="plainLabel(ch.label) + '命中的小節'">
                     <li v-for="section in sectionHits[ch.id]" :key="section.id">
                       <a class="section-link" :href="'#' + section.id" @click="emit('reveal', section.id)">{{ section.title }}</a>
                     </li>

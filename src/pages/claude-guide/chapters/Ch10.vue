@@ -28,7 +28,6 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
     title="技能（Skill）：讓 Claude 記住工作方法"
     check="能以三組虛構資料檢驗技能的規則與輸出。"
   >
-    <p class="path"><strong>介面對照：</strong>自訂 → Skills（技能）；部分版本由外掛程式篩選</p>
     <ScreenGuide no="09" title="Skill：新增、啟用及停用" :steps="steps09" href="https://academy.claude.com/zh-TW/tutorials/teach-claude-your-way-of-working-using-skills" />
     <h3 id="ch10-s1" class="heading-2">1. Skill、提示詞與專案的差別</h3>
     <LabTable>
@@ -61,10 +60,10 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
     </LabTable>
     <h3 id="ch10-s2" class="heading-2">2. 啟用與使用技能</h3>
     <ol class="steps">
-      <li>確認公司允許使用 Skills，以及已啟用程式碼執行及檔案建立功能（設定 → 功能，或由管理員設定）。</li>
-      <li><p>開啟「自訂」→「Skills（技能）」。</p><p>部分版本可從「外掛程式」篩選技能。</p><p>選擇公司核准的技能並啟用。</p></li>
-      <li>內建 Word、Excel、PowerPoint、PDF 技能可在適合的工作中自動使用；亦可明確指定要使用的技能。</li>
-      <li><p>需要自訂技能時，先請 Claude 協助整理規則、範例與測試案例。</p><p>檢查後依介面建立或上傳技能 ZIP。</p></li>
+      <li><p>先確認公司允許使用 Skills。</p><p>再到設定 → 功能，確認程式碼執行和檔案建立有開。有些公司由管理員設定。</p></li>
+      <li>部分版本可從「外掛程式」篩選技能。</li>
+      <li>內建的 Word、Excel、PowerPoint、PDF 技能，需要時會自動用。你也可以直接指定。</li>
+      <li><p>需要自訂技能時，先請 Claude 協助整理規則、範例與測試案例。</p></li>
     </ol>
     <h3 id="ch10-s3" class="heading-2">3. 實作｜行政週報技能</h3>
     <PromptBox :text="prompt1" />
@@ -73,9 +72,9 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
       <h3 id="ch10-s4">Skill 實際建立、安裝、測試與停用</h3>
       <p>本頁提供三職務的無程式碼示範 Skill ZIP 與三組測試文字。</p>
       <ol class="steps">
-        <li>先由 IT 核准 ZIP 內容（僅 SKILL.md）。</li>
-        <li>在自訂 → Skills → ＋ → 建立技能 → 上傳技能（依版本）。</li>
-        <li>選取 ZIP，確認開關。</li>
+        <li>先請 IT 核准 ZIP，裡面只有 SKILL.md。</li>
+        <li><p>到自訂 → Skills → ＋ → 建立技能 → 上傳技能。</p><p class="small">路徑依版本可能不同。</p></li>
+        <li>選 ZIP 上傳，確認開關打開。</li>
       </ol>
       <p>若公司禁用或找不到入口，將 SKILL.md 的文字當一般提示詞練習，不自行更改設定。</p>
       <div class="data-buttons" id="skill-downloads">
@@ -87,7 +86,7 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
         <li>核對活動／技能使用資訊（若有）及輸出。</li>
         <li>測完停用技能並確認新對話不再主動套用。</li>
       </ol>
-      <p>只安裝核准來源。<a href="https://support.claude.com/en/articles/12512198" rel="noopener noreferrer" target="_blank">官方建立 Skill</a> · <a href="https://support.claude.com/en/articles/12512180" rel="noopener noreferrer" target="_blank">官方安裝與啟用</a>。</p>
+      <p><a href="https://support.claude.com/en/articles/12512198" rel="noopener noreferrer" target="_blank">官方建立 Skill</a> · <a href="https://support.claude.com/en/articles/12512180" rel="noopener noreferrer" target="_blank">官方安裝與啟用</a>。</p>
     </div>
     <RoleContext chapter="10" />
   </Chapter>

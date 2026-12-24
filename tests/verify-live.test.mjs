@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const script = fileURLToPath(new URL('../scripts/verify-live.mjs', import.meta.url));
-const names = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html'];
+const names = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html', 'workflow.html'];
 const good = '<html><head><link rel="canonical" href="https://example.test/notes/"><script src="./assets/site.js"></script><link href="./claude-guide-assets/font.css"></head><body class="lab-page"><main><h1>教材</h1></main></body></html>';
 
 async function setup({ missingAsset = false, mirrorDiff = false, initial404 = 0, pageDiff = false } = {}) {
