@@ -37,7 +37,7 @@ import Container from "../../../components/ui/Container.vue";
       <div id="git-worktree" class="scroll-mt-4 space-y-4 pt-6 md:pt-8">
         <h3 class="text-lead">先懂兩個詞：Git 和工作樹</h3>
         <div class="duo md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
-          <FlowMap label="原本的版本先不動，兩個 AI 各在自己的工作樹裡改，你看過才併回去" from="原本的版本|先不動" :items="['AI 一號|工作樹 A 改畫面','AI 二號|工作樹 B 改文件']" to="你|看過才併回去" by-you />
+          <FlowMap label="原本的版本先不動，兩個 AI 各在自己的工作樹裡改，你看過才併回去" from="原本的版本|先不動" :items="['AI 一號|工作樹 A 改畫面','AI 二號|工作樹 B 改文件']" to="你|看過才併回去" by-you roomy />
           <div>
             <Term name="Git">把版本存下來（Commit），改壞了能回到存過的那一版。沒存的可能救不回。</Term>
             <Term name="工作樹（Worktree）">每個 AI 一個獨立資料夾，各改各的。同一份檔案不要交給兩個 AI，合併時會衝突。</Term>

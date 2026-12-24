@@ -596,6 +596,26 @@ const titleUncovered = page => page.evaluate(() => {
 });
 
 for (const device of viewports) {
+  // 字貼到框線看起來像破版：量每個字到自己方塊內緣的實際距離
+  test('HUB-31 ' + device.name + ': worktree picture keeps its words off the box lines', () => onGuide(device, {}, async page => {
+    await page.goto(pageUrl, {waitUntil: 'networkidle'});
+    const gaps = await page.locator('#quickstart .flow-map').evaluate(svg => {
+      for (let el = svg.parentElement; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+      return [...svg.querySelectorAll('g')].flatMap(g => {
+        const box = g.querySelector('rect'), outer = box.getBoundingClientRect();
+        const line = parseFloat(getComputedStyle(box).strokeWidth) / 2;
+        return [...g.querySelectorAll('text')].map(text => {
+          const inner = text.getBoundingClientRect();
+          return {text: text.textContent, gap: Math.min(inner.left - outer.left, outer.right - inner.right) - line};
+        });
+      });
+    });
+    assert.equal(gaps.length, 8);
+    for (const {text, gap} of gaps) assert.ok(gap >= 8, text + ' 離框線只有 ' + gap.toFixed(1) + 'px');
+  }));
+}
+
+for (const device of viewports) {
   test('TUTORIAL-08 WEB-02 ' + device.name + ': tutorial and problem hierarchy', () => onGuide(device, {}, async page => {
     await page.goto(pageUrl, {waitUntil: 'networkidle'});
     const body = await typeOf(page.locator('#tutorialInput'));
