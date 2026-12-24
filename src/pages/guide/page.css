@@ -14,7 +14,12 @@
  .guide-page .card-line {@apply min-w-0 border-t border-line-soft pt-4;}
  .guide-page .term {@apply border-t border-line-soft py-4;}
  .guide-page .term>b {@apply mb-1;}
- .guide-page .problem-btn {@apply block min-h-12 cursor-pointer border border-ink px-4 py-3 text-left font-semibold aria-[current=true]:bg-ink aria-[current=true]:text-white;}
+ .guide-page .glossary .term {@apply py-2;}
+ /* 名詞和說明接在同一段，25 個詞才放得下關係圖 */
+ .guide-page .glossary .term>b {display:inline;margin:0 8px 0 0}
+ .guide-page .problem-btn {@apply flex min-h-12 cursor-pointer items-center gap-3 border border-ink px-3 py-1 text-left font-semibold aria-[current=true]:bg-ink aria-[current=true]:text-white md:flex-col md:gap-1 md:py-1 md:text-center;}
+ /* 手機的清單間距照全站；桌面兩欄並排時收緊，章節才不會變長 */
+ @media(min-width:768px) {.guide-page .problem-main .steps>li+li {margin-top:6px}}
  .guide-page .tutorial-tab {@apply inline-flex min-h-11 cursor-pointer items-center border border-ink px-4 py-2 font-semibold aria-selected:bg-ink aria-selected:text-white;}
  .guide-page .sop {@apply my-4 flex flex-wrap items-center gap-x-7 gap-y-3 pr-6 md:my-6;}
  .guide-page .label {@apply mb-2 text-note font-bold text-ink-2;}
@@ -35,3 +40,40 @@
  .guide-page .icon-card>* {grid-column:2;justify-self:start}
  .guide-page .icon-card>.lab-icon {grid-area:1/1/span 4;margin:0}
 }
+
+/* 章首與卡片的示意圖。art/ 不在 Tailwind 掃描範圍，圖的尺寸寫在這裡 */
+.guide-page .art {display:block;width:100%;height:auto;margin-inline:auto}
+.guide-page .art-mid {max-width:19.5rem}
+.guide-page .glyph {height:auto;flex-shrink:0}
+.guide-page .art-terms {max-width:29rem}
+.guide-page .art-why {display:grid;justify-items:center;gap:24px}
+.guide-page .art-why .art {max-width:18.75rem}
+.guide-page .art-why .art-small {max-width:12.5rem}
+@media(min-width:1024px) {
+ /* 兩張圖的欄寬照 viewBox 分，字和機器人才一樣大；欄不夠寬就上下排 */
+ .guide-page .art-why {grid-template-columns:200fr 300fr;align-items:end;gap:16px}
+ .guide-page .art-why .art,.guide-page .art-why .art-small {max-width:none}
+ .guide-page .art-mid {max-width:31rem}
+}
+
+/* 12 種職能：收起來是一排排小圖；打開的那一格佔兩欄，圖和名稱並排 */
+.guide-page .roles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+.guide-page .roles>.lab-accordion {min-width:0;border-bottom:0}
+.guide-page .roles>.lab-accordion>summary {flex-wrap:wrap;column-gap:8px}
+.guide-page .roles>.lab-accordion>summary>svg {flex-basis:100%}
+.guide-page .roles>.lab-accordion>summary>span {flex:1;min-width:0}
+.guide-page .roles>.lab-accordion[open] {grid-column:span 2}
+@media(min-width:768px) {
+ .guide-page .roles>.lab-accordion[open]>summary {flex-wrap:nowrap}
+ .guide-page .roles>.lab-accordion[open]>summary>svg {flex:0 0 9rem}
+}
+/* 手機打開後只留名稱：圖縮小字會看不清楚，不縮又把提示詞擠很遠 */
+@media(max-width:767px) {.guide-page .roles>.lab-accordion[open]>summary>svg {display:none}}
+.guide-page .roles .detail-body>*+* {margin-top:8px}
+.guide-page .roles>.lab-accordion>.detail-body {margin-top:8px;margin-bottom:8px}
+@media(min-width:1024px) {
+ .guide-page .roles {grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+}
+
+/* 章首右欄的短表跟著欄寬換行，不左右捲 */
+.guide-page .lead .lab-table table {min-width:0}

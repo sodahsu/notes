@@ -3,17 +3,18 @@ import Callout from "../Callout.vue";
 import Chapter from "../Chapter.vue";
 import Fold from "../Fold.vue";
 import CopyPrompt from "../CopyPrompt.vue";
+import Role from "../art/Role.vue";
 </script>
 <template>
 <Chapter id="crossroles" title="依職能找用法" description="12 種工作各自的做法和提示詞">
-      <p>這是建議做法，不是 Orca 內建功能。</p>
-      <Callout>Orca 幫忙協作和留紀錄；決定與品質由人負責。</Callout>
+      <p>這些是建議做法，不是 Orca 內建功能。Orca 幫你分工和留紀錄。決定和品質由人負責。</p>
       <p class="note">先把【】換成自己的內容；機敏資料先去識別化。</p>
 
-      <div class="role-columns md:grid md:grid-cols-2 md:items-start md:gap-x-6">
+      <div class="roles">
       <Fold id="role-pm" title="PM 專案經理｜排計畫">
-          <p>專案需求新增：先排計畫、找依賴，不直接叫 AI 開發，也不讓 AI 自行承諾時程。</p>
-          <p><b>輸入：</b>合約範圍、需求變更、會議紀錄、交期與可用人力。<b>交付：</b>WBS、里程碑、依賴、風險、決策紀錄；沒有來源的工期不得假裝精確。</p>
+          <template #summary><Role id="pm" /><span>PM 專案經理｜排計畫</span></template>
+          <p>有新需求，先不要叫 AI 開發。也不讓 AI 自行承諾時程。</p>
+          <p><b>輸入：</b>合約範圍、需求變更、會議紀錄、交期和人力。<br><b>交付：</b>工作拆解表（WBS）、里程碑、相依關係、風險和決策紀錄。沒有依據的工期，不要寫得很精確。</p>
           <div class="role-prompt">
 <pre class="code">專案：【專案名稱】
 資料來源：【貼上或附上已去識別化的合約範圍、需求變更與會議紀錄】
@@ -29,12 +30,12 @@ import CopyPrompt from "../CopyPrompt.vue";
 目前只提出計畫，等待 PM 核准，不修改專案檔案。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>確認 WBS 對應合約、責任與決策者清楚，變更範圍經授權。</p>
+          <p><b>人工驗收：</b>工作拆解表對得上合約。誰負責、誰決定寫清楚。範圍變更有人授權。</p>
         </Fold>
 
       <Fold id="role-po" title="PO 業務負責人｜決定做什麼">
-          <p>決定做什麼、哪些規則可交付。</p>
-          <p><b>輸入：</b>業務目標、使用者需求、法規或合約限制、SA 問題清單。<b>交付：</b>優先順序、驗收條件、核准／駁回紀錄。</p>
+          <template #summary><Role id="po" /><span>PO 業務負責人｜決定做什麼</span></template>
+          <p><b>輸入：</b>業務目標、使用者需求、法規或合約限制、SA 的問題清單。<br><b>交付：</b>優先順序、驗收條件、核准或駁回紀錄。</p>
           <div class="role-prompt">
 <pre class="code">業務目標：【這次要達成的目標】
 限制：【適用的法規或合約限制】
@@ -50,12 +51,12 @@ import CopyPrompt from "../CopyPrompt.vue";
 先產生供審核的版本，不發訊息、不修改正式規格。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>PO／業務權責確認價值、範圍、業務規則與接受條件；AI 不能代簽核准。</p>
+          <p><b>人工驗收：</b>PO 或業務主管確認價值、範圍、規則和接受條件。AI 不能代簽核准。</p>
         </Fold>
 
       <Fold id="role-sa" title="SA 系統分析｜整理流程">
-          <p>從服務流程與 HTML 原型整理需求、狀態與 API 契約。</p>
-          <p><b>輸入：</b>核准的需求、訪談記錄、既有資料、API 文件、前後台原型。<b>交付：</b>角色／流程／狀態表、資料契約、OpenSpec 草稿及差異報告。</p>
+          <template #summary><Role id="sa" /><span>SA 系統分析｜整理流程</span></template>
+          <p><b>輸入：</b>核准的需求、訪談紀錄、現有資料、API 文件、前後台原型。<br><b>交付：</b>角色、流程和狀態表、資料格式約定（契約）、OpenSpec 草稿和差異報告。</p>
           <div class="role-prompt">
 <pre class="code">分析對象：【你的系統與流程名稱，取代下方的考選繳費舉例】
 資料來源：【貼上或附上已去識別化的核准需求、訪談記錄與 API 文件】
@@ -72,12 +73,12 @@ import CopyPrompt from "../CopyPrompt.vue";
 請先交 SA 和業務負責人審核，再建議後續實作。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>規則、資料契約及權限已由相關權責確認；未批准內容不得直接寫成 openspec/specs 的真實規格。</p>
+          <p><b>人工驗收：</b>規則、資料格式和權限，由有權責的人確認。沒批准的內容，不能寫進 openspec/specs。</p>
         </Fold>
 
       <Fold id="role-ux" title="UX/UI 設計師｜檢查雛形">
-          <p>檢查 SA／PM 產生的 HTML 雛形，讓 AI 幫忙整理體驗。</p>
-          <p><b>輸入：</b>原型、流程與設計規範。<b>交付：</b>可定位的問題清單、優先順序、調整後畫面與測試結果。</p>
+          <template #summary><Role id="ux" /><span>UX/UI 設計師｜檢查雛形</span></template>
+          <p><b>輸入：</b>SA／PM 的 HTML 原型、流程和設計規範。<br><b>交付：</b>指得出位置的問題清單、優先順序、改好的畫面和測試結果。</p>
           <div class="role-prompt">
 <pre class="code">原型：【原型連結或檔案位置】
 流程與規範：【使用者要走的流程與適用的設計規範】
@@ -91,12 +92,12 @@ import CopyPrompt from "../CopyPrompt.vue";
 完成後需提供畫面證據與 Diff，不得順手重構無關程式。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>設計師確認使用者可完成流程，錯誤回饋、手機版及無障礙通過指定情境。</p>
+          <p><b>人工驗收：</b>設計師確認使用者走得完流程。錯誤提示、手機版和無障礙都通過指定情境。</p>
         </Fold>
 
       <Fold id="role-frontdesign" title="前端設計師｜做可操作元件">
-          <p>原型變成可操作的 Vue 互動與可驗收元件。</p>
-          <p><b>輸入：</b>核准流程、設計系統、原型與 API／Mock 範圍。<b>交付：</b>可操作頁面、元件狀態、RWD／無障礙紀錄。</p>
+          <template #summary><Role id="frontdesign" /><span>前端設計師｜做可操作元件</span></template>
+          <p><b>輸入：</b>核准的流程、設計系統、原型和 API／Mock（假資料）範圍。<br><b>交付：</b>可操作的 Vue 頁面、元件狀態、手機版和無障礙紀錄。</p>
           <div class="role-prompt">
 <pre class="code">指定功能：【功能名稱】
 依據：【核准流程、設計系統、原型與 API／Mock 範圍】
@@ -111,12 +112,13 @@ import CopyPrompt from "../CopyPrompt.vue";
 我確認後才修改，完成時提供 Browser 證據與 Diff。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>設計負責人確認互動與視覺，前端工程師審查工程品質與共用資產相容性。</p>
+          <p><b>人工驗收：</b>設計負責人看互動和畫面。前端工程師看程式品質，以及共用元件能不能相容。</p>
         </Fold>
 
       <Fold id="role-frontend" title="Frontend 前端｜先確認規格">
-          <p>規格確認後再切 Worktree，Mock、API 整合與互動留同一功能，並顧好共用元件與工程品質。</p>
-          <p><b>輸入：</b>已核准 Scenario、既有 Vue 專案、API／Mock 契約。<b>交付：</b>功能 Diff、測試、Browser 操作證據、提交紀錄。</p>
+          <template #summary><Role id="frontend" /><span>Frontend 前端｜先確認規格</span></template>
+          <p>規格確認後才開工作樹。Mock、API 整合和互動放同一個功能。也要顧好共用元件與工程品質。</p>
+          <p><b>輸入：</b>核准的情境、現有 Vue 專案、API／Mock 約定。<br><b>交付：</b>改了哪些（Diff）、測試、瀏覽器操作紀錄、提交紀錄。</p>
           <div class="role-prompt">
 <pre class="code">指定功能：【這次要處理的完整功能名稱】
 依據：【已核准 Scenario 與 API／Mock 契約的位置】
@@ -132,12 +134,12 @@ API 未確認時不得自行新增業務規則。
 計畫核准後才實作，完成後先審查 Diff，再合併到團隊的整合分支。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>測試有實際執行證據，Diff 僅含需求修改；不得將未完成測試報成通過。</p>
+          <p><b>人工驗收：</b>測試要真的跑過，修改只含這次需求。沒做完的測試，不能寫通過。</p>
         </Fold>
 
       <Fold id="role-backend" title="Backend 後端｜查 API 與授權">
-          <p>從 SA 契約檢查 API、授權及資料交易。</p>
-          <p><b>輸入：</b>已批准流程、OpenAPI／Swagger、資料模型與現有後端實作。<b>交付：</b>契約差異、交易及錯誤處理方案、整合測試結果。</p>
+          <template #summary><Role id="backend" /><span>Backend 後端｜查 API 與授權</span></template>
+          <p><b>輸入：</b>SA 批准的流程、API 文件（OpenAPI／Swagger）、資料模型和現有後端程式。<br><b>交付：</b>和約定不一樣的地方、交易和錯誤處理做法、整合測試結果。</p>
           <div class="role-prompt">
 <pre class="code">指定功能：【功能或 API 名稱】
 依據：【已批准流程、OpenAPI／Swagger 與資料模型的位置】
@@ -151,12 +153,12 @@ API 未確認時不得自行新增業務規則。
 未獲 SA／業務確認的規則不得補成既有契約。待核准再實作。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>SA 確認契約與規則，後端負責人確認正確性，QA 驗證 API 行為。</p>
+          <p><b>人工驗收：</b>SA 確認規則，後端負責人確認做得對，QA 測 API。</p>
         </Fold>
 
       <Fold id="role-qa" title="QA 測試｜列出測試情況">
-          <p>從驗收 Scenario 產生測試矩陣，而不是讓 AI 猜預期結果。</p>
-          <p><b>輸入：</b>核准規格、環境與測試帳號權限。<b>交付：</b>案例表、結果、截圖或重現證據、缺陷清單。</p>
+          <template #summary><Role id="qa" /><span>QA 測試｜列出測試情況</span></template>
+          <p><b>輸入：</b>核准的規格、測試環境和帳號權限。<br><b>交付：</b>測試案例和結果、截圖或重現證據、缺陷清單。</p>
           <div class="role-prompt">
 <pre class="code">測試對象：【功能或流程名稱，取代下方的報名／繳費／補件舉例】
 依據：【核准規格、測試環境與帳號權限範圍，不要貼密碼】
@@ -171,12 +173,13 @@ API 未確認時不得自行新增業務規則。
 請勿修改正式資料、權限設定或程式碼。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>測試負責人查核案例覆蓋和缺陷影響，業務負責人確認預期結果。</p>
+          <p><b>人工驗收：</b>測試負責人查有沒有漏測、缺陷影響多大。業務負責人確認預期結果。</p>
         </Fold>
 
       <Fold id="role-security" title="資安／個資｜提早找風險">
-          <p>在設計與開發階段提早做風險盤點，含資料最小化與供應商資料處理界線。</p>
-          <p><b>輸入：</b>資料分類、權限矩陣、資料流、前後端程式及企業資安政策。<b>交付：</b>風險清單、證據、修正責任與複驗結果。</p>
+          <template #summary><Role id="security" /><span>資安／個資｜提早找風險</span></template>
+          <p>設計和開發時就要盤點。包含資料最小化與供應商資料處理界線。</p>
+          <p><b>輸入：</b>資料分類、權限表、資料怎麼流、前後端程式和公司資安政策。<br><b>交付：</b>風險清單、證據、誰要修、複驗結果。</p>
           <div class="role-prompt">
 <pre class="code">稽核對象：【功能名稱】
 依據：【已去識別化的資料分類、權限矩陣、資料流與資安政策】
@@ -190,12 +193,12 @@ API 未確認時不得自行新增業務規則。
 不得讀取未授權資料、外傳憑證、修改正式權限或環境。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>資安／個資負責人決定處置風險與複驗，前端遮罩不能取代後端權限管制。</p>
+          <p><b>人工驗收：</b>資安或個資負責人決定怎麼處理風險。畫面遮住資料，不能代替後端權限管制。</p>
         </Fold>
 
       <Fold id="role-devops" title="DevOps 維運｜上線與復原">
-          <p>上線前產出部署與回復計畫。</p>
-          <p><b>輸入：</b>部署架構、環境設定、CI/CD、資料變更、驗收結果與維運窗口。<b>交付：</b>部署檢查表、回復策略、監控及交接紀錄。</p>
+          <template #summary><Role id="devops" /><span>DevOps 維運｜上線與復原</span></template>
+          <p><b>輸入：</b>部署架構、環境設定、CI/CD、資料變更、驗收結果和維運窗口。<br><b>交付：</b>上線前檢查表、回復方法、監控和交接紀錄。</p>
           <div class="role-prompt">
 <pre class="code">版本與範圍：【系統名稱、版本與這次變更】
 依據：【部署架構、CI/CD、驗收結果與維運窗口，不要貼密鑰】
@@ -209,12 +212,12 @@ API 未確認時不得自行新增業務規則。
 先交維運／專案負責人核准，再安排正式操作。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>維運負責人審核部署及回復可行性，正式上線由有權責人員核准。</p>
+          <p><b>人工驗收：</b>維運負責人確認部署和回復做得到。正式上線由有權的人核准。</p>
         </Fold>
 
       <Fold id="role-support" title="系統管理／客服｜追蹤修復">
-          <p>將使用問題變成可追蹤修復工作，並做好維運交接。</p>
-          <p><b>輸入：</b>去識別化通報、操作路徑、系統版本、錯誤紀錄與支援知識庫。<b>交付：</b>問題分類、重現方式、Issue 與操作說明。</p>
+          <template #summary><Role id="support" /><span>系統管理／客服｜追蹤修復</span></template>
+          <p><b>輸入：</b>拿掉個資的通報、操作步驟、系統版本、錯誤紀錄和支援知識庫。<br><b>交付：</b>問題分類、重現方法、Issue、操作說明與維運交接。</p>
           <div class="role-prompt">
 <pre class="code">系統：【系統名稱與版本】
 通報內容：【貼上已去識別化的通報、操作路徑與錯誤紀錄】
@@ -228,12 +231,12 @@ API 未確認時不得自行新增業務規則。
 須由支援負責人審查後才建立對外回覆或修復排程。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>客服／維運確認問題分類與外部回覆，QA 確認缺陷可重現，PM 決定排程。</p>
+          <p><b>人工驗收：</b>客服或維運確認分類和對外回覆。QA 確認問題重現得出來。PM 決定排程。</p>
         </Fold>
 
       <Fold id="role-lead" title="主管／協調者｜排優先順序">
-          <p>跨專案決定工作優先級與 AI 派工邊界。</p>
-          <p><b>輸入：</b>各專案需求、既有承諾、團隊容量及阻塞。<b>交付：</b>優先級、Owner、可並行範圍、決策與驗收閘門。</p>
+          <template #summary><Role id="lead" /><span>主管／協調者｜排優先順序</span></template>
+          <p><b>輸入：</b>各專案需求、已答應的事、團隊人力和卡住的事。<br><b>交付：</b>專案先後順序、負責人、AI 哪些能同時做、決策和驗收關卡。</p>
           <div class="role-prompt">
 <pre class="code">專案範圍：【要一起排序的專案】
 依據：【各專案需求、既有承諾、團隊容量與阻塞】
@@ -249,7 +252,7 @@ API 未確認時不得自行新增業務規則。
 先輸出控制表；我核准後，才使用正式 Orchestration 派工。</pre>
           <CopyPrompt />
           </div>
-          <p><b>人工驗收：</b>主管確認資源與優先順序；Coordinator 可協調技術決策，但不能代替業務批准。</p>
+          <p><b>人工驗收：</b>主管確認人力和順序。協調 AI（Coordinator）可以協調技術決定，不能代替業務批准。</p>
         </Fold>
       </div>
 

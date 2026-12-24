@@ -1,23 +1,34 @@
 <script setup>
 import Callout from "../Callout.vue";
-import Card from "../Card.vue";
 import Chapter from "../Chapter.vue";
-import Flow from "../Flow.vue";
+import Lead from "../Lead.vue";
+import Road from "../art/Road.vue";
+import Glyph from "../art/Glyph.vue";
 </script>
 <template>
 <Chapter id="planning" title="計畫與規格" description="從需求到驗收的六步，附計畫提示詞">
-      <Flow label="AI 計畫審查流程" :steps="['需求與來源', '只讀不改的調查', '草擬計畫', '人工確認|human', '分工執行', '驗收與交接|human']" />
-      <Callout><b>橘色步驟由人來做。</b>AI 不能代替 PM、SA 或業務負責人核准。</Callout>
-      <div class="detail-body max-w-none!">
-        <h3>三種分工與計畫提示詞</h3>
-        <Callout><b>重要界線：</b>文件分析不必預設建立 Git Worktree。只有要修改版本控管內容、開發或測試時才依實際權限使用。</Callout>
-        <p>Planning 是一種工作方法，不是 Orca 內建的專案管理模組。</p>
-        <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
-        <Card><strong>簡單任務｜Solo</strong><p>單一 Agent 調查與列出修改方案。適合小幅文件修訂、單一 UI 缺陷；不為了形式而開多個 Worker。</p></Card>
-        <Card><strong>複雜分析｜Recon Fleet</strong><p>多個唯讀角色從需求、流程、技術、測試角度交叉檢視；由一個協調者整合證據，先不修改檔案。</p></Card>
-        <Card><strong>獨立功能｜Worktree Fleet</strong><p>只有可獨立驗收、檔案邊界清楚的多功能實作，才各開一個 Worktree。相同功能的 UI、Mock、互動通常同一個 Worktree。</p></Card>
-      </div>
-        <div class="prompt">
+      <Lead>
+        <template #pic><Road /></template>
+        <Callout><b>橘色兩站由人來做。</b>AI 不能代替 PM、SA 或業務負責人核准。</Callout>
+        <p>只分析文件，不必開工作樹。要改版控檔案、開發或測試，才依權限開。</p>
+        <p>Planning（先計畫再做）是工作方法，不是 Orca 內建功能。</p>
+      </Lead>
+      <div class="grid gap-4 md:grid-cols-[3fr_2fr] md:items-start md:gap-x-8">
+        <ul class="list-none! space-y-3 pl-0! md:order-2">
+          <li class="flex gap-3 border-t border-line-soft pt-3">
+            <Glyph name="solo" label="示意圖：一個 AI 看一份文件。" class="w-20 self-start md:w-28" />
+            <div><strong>簡單任務｜Solo</strong><p class="mt-1">一個 AI 查完，列出怎麼改。適合小改文件、修一個畫面問題，不用硬多開 AI。</p></div>
+          </li>
+          <li class="flex gap-3 border-t border-line-soft pt-3">
+            <Glyph name="recon" label="示意圖：三個 AI 只讀同一份文件。" class="w-20 self-start md:w-28" />
+            <div><strong>複雜分析｜Recon Fleet</strong><p class="mt-1">幾個只讀不改的 AI，分頭看需求、流程、技術、測試。一個 AI 彙整，先不改檔。</p></div>
+          </li>
+          <li class="flex gap-3 border-t border-line-soft pt-3">
+            <Glyph name="folders" label="示意圖：三個 AI 各在自己的工作樹。" class="w-20 self-start md:w-28" />
+            <div><strong>獨立功能｜Worktree Fleet</strong><p class="mt-1">功能能分開驗收、檔案不重疊，才各開工作樹。同一功能的畫面、假資料、互動放一起。</p></div>
+          </li>
+        </ul>
+        <div class="prompt min-w-0">
         <div class="label">通用 Planning 提示詞｜先貼給 Agent，確認後才開工</div>
         <pre>你是這次工作的計畫協調者，現在只做唯讀分析，不能修改程式、文件或 Git。
 先檢查我提供的需求來源、現況、既有規格及可取得的專案證據。
@@ -31,9 +42,7 @@ import Flow from "../Flow.vue";
 7. 建議使用 Solo、唯讀並行分析或 Worktree 多代理的原因
 把「已確認」「推論」「待確認」分開，不得把 AI 猜測寫成正式規格。
 最後標示：計畫完成，尚未執行。等待人工核准。</pre>
-      </div>
+        </div>
       </div>
       </Chapter>
-
-
 </template>
