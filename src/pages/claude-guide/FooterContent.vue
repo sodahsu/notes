@@ -1,7 +1,7 @@
 <script setup>
 import SiteFooter from '../../components/SiteFooter.vue';
 </script>
-<template><SiteFooter class="gap-6! max-md:flex-col! max-md:px-5! max-md:py-8!">
+<template><SiteFooter class="gap-6! max-md:flex-col! max-md:gap-4! max-md:px-5! max-md:py-6!">
       <div>
         <!-- 不用 strong：全站 .lab-footer strong 是 learn. 字標的尺寸 -->
         <b>Claude App · 行政、財務、人資 AI 工作實務</b><br />

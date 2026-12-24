@@ -26,7 +26,7 @@ const next = [
   {
     href: 'codex-models.html',
     title: 'Codex 模型與派工',
-    description: '要做網頁、寫程式時再讀。',
+    description: '寫程式時讀。',
   },
 ];
 
@@ -170,7 +170,7 @@ onUnmounted(() => {
 
       <Container><noscript v-html="fallbackHtml" /></Container>
 
-      <Container class="py-6 md:py-10 [&>details+details]:border-t-0">
+      <Container class="py-2 md:py-10 [&>details+details]:border-t-0">
         <ModeCompare @reveal="reveal" />
 
         <AdvancedPanel @reveal="reveal" />
@@ -187,7 +187,7 @@ onUnmounted(() => {
         <QuizPanel />
       </Container>
 
-      <Container class="pb-10">
+      <Container class="pb-4 md:pb-10">
         <NextTopic class-name="lab-next" :links="next" />
       </Container>
     </main>

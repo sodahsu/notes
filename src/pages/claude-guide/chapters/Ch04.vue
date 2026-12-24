@@ -1,7 +1,10 @@
 <script setup>
 import Chapter from './Chapter.vue';
+import ChapterGrid from '../ChapterGrid.vue';
+import ChapterPic from '../ChapterPic.vue';
 import PromptBox from './PromptBox.vue';
 import RoleContext from './RoleContext.vue';
+import Ch04Pic from '../art/Ch04Pic.vue';
 
 const prompt1 = `請幫我【完成任務】。
 參考資料：【貼上已核准的內容】。
@@ -25,20 +28,20 @@ const prompt5 = '請把以下資料整理成表格，欄位為物品、數量、
     title="讓 Claude 聽懂你的工作需求"
     check="能用四要素完成一封公告，再依需要追問修改。"
   >
-    <p class="subtitle">四個要素就足夠：要做什麼、參考資料、限制、輸出格式。</p>
     <h3 id="ch4-s1" class="heading-2">1. 基本提示詞公式</h3>
-    <PromptBox :text="prompt1" />
+    <ChapterGrid kind="picFirst">
+      <ChapterPic><Ch04Pic /></ChapterPic>
+      <PromptBox :text="prompt1" />
+    </ChapterGrid>
     <h3 id="ch4-s2" class="heading-2">2. 日常行政情境｜可以直接複製練習</h3>
-    <h4 class="heading-3">情境 A｜撰寫 Email 或公告</h4>
-    <PromptBox :text="prompt2" />
-    <h4 class="heading-3">情境 B｜文字潤稿</h4>
-    <PromptBox :text="prompt3" />
-    <h4 class="heading-3">情境 C｜整理會議紀錄</h4>
-    <PromptBox :text="prompt4" />
-    <h4 class="heading-3">情境 D｜資料整理</h4>
-    <PromptBox :text="prompt5" />
+    <ChapterGrid kind="pair">
+      <PromptBox heading="情境 A｜撰寫 Email 或公告" :text="prompt2" />
+      <PromptBox heading="情境 B｜文字潤稿" :text="prompt3" />
+      <PromptBox heading="情境 C｜整理會議紀錄" :text="prompt4" />
+      <PromptBox heading="情境 D｜資料整理" :text="prompt5" />
+    </ChapterGrid>
     <h3 id="ch4-s3" class="heading-2">3. 回答不理想時，直接追問</h3>
-    <p class="normal">「改成主管閱讀的版本」、「縮短到 5 個重點」、「列出仍需確認的資訊」、「保留日期及金額，重新整理成表格」。不必重打一遍全部需求。</p>
+    <p class="normal">「改成主管閱讀的版本」、「縮短到 5 個重點」、「列出仍需確認的資訊」、「保留日期及金額，重新整理成表格」。</p>
     <RoleContext chapter="4" />
   </Chapter>
 </template>

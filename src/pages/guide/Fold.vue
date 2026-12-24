@@ -5,7 +5,7 @@ defineProps({ id: String, title: String, bare: Boolean });
 
 <template>
   <details class="lab-accordion" :id="id">
-    <summary>{{ title }}</summary>
+    <summary><slot name="summary">{{ title }}</slot></summary>
     <slot v-if="bare" />
     <div v-else class="detail-body">
       <slot />
