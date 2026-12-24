@@ -25,12 +25,12 @@ const rows = [
     </Hero>
 
     <section id="models" class="scroll-mt-6" aria-label="手上的工作該用哪個模型？">
-      <Container class="pt-6 pb-12 md:pt-8 md:pb-16">
+      <Container class="pt-4 pb-4 md:pt-8 md:pb-10">
         <SectionTitle title="手上的工作該用哪個模型？" />
         <Models />
       </Container>
     </section>
-    <Container class="pb-10 md:pb-16">
+    <Container class="pb-4 md:pb-16">
       <!-- 章節 id 放在 details 本身：client.js 只會打開目標自己或外層的 details -->
       <Disclosure v-for="row in rows" :id="row.id" :key="row.id" class="chapter-row">
         <template #summary>
@@ -41,5 +41,5 @@ const rows = [
       </Disclosure>
     </Container>
   </main>
-  <Container class="py-10 md:py-16"><NextTopic :links="next" /></Container>
+  <Container class="py-4 md:py-16"><NextTopic :links="next" /></Container>
 </template>
