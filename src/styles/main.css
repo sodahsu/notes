@@ -4,7 +4,7 @@
 @source "../components/**/*.vue";
 @source "../pages/*/*.vue";
 @source "../pages/guide/sections/*.vue";
-@source not inline("filter container sticky inline");
+@source not inline("filter container inline");
 /* 手冊內文是成批的元素，給常用的後代選擇器短名 */
 @custom-variant subhead (& :is(h3,h4));
 @custom-variant figure-img (& figure img);
@@ -13,14 +13,15 @@
 @theme {
   /* 顏色（HUB-06） */
   --color-bg:#e4e4e2; --color-surface:#f4f4f2; --color-ink:#111111;
-  --color-ink-2:#4a4a48; --color-line-soft:#c4c4c1; --color-accent:#ff4a1c; --color-accent-ink:#a82c0c;
+  --color-ink-2:#4a4a48; --color-text:#2e2e2d; --color-line-soft:#c4c4c1; --color-accent:#ff4a1c; --color-accent-ink:#a82c0c;
   /* 字級：note／body 沿用 HUB-24 的兩層 token，其餘是標題層級 */
   --text-note:var(--lab-text-min); --text-note--line-height:1.6;
   --text-body:var(--lab-text-body); --text-body--line-height:1.8;
-  --text-lead:clamp(1.25rem,2.2vw,1.5rem); --text-lead--line-height:1.5;
-  --text-card:clamp(1.5rem,2.2vw,1.75rem); --text-card--line-height:1.3;
-  --text-title:clamp(1.5rem,2.6vw,2rem); --text-title--line-height:1.25;
-  --text-display:clamp(2.75rem,7vw,5.5rem); --text-display--line-height:1.16;
+  /* 1280／390：小標與收合列 20／18、卡片標題 22／20、段落標題 28／22、開頭大標 68／40 */
+  --text-lead:clamp(1.125rem,1.6vw,1.25rem); --text-lead--line-height:1.55;
+  --text-card:clamp(1.25rem,1.8vw,1.375rem); --text-card--line-height:1.4;
+  --text-title:clamp(1.375rem,2.2vw,1.75rem); --text-title--line-height:1.35;
+  --text-display:clamp(2.5rem,5.4vw,4.25rem); --text-display--line-height:1.18;
   /* 版心與邊距，與全站導覽、頁首列對齊 */
   --spacing-gutter:var(--lab-gutter); --container-page:var(--lab-width);
   /* 字體（HUB-06）：Notes Maple 由 scripts/fonts.mjs 提供，後面是載不到時的備援 */
@@ -38,10 +39,11 @@
  /* HUB-35 內文不擠：步驟的數字自成一欄；清單項目之間、同一項拆成的幾小段之間都留空隙 */
  main ul:not([class]) {list-style:disc;padding-left:1.5em}
  main ol:not([class]),.steps {list-style:decimal;padding-left:1.75em}
- .steps>li::marker {font-weight:700}
  main :where(ul,ol):not([class])>li+li {margin-top:12px}
  main .steps>li+li {margin-top:16px}
  main li>:is(ul,ol) {margin-top:8px}
+ /* 清單每項開頭的詞、同一段的第二個詞用一般粗細，一塊裡才只有一處重點 */
+ main li>:is(b,strong):first-child, main :is(p,li)>:is(b,strong)~:is(b,strong) {font-weight:400}
  main :is(li,td,.callout)>:is(p,ul,ol)+:is(p,ul,ol) {margin-top:8px}
  /* 小標貼近自己的清單，清單和下一段拉開，才看得出哪幾項是一組 */
  main p+:is(ul:not([class]),ol:not([class]),.steps) {margin-top:8px}
@@ -60,7 +62,15 @@
      行長 36em 約每行 36 個中文字，超過 40 字換行回視時容易跳錯行 */
   --lab-text-body:16px; --lab-text-min:14px; --lab-measure:36em; --lab-leading:1.75;
 }
-html {line-break:strict} h1,h2,h3,h4,summary {text-wrap:balance} p {text-wrap:pretty}
+html {line-break:strict;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* 內文比標題淺一階；放 base 層，元件與工具類別仍可覆蓋。深色底裡的標題與粗體跟著底色的字色走 */
+@layer base {
+ body {color:var(--color-text)}
+ :where(h1,h2,h3,h4,h5,summary,strong,b,th,dt,.bg-accent) {color:var(--color-ink)}
+ :where(.bg-ink,.text-white,.on-dark,.lab-footer,.prompt,.lab-code,pre,button,[aria-current=true],[aria-selected=true],[aria-pressed=true]) :where(h1,h2,h3,h4,h5,summary,strong,b,th,dt) {color:inherit}
+}
+/* 圖的線條不跟著圖縮放，全站只有 1.5（細部）、2（外框）、3（強調）三種；主視覺插畫是色塊畫法，不在此列 */
+svg:not(.hero-art) :is(path,rect,circle,line,polyline,polygon,ellipse) {vector-effect:non-scaling-stroke} h1,h2,h3,h4,summary {text-wrap:balance} p {text-wrap:pretty}
 /* :where 零權重：頁面自訂過 max-width 的區塊（如 68ch）仍以頁面為準 */
 :where(main,.lab-footer,.next-topic,.lab-next) :where(p,li,dd,blockquote,.callout,.note,.detail-body,.sources,.check,.guide-footnote,.lab-next a span,.next-topic a span) {max-width:var(--lab-measure)}
 a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decoration-color:#a82c0c}
@@ -71,12 +81,12 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-section>* {grid-column:4 / 13;min-width:0}
 .lab-section>p {grid-column:4 / 11}
 .lab-section>.lab-section-meta {grid-column:1 / 4;grid-row:1}
-.lab-section-meta {display:flex;align-items:baseline;gap:16px;font:600 14px/1.2 var(--font-sans)}
+.lab-section-meta {display:flex;align-items:baseline;gap:16px;font:400 14px/1.2 var(--font-sans)}
 .lab-section-meta small {color:#4a4a48;font:600 12px/1.2 var(--font-sans);letter-spacing:.12em;text-transform:uppercase}
-.lab-section-title {font:700 28px/1.2 var(--font-sans);letter-spacing:-.01em}
+.lab-section-title {font:700 var(--text-title)/var(--text-title--line-height) var(--font-sans);letter-spacing:-.01em}
 .lab-nav,.lab-page-header {display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 max(var(--lab-gutter),calc((100% - 1200px)/2));border-bottom:1px solid #111}
 .lab-nav>div,.lab-page-header nav {display:flex;overflow-x:auto;white-space:nowrap;gap:16px}
-.lab-nav a,.lab-page-header nav a {display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.12em;font-weight:600;text-decoration:none}
+.lab-nav a,.lab-page-header nav a {display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.12em;font-weight:400;text-decoration:none}
 .lab-nav a[aria-current=page] {color:#111;border-bottom:2px solid #111}
 .lab-wordmark {font-size:22px!important;font-weight:800!important;flex:none;white-space:nowrap}
 /* 手機（<480px）導覽分兩列：品牌一列、五個連結一列均分；單列在 360px 放不下 learn. 加五個連結（需約 367px），Luna 會被切到視窗外。html body nav 與重複 class 用來壓過各頁把導覽鎖死 44px 高度的規則 */
@@ -91,7 +101,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 /* 寬螢幕名稱與說明排成一行，不在 44px 裡疊兩行 */
 @media(min-width:1024px) {.lab-page-header {min-height:44px}.lab-page-header>a {display:flex;align-items:baseline;gap:12px}.lab-page-header small {margin-top:0}}
 .lab-page-header nav a {border:0;background:transparent;text-transform:uppercase}.lab-page-header nav a[href^="http"]::after {content:'↗';margin-left:.45em}
-.lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white;font-size:24px;text-decoration:none}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
+.lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white;font-size:var(--text-lead);text-decoration:none}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
 .lab-button {display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:12px 16px;border:1px solid #111;text-decoration:none;cursor:pointer}.lab-button-secondary {background:transparent;color:#111}
 .lab-accordion {border-top:1px solid #c4c4c1}.lab-accordion:last-of-type {border-bottom:1px solid #c4c4c1}
 .lab-accordion>summary {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;color:#111;font-weight:600;cursor:pointer;list-style:none}
@@ -100,12 +110,12 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-accordion[open]>summary::after {content:'−'}
 .lab-accordion>:not(summary) {margin-top:16px}.lab-accordion>:last-child {margin-bottom:16px}
 .lab-code {background:#111;color:white;padding:16px;font-family:var(--font-mono)}
-.lab-table,.frame-table {position:relative;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;color:#111}.lab-table:focus-visible {outline:2px solid #111;outline-offset:3px}.lab-table table {min-width:36rem;border-collapse:collapse}.lab-table :is(th,td) {background:transparent;border:0;border-bottom:1px solid #c4c4c1;padding:15px 12px;font-size:var(--lab-text-body);line-height:var(--lab-leading);font-variant-numeric:tabular-nums}.lab-table thead {border-top:1px solid #111}.lab-table th {color:#4a4a48;font-size:var(--lab-text-min);font-weight:600;letter-spacing:.04em;text-transform:uppercase}.lab-table td:first-child {font-weight:600}.lab-table :is(th,td) {overflow-wrap:normal}.lab-table td[data-numeric] {text-align:right}
+.lab-table,.frame-table {position:relative;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;color:var(--color-text)}.lab-table:focus-visible {outline:2px solid #111;outline-offset:3px}.lab-table table {min-width:36rem;border-collapse:collapse}.lab-table :is(th,td) {background:transparent;border:0;border-bottom:1px solid #c4c4c1;padding:15px 12px;font-size:var(--lab-text-body);line-height:var(--lab-leading);font-variant-numeric:tabular-nums}.lab-table thead {border-top:1px solid #111}.lab-table th {color:#4a4a48;font-size:var(--lab-text-min);font-weight:400;letter-spacing:.04em;text-transform:uppercase}.lab-table :is(th,td) {overflow-wrap:normal}.lab-table td[data-numeric] {text-align:right}
 .table-scroll-hint {display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
-.lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:800 clamp(1.75rem,3vw,3rem)/1.1 var(--font-sans)}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;font-size:24px;transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px;text-wrap:pretty}
-.lab-footer {display:flex;justify-content:space-between;padding:48px;background:#111;color:white}.lab-footer strong {font:800 4rem/.9 var(--font-sans)}
+.lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:700 var(--text-title)/var(--text-title--line-height) var(--font-sans);display:block;word-break:keep-all;overflow-wrap:anywhere}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;font-size:var(--text-lead);transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px;text-wrap:pretty}.lab-next a+a {margin-top:32px}
+.lab-footer {display:flex;justify-content:space-between;padding:48px;background:#111;color:white}.lab-footer strong {font:700 var(--text-title)/1 var(--font-sans)}
 @media(max-width:767px) {
- .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}.lab-section-title {font-size:24px}
+ .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}
  .lab-page-header {align-items:stretch;flex-direction:column;gap:4px;padding-top:12px}.lab-page-header nav {width:100%}
  :root {--lab-text-min:15px}
  /* 手機表格一律不橫向捲動：2 欄改為 100% 寬自然換行（第一欄保留 6em 避免被擠成 2 字寬）；3 欄以上手機寬度下每欄不到 6 字，堆疊成卡片，欄名取自 td 的 data-label。[role=region] 重複是為了壓過各頁寫死的 36rem 最小寬度 */
@@ -128,15 +138,16 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .num {text-align:right;font-variant-numeric:tabular-nums}
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 流程圖：橘色一律代表「由人來做」，黑底是負責分派的 AI */
-.flow-map {display:block;width:100%;max-width:480px;height:auto;margin:24px 0}
-.flow-map path {fill:none;stroke:#111;stroke-width:1.5}.flow-map rect {fill:#f4f4f2;stroke:#111}
-.flow-map text {fill:#111;font:700 15px var(--font-sans);text-anchor:middle}.flow-map .sub {font-weight:400;font-size:13px}
+.flow-map {display:block;width:100%;height:auto;margin:24px 0}
+.flow-map {max-width:373px}
+.flow-map path {fill:none;stroke:#111;stroke-width:1.5}.flow-map rect {fill:#f4f4f2;stroke:#111;stroke-width:2}
+.flow-map text {fill:#111;font:400 15px var(--font-sans);text-anchor:middle}.flow-map .sub {font-weight:400;font-size:14px}
 .flow-map .person rect {fill:#ff4a1c}.flow-map .lead rect {fill:#111}.flow-map .lead text {fill:#fff}
 .lab-icon {display:block;width:40px;height:40px;margin:0 0 12px;fill:none;stroke:#111;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 /* HUB-32 主視覺插畫：站在橘帶上，右緣對齊內容欄；桌機往上凸出橘帶，手機縮在橘帶右側，首屏留給第一個選項 */
 .lab-hero-art {position:absolute;right:calc(max(var(--lab-gutter),(100vw - 1200px)/2) + 64px);bottom:1px;width:clamp(230px,32vw,400px);pointer-events:none}
 .hero-art {display:block;width:100%;height:auto}
-.hero-art-name {font-weight:800}
+.hero-art-name {font-weight:700}
 @media(max-width:767px) {
  .lab-hero-art {right:0;width:min(50vw,200px)}
  .hero-art-name {display:none}
@@ -146,7 +157,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .chapter-row {scroll-margin-top:24px}
 .chapter-row+.chapter-row {border-top:0}
 .chapter-row>summary {display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 16px;text-wrap:pretty}
-.chapter-row>summary>h2 {grid-column:1;font-size:var(--text-lead);line-height:var(--text-lead--line-height);font-weight:700;color:var(--color-ink)}
+.chapter-row>summary>:is(h2,h3) {grid-column:1;font-size:var(--text-lead);line-height:var(--text-lead--line-height);font-weight:700;color:var(--color-ink)}
 .chapter-row>summary>span {grid-column:1;font-weight:400;color:var(--color-ink-2);text-wrap:balance}
 .chapter-row>summary::after {grid-column:2;grid-row:1/span 2;align-self:center}
 @media(min-width:768px) {
@@ -157,3 +168,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 /* 1024px 起標題字級到 22px 以上，18rem 放不下最長的標題（14 字） */
 @media(min-width:1024px) {.chapter-row>summary {grid-template-columns:22rem minmax(0,1fr) auto}}
 .chapter-row>div {padding-bottom:32px}
+/* 攤開的章節：一條細線分開，上下留白讓標題貼著自己的內容 */
+.chapter {scroll-margin-top:24px;border-top:1px solid #c4c4c1;padding-block:24px}
+.chapter-row+.chapter {border-top:0}
+@media(min-width:768px){.chapter{padding-block:32px}}

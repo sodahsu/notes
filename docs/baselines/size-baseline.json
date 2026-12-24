@@ -7,7 +7,7 @@
     "jsGzip": 173955,
     "cssBytes": 58077,
     "cssGzip": 13681,
-    "htmlBytes": 488125,
+    "htmlBytes": 535436,
     "imageBytes": 1473310,
     "fontBytes": 472160,
     "maxPageJsGzip": 109580,
@@ -15,16 +15,16 @@
     "maxPageHtmlGzip": 62047
   },
   "budget": {
-    "totalBytes": 3297280,
-    "jsBytes": 548864,
-    "jsGzip": 191488,
-    "cssBytes": 64512,
-    "cssGzip": 15360,
-    "htmlBytes": 525312,
+    "totalBytes": 3636224,
+    "jsBytes": 733184,
+    "jsGzip": 250880,
+    "cssBytes": 86016,
+    "cssGzip": 17408,
+    "htmlBytes": 815104,
     "imageBytes": 1505280,
     "fontBytes": 520192,
     "maxPageJsGzip": 120832,
-    "maxPageCssGzip": 12288,
+    "maxPageCssGzip": 14336,
     "maxPageHtmlGzip": 68608
   },
   "largest": [

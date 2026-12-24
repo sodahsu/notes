@@ -23,7 +23,7 @@ test("build error for an unusable description names the file and the fix", () =>
 test("anchor inventory failures name the file and the fix", () => {
   const dir = mkdtempSync(join(tmpdir(), "anchor-"));
   try {
-    const pages = ["learning.html", "index.html", "orca-openspec-designer-guide-with-ui.html", "guide.html", "claude-guide.html", "codex-models.html", "luna-ultracode-guide.html"];
+    const pages = ["learning.html", "index.html", "orca-openspec-designer-guide-with-ui.html", "guide.html", "claude-guide.html", "codex-models.html", "luna-ultracode-guide.html", "workflow.html"];
     for (const page of pages) writeFileSync(join(dir, page), "");
     const baseline = Object.fromEntries(pages.map(page => [page, { ids: page === "guide.html" ? ["gone"] : [], links: page === "index.html" ? ["#gone"] : [] }]));
     writeFileSync(join(dir, "baseline.json"), JSON.stringify(baseline));

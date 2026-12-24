@@ -20,7 +20,7 @@ const topics = contract('hub-site-nav-contract').map(([id, label, href, pages]) 
 const next = contract('hub-next-topic-contract');
 const owners = new Map(topics.flatMap(topic => topic.pages.map(page => [page, topic.id])));
 const mirror = 'orca-openspec-designer-guide-with-ui.html';
-const colors = new Set(['#e4e4e2', '#f4f4f2', '#111111', '#111', '#0000', '#4a4a48', '#c4c4c1', '#ff4a1c', '#a82c0c', '#fff', '#ffffff']);
+const colors = new Set(['#e4e4e2', '#f4f4f2', '#111111', '#111', '#2e2e2d', '#0000', '#4a4a48', '#c4c4c1', '#ff4a1c', '#a82c0c', '#fff', '#ffffff']);
 const storage = /\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie/i;
 
 for (const [page, owner] of owners) {

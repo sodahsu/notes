@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { resolve, join, sep } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const pages = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html'];
+const pages = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html', 'workflow.html'];
 function arg(name, fallback) {
   const i = process.argv.indexOf(name);
   return i < 0 ? fallback : process.argv[i + 1];

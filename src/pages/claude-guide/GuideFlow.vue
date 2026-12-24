@@ -117,19 +117,19 @@ defineExpose({ setStep });
 
 <template>
   <section id="guide" class="guide-shell scroll-mt-6" aria-labelledby="guide-title">
-    <Container class="py-8 md:py-12">
+    <Container class="py-4 md:py-10">
       <SectionTitle id="guide-title" title="第一個練習" />
       <div class="callout warning">
         只用公司核准的帳號和本頁的虛構資料，不要放真的公司資料。
       </div>
 
-      <div aria-label="教學主題" class="guide-stages my-6 grid grid-cols-2 gap-2 md:grid-cols-5 [&>:last-child]:col-span-2 md:[&>:last-child]:col-span-1" id="guide-stages">
+      <div aria-label="教學主題" class="guide-stages my-4 grid md:my-6 grid-cols-2 gap-2 md:grid-cols-5 [&>:last-child]:col-span-2 md:[&>:last-child]:col-span-1" id="guide-stages">
         <button
           v-for="(label, idx) in STAGE_LABELS"
           :key="label"
           :ref="el => { if (el) stageButtonsRef[idx] = el; }"
           type="button"
-          class="flex min-h-11 min-w-0 items-center justify-center gap-2 border border-ink p-2 text-note font-semibold"
+          class="flex min-h-11 min-w-0 items-center justify-center gap-2 border border-ink p-2 text-note"
           :class="idx === stageIndex ? 'current bg-ink text-white' : 'hover:bg-surface'"
           :data-guide-stage="idx"
           :aria-current="idx === stageIndex ? 'step' : undefined"
@@ -143,7 +143,7 @@ defineExpose({ setStep });
 
       <article class="guide-card min-w-0" id="guide-card">
         <!-- 有操作圖的步驟在桌機左右並排，讀者邊看圖邊做 -->
-        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <div class="grid gap-4 md:gap-6 lg:grid-cols-12 lg:items-start">
         <div class="min-w-0" :class="currentStep.image ? 'lg:col-span-5' : 'lg:col-span-9'">
         <div class="guide-heading">
           <span class="sr-only" id="guide-kicker">{{ STAGE_LABELS[stageIndex] }}</span>
@@ -165,13 +165,13 @@ defineExpose({ setStep });
                 @click="selectRole(roleKey)"
               >
                 <span class="role-icon shrink-0 [&_svg]:size-7">
-                  <svg v-if="roleKey === 'admin'" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+                  <svg v-if="roleKey === 'admin'" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
                     <path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 12v2h4v-2" />
                   </svg>
-                  <svg v-else-if="roleKey === 'finance'" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+                  <svg v-else-if="roleKey === 'finance'" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
                     <path d="M5 3h14v18H5z M8 7h8 M8 11h2 M14 11h2 M8 15h2 M14 15h2 M8 18h2 M14 18h2" />
                   </svg>
-                  <svg v-else aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+                  <svg v-else aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 21v-2a4 4 0 0 0-3-4 M17 3a4 4 0 0 1 0 8" />
                   </svg>
                 </span>
@@ -179,7 +179,7 @@ defineExpose({ setStep });
                   <strong class="block text-lead font-bold">{{ ROLES[roleKey].name }}</strong>
                   <span class="block text-note">{{ ROLES[roleKey].tag }}</span>
                 </span>
-                <span aria-hidden="true" class="role-selected font-bold" :class="{ invisible: state.role !== roleKey }">✓</span>
+                <span aria-hidden="true" class="role-selected" :class="{ invisible: state.role !== roleKey }">✓</span>
               </button>
             </div>
             <div class="role-brief mt-4 border-l-2 border-ink pl-4">
@@ -191,10 +191,10 @@ defineExpose({ setStep });
             <article class="case-box border-t-2 border-ink">
               <div class="case-header flex flex-wrap items-start justify-between gap-3 border-b border-line-soft py-4">
                 <div class="min-w-0">
-                  <p class="text-note font-semibold text-ink-2" id="case-role">{{ currentRole.name }}實作</p>
+                  <p class="text-note text-ink-2" id="case-role">{{ currentRole.name }}實作</p>
                   <h3 id="case-title" class="text-lead font-bold">{{ currentCase.title }}</h3>
                 </div>
-                <span class="border border-ink px-2 py-1 text-note font-semibold">虛構資料 · 安全練習</span>
+                <span class="border border-ink px-2 py-1 text-note">虛構資料 · 安全練習</span>
               </div>
               <div class="case-body pt-5">
                 <div class="practice-substep" id="practice-download" :hidden="state.guideStep !== 7">
@@ -360,7 +360,7 @@ defineExpose({ setStep });
         <div class="guide-visual min-w-0 lg:col-span-7" :class="{ 'first-step': state.guideStep === 0 }" id="guide-visual" :hidden="!currentStep.image">
           <button class="guide-image relative block w-full border border-ink bg-surface [&_img]:w-full" id="guide-image" type="button" @click="onZoomStepImage">
             <img id="guide-image-src" :src="currentStep.image?.src" :alt="currentStep.image?.alt || ''" />
-            <span class="absolute right-2 bottom-2 bg-ink px-2 py-1 text-note font-semibold text-white">點圖放大 ↗</span>
+            <span class="absolute right-2 bottom-2 bg-ink px-2 py-1 text-note text-white">點圖放大 ↗</span>
           </button>
           <p class="small mt-2" id="guide-image-caption">重繪示意，非實機截圖；畫面以你的 App 為準。</p>
         </div>

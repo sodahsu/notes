@@ -23,7 +23,12 @@ const openForHash = () => {
     d.open = true;
   }
   // The browser scrolled before the content had its final height.
-  if (opened) target.scrollIntoView();
+  if (!opened) return;
+  target.scrollIntoView();
+  // 網站字體還沒到時，上方文字用備用字體排版，換上後高度會變；讀者還沒捲走才重新對齊。
+  if (document.fonts.status === 'loading') document.fonts.ready.then(() => {
+    if (Math.abs(target.getBoundingClientRect().top) < 48) target.scrollIntoView();
+  });
 };
 window.addEventListener('hashchange', openForHash);
 // Following the current hash again fires no hashchange, so reopen on the click itself.

@@ -36,7 +36,7 @@ export const GUIDE_STEPS = [
   { title: '先選擇你的職務', desc: '選一個職務，接下來的示範和實作會跟著調整。', help: '選錯也沒關係，回到這一步就能切換。', ref: 'ch1', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖', title: '第一次對話畫面' } },
   { title: '開啟 Claude 桌面版', desc: '先安裝並登入，Claude 才能接你交代的工作。', image: { src: './claude-guide-assets/screen-01.png', alt: '切換繁體中文介面：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到中文選項時，先更新官方版本；不要安裝第三方漢化工具。若登入或安裝失敗，請公司 IT 協助。', ref: 'ch1' },
   { title: '先確認哪些資料可以使用', desc: '第一次練習不需要任何公司真實資料。', help: '不確定文件能否上傳，就不要先貼給 AI 判斷；請詢問資料權責人員或 IT。', ref: 'ch14' },
-  { title: '送出你的第一個提示詞', desc: '把這段話貼給 Claude。這段話叫「提示詞」，就是你要交代的工作。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '如果畫面出現工具或權限要求，這次練習不需要額外工具。先取消，回到一般對話。若無法送出，查看網路、登入及用量。', ref: 'ch4' },
+  { title: '送出你的第一個提示詞', desc: '「提示詞」就是你要交代的工作。貼給 Claude。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '如果畫面出現工具或權限要求，這次練習不需要額外工具。先取消，回到一般對話。若無法送出，查看網路、登入及用量。', ref: 'ch4' },
   { title: '不用重來，直接請 Claude 修改', desc: '留在原本的對話，像跟同事溝通一樣，提出更明確的修改要求。', prompt: 'follow', help: '若結果不符合需求，直接指出哪一段不對，再要求重新調整。不要因為回答看起來有自信就直接採用。', ref: 'ch4' },
   { title: '選擇適合的模型', desc: 'Claude 有幾種「模型」可選，不必每次用最強的。簡單工作先用比較省額度的。', image: { src: './claude-guide-assets/screen-03.png', alt: '模型與推理程度：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到選單可能與版本、方案或公司管理員設定有關。不必為了練習升級方案；使用帳號可用模型即可。模型也不能取代人工查核。', ref: 'ch2' },
   { title: '查看使用量，不要等到額度用完', desc: '一般付費方案可能同時有 5 小時與每週的用量限制。', image: { src: './claude-guide-assets/screen-04.png', alt: '額度查看：依官方說明重繪的操作介面，非實機截圖' }, help: '額度用完時，先保留草稿，依實際重設時間再使用。不要為了練習自行購買額外用量。方案例外與模型額度詳見完整教材。', ref: 'ch3' },
@@ -56,6 +56,7 @@ export const ADVANCED_TOPICS = [
   { task: '想做專用小工具', name: 'Claude Code', desc: '由 IT 審查程式與執行權限。', id: 'ch9' },
 ];
 
+// label 裡的 | 是章節索引可以斷行的位置，顯示時拿掉；中文沒有標示就會把詞拆開。
 export const CHAPTER_GROUPS = [
   {
     "title": "初階",
@@ -63,27 +64,27 @@ export const CHAPTER_GROUPS = [
       {
         "id": "ch1",
         "num": "01",
-        "label": "第一次使用 Claude"
+        "label": "第一次|使用 Claude"
       },
       {
         "id": "ch2",
         "num": "02",
-        "label": "選擇模型與推理程度"
+        "label": "選擇模型|與推理程度"
       },
       {
         "id": "ch3",
         "num": "03",
-        "label": "認識 5 小時與每週額度"
+        "label": "認識 5 小時|與每週額度"
       },
       {
         "id": "ch4",
         "num": "04",
-        "label": "讓 Claude 聽懂你的工作需求"
+        "label": "讓 Claude 聽懂|你的工作需求"
       },
       {
         "id": "ch5",
         "num": "05",
-        "label": "附件、資料安全與基本驗收"
+        "label": "附件、資料安全|與基本驗收"
       }
     ]
   },
@@ -93,52 +94,52 @@ export const CHAPTER_GROUPS = [
       {
         "id": "ch6",
         "num": "06",
-        "label": "建立自己的工作助手"
+        "label": "建立自己的|工作助手"
       },
       {
         "id": "ch7",
         "num": "07",
-        "label": "文件比對、試算表與資料查證"
+        "label": "文件比對、|試算表與|資料查證"
       },
       {
         "id": "ch8",
         "num": "08",
-        "label": "交辦工作：讓 Claude 完成多步驟任務"
+        "label": "交辦工作：讓 Claude |完成|多步驟任務"
       },
       {
         "id": "ch9",
         "num": "09",
-        "label": "Claude Code：建立小型工作工具"
+        "label": "Claude Code：建立|小型工作工具"
       },
       {
         "id": "ch10",
         "num": "10",
-        "label": "技能（Skill）：讓 Claude 記住工作方法"
+        "label": "技能（Skill）：讓 Claude |記住|工作方法"
       },
       {
         "id": "ch11",
         "num": "11",
-        "label": "代理人（Agent）：讓 AI 執行與分工"
+        "label": "代理人（Agent）：讓 AI |執行與分工"
       },
       {
         "id": "ch12",
         "num": "12",
-        "label": "排程（Schedule）：將例行工作設定成排程"
+        "label": "排程（Schedule）：將例行工作|設定成排程"
       },
       {
         "id": "ch13",
         "num": "13",
-        "label": "MCP：連接 Claude 與外部工具"
+        "label": "MCP：連接 Claude |與外部工具"
       },
       {
         "id": "ch14",
         "num": "14",
-        "label": "資安必修：授權、外傳與異常處理"
+        "label": "資安必修：授權、外傳|與異常處理"
       },
       {
         "id": "ch15",
         "num": "15",
-        "label": "完成一個可重複的工作流程"
+        "label": "完成一個|可重複的|工作流程"
       }
     ]
   },
@@ -148,7 +149,7 @@ export const CHAPTER_GROUPS = [
       {
         "id": "ch16",
         "num": "16",
-        "label": "官方操作參考與速查"
+        "label": "官方操作|參考與速查"
       }
     ]
   }

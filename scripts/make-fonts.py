@@ -23,7 +23,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
 SOURCE, OUT = sys.argv[1:3]
-WEIGHTS = {'regular': ('Light', 'ExtraLight'), 'bold': ('SemiBold', 'Regular')}  # 檔名：（英文，中文）
+WEIGHTS = {'regular': ('Light', 'ExtraLight'), 'bold': ('Medium', 'Light')}  # 檔名：（英文，中文）
 ALTERNATES = ('zero', 'cv95', 'cv97', 'cv98', 'cv99')
 LATIN = range(0x20, 0x250)
 

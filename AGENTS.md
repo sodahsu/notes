@@ -4,11 +4,12 @@
 
 ## 真相來源
 
-- `learning.html`：Claude、Orca × OpenSpec、Codex 模型與派工（含 Luna × UltraCode）三專題入口；見 SPEC 的 hub-topic-contract。各補充教材單獨 HTML，不改動 Orca 原有教學契約。
+- `learning.html`：Claude、Orca × OpenSpec、Codex 模型與派工（含 Luna × UltraCode）三專題入口，另有把三套串起來的完整示範；見 SPEC 的 hub-topic-contract。各補充教材單獨 HTML，不改動 Orca 原有教學契約。
 
 - `SPEC.md`：landing-mission-contract、完整手冊各種契約及安全規範。
 - `index.html`：極短的 3 情境入門頁；`orca-openspec-designer-guide-with-ui.html`：相同的相容入口鏡像。
 - `guide.html`：原有完整手冊，包含 15 章節、12 種職能、6 種痛點及 13 步深度教學；不能為了縮短首頁而刪掉這些內容。
+- `workflow.html`：完整示範「我的 AI 工作流程」，不算第四套教材；段落見 SPEC 的 workflow-section-contract（HUB-36）。
 - `README.md`：入口摘要，必須與網站定位、功能邊界一致。
 - `tests/*.test.mjs`：規格契約、互動與瀏覽器回歸。
 
@@ -33,6 +34,7 @@
 - 修改首頁情境時，更新 `SPEC.md` 的 LANDING-01～08、landing-mission-contract、首頁鏡像及 Browser Smoke Test；每個入口都必須展示具體成果和對應的詳細教學，不能只做裝飾卡片。
 - 修改完整手冊時，優先維持 `guide.html` 的契約及 15 章節；不要把首頁和完整手冊混為一談。
 
+- 修改工作流程頁：段落增刪或改名時更新 workflow-section-contract 與 `tests/workflow.test.mjs`；內容須符合實際做法，不寫人名、公司、客戶、帳號、私有 repo 名稱與作者，也不寫派工統計、對話紀錄和其他專案的數字。
 - 新增／刪除／更名導覽或頁面章節：同一 PR 更新 `SPEC.md` 的 page-section-contract／chapter-group-contract、HTML、README（若適用）與測試。
 - 新增／修改職能：更新 role-contract、角色卡、Prompt、交付物與人工驗收責任。
 - 新增／修改痛點案例：更新 problem-case-contract、互動按鈕與 Browser Smoke Test。
