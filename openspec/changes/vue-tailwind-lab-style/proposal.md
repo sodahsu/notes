@@ -11,7 +11,7 @@
 
 - 以 Vite + Vue 3 + Tailwind CSS 在 build 時預先產生每頁完整靜態 HTML 到 `dist/`（不做純 SPA、不從 CDN 載入 Vue／Tailwind）；互動由同源打包 JS hydrate。
 - 視覺換成 lab 色票與版面（HUB-06、HUB-15）：#E4E4E2／#F4F4F2／#111111／#4A4A48／#C4C4C1，橘紅 #FF4A1C 僅大面積、小字橘色 #A82C0C；直角、無陰影、無漸層。
-- 規格：HUB-01／06／11／14／15 改寫；「核心 HTML 不依賴外部腳本」改為「同源打包 JS 可、第三方 JS 不可」。
+- 規格：HUB-01／06／11／14／15 改寫；「核心 HTML 不依賴外部腳本」改為「同源打包 JS 可、第三方 JS 不可」（GA4 例外見 `add-ga4-pageviews`）。
 - CI：`verify-guide.yml` 先 `npm ci && npm run build` 再測試；browser 測試用 Playwright 自帶 Chromium。
 - 部署：新增 `deploy-pages.yml`（upload-pages-artifact＋deploy-pages，只在 push main 觸發，部署 `dist/`）。
 - 文件：README「視覺與字體」「開發方式」、AGENTS 驗證段落。

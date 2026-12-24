@@ -34,7 +34,7 @@ test("shared palette, self-hosted font and unified introduction",()=>{
     if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'),path);
   }
   assert.match(stripSlotBoundaries(hub),/<h1[^>]*>AI 實務<wbr>學習中心<\/h1>/);assert.doesNotMatch(hub,/學習成果|第一次來，這樣開始|learning-intro/);assert.match(hub,/教材使用說明/);
-  const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/\n## 為什麼有這個網站\n/);assert.match(readme,/不會連到第三方服務/);assert.match(readme,/\]\(docs\/maintaining\.md\)/);
+  const readme=read("README.md");assert.match(readme,/^# AI Learning Hub/);assert.match(readme,/\n## 為什麼有這個網站\n/);assert.match(readme,/網頁的字體與程式都由本站提供。本站用 Google Analytics 統計瀏覽次數，會用 Cookie 分辨是不是同一位訪客，不會傳送你輸入的內容。/);assert.match(readme,/\]\(docs\/maintaining\.md\)/);
   // 字體與分支規範是維護者資訊，由 README 連到的維護文件承載。
   const docs=read("docs/maintaining.md");assert.match(docs,/Maple Mono/);assert.match(docs,/scripts\/make-fonts\.py/);assert.match(docs,/`dev`/);
 });

@@ -42,7 +42,7 @@ npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋We
 - 建置時 `scripts/fonts.mjs` 只留頁面用到的字，改文案不必另外處理字體。原檔沒有的字（例如表情符號）會用讀者電腦的字體顯示；其他字漏掉時，`tests/browser-readability.mjs` 會失敗。
 - 樣式裡的字體名稱是 `Notes Maple`，不叫 Maple Mono：電腦裝過同名字體時，Safari 會混用電腦裡那份。
 
-字體與 JavaScript 都由本站提供，沒有第三方資源。
+字體與本站程式都由本站提供。第三方資源只有 GA4（SPEC HUB-06）：`src/analytics.js` 只在正式站於頁面載入完、閒置時載入 `gtag.js`，本機、預覽與測試不載入；除此之外不得加入其他第三方資源。
 
 ## 安全內容的宣稱界線
 
