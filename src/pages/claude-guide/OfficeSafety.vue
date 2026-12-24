@@ -77,7 +77,7 @@ function onDownload() {
 <div id="office-safety-it" class="space-y-3 md:space-y-4">
 <h3 class="pt-2 text-lead font-bold md:pt-4">給 IT／管理者：哪些是提醒，哪些能強制限制？</h3>
 <p>全域指示和 Skill 不保證會啟動，也擋不住資料傳出去。</p><p>Team 和 Enterprise 的管理者可以統一發指示和技能。使用者仍可能停用技能，所以它不是資料外洩防護（DLP）。</p><p>Enterprise 的 Inference Hooks 可以接公司自己的檢查服務。它能放行或拒絕支援的模型請求、工具操作和附件文字。但那時資料已進入 Anthropic 服務，擋不了上傳這一步。</p>
-<p>另由 IT 評估端點 DLP、權限與稽核。</p><p>Claude Code 的設定檔和 Hooks 管不到一般 Chat，也不能直接套到所有 Cowork 工作。</p>
+<p>機密資料仍要先在本機處理。另由 IT 評估端點 DLP、權限與稽核。</p><p>Claude Code 的設定檔和 Hooks 管不到一般 Chat，也不能直接套到所有 Cowork 工作。</p>
 <p>部分本機 Cowork 會讀取設備政策，請 IT 照官方文件實際驗證。</p>
 </div>
 <div id="office-safety-sources" class="space-y-3 md:space-y-4">

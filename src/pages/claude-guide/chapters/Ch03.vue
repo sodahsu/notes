@@ -50,6 +50,7 @@ const steps04 = [
         </tbody>
       </table>
     </LabTable>
+    <p class="normal">例如：上午 09:00 開始使用，12:00 用完 5 小時額度，14:00 才會重設。</p>
     <h3 id="ch3-s2" class="heading-2">2. 查看自己的使用量</h3>
     <p class="normal">打開<b>設定（Settings）→ 使用量（Usage）</b>。兩種額度用了百分之幾、何時重設，都在這裡。</p>
     <p class="normal">有些方案的 Fable 另有每週上限。只有它用完時，其他模型還能用剩下的總額度。</p>

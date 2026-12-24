@@ -89,7 +89,9 @@ test("Claude safety entrance preserves freely accessible teaching and states its
   assert.ok(claude.indexOf(section)<claude.indexOf('id="guide"'));
   assert.ok(claude.includes('href="#office-safety"'));
   for(const id of ["office-safety-copy","office-safety-instructions","office-safety-download","office-safety-practice","office-safety-it"])assert.ok(section.includes('id="'+id+'"'),id);
-  for(const phrase of ["不是強制阻擋","送出後收不回","只換姓名不算匿名","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-23"])assert.ok(section.includes(phrase),phrase);
+  for(const phrase of ["不是強制阻擋","送出後收不回","只換姓名不算匿名","全部使用下列虛構情境文字","資料已進入 Anthropic 服務","行政","人資","財務","Manually approve","2026-12-23","機密資料仍要先在本機處理"])assert.ok(section.includes(phrase),phrase);
+  // 兩種額度各自重設：用時間例子說明五小時額度何時回來
+  assert.ok(claude.includes("例如：上午 09:00 開始使用，12:00 用完 5 小時額度，14:00 才會重設。"),"ch3 quota example");
   // 上傳前一定要知道的規則不能藏在收合區裡。
   const visible=section.replace(/<details\b[\s\S]*<\/details>/g,"").replace(/<[^>]+>/g,"");
   for(const phrase of [
