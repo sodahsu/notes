@@ -1,6 +1,7 @@
 import { createSSRApp } from 'vue';
 import './styles/main.css';
 import { pages } from './pages.js';
+import { scheduleAnalytics } from './analytics.js';
 const modules = import.meta.glob('./pages/*/Page.vue');
 const entry = pages.find(([filename]) => filename === document.documentElement.dataset.page);
 if (entry) {
@@ -37,3 +38,4 @@ document.addEventListener('click', event => {
   if (row?.id && !row.open) history.replaceState(history.state, '', '#' + row.id);
 });
 openForHash();
+scheduleAnalytics();
