@@ -87,7 +87,7 @@ import Container from "../../../components/ui/Container.vue";
               <p><b>找回工作：</b>Chat 會列出它做了哪些步驟。</p>
               <p>從 Sidebar 的 Agent 狀態、Agents Feed 或通知鈴鐺回到對應 Worktree。</p>
               <p>Agents Feed 可跨 Worktree 查看完成、阻塞問題、回覆摘要與新 Worktree 事件；選取事件會直接跳到對應工作區與 Pane。</p>
-              <p>Activity Center 是待處理收件匣，不是即時執行看板。</p>
+              <p>Activity Center（Experimental）是待處理收件匣，不是即時執行看板。</p>
             </li>
             <li>
               <p><b>審查：</b>逐檔檢查變更。</p>
@@ -100,6 +100,11 @@ import Container from "../../../components/ui/Container.vue";
             </li>
             <li><b>合併：</b>放回原本的版本叫合併（Merge），第一次不用做。兩個工作樹改到同一個地方，合併時會衝突，要由人決定留哪一個。</li>
             <li><b>清理：</b>未採用的實驗分支／Worktree，確認無未提交成果後才清理。</li>
+            <li>
+              <p><b>畫面對不上或按了沒反應：</b>先停，不要重複建立，也不要刪除。</p>
+              <p>看 Sidebar 是否已經有那個工作樹，沒存檔的修改先留著。</p>
+              <p>還是找不到，請工程師用 <code>git worktree list</code> 和 <code>git status</code> 確認實際狀態。</p>
+            </li>
           </ul>
           <p class="note"><b>只整理文件：</b></p>
           <ol class="steps">

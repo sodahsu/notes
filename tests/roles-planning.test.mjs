@@ -208,6 +208,13 @@ for (const page of pages) {
     for (const label of ["Agents Feed", "Activity Center", "Structured Chat", "新版手機 Home", "固定版本", "Manual／Auto／Yolo", "v1.4.316", "Cmd+F", "Unreads", "Select", "popover"]) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
     }
+    for (const caption of section.match(/<figcaption>[\s\S]*?<\/figcaption>/g)) {
+      for (const label of ["看哪裡", "操作目的", "下一步", "常見誤區", "素材", "取用 2026-12-24"]) {
+        assert.ok(caption.includes(label), "caption missing: " + label);
+      }
+    }
+    assert.ok(section.includes("舊版手機 Home"), "old phone image must be labelled as old");
+    assert.ok(html.includes("畫面對不上或按了沒反應"), "UI failure fallback missing");
     // 下列說明寫在同一收合區的「新版功能」清單。
     for (const label of ["Threads view", "Agent Launcher", "需同時啟用 Settings → Experimental 的 App rail 與 Activity Center", "New folder"]) {
       assert.ok(html.includes(label), "chapter missing: " + label);
