@@ -254,7 +254,7 @@ for (const device of viewports) {
           .some(prefix => imgSrc.startsWith(prefix)),
           'Orca screenshots must use official, version-pinned media sources');
       }
-      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select', '操作目的', '常見誤區', '舊版手機 Home']) {
+      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select', '新手不要照抄', '舊版手機 Home']) {
         assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
       }
       for (const term of ['Threads view', 'Agent Launcher', '需同時啟用 Settings → Experimental 的 App rail 與 Activity Center', 'New folder']) {

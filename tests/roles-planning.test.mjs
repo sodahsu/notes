@@ -209,10 +209,12 @@ for (const page of pages) {
       assert.ok(section.includes(label), "visual guide missing: " + label);
     }
     for (const caption of section.match(/<figcaption>[\s\S]*?<\/figcaption>/g)) {
-      for (const label of ["看哪裡", "操作目的", "下一步", "常見誤區", "素材", "取用 2026-12-24"]) {
-        assert.ok(caption.includes(label), "caption missing: " + label);
-      }
+      assert.match(caption, /來源：<a href="https:/, "caption needs its source");
+      const words = caption.replace(/<[^>]+>|\s/g, "").length;
+      assert.ok(words <= 140, "caption too long: " + words);
     }
+    assert.ok((section.match(/Full access/g) || []).length >= 2, "both full-access pictures need the warning");
+    assert.ok(section.includes("2026-12-24 取用"), "image access date missing");
     assert.ok(section.includes("舊版手機 Home"), "old phone image must be labelled as old");
     assert.ok(html.includes("畫面對不上或按了沒反應"), "UI failure fallback missing");
     // 下列說明寫在同一收合區的「新版功能」清單。
