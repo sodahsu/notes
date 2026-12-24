@@ -94,11 +94,28 @@ test("Claude safety entrance preserves freely accessible teaching and states its
   // 上傳前一定要知道的規則不能藏在收合區裡。
   const visible=section.replace(/<details\b[\s\S]*<\/details>/g,"").replace(/<[^>]+>/g,"");
   for(const phrase of [
-    "不要貼、不要上傳：個資、薪資、銀行帳號、密碼、正式帳冊、機密合約。送出後收不回。",
-    "只用公司核准的帳號和服務。桌面版到「設定 → 功能（或系統）→ 電腦控制」，看得到就關掉。",
-    "要用公司資料，先取得核准，並在自己的電腦拿掉姓名、證號、電話、帳號；只換姓名不算匿名。再檢查隱藏工作表、修訂紀錄、檔案屬性，和幾個欄位合起來會不會認出人。",
+    "不要貼、不要上傳圖中六種資料。送出後收不回。",
+    "只用公司核准的帳號和服務。桌面版「設定 → 功能（或系統）→ 電腦控制」看得到就關掉。",
+    "用公司資料要先取得核准，在自己的電腦拿掉姓名、證號、電話、帳號；只換姓名不算匿名。再查隱藏工作表、修訂紀錄、檔案屬性，和欄位合起來會不會認出人。",
     "人事、財務、稅務、法律的結果，要由負責的人覆核。",
   ])assert.ok(visible.includes(phrase),"visible: "+phrase);
+  // 第一句只說「圖中六種資料」，所以六個詞要在圖上看得到，也要寫進替代文字。
+  const shown=section.replace(/<details\b[\s\S]*<\/details>/g,"");
+  const assertSecrets=markup=>{
+    const picture=(markup.match(/<svg\b[\s\S]*?<\/svg>/g)??[]).find(svg=>svg.includes("不能貼、不能傳"))??"";
+    const label=picture.match(/aria-label="([^"]*)"/)?.[1]??"";
+    const words=[...picture.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(([,word])=>word.trim());
+    for(const secret of ["個資","薪資","銀行帳號","密碼","正式帳冊","機密合約"]){
+      assert.ok(words.includes(secret),"圖裡看得到："+secret);
+      assert.ok(label.includes(secret),"替代文字："+secret);
+    }
+  };
+  assertSecrets(shown);
+  // 圖或替代文字少任何一個詞都要失敗
+  for(const secret of ["個資","薪資","銀行帳號","密碼","正式帳冊","機密合約"]){
+    assert.throws(()=>assertSecrets(shown.replace(new RegExp(">\\s*"+secret+"\\s*</text>"),"></text>")),new RegExp("圖裡看得到："+secret));
+    assert.throws(()=>assertSecrets(shown.replace(/aria-label="[^"]*"/g,label=>label.replace(secret,""))),new RegExp("替代文字："+secret));
+  }
   // 職務卡會越過安全區直接跳到練習，練習最上面要自己提醒一次。
   const practice=claude.slice(claude.indexOf('id="guide"'),claude.indexOf('id="guide-stages"'));
   assert.ok(practice.includes("只用公司核准的帳號和本頁的虛構資料，不要放真的公司資料。"));

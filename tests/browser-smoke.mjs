@@ -1485,21 +1485,30 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   });
 }
 
-// HUB-36：工作流程頁剛打開的高度上限。全部展開後必定超過，用來證明量得出超標
-test('HUB-36: workflow page stays short when it opens', { timeout: 60000 }, async () => {
+// HUB-38：各頁剛打開的高度上限。全部展開後必定超過，用來證明量得出超標
+const openingHeights = [
+  ['learning.html', 1995, 3286],
+  ['index.html', 2137, 2622],
+  ['codex-models.html', 2489, 2835],
+  ['claude-guide.html', 3105, 3833],
+  ['workflow.html', 5200, 7450],
+];
+test('HUB-38: pages stay short when they open', { timeout: 120000 }, async () => {
   const browser = await chromium.launch(browserOptions({ headless: true }));
   try {
-    for (const [width, limit] of [[1280, 5200], [390, 7450]]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
-      await page.goto(getPageUrl('workflow.html'), { waitUntil: 'networkidle' });
-      const assertShort = async () => {
-        const height = await page.evaluate(() => document.fonts.ready.then(() => document.documentElement.scrollHeight));
-        assert.ok(height <= limit, `${width}px 剛打開 ${height}px，上限 ${limit}px`);
-      };
-      await assertShort();
-      await page.evaluate(() => document.querySelectorAll('main details').forEach(details => { details.open = true; }));
-      await assert.rejects(assertShort, /上限/);
-      await page.close();
+    for (const [path, wide, narrow] of openingHeights) {
+      for (const [width, limit] of [[1280, wide], [390, narrow]]) {
+        const page = await browser.newPage({ viewport: { width, height: 900 } });
+        await page.goto(getPageUrl(path), { waitUntil: 'networkidle' });
+        const assertShort = async () => {
+          const height = await page.evaluate(() => document.fonts.ready.then(() => document.documentElement.scrollHeight));
+          assert.ok(height <= limit, `${path} ${width}px 高 ${height}px，上限 ${limit}px`);
+        };
+        await assertShort();
+        await page.evaluate(() => document.querySelectorAll('main details').forEach(details => { details.open = true; }));
+        await assert.rejects(assertShort, /上限/);
+        await page.close();
+      }
     }
   } finally {
     await browser.close();
