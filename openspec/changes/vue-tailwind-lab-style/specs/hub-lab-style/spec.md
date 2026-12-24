@@ -2,14 +2,14 @@
 
 ### Requirement: 預先產生的靜態 HTML
 
-六個教材頁與相容鏡像 SHALL 由 Vite + Vue 3 + Tailwind CSS 在 build 時預先產生完整靜態 HTML 並輸出到 `dist/`，檔名與 URL 路徑不變；`dist/index.html` 與 `dist/orca-openspec-designer-guide-with-ui.html` MUST byte-identical。頁面 MUST NOT 載入第三方 JavaScript，也 MUST NOT 以 CDN 載入 Vue 或 Tailwind；同源打包的 JavaScript 可用於 hydrate 互動。
+六個教材頁與相容鏡像 SHALL 由 Vite + Vue 3 + Tailwind CSS 在 build 時預先產生完整靜態 HTML 並輸出到 `dist/`，檔名與 URL 路徑不變；`dist/index.html` 與 `dist/orca-openspec-designer-guide-with-ui.html` MUST byte-identical。頁面除 SPEC HUB-06 的 GA4 外 MUST NOT 載入第三方 JavaScript，也 MUST NOT 以 CDN 載入 Vue 或 Tailwind；同源打包的 JavaScript 可用於 hydrate 互動。
 
 #### Scenario: 無 JavaScript 仍可閱讀
 - **WHEN** 關閉 JavaScript 開啟 `dist/learning.html` 或 `dist/guide.html`
 - **THEN** 所有章節文字、表格與 Prompt 仍完整呈現
 
-#### Scenario: 不載入第三方腳本
-- **WHEN** 檢查任一頁的 `<script src>`
+#### Scenario: HTML 原始碼不含第三方腳本
+- **WHEN** 檢查任一頁 HTML 原始碼的 `<script src>`
 - **THEN** 皆為同源路徑
 
 #### Scenario: 相容鏡像一致

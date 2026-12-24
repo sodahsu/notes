@@ -19,7 +19,7 @@ function onReset() {
 
 <template>
   <Disclosure class="library-panel chapter-row" id="quiz-panel">
-      <template #summary><h2>確認自己是否學會</h2><span>13 題觀念測驗，作答後看解答</span></template>
+      <template #summary><h2>確認自己是否學會</h2><span>13 題觀念測驗</span></template>
       <section class="section" id="quiz">
         <p class="mb-4">可自由練習並查看參考答案，不評分。觀念練習不代表公司授權或實作通過。</p>
         <form class="quiz-card" id="quiz-form" @submit.prevent="onSubmit" @reset="onReset">
@@ -44,7 +44,7 @@ function onReset() {
           <div class="quiz-actions mt-6 flex flex-wrap items-center gap-3">
             <button class="btn primary" type="submit">查看參考答案</button>
             <button class="btn" type="reset">清除選項</button>
-            <span aria-live="polite" class="quiz-result text-note font-semibold" id="quiz-result">{{ resultMessage }}</span>
+            <span aria-live="polite" class="quiz-result text-note" id="quiz-result">{{ resultMessage }}</span>
           </div>
         </form>
       </section>

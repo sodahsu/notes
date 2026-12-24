@@ -313,7 +313,7 @@ for (const [engine, launcher] of engines) {
 for (const [engine, launcher] of engines) {
   test(engine + ' all static entries including home aliases without JavaScript', () => withBrowser(launcher, viewports[1], (browser, base, v) =>
     withPage(browser, base, v, engine + '-all-no-js', async page => {
-      for (const [name, canonical] of [['', ''], ['index.html', ''], ['orca-openspec-designer-guide-with-ui.html', ''], ['guide.html', 'guide.html'], ['claude-guide.html', 'claude-guide.html'], ['codex-models.html', 'codex-models.html'], ['learning.html', 'learning.html'], ['luna-ultracode-guide.html', 'codex-models.html']]) {
+      for (const [name, canonical] of [['', ''], ['index.html', ''], ['orca-openspec-designer-guide-with-ui.html', ''], ['guide.html', 'guide.html'], ['claude-guide.html', 'claude-guide.html'], ['codex-models.html', 'codex-models.html'], ['learning.html', 'learning.html'], ['workflow.html', 'workflow.html'], ['luna-ultracode-guide.html', 'codex-models.html']]) {
         await page.goto(base + name);
         await page.locator('h1').waitFor();
         assert.ok((await page.locator('main').textContent()).trim().length > 100, name + ' missing main content');

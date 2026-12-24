@@ -1,39 +1,40 @@
 <script setup>
 import Btn from "../Btn.vue";
 import Callout from "../Callout.vue";
-import Card from "../Card.vue";
 import Chapter from "../Chapter.vue";
-import FlowMap from "../../../components/FlowMap.vue";
+import Lead from "../Lead.vue";
+import Why from "../art/Why.vue";
+import Glyph from "../art/Glyph.vue";
 </script>
 <template>
 <Chapter id="why" title="Orca 能幫什麼" description="什麼時候需要它，OpenSpec 又是什麼">
-      <p>只問一個問題，用一般聊天就好。要幾個 AI 同時做事，才需要 Orca。</p>
-      <div class="duo max-md:[&>.flow-map]:my-2! md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
-        <FlowMap label="你交代工作，三個 AI 助手分頭做畫面、程式和文件，最後由你檢查成果" from="你|交代工作" :items="['AI 助手|畫面','AI 助手|程式','AI 助手|文件']" to="你|檢查成果" people />
+      <Lead>
+        <template #pic><Why /></template>
+        <p>Orca 是一個桌面程式，寫程式的 AI（coding agent）在裡面工作。AI 用你原本就有的 Claude Code 或 Codex。</p>
+        <p>它把工作樹（專用資料夾）、AI 終端機、瀏覽器、修改對照、Git 和指令放在一起。</p>
         <Callout><b>Orca 不會替你</b>核准需求、保證品質，或救回每個停掉的 AI。</Callout>
+      </Lead>
+      <ul class="grid list-none! gap-4 pl-0! md:grid-cols-3 md:gap-6">
+        <li class="flex gap-3 border-t border-line-soft pt-4 md:flex-col">
+          <Glyph name="folders" label="示意圖：三個資料夾各有一個 AI，檔案分開。" class="w-20 self-start md:w-36" />
+          <div><strong>各做各的，不踩檔案</strong><p class="mt-1">能單獨驗收的功能，各開一個工作樹（Worktree）。裡面的 AI 有自己的終端機和瀏覽器。</p></div>
+        </li>
+        <li class="flex gap-3 border-t border-line-soft pt-4 md:flex-col">
+          <Glyph name="review" label="示意圖：你看修改對照。" class="w-20 self-start md:w-36" />
+          <div><strong>AI 說 Done，你看過才算</strong><p class="mt-1">看修改對照（Diff）、跑測試、用瀏覽器點一遍。沒問題的修改才提交。</p></div>
+        </li>
+        <li class="flex gap-3 border-t border-line-soft pt-4 md:flex-col">
+          <Glyph name="board" label="示意圖：看板上三個 AI，各有自己的狀態。" class="w-20 self-start md:w-36" />
+          <div><strong>誰在做什麼，看得到</strong><p class="mt-1">看得到哪個 AI 在做、在等、做完或卡住。用 worker-show 指令或 Agent Dashboard 查（實驗功能，你的版本不一定有）。</p></div>
+        </li>
+      </ul>
+      <div class="grid gap-4 md:grid-cols-2 md:items-start md:gap-6">
+        <Callout><b>適合：</b>已經在用 Claude Code 或 Codex，想把幾件事分開做、同時做、做完再檢查，或在外面接著工作。<br><b>不適合：</b>只想畫甘特圖，或只用免寫程式的工具做原型。</Callout>
+        <div><strong>OpenSpec 是什麼？</strong><p class="mt-1">一套寫規格的方法和工具。動工前先寫下要做什麼、怎樣算完成，換 AI 接手不用重講。它搭配 Orca 使用，不是 Orca 內建的功能。</p></div>
       </div>
-        <div class="grid gap-4 md:gap-6 md:grid-cols-2">
-        <Card><strong>Orca 是什麼？</strong><p>一個桌面程式，也就是給寫程式的 AI（coding agent）用的開發環境。</p>
-        <p>你可以同時開好幾個 AI，讓它們各自在工作樹（Worktree，這份工作專用的獨立資料夾）做事，再到同一個畫面看進度、檢查修改。</p>
-        <p>AI 用你原本就有的 Claude Code 或 Codex。</p></Card>
-        <Card><strong>OpenSpec 是什麼？</strong><p>一套寫規格的方法和工具：動工前先寫下要做什麼、怎樣算完成，換一個 AI 接手也不用重講。它和 Orca 搭配使用，不是 Orca 內建的功能。</p></Card>
-      </div>
-      <div class="detail-body max-w-none!">
-        <h3>Orca 解決哪三件事與官方文件</h3>
-        <p>Orca 把 Worktree、Agent Terminal、Browser、Diff、Git 與 CLI 放在一起。</p>
-        <Callout><b>適合：</b>已經使用 Claude Code、Codex 等 coding agent，且需要多工、隔離、Review、驗收或遠端工作的人。<b>不適合：</b>只想做甘特圖、純 no-code 原型。</Callout>
-        <div class="grid gap-4 md:gap-6 md:grid-cols-3 my-4">
-        <Card class="accent"><strong>多個功能，不再互相踩檔案</strong><p>每個可獨立驗收的功能使用自己的 Git Worktree。Agent 有自己的工作目錄、終端機與瀏覽器上下文。</p></Card>
-        <Card><strong>AI 做完，不必只相信它說 Done</strong><p>在同一個地方看 Diff、跑測試、操作 Browser，再決定哪些變更可以提交。</p></Card>
-        <Card><strong>多個 Agent，不再只靠記憶追蹤</strong><p>用 Orchestration 管 Run、Task、Dispatch。</p>
-        <p>用 worker-show 或 Agent Dashboard（實驗功能，你的版本不一定有）看誰在工作、等待、完成或受阻。</p></Card>
-      </div>
-        <div class="cta-row mt-3 flex flex-wrap gap-4">
+      <div class="cta-row flex flex-wrap gap-4">
         <Btn href="https://orca.dev/docs" target="_blank" rel="noopener noreferrer">看 Orca 官方定位 ↗</Btn>
         <Btn href="https://orca.dev/docs/first-session" target="_blank" rel="noopener noreferrer">看官方第一個多 Agent 任務 ↗</Btn>
       </div>
-      </div>
       </Chapter>
-
-
 </template>

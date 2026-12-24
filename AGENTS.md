@@ -4,11 +4,12 @@
 
 ## 真相來源
 
-- `learning.html`：Claude、Orca × OpenSpec、Codex 模型與派工（含 Luna × UltraCode）三專題入口；見 SPEC 的 hub-topic-contract。各補充教材單獨 HTML，不改動 Orca 原有教學契約。
+- `learning.html`：Claude、Orca × OpenSpec、Codex 模型與派工（含 Luna × UltraCode）三專題入口，另有把三套串起來的完整示範；見 SPEC 的 hub-topic-contract。各補充教材單獨 HTML，不改動 Orca 原有教學契約。
 
 - `SPEC.md`：landing-mission-contract、完整手冊各種契約及安全規範。
 - `index.html`：極短的 3 情境入門頁；`orca-openspec-designer-guide-with-ui.html`：相同的相容入口鏡像。
 - `guide.html`：原有完整手冊，包含 15 章節、12 種職能、6 種痛點及 13 步深度教學；不能為了縮短首頁而刪掉這些內容。
+- `workflow.html`：完整示範「我的 AI 工作流程」，不算第四套教材；段落見 SPEC 的 workflow-section-contract（HUB-36）。
 - `README.md`：入口摘要，必須與網站定位、功能邊界一致。
 - `tests/*.test.mjs`：規格契約、互動與瀏覽器回歸。
 
@@ -33,6 +34,7 @@
 - 修改首頁情境時，更新 `SPEC.md` 的 LANDING-01～08、landing-mission-contract、首頁鏡像及 Browser Smoke Test；每個入口都必須展示具體成果和對應的詳細教學，不能只做裝飾卡片。
 - 修改完整手冊時，優先維持 `guide.html` 的契約及 15 章節；不要把首頁和完整手冊混為一談。
 
+- 修改工作流程頁：段落增刪或改名時更新 workflow-section-contract 與 `tests/workflow.test.mjs`；內容須符合實際做法，不寫人名、公司、客戶、帳號、私有 repo 名稱與作者，也不寫派工統計、對話紀錄和其他專案的數字。
 - 新增／刪除／更名導覽或頁面章節：同一 PR 更新 `SPEC.md` 的 page-section-contract／chapter-group-contract、HTML、README（若適用）與測試。
 - 新增／修改職能：更新 role-contract、角色卡、Prompt、交付物與人工驗收責任。
 - 新增／修改痛點案例：更新 problem-case-contract、互動按鈕與 Browser Smoke Test。
@@ -54,5 +56,5 @@
 5. 未執行的測試標 NOT_RUN；不可宣稱完成。
 6. `node --test tests/browser-readability.mjs`（本機同樣可加 `PW_CHANNEL=chrome`）補充 320／375／390／768／1280px、真正瀏覽器 200% 縮放、字體實際載入與載不到時的版面。查看 `readability-results.json` 各項狀態與截圖，不能把測試程序完成等同縮放 PASS；代表讀者試讀仍需人工執行。
 
-- AI Learning Hub 文案、README、各頁導覽與共用 editorial lab 色票（HUB-06）／全站 Maple Mono 繁中版字體契約依 SPEC HUB-05～07；頁面原始碼在 `src/`（約定見 `src/README.md`），不得載入第三方 JavaScript。功能 PR 先進 dev；正式發布仍需人工核准，不直接改 main。字體由本站提供，不得改回第三方字體服務；字體測試須區分實際載入與 fallback。閱讀性依 SPEC HUB-08；實際字體、RWD 與人工試讀不能由 CI 或編輯評分取代。
+- AI Learning Hub 文案、README、各頁導覽與共用 editorial lab 色票（HUB-06）／全站 Maple Mono 繁中版字體契約依 SPEC HUB-05～07；頁面原始碼在 `src/`（約定見 `src/README.md`），第三方 JavaScript 只准正式站的 Google Analytics（GA4，SPEC HUB-06），其他一律不得載入。功能 PR 先進 dev；正式發布仍需人工核准，不直接改 main。字體由本站提供，不得改回第三方字體服務；字體測試須區分實際載入與 fallback。閱讀性依 SPEC HUB-08；實際字體、RWD 與人工試讀不能由 CI 或編輯評分取代。
 - 依賴與體積閘門見 `docs/baselines/README.md`：`node scripts/dependency-audit.mjs`（high 以上漏洞與授權）、`node scripts/size-baseline.mjs`（`dist/` 體積預算）；Lighthouse 為手動基線，不接 CI。

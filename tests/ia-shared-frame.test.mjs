@@ -98,8 +98,10 @@ test('Claude states the three framework points in its own chapters instead of a 
   const said = (id, sentence) => assert.ok(plainText(sectionFor(claude, id)).includes(sentence), `#${id}: ${sentence}`);
   said('ch2', '依工作難度及結果品質選擇，不是模型越貴越好。');
   said('ch2', '模型決定能力上限；推理程度決定投入多少思考。');
-  said('ch2', '並不會新增工具權限，也不保證正確。');
-  said('ch8', '向 Claude 提問是由你逐輪引導；交辦是由你訂目標與限制，Claude 執行多步驟工作並回報。');
+  said('ch2', '選較強模型、調高推理程度也不會增加權限。');
+  said('ch2', '回答、金額、日期、法律和合約解讀都可能錯');
+  // 第 8 章只連到對照區，提問和交辦的分別由對照區的圖說
+  for (const words of ['提問：你一句，它一句', '交辦：你給目標，它交回一疊']) said('compare', words);
   said('ch11', '可要求 Claude 在功能支援時使用子代理人；由主代理人彙整結果。');
 });
 

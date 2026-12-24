@@ -4,4 +4,5 @@ export const topicLinks = [
   ['claude','Claude','claude-guide.html'],
   ['orca','Orca','index.html'],
   ['codex','Codex','codex-models.html'],
+  ['workflow','工作流程','workflow.html'],
 ];
