@@ -56,6 +56,7 @@ export const ADVANCED_TOPICS = [
   { task: '想做專用小工具', name: 'Claude Code', desc: '由 IT 審查程式與執行權限。', id: 'ch9' },
 ];
 
+// label 裡的 | 是章節索引可以斷行的位置，顯示時拿掉；中文沒有標示就會把詞拆開。
 export const CHAPTER_GROUPS = [
   {
     "title": "初階",
@@ -63,27 +64,27 @@ export const CHAPTER_GROUPS = [
       {
         "id": "ch1",
         "num": "01",
-        "label": "第一次使用 Claude"
+        "label": "第一次|使用 Claude"
       },
       {
         "id": "ch2",
         "num": "02",
-        "label": "選擇模型與推理程度"
+        "label": "選擇模型|與推理程度"
       },
       {
         "id": "ch3",
         "num": "03",
-        "label": "認識 5 小時與每週額度"
+        "label": "認識 5 小時|與每週額度"
       },
       {
         "id": "ch4",
         "num": "04",
-        "label": "讓 Claude 聽懂你的工作需求"
+        "label": "讓 Claude 聽懂|你的工作需求"
       },
       {
         "id": "ch5",
         "num": "05",
-        "label": "附件、資料安全與基本驗收"
+        "label": "附件、資料安全|與基本驗收"
       }
     ]
   },
@@ -93,52 +94,52 @@ export const CHAPTER_GROUPS = [
       {
         "id": "ch6",
         "num": "06",
-        "label": "建立自己的工作助手"
+        "label": "建立自己的|工作助手"
       },
       {
         "id": "ch7",
         "num": "07",
-        "label": "文件比對、試算表與資料查證"
+        "label": "文件比對、|試算表與|資料查證"
       },
       {
         "id": "ch8",
         "num": "08",
-        "label": "交辦工作：讓 Claude 完成多步驟任務"
+        "label": "交辦工作：讓 Claude |完成|多步驟任務"
       },
       {
         "id": "ch9",
         "num": "09",
-        "label": "Claude Code：建立小型工作工具"
+        "label": "Claude Code：建立|小型工作工具"
       },
       {
         "id": "ch10",
         "num": "10",
-        "label": "技能（Skill）：讓 Claude 記住工作方法"
+        "label": "技能（Skill）：讓 Claude |記住|工作方法"
       },
       {
         "id": "ch11",
         "num": "11",
-        "label": "代理人（Agent）：讓 AI 執行與分工"
+        "label": "代理人（Agent）：讓 AI |執行與分工"
       },
       {
         "id": "ch12",
         "num": "12",
-        "label": "排程（Schedule）：將例行工作設定成排程"
+        "label": "排程（Schedule）：將例行工作|設定成排程"
       },
       {
         "id": "ch13",
         "num": "13",
-        "label": "MCP：連接 Claude 與外部工具"
+        "label": "MCP：連接 Claude |與外部工具"
       },
       {
         "id": "ch14",
         "num": "14",
-        "label": "資安必修：授權、外傳與異常處理"
+        "label": "資安必修：授權、外傳|與異常處理"
       },
       {
         "id": "ch15",
         "num": "15",
-        "label": "完成一個可重複的工作流程"
+        "label": "完成一個|可重複的|工作流程"
       }
     ]
   },
@@ -148,7 +149,7 @@ export const CHAPTER_GROUPS = [
       {
         "id": "ch16",
         "num": "16",
-        "label": "官方操作參考與速查"
+        "label": "官方操作|參考與速查"
       }
     ]
   }

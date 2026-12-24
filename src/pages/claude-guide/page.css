@@ -135,11 +135,15 @@
 
   /* 章節索引：群組與連結的 class 名稱由規格測試比對，不掛工具類別 */
   /* 手機兩欄省長度；搜尋時小節清單要跟著所屬章節，改回單欄 */
-  .claude-page .chapter-nav-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); align-content: start; gap: 4px 12px; }
+  .claude-page .chapter-nav-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); align-content: start; column-gap: 12px; }
   .claude-page .searching .chapter-nav-group { grid-template-columns: minmax(0, 1fr); }
-  .claude-page .chapter-nav-group > p { grid-column: 1 / -1; border-bottom: 1px solid var(--color-line-soft); font-size: var(--lab-text-min); font-weight: 600; color: var(--color-ink-2); }
-  .claude-page .chapter-link { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; font-size: var(--lab-text-min); line-height: 1.4; text-wrap: balance; }
-  .claude-page .chapter-link > span { flex: none; font-weight: 600; color: var(--color-ink-2); }
+  .claude-page .chapter-nav-group > p { grid-column: 1 / -1; margin: 0; padding-bottom: 4px; border-bottom: 1px solid var(--color-ink); font-size: var(--lab-text-min); font-weight: 600; color: var(--color-ink-2); }
+  /* 列高交給固定內距，一行和兩行的上下留白才會一樣 */
+  .claude-page .chapter-link { position: relative; display: flex; align-items: flex-start; gap: 8px; min-height: 44px; min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--color-line-soft); font-size: var(--lab-text-min); line-height: 1.4; }
+  .claude-page .chapter-num { flex: none; width: 2.5ch; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
+  .claude-page .chapter-title { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .claude-page .chapter-name { display: block; }
+  .claude-page .chapter-desc { display: block; color: var(--color-ink-2); }
   .claude-page .chapter-link:hover, .claude-page .section-link { text-decoration: underline; }
   .claude-page .section-hits { grid-column: 1 / -1; padding-left: 16px; border-left: 1px solid var(--color-line-soft); }
   .claude-page .section-link { display: flex; align-items: center; min-height: 44px; font-size: var(--lab-text-min); }

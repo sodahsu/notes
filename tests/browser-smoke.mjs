@@ -1081,6 +1081,67 @@ for (const device of viewports) {
   }));
 }
 
+// 章節索引的排版：固定內距、號碼對齊首行、最多兩行、手機不顯示說明。
+for (const width of [1280, 1024, 768, 390, 320]) {
+  test('claude chapter index layout ' + width + ': even rows, aligned numbers, no split or clipped titles', () => onGuide({viewport: {width, height: 900}}, {}, async page => {
+    await page.goto(getPageUrl('claude-guide.html'), {waitUntil: 'networkidle'});
+    await page.locator('#library > summary').click();
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await page.locator('.chapter-link').evaluateAll(links => links.map(a => {
+      const [num, title] = a.children;
+      const box = a.getBoundingClientRect();
+      const style = getComputedStyle(a);
+      // 只量看得到的字：螢幕閱讀器專用的冒號與手機上的說明不算
+      const chars = [];
+      const walker = document.createTreeWalker(title ?? a, NodeFilter.SHOW_TEXT);
+      for (let node; (node = walker.nextNode());) {
+        if (getComputedStyle(node.parentElement).position === 'absolute') continue;
+        for (let i = 0; i < node.length; i++) {
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const rect = range.getClientRects()[0];
+          if (rect) chars.push({c: node.data[i], top: Math.round(rect.top), left: rect.left, right: rect.right});
+        }
+      }
+      const tops = [...new Set(chars.map(x => x.top))];
+      const desc = a.querySelector('.chapter-desc');
+      return {
+        id: a.dataset.chapter,
+        nameWeight: getComputedStyle(a.querySelector('.chapter-name') ?? a).fontWeight,
+        text: a.textContent.replace(num?.textContent ?? '', '').trim(),
+        height: box.height,
+        padding: [parseFloat(style.paddingTop), parseFloat(style.paddingBottom)],
+        border: style.borderBottomWidth,
+        numOffset: num && title ? Math.abs(num.getBoundingClientRect().top - title.getBoundingClientRect().top) : null,
+        textLeft: title ? Math.round(title.getBoundingClientRect().left - box.left) : null,
+        lines: tops.map(top => chars.filter(x => x.top === top).map(x => x.c).join('')),
+        clipped: a.scrollWidth > a.clientWidth || chars.some(x => x.left < box.left - 1 || x.right > box.right + 1),
+        descWidth: desc ? desc.getBoundingClientRect().width : null,
+      };
+    }));
+    assert.equal(rows.length, 16);
+    for (const row of rows) {
+      assert.ok(row.padding[0] >= 8 && row.padding[0] === row.padding[1], row.id + ' padding ' + row.padding);
+      assert.ok(row.height >= 44, row.id + ' touch target');
+      assert.equal(row.border, '1px', row.id);
+      assert.ok(row.numOffset !== null && row.numOffset < 2, row.id + ' number aligns with first line');
+      assert.ok(row.lines.length <= 2, row.id + ' ' + row.lines.join(' / '));
+      assert.equal(row.clipped, false, row.id);
+      if (row.descWidth !== null) assert.equal(row.descWidth > 1, width >= 768, row.id + ' description');
+    }
+    assert.equal(new Set(rows.map(row => row.textLeft)).size, 1, 'title column');
+    assert.deepEqual([...new Set(rows.map(row => row.nameWeight))], ['400'], 'every name has the same weight');
+    assert.equal(rows.find(row => row.id === 'ch10').text, '技能（Skill）：讓 Claude 記住工作方法');
+    for (const [id, word] of [['ch5', '基本驗收'], ['ch15', '可重複']]) {
+      const {lines} = rows.find(row => row.id === id);
+      assert.ok(lines.some(line => line.includes(word)), id + ' splits ' + word + ': ' + lines.join(' / '));
+    }
+    const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    assert.ok(size[0] <= size[1], 'horizontal overflow ' + size);
+  }));
+}
+
 const keywordTargets = readFileSync(new URL('../SPEC.md', import.meta.url), 'utf8')
   .split('<!-- hub-keyword-contract:start -->')[1].split('<!-- hub-keyword-contract:end -->')[0]
   .trim().split('\n').slice(2).map(line => line.split('|')[2].trim());
