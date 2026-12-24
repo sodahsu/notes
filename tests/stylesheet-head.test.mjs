@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { readFileSync } from './helpers.mjs';
 
 test('HUB-06: every built page loads local stylesheets in <head>, after the template styles', () => {
-  const pages = ['learning.html', 'index.html', 'orca-openspec-designer-guide-with-ui.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html'];
+  const pages = ['learning.html', 'index.html', 'orca-openspec-designer-guide-with-ui.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'workflow.html'];
   const local = /<link\b[^>]*rel="stylesheet"[^>]*href="\.\/[^"]+\.css"[^>]*>/g;
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');

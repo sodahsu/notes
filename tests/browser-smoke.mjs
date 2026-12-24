@@ -390,6 +390,8 @@ async function assertReadableTypography(page, path) {
 }
 
 // Learning Hub: keep the original Orca browser tests and exercise supplemental entry points.
+const hubEntries = readFileSync('SPEC.md', 'utf8').match(/<!-- hub-topic-contract:start -->([\s\S]*?)<!-- hub-topic-contract:end -->/)[1]
+  .trim().split('\n').slice(2).map(row => row.split('|')[1].trim());
 for (const device of viewports) {
   test('learning hub and standalone guides '+device.name, async () => {
     // Prerendered Vue pages load same-origin ES modules when these fixtures use file URLs.
@@ -400,10 +402,10 @@ for (const device of viewports) {
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       const local=getPageUrl('learning.html');
       await page.goto(local,{waitUntil:'domcontentloaded'});
-      const paths=['claude-guide.html','index.html','codex-models.html'];
+      const paths=hubEntries;
       assert.equal(await page.locator('.topic-link').count(),paths.length);
       assert.equal(await page.locator('.task-card').count(),0);
-      assert.deepEqual(await page.locator('.topic-group > h3').allInnerTexts(),['辦公應用','AI 開發']);
+      assert.deepEqual(await page.locator('.topic-group > h3').allInnerTexts(),['辦公應用','AI 開發','完整示範']);
       assert.equal(await page.locator('.lab-nav a[aria-current="page"]').count(),1);
       const useAccordion=page.locator('#how details');
       const accordionSummary=useAccordion.locator('summary');
@@ -1142,6 +1144,15 @@ for (const device of viewports) {
         return hit === el.closest('.topic-card').querySelector('.topic-link');
       }), 'whole card opens its topic');
     }
+    // 完整示範是一列連結：掛在自己的 h3 下，整列可點，手機不撐出畫面。
+    const row = page.locator('.topic-group:has(> h3#group-example) > a.topic-link');
+    assert.equal(await row.getAttribute('href'), 'workflow.html');
+    await row.scrollIntoViewIfNeeded();
+    assert.ok(await row.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const inside = [[box.left + 2, box.top + 2], [box.right - 2, box.bottom - 2]].every(([x, y]) => el.contains(document.elementFromPoint(x, y)));
+      return inside && box.height >= 56 && document.documentElement.scrollWidth <= document.documentElement.clientWidth;
+    }), 'the whole demo row is clickable and fits');
     if (device.viewport.width < 768) {
       await page.goto(getPageUrl('learning.html'), {waitUntil: 'networkidle'});
       const cta = page.locator('[data-hero-band] a > span:last-child');
@@ -1231,7 +1242,7 @@ test('HUB-30 768: learning hero art stays clear of the call to action', () => on
 // HUB-32：插畫是裝飾，不可蓋住任何文字，也不可被裁掉或撐出水平捲動。
 for (const [width, height] of [[320, 700], [390, 844], [768, 900], [1024, 768], [1280, 800]]) {
   test('HUB-32 ' + width + ': hero art covers no text on any page', () => onGuide({viewport: {width, height}}, {}, async page => {
-    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html']) {
+    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html']) {
       await page.goto(getPageUrl(path), {waitUntil: 'load'});
       await page.evaluate(() => document.fonts.ready);
       await page.addStyleTag({content: '*,*::before,*::after{animation:none!important}'});
@@ -1277,7 +1288,7 @@ for (const device of viewports) {
       requestAnimationFrame(tick);
     });
     const flashes = [];
-    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html']) {
+    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html']) {
       await page.goto(getPageUrl(path), {waitUntil: 'load'});
       // 沒記到影格代表沒有觀察到任何事，不能當成通過。
       await page.waitForFunction(() => window.__frames.length >= 5);
@@ -1289,7 +1300,7 @@ for (const device of viewports) {
 }
 
 // 介面一致性（HUB-11、HUB-15、HUB-21）：以下各項改壞時必須失敗
-const consistencyPages = ['learning.html', 'claude-guide.html', 'index.html', 'guide.html', 'codex-models.html'];
+const consistencyPages = ['learning.html', 'claude-guide.html', 'index.html', 'guide.html', 'codex-models.html', 'workflow.html'];
 for (const width of [1280, 768, 390]) {
   const device = {viewport: {width, height: width < 768 ? 844 : 900}};
   test('HUB-21 HUB-11 ' + width + ': only off-site menu links show an arrow and the current topic looks the same', () => onGuide(device, {}, async page => {
@@ -1366,4 +1377,49 @@ for (const device of viewports) {
     await page.goto(getPageUrl('guide.html') + '#role-pm', {waitUntil: 'networkidle'});
     assert.equal(new URL(page.url()).hash, '#role-pm');
   }));
+}
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+  test(`workflow example popover opens, fits and closes at ${viewport.width}`, { timeout: 60000 }, async () => {
+    const browser = await chromium.launch(browserOptions({ headless: true }));
+    try {
+      for (const javaScriptEnabled of [true, false]) {
+        const context = await browser.newContext({ viewport, javaScriptEnabled });
+        const page = await context.newPage();
+        await page.goto(getPageUrl('workflow.html'), { waitUntil: 'networkidle' });
+        await page.locator('#feature-flow > summary').click();
+        const open = page.locator('#feature-flow button[popovertarget="flow-example"]').first();
+        const title = page.locator('#flow-example-title');
+        assert.equal(await title.isVisible(), false, 'hidden before opening');
+        await open.click();
+        assert.equal(await title.isVisible(), true, `opens (JavaScript ${javaScriptEnabled})`);
+        if (javaScriptEnabled) {
+          assert.deepEqual(await page.evaluate(() => [document.documentElement, ...document.querySelectorAll('#flow-example, #flow-example *')]
+            .filter(e => (e === document.documentElement ? e.scrollWidth - innerWidth : /auto|scroll/.test(getComputedStyle(e).overflowX) ? e.scrollWidth - e.clientWidth : 0) > 1)
+            .map(e => e.tagName + ' ' + e.className)), [], 'no sideways scrolling');
+          if (viewport.width < 500) {
+            // 捲到最底後關閉鈕要還在原位而且點得到
+            assert.equal(await page.evaluate(() => {
+              const panel = document.querySelector('#flow-example [popovertargetaction="hide"] ~ div');
+              panel.scrollTop = panel.scrollHeight;
+              const button = [...panel.querySelectorAll('button')].find(e => e.textContent.trim() === '關閉'), r = button.getBoundingClientRect();
+              return panel.scrollTop > 0 && r.top >= 0 && r.bottom <= innerHeight && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === button;
+            }), true, 'close button stays reachable after scrolling to the bottom');
+          }
+          const closers = [
+            ['Escape', () => page.keyboard.press('Escape')],
+            ['close button', () => page.getByRole('button', { name: '關閉' }).click()],
+            ['outside click', () => page.mouse.click(3, 3)],
+          ];
+          for (const [name, close] of closers) {
+            if (!await title.isVisible()) await open.click();
+            await close();
+            assert.equal(await title.isVisible(), false, `${name} closes`);
+            assert.equal(await open.evaluate(e => e === document.activeElement), true, `${name} returns focus`);
+          }
+        }
+        await context.close();
+      }
+    } finally { await browser.close(); }
+  });
 }

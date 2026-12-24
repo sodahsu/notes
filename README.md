@@ -18,6 +18,8 @@
 
 Orca 是讓 AI 寫程式工具在上面工作的開發環境，本身不是 AI 模型；OpenSpec 是搭配使用的規格整理方法，不是 Orca 內建功能。
 
+想看一個人實際怎麼帶多個 AI 代理人做事，讀完整示範[我的 AI 工作流程](https://sodahsu.github.io/notes/workflow.html)：用 OpenSpec 寫規格、Orca 派工、Git worktree 隔開檔案，附一次真實案例、派工單、派工分級表、虛構後台的拆法、看門狗、驗收方法和出過的狀況。
+
 ## 怎麼開始
 
 1. 打開[學習中心](https://sodahsu.github.io/notes/learning.html)，選一套教材。已經知道要查什麼，可以用頁面上的「依關鍵字找」。

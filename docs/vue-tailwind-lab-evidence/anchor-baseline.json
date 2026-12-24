@@ -278,7 +278,8 @@
       "index.html",
       "learning.html",
       "learning.html",
-      "luna-ultracode-guide.html"
+      "luna-ultracode-guide.html",
+      "workflow.html#flow"
     ]
   },
   "claude-guide.html": {
@@ -493,7 +494,8 @@
       "learning.html",
       "luna-ultracode-guide.html",
       "luna-ultracode-guide.html",
-      "luna-ultracode-guide.html"
+      "luna-ultracode-guide.html",
+      "workflow.html#split"
     ]
   },
   "luna-ultracode-guide.html": {
@@ -523,6 +525,81 @@
       "learning.html",
       "luna-ultracode-guide.html",
       "luna-ultracode-guide.html"
+    ]
+  },
+  "workflow.html": {
+    "ids": [
+      "app",
+      "ask-me",
+      "backoffice",
+      "brief",
+      "check",
+      "dispatch",
+      "feature-flow",
+      "flow",
+      "flow-example",
+      "flow-example-title",
+      "launch",
+      "levels",
+      "memory",
+      "merge",
+      "more",
+      "next-topic-title",
+      "overview",
+      "review",
+      "setup",
+      "sources",
+      "spec",
+      "spec-flow",
+      "spec-how",
+      "split",
+      "tests",
+      "trouble",
+      "watch",
+      "workflow-title",
+      "worktree"
+    ],
+    "links": [
+      "#check",
+      "#check",
+      "#dispatch",
+      "#dispatch",
+      "#feature-flow",
+      "#flow",
+      "#flow",
+      "#launch",
+      "#launch",
+      "#launch",
+      "#merge",
+      "#spec",
+      "#spec",
+      "#tests",
+      "#worktree",
+      "#worktree",
+      "claude-guide.html",
+      "claude-guide.html#ch10",
+      "claude-guide.html#claude-model-effort",
+      "codex-models.html",
+      "codex-models.html#effort",
+      "codex-models.html#models",
+      "guide.html#git-worktree",
+      "guide.html#openspec",
+      "guide.html#orchestration",
+      "guide.html#quickstart",
+      "guide.html#reference",
+      "guide.html#safety",
+      "guide.html#watchdog",
+      "https://git-scm.com/docs/git-worktree",
+      "https://github.com/Fission-AI/OpenSpec",
+      "https://orca.dev/docs/cli/orchestration",
+      "https://orca.dev/docs/cli/skills",
+      "index.html",
+      "index.html",
+      "learning.html",
+      "learning.html",
+      "learning.html",
+      "workflow.html",
+      "workflow.html"
     ]
   }
 }

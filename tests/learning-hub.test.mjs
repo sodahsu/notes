@@ -5,13 +5,15 @@ import {test} from "node:test";
 import {inflateRawSync} from "node:zlib";
 import {stripSlotBoundaries} from "./ssr-link-markup.mjs";
 const read=p=>readFileSync(p,"utf8");
-const spec=read("SPEC.md"), hub=read("learning.html"), home=read("index.html"), claude=read("claude-guide.html"), guide=read("guide.html"), codex=read("codex-models.html");
+// 問題句在頓號處分成幾個 span 只為了換行，比對文字前先拿掉。
+const joinQuestions = html => html.replace(/<p class="question[^"]*">[\s\S]*?<\/p>/g, p => p.replace(/<!--[\s\S]*?-->|<span class="inline-block">|<\/span>/g, ''));
+const spec=read("SPEC.md"), hub=joinQuestions(read("learning.html")), home=read("index.html"), claude=read("claude-guide.html"), guide=read("guide.html"), codex=read("codex-models.html"), workflow=read("workflow.html");
 const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x?.endsWith(".html"));
-test("three topics follow contract and preserve original entry",()=>{assert.equal(rows.length,3);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(path).length>1000);assert.ok(read("README.md").includes(path)||path==="index.html");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab[ "]/g)||[]).length,3);});
-test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-effort","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
+test("topic entries follow contract and preserve original entry",()=>{assert.equal(rows.length,(hub.match(/class="topic-link[ "]/g)||[]).length);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(path).length>1000);assert.ok(read("README.md").includes(path)||path==="index.html");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab[ "]/g)||[]).length,3);});
+test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html","workflow.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-effort","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
 
 test("shared palette, self-hosted font and unified introduction",()=>{
-  for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html"]){
+  for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html","workflow.html"]){
     const html=read(path);
     const styles = [
       ...[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(([, css]) => css),
@@ -37,10 +39,10 @@ test("shared palette, self-hosted font and unified introduction",()=>{
   const docs=read("docs/maintaining.md");assert.match(docs,/Maple Mono/);assert.match(docs,/scripts\/make-fonts\.py/);assert.match(docs,/`dev`/);
 });
 
-// The four existing cards explain a concrete task, its result, and the next action.
+// Every entry card explains a concrete task, its result, and the next action.
 test("learning entry supports task-first reading and next actions",()=>{
   const cards=[...hub.matchAll(/<article class="topic-card[^"]*">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
-  assert.equal(cards.length,rows.length);
+  assert.equal(cards.length,rows.filter(path=>path!=="workflow.html").length);
   for(const [i,card] of cards.entries()){
     assert.match(card,/<p class="question[^"]*">[^<]+<\/p>/);
     assert.match(card,/<p class="audience[^"]*">適合：[^<]+<\/p>/);
@@ -54,7 +56,7 @@ test("model and orchestration guides provide a first-use example",()=>{
   assert.match(codex,/可選模型依方案而異。<\/p>[\s\S]*現在試一次<\/h3><ol[^>]*><li>[^<]*\/model。還沒裝？<a[^>]*href="https:\/\/learn\.chatgpt\.com\/docs\/codex\/cli"[^>]*>看官方安裝說明 ↗<\/a><\/li><li>選 GPT-6\.1 Terra 和 Low。<\/li><li>[^<]*只改這個檔案[^<]*<\/li><li>打開 README，確認只多了那一句。<\/li><\/ol>[\s\S]*id="effort"/);
   assert.doesNotMatch(codex,/主代理/);
   assert.match(stripSlotBoundaries(hub),/<a[^>]*href="claude-guide\.html#guide"[^>]*>(<!--[^>]*-->)*<span[^>]*>第一次用 AI？<\/span><span[^>]*>先請 Claude 幫你寫一封信 →<\/span>/);
-  assert.equal((hub.match(/<p class="what [^"]*">[^<]+<\/p>/g)||[]).length,3);
+  assert.equal((hub.match(/<p class="what [^"]*">[^<]+<\/p>/g)||[]).length,rows.filter(path=>path!=="workflow.html").length);
   assert.match(codex,/找你的工作，照右欄選。/);
   assert.match(codex,/第一次試用/);
 });
@@ -66,7 +68,7 @@ test("Claude entrance and practice explain the first action and manual verificat
   assert.match(claude,/依工作需要選學進階功能/);
 });
 
-test("three topics contain no completion tracking, storage, scoring, or gated answers",()=>{
+test("topics and the worked example contain no completion tracking, storage, scoring, or gated answers",()=>{
   for(const path of rows){
     const html=read(path);
     assert.doesNotMatch(html,/<progress\b|role="progressbar"|type="checkbox"|data-done=/i,path);

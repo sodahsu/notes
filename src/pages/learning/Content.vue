@@ -9,14 +9,15 @@ import Card from '../../components/ui/Card.vue';
 import Callout from '../../components/ui/Callout.vue';
 import Disclosure from '../../components/ui/Disclosure.vue';
 
-// 依讀者的工作分兩組；每張卡先寫讀者手上的工作，再寫這套教材教什麼。
+// 三套教材依讀者的工作分兩組，每張卡先寫這是什麼，再寫讀者手上的工作。
+// 完整示範把三套串起來、不算第四套教材，所以不做卡片，放在下面單獨一列連結。
 const groups = [
   { id: 'office', title: '辦公應用', span: '', columns: '', topics: [
     { icon: 'doc', title: 'Claude App', what: '聽得懂中文的 AI 助理', question: '比對兩版文件、整理會議紀錄、核對報表資料', audience: '適合：行政、財務、人資', action: '開始 Claude 入門', href: 'claude-guide.html' },
   ] },
   { id: 'dev', title: 'AI 開發', span: 'lg:col-span-2', columns: 'md:grid-cols-2', topics: [
-    { icon: 'people', title: 'Orca × OpenSpec', what: '讓多個 AI 分頭做事，再由你檢查', question: '需求一直改、畫面要調整、多個 AI 同時開工難管理', audience: '適合：PM、SA、設計、工程', action: '選擇工作情境', href: 'index.html' },
-    { icon: 'code', title: 'Codex 模型與派工', what: 'Codex 是 OpenAI 的寫程式 AI', question: '這個開發任務該用哪個模型？', audience: '適合：AI 開發使用者、團隊主管', action: '比較模型與派工方式', href: 'codex-models.html' },
+    { icon: 'people', title: 'Orca × OpenSpec', what: '讓多個 AI 分頭做事，再由你檢查', question: '需求一直改、畫面要調整、多個 AI 難管理', audience: '適合：PM、SA、設計、工程', action: '選擇工作情境', href: 'index.html' },
+    { icon: 'code', title: 'Codex 模型與派工', what: 'OpenAI 的寫程式 AI', question: '這個開發任務該用哪個模型？', audience: '適合：開發者、團隊主管', action: '比較模型與派工方式', href: 'codex-models.html' },
   ] },
 ];
 
@@ -60,6 +61,10 @@ const keywords = [
               <Card v-for="topic in group.topics" :key="topic.href" v-bind="topic" />
             </div>
           </section>
+          <section class="topic-group min-w-0 lg:col-span-3" aria-labelledby="group-example">
+            <h3 id="group-example" class="mb-3 text-body font-bold">完整示範</h3>
+            <SiteLink class="topic-link group flex min-h-14 items-center justify-between gap-3 bg-ink px-5 py-2 text-body text-white md:px-6" href="workflow.html"><span class="flex min-w-0 flex-wrap items-baseline gap-x-4"><span class="font-bold">我的 AI 工作流程</span><span>從一句話做到上線</span></span><span class="shrink-0 text-2xl font-bold transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></SiteLink>
+          </section>
         </div>
       </Container>
     </section>
@@ -80,7 +85,7 @@ const keywords = [
         <SectionTitle title="教材使用說明" />
         <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-6">
           <Callout class="lg:col-span-4"><Icon name="lock" class="m-0! shrink-0" /><p>正式資料、權限與執行結果，須由你或權責人員確認。</p></Callout>
-          <Disclosure class="lg:col-span-8" title="三套教材教什麼、怎麼練習">
+          <Disclosure class="lg:col-span-8" title="教什麼、怎麼練習">
             <p><strong>Claude App：</strong>從第一次對話開始，選擇行政、財務或人資的練習，照著操作畫面完成。熟悉後再選學交辦工作、Skills 與 MCP。</p>
             <p><strong>Orca × OpenSpec：</strong>先選一個常見問題，看整理前後的差異；再到完整手冊學習規格、Worktree、多 Agent 協作與驗收。</p>
             <p><strong>Codex 模型與派工：</strong>比較 Astra、Sol、Terra、Luna，再看推理程度（Effort）、Max、Ultra 與成本；也看 Luna × UltraCode 怎麼分工與驗收。</p>

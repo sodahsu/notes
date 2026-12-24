@@ -11,7 +11,8 @@ defineProps({ icon: String, title: String, what: String, question: String, audie
       <Icon :name="icon" class="absolute top-5 right-5 m-0! size-12! md:top-6 md:right-6 lg:size-14!" />
       <h4 class="min-h-14 text-balance break-keep pr-16 text-card font-bold underline-offset-4 group-hover:underline">{{ title }}</h4>
       <p class="what text-body text-ink-2">{{ what }}</p>
-      <p class="question mt-2 mb-6 text-lg/relaxed font-bold">{{ question }}</p>
+      <!-- 每個頓號段落各自成塊，換行才落在頓號後面。不用 break-keep：WebKit 在 keep-all 下不會在全形標點後換行，會撐出卡片 -->
+      <p class="question mt-2 mb-6 text-lg/relaxed font-bold"><span v-for="part in question.split(/(?<=、)/)" :key="part" class="inline-block">{{ part }}</span></p>
       <!-- 分隔線放外層：段落有 36em 行長上限，線掛在段落上會拉不滿 -->
       <div class="mt-auto border-t border-line-soft pt-4 text-body text-ink-2">
         <p class="audience">{{ audience }}</p>
