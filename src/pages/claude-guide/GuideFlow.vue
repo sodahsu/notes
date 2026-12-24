@@ -117,13 +117,13 @@ defineExpose({ setStep });
 
 <template>
   <section id="guide" class="guide-shell scroll-mt-6" aria-labelledby="guide-title">
-    <Container class="py-8 md:py-12">
+    <Container class="py-4 md:py-10">
       <SectionTitle id="guide-title" title="第一個練習" />
       <div class="callout warning">
         只用公司核准的帳號和本頁的虛構資料，不要放真的公司資料。
       </div>
 
-      <div aria-label="教學主題" class="guide-stages my-6 grid grid-cols-2 gap-2 md:grid-cols-5 [&>:last-child]:col-span-2 md:[&>:last-child]:col-span-1" id="guide-stages">
+      <div aria-label="教學主題" class="guide-stages my-4 grid md:my-6 grid-cols-2 gap-2 md:grid-cols-5 [&>:last-child]:col-span-2 md:[&>:last-child]:col-span-1" id="guide-stages">
         <button
           v-for="(label, idx) in STAGE_LABELS"
           :key="label"
@@ -143,7 +143,7 @@ defineExpose({ setStep });
 
       <article class="guide-card min-w-0" id="guide-card">
         <!-- 有操作圖的步驟在桌機左右並排，讀者邊看圖邊做 -->
-        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <div class="grid gap-4 md:gap-6 lg:grid-cols-12 lg:items-start">
         <div class="min-w-0" :class="currentStep.image ? 'lg:col-span-5' : 'lg:col-span-9'">
         <div class="guide-heading">
           <span class="sr-only" id="guide-kicker">{{ STAGE_LABELS[stageIndex] }}</span>

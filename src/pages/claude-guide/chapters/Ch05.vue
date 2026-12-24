@@ -22,7 +22,6 @@ const prompt1 = '請只依這份附件整理：① 文件目的；② 三個重�
     title="附件、資料安全與基本驗收"
     check="能用核准的測試附件整理重點，核對原文並辨識敏感資料。"
   >
-    <p class="path"><strong>介面對照：</strong>聊天 → ＋（附件）→ 新增測試檔案</p>
     <ScreenGuide no="05" title="上傳檔案與查核" :steps="steps05" href="https://support.claude.com/en/articles/8241126" />
     <p class="subtitle">Claude 是協助整理與起草的工具，最後仍由行政人員確認。</p>
     <h3 id="ch5-s1" class="heading-2">1. 讓 Claude 閱讀附件</h3>

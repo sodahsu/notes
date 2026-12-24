@@ -35,7 +35,6 @@ const prompt1 = '只使用已核准的測試行事曆，查找本週名稱為「
     title="MCP：連接 Claude 與外部工具"
     check="能查閱 MCP 權限、完成唯讀測試並停用連接器。"
   >
-    <p class="path"><strong>介面對照：</strong>自訂 → 連接器 → 權限；本機擴充由 IT 設定</p>
     <ScreenGuide no="12" title="MCP／雲端連接器" :steps="steps12" href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" />
     <ScreenGuide no="13" title="MCP：工具權限與最小授權" :steps="steps13" href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" />
     <ScreenGuide no="14" title="MCP：桌面擴充功能（IT 管理）" :steps="steps14" href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop" />

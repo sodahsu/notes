@@ -19,7 +19,6 @@ const steps04 = [
     title="認識 5 小時與每週額度"
     check="能找到使用量，指出當次及每週額度與各自重設時間。"
   >
-    <p class="path"><strong>介面對照：</strong>設定 → 使用量</p>
     <ScreenGuide no="04" title="額度查看" :steps="steps04" href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" />
     <p class="subtitle">額度代表可使用的運算量，不是可以連續使用的時數。</p>
     <h3 id="ch3-s1" class="heading-2">1. 兩種額度分開計算</h3>

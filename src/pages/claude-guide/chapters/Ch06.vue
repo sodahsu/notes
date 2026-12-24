@@ -27,7 +27,6 @@ const prompt1 = `你是行政文書助手。請使用台灣繁體中文，語氣
     title="建立自己的工作助手"
     check="能建立專案或固定提示詞，確認可見性及使用範圍。"
   >
-    <p class="path"><strong>介面對照：</strong>專案（Projects）→ 新增專案</p>
     <ScreenGuide no="06" title="專案與固定指示" :steps="steps06" href="https://support.claude.com/en/articles/9519177" />
     <h3 id="ch6-s1" class="heading-2">1. 使用專案（Projects）整理同類工作</h3>
     <p class="normal">例如建立「行政通知與會議紀錄」專案，把可使用的公告範本、會議紀錄格式、核准的作業流程放在同一個工作區。</p>

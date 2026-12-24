@@ -17,7 +17,7 @@ const steps03 = [
     stage="初階"
     title="選擇模型與推理程度"
     check="能按工作難度選擇模型與推理程度，說明各模型的限制，並核對輸出。"
-  ><p class="path"><strong>介面對照：</strong>輸入框 → 模型選單 → 努力程度（Effort）</p>
+  >
     <ScreenGuide no="03" title="模型與推理程度" :steps="steps03" href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" />
     <span id="frame-title"></span>
     <h3 id="ch2-s2" class="heading-2">1. 四種模型怎麼選？</h3>

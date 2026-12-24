@@ -21,7 +21,6 @@ const prompt1 = '請處理這份虛構週報資料。先規劃：資料整理者
     title="代理人（Agent）：讓 AI 執行與分工"
     check="能核對代理人工作紀錄、來源、草稿與審查結果。"
   >
-    <p class="path"><strong>介面對照：</strong>新對話 → 權限選手動（Manual） → 明確交辦與查閱任務紀錄</p>
     <ScreenGuide no="10" title="代理人：任務與結果查核" :steps="steps10" href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" />
     <p class="subtitle">代理人是能依目標規劃、使用工具並完成多步驟工作的 AI；子代理人是被委派特定任務的助手。</p>
     <h3 id="ch11-s1" class="heading-2">1. 不同概念的分工</h3>
@@ -60,7 +59,7 @@ const prompt1 = '請處理這份虛構週報資料。先規劃：資料整理者
     </LabTable>
     <h3 id="ch11-s2" class="heading-2">2. 練習交辦分工</h3>
     <ol class="steps">
-      <li>先從一個交辦任務開始（舊版選 Cowork），限定資料範圍與交付物，採手動核准模式。</li>
+      <li>先從新對話交辦一個任務（舊版選 Cowork），限定資料範圍與交付物，採手動核准（Manual）模式。</li>
       <li>如果工作需要獨立分工，可要求 Claude 在功能支援時使用子代理人；由主代理人彙整結果。</li>
       <li><p>檢查實際任務紀錄是否真的有委派與回傳。</p><p>若沒有，只能稱為同一代理人的分步處理。</p></li>
       <li><p>核對每個角色的輸出、來源與錯誤。</p><p>未經核准不允許發信、刪檔、外傳或修改正式系統。</p></li>

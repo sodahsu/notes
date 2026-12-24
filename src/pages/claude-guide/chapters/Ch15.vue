@@ -1,8 +1,10 @@
 <script setup>
 import Chapter from './Chapter.vue';
-import LabTable from './LabTable.vue';
+import ChapterGrid from '../ChapterGrid.vue';
+import ChapterPic from '../ChapterPic.vue';
 import PromptBox from './PromptBox.vue';
 import RoleContext from './RoleContext.vue';
+import Ch15Pic from '../art/Ch15Pic.vue';
 
 const prompt1 = `請依以下虛構的週報筆記，整理主管版摘要與待辦表格，再起草一封提醒信。不得自行補上缺少的資訊。
 筆記：教育訓練報名已完成；場地預約待確認；設備由資訊組協助，確認日未定；採購文具待到貨。
@@ -19,45 +21,20 @@ const prompt1 = `請依以下虛構的週報筆記，整理主管版摘要與待
   >
     <p class="subtitle">實作任務：每週行政工作彙整與主管回報。</p>
     <h3 id="ch15-s1" class="heading-2">1. 從原始資料到正式成果</h3>
-    <LabTable>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">步驟</th>
-            <th scope="col">實際操作與驗收</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="步驟">01 準備</td>
-            <td data-label="實際操作與驗收">確認資料可使用，檢查 MCP 與資料夾權限，移除不必要個資與機密。</td>
-          </tr>
-          <tr>
-            <td data-label="步驟">02 整理</td>
-            <td data-label="實際操作與驗收">依原始資料列出已完成、進行中、待協調工作。</td>
-          </tr>
-          <tr>
-            <td data-label="步驟">03 檢查</td>
-            <td data-label="實際操作與驗收">辨識缺少的期限、負責人與互相矛盾的資訊。</td>
-          </tr>
-          <tr>
-            <td data-label="步驟">04 產出</td>
-            <td data-label="實際操作與驗收">產出主管摘要、待辦表格及提醒 Email 草稿。</td>
-          </tr>
-          <tr>
-            <td data-label="步驟">05 確認</td>
-            <td data-label="實際操作與驗收">人工核對原始資料、修正錯誤、完成送審或發送。</td>
-          </tr>
-          <tr>
-            <td data-label="步驟">06 重複使用</td>
-            <td data-label="實際操作與驗收">將驗證過的流程整理成 Skill；必要時委派代理人，再設定週報草稿排程。</td>
-          </tr>
-        </tbody>
-      </table>
-    </LabTable>
+    <ChapterGrid kind="picFirst">
+      <ChapterPic><Ch15Pic /></ChapterPic>
+      <ChapterGrid kind="steps" tag="ol">
+        <li class="border-t border-line-soft py-2"><b>01 準備</b>｜確認資料可使用，檢查 MCP 與資料夾權限，移除不必要個資與機密。</li>
+        <li class="border-t border-line-soft py-2"><b>02 整理</b>｜依原始資料列出已完成、進行中、待協調工作。</li>
+        <li class="border-t border-line-soft py-2"><b>03 檢查</b>｜辨識缺少的期限、負責人與互相矛盾的資訊。</li>
+        <li class="border-t border-line-soft py-2"><b>04 產出</b>｜產出主管摘要、待辦表格及提醒 Email 草稿。</li>
+        <li class="border-t border-line-soft py-2"><b>05 確認</b>｜人工核對原始資料、修正錯誤、完成送審或發送。</li>
+        <li class="border-t border-line-soft py-2"><b>06 重複使用</b>｜將驗證過的流程整理成 Skill；必要時委派代理人，再設定週報草稿排程。</li>
+      </ChapterGrid>
+    </ChapterGrid>
     <PromptBox :text="prompt1" />
     <h3 id="ch15-s2" class="heading-2">2. 進階驗收標準</h3>
-    <ul>
+    <ChapterGrid kind="checks" tag="ul">
       <li>能建立一個專案或固定提示詞範本。</li>
       <li>能根據附件完成比對、整理或報告，並留下查核依據。</li>
       <li>能說明哪些資訊是原文事實、哪些仍須確認。</li>
@@ -66,7 +43,7 @@ const prompt1 = `請依以下虛構的週報筆記，整理主管版摘要與待
       <li>能以測試資料規劃交辦任務或 Code 小工具。</li>
       <li>能說明 Skill、代理人與排程差異，試行週報技能及草稿排程。</li>
       <li>能辨識 MCP 授權、唯讀測試與中斷連接方式，說明異常通報流程。</li>
-    </ul>
+    </ChapterGrid>
     <div class="v2-block">
       <h3 id="ch15-s3">三職務完整工作閉環</h3>
       <p>選本職務最後一個報告案例：</p>

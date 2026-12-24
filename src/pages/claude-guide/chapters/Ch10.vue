@@ -28,7 +28,6 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
     title="技能（Skill）：讓 Claude 記住工作方法"
     check="能以三組虛構資料檢驗技能的規則與輸出。"
   >
-    <p class="path"><strong>介面對照：</strong>自訂 → Skills（技能）；部分版本由外掛程式篩選</p>
     <ScreenGuide no="09" title="Skill：新增、啟用及停用" :steps="steps09" href="https://academy.claude.com/zh-TW/tutorials/teach-claude-your-way-of-working-using-skills" />
     <h3 id="ch10-s1" class="heading-2">1. Skill、提示詞與專案的差別</h3>
     <LabTable>

@@ -22,7 +22,6 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
     title="交辦工作：讓 Claude 完成多步驟任務"
     check="能說明提問與交辦的差別；用同一組虛構資料比較兩種方式；核對輸出、原檔及權限紀錄。"
   >
-    <p class="path"><strong>介面對照：</strong>從新對話交辦（舊版先選 Cowork） → 選擇專案／資料夾 → 檢查權限與執行紀錄</p>
     <ScreenGuide no="07" title="交辦多步驟工作" :steps="steps07" href="https://academy.claude.com/zh-TW/tutorials/get-started-in-claude-cowork-in-three-steps" />
     <p class="subtitle">交辦時說清楚三件事：要什麼成果、什麼格式、用哪些資料。</p>
     <h3 id="ch8-s1" class="heading-2">1. 提問與交辦有什麼不同？</h3>

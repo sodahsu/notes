@@ -29,7 +29,6 @@ const prompt1 = '請用台灣繁體中文，幫我寫一封簡短、禮貌的內
     title="第一次使用 Claude"
     check="能開啟新對話、送出指令，並接續修改第一個回答。"
   >
-    <p class="path"><strong>介面對照：</strong>左下角帳號 → 語言 → 中文（繁體）；再開啟新對話</p>
     <ScreenGuide no="01" title="切換繁體中文介面" :steps="steps01" href="https://support.claude.com/en/articles/10769299" />
     <ScreenGuide no="02" title="首頁與第一個對話" :steps="steps02" href="https://academy.claude.com/zh-TW/tutorials/getting-started-with-claude" />
     <h3 id="ch1-s1" class="heading-2">1. 安裝、登入與切換繁體中文</h3>

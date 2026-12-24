@@ -21,7 +21,6 @@ const prompt1 = '請先規劃一個離線 HTML 小工具，讓我手動選取練
     title="Claude Code：建立小型工作工具"
     check="能說明規劃、手動核准的用途；取得 IT 核准後才測試工具。"
   >
-    <p class="path"><strong>介面對照：</strong>Claude 桌面版 → Code → 本機 → 規劃／手動核准</p>
     <ScreenGuide no="08" title="Claude Code：先規劃再執行" :steps="steps08" href="https://code.claude.com/docs/en/desktop-quickstart" />
     <p class="subtitle">不必先會寫程式；但涉及執行程式與本機檔案，須比一般對話更嚴格地控管。</p>
     <h3 id="ch9-s1" class="heading-2">1. 什麼時候才需要 Code？</h3>

@@ -24,7 +24,6 @@ const prompt1 = '每週五下午 3 點（台灣時間）整理已授權的本週
     title="排程（Schedule）：將例行工作設定成排程"
     check="能確認手動測試成功、時區、下次執行及暫停方式。"
   >
-    <p class="path"><strong>介面對照：</strong>排程任務 → 新增任務，或直接描述排程</p>
     <ScreenGuide no="11" title="建立與管理排程" :steps="steps11" href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" />
     <h3 id="ch12-s1" class="heading-2">1. 適合排程的行政工作</h3>
     <LabTable>
