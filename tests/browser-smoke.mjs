@@ -59,6 +59,33 @@ async function serveDist() {
   const address = server.address();
   return {server, origin: `http://127.0.0.1:${address.port}`};
 }
+// HUB-06：唯一的第三方腳本是正式站上的 GA4。把正式網址換成本機候選站，Google 的請求全部攔下，不送出任何資料。
+test('HUB-06 real Chromium: the production URL loads GA4 and no other third party', async () => {
+  const browser = await chromium.launch(browserOptions({ headless: true }));
+  try {
+    const context = await browser.newContext();
+    const external = [];
+    await context.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.origin === 'https://sodahsu.github.io' && url.pathname.startsWith('/notes/')) {
+        const file = resolve(root, url.pathname.slice('/notes/'.length) || 'index.html');
+        const type = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css' }[extname(file)];
+        return route.fulfill({ body: readFileSync(file), contentType: type });
+      }
+      external.push(url.href);
+      return route.fulfill({ body: '', contentType: 'text/javascript' });
+    });
+    const page = await context.newPage();
+    for (const path of ['', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html']) {
+      external.length = 0;
+      await page.goto('https://sodahsu.github.io/notes/' + path, { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => window.gtag);
+      await page.waitForLoadState('networkidle');
+      assert.deepEqual(external, ['https://www.googletagmanager.com/gtag/js?id=G-0W97NGQBF3'], path);
+    }
+  } finally { await browser.close(); }
+});
+
 const viewports = [
   { name: 'desktop', viewport: { width: 1280, height: 800 } },
   { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true },
@@ -227,7 +254,7 @@ for (const device of viewports) {
           .some(prefix => imgSrc.startsWith(prefix)),
           'Orca screenshots must use official, version-pinned media sources');
       }
-      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select']) {
+      for (const term of ['Agents Feed', 'Activity Center', 'Structured Chat', 'v1.4.316', 'Cmd+F', 'Unreads', 'Select', '新手不要照抄', '舊版手機 Home']) {
         assert.ok((await visualGuide.innerText()).includes(term), 'visual guide missing ' + term);
       }
       for (const term of ['Threads view', 'Agent Launcher', '需同時啟用 Settings → Experimental 的 App rail 與 Activity Center', 'New folder']) {
