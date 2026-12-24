@@ -181,3 +181,10 @@ test("HUB-03 HUB-13: keywords follow the topic cards and Codex states its check 
   assert.doesNotMatch(codex,/Commander/);assert.match(codex,/id="dispatch"[\s\S]*負責分派工作的 AI 用 GPT-6\.2 Sol · Medium；其他工作照<a[^>]*href="#models"/);
   assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');
 });
+
+test("README、授權檔和每頁頁尾一致：文字和圖 CC BY 4.0、程式 MIT",()=>{
+  const readme=read("README.md");assert.match(readme,/\]\(LICENSE\)/);assert.match(readme,/\]\(LICENSE-MIT\)/);assert.doesNotMatch(readme,/保留一切權利/);
+  assert.match(read("LICENSE"),/^Attribution 4\.0 International/);assert.match(read("LICENSE-MIT"),/^MIT License/);
+  const pages=["learning.html","index.html","orca-openspec-designer-guide-with-ui.html","guide.html","claude-guide.html","codex-models.html","luna-ultracode-guide.html","workflow.html"];
+  for(const page of pages)assert.match(read(page).match(/<footer[\s\S]*?<\/footer>/)?.[0]??"",/<a\b[^>]*rel="license"/,page);
+});
