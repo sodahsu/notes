@@ -8,7 +8,7 @@ const emit = defineEmits(['reveal']);
 
 <template>
   <Disclosure class="library-panel advanced-panel chapter-row" id="advanced">
-    <template #summary><h2>依工作需要選學進階功能</h2><span>不必先完成初階</span></template>
+    <template #summary><h2>依工作需要選學進階功能</h2><span>可直接看</span></template>
     <div class="advanced-content">
       <div class="advanced-grid grid gap-3 md:grid-cols-2 lg:grid-cols-4 lg:gap-4" id="advanced-grid">
         <a

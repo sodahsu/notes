@@ -26,7 +26,7 @@ const next = [
   {
     href: 'codex-models.html',
     title: 'Codex 模型與派工',
-    description: '要做網頁、寫程式時再讀。',
+    description: '寫程式時讀。',
   },
 ];
 

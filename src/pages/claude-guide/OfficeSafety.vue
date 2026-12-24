@@ -31,7 +31,7 @@ function onDownload() {
             <li>人事、財務、稅務、法律的結果，要由負責的人覆核。</li>
           </ol>
         </div>
-<Disclosure dark title="完整安全設定｜安全指示、資料夾權限、Safety Skill、給 IT">
+<Disclosure dark title="完整安全設定｜指示、權限、Skill、給 IT">
 <div id="office-safety-paths" class="space-y-3 md:space-y-4">
 <h3 class="pt-2 text-lead font-bold md:pt-4">複製安全指示</h3>
 <p>貼進 Claude 的設定。公司已經統一設定好的，照 IT 指引，不要蓋掉。安全指示和 Skill（事先寫好的做法說明）只是提醒，不是強制阻擋。</p>

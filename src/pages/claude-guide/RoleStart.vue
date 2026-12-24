@@ -11,7 +11,7 @@ const emit = defineEmits(['start']);
 <template>
   <section id="start" class="scroll-mt-6" aria-label="選職務開始練習">
     <Container class="py-5 md:py-8">
-      <SectionTitle title="先選擇你的職務" class="mb-3! md:mb-6!">用虛構資料，不用準備。</SectionTitle>
+      <SectionTitle title="先選擇你的職務" class="mb-3! md:mb-6!" />
       <ul class="grid gap-2 md:grid-cols-3 md:gap-6">
         <li v-for="key in ROLE_KEYS" :key="key" class="min-w-0">
           <a href="#guide" class="group flex h-full items-stretch border border-ink bg-surface md:flex-col" :data-start-role="key" @click.prevent="emit('start', key)">

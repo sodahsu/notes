@@ -1492,6 +1492,7 @@ const openingHeights = [
   ['codex-models.html', 2489, 2835],
   ['claude-guide.html', 3105, 3833],
   ['workflow.html', 5200, 7450],
+  ['guide.html', 3755, 5026],
 ];
 test('HUB-38: pages stay short when they open', { timeout: 120000 }, async () => {
   const browser = await chromium.launch(browserOptions({ headless: true }));

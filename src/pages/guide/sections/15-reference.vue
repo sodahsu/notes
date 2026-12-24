@@ -3,16 +3,12 @@ import Btn from "../Btn.vue";
 import Card from "../Card.vue";
 import Chapter from "../Chapter.vue";
 import Term from "../Term.vue";
-import Lead from "../Lead.vue";
 import Terms from "../art/Terms.vue";
 </script>
 <template>
 <Chapter id="reference" title="名詞與指令速查" description="Git、工作樹、Worker 等名詞和常用指令">
 
-      <Lead>
-        <template #pic><Terms /></template>
-        <p>回報要對得上 Run、Task、Dispatch。</p>
-      </Lead>
+      <Terms />
       <div class="glossary grid gap-x-6 md:grid-cols-3 lg:grid-cols-4">
         <Term name="Git">把版本存下來（Commit），改壞了能回到存過的那一版。沒存的可能救不回。</Term>
         <Term name="工作樹（Worktree）">每個 AI 一個獨立資料夾，各改各的。同一份檔案不要交給兩個 AI，合併時會衝突。</Term>
@@ -20,7 +16,7 @@ import Terms from "../art/Terms.vue";
         <Term name="Agent">幫你做事的 AI，例如 Claude Code、Codex。</Term>
         <Term name="Coordinator（協調者）">分派工作、回答問題、最後驗收的 AI，自己不動手做。</Term>
         <Term name="Worker">接下工作、做完回報的 AI。</Term>
-        <Term name="Run / Task / Dispatch">一批工作／一件工作／派出去的一次。</Term>
+        <Term name="Run / Task / Dispatch">一批工作／一件工作／派出去的一次。回報要對得上這三個。</Term>
         <Term name="Repo">用 Git 管理的專案資料夾。</Term>
         <Term name="存檔（Commit）">把這次的修改存成一個可以回去的版本。</Term>
         <Term name="合併（Merge）">把你看過的修改放回原本的版本。</Term>

@@ -144,7 +144,7 @@ defineExpose({ openChapter });
 
 <template>
   <Disclosure class="library-panel chapter-row" id="library">
-      <template #summary><h2>16 章完整教材（可搜尋）</h2><span>依需要查，不用從頭讀</span></template>
+      <template #summary><h2>16 章完整教材（可搜尋）</h2><span>依需要查</span></template>
 
       <section class="section" id="lessons">
         <p class="mb-4">共 15 張操作圖、18 組實作案例。操作圖依官方文件重繪，位置及外觀非實機截圖。</p>
