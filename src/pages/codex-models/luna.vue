@@ -20,7 +20,7 @@ const metrics = [
 </script>
 <template>
 <h3 id="luna" class="mt-10 mb-2 scroll-mt-6 text-lead font-bold">Luna × UltraCode：把小任務分給多個 AI</h3>
-<p>GPT-6 Luna 小而快，適合清楚的小任務。UltraCode 是一種做法：拆開工作、多個 AI 同時做再整合，可能比較快，但不保證更準確。</p>
+<p>GPT-6 Luna 小而快，UltraCode 是一種做法：拆開工作、多個 AI 同時做再整合，可能比較快，但不保證更準確。</p>
 <Callout class="mt-4"><p><strong>別混淆：</strong>UltraCode 不是新模型，也不是官方的 Ultra 功能。Luna 不支援 Ultra，能力也不等於 Astra。</p></Callout>
 <h3 id="luna-tasks" class="mt-10 mb-1 scroll-mt-6 text-lead font-bold">哪些任務適合先交給 Luna？</h3><p class="mb-4">清楚、範圍小、看得出對錯的任務。</p>
 <div class="grid gap-4 md:gap-6 lg:grid-cols-3"><div class="min-w-0 border border-ink bg-surface p-5 md:p-6"><TaskPic kind="fit" /><strong class="mt-3 block text-lead font-bold">適合</strong><p class="mt-2">整理文件、比對規格、批次改樣式、備測試資料。</p></div><div class="min-w-0 border border-ink bg-surface p-5 md:p-6"><TaskPic kind="split" /><strong class="mt-3 block text-lead font-bold">先拆小｜做完要檢查</strong><p class="mt-2">跨多檔的功能、小範圍修錯。</p></div><div class="min-w-0 border-2 border-ink p-5 md:p-6"><TaskPic kind="keep" /><strong class="mt-3 block text-lead font-bold">不要只交給它</strong><p class="mt-2">系統架構、大規模改寫、複雜除錯、資安審查與核准。</p></div></div>

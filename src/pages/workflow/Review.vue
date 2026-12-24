@@ -7,7 +7,7 @@ const checkPrompt = '列出你改了哪些檔案、跑了哪些檢查和結果�
 </script>
 <template>
   <div class="space-y-8">
-    <p>跑完又改，就再跑一次。畫面留到最後一次看完。</p>
+    <p>畫面留到最後一次看完。</p>
 
 
     <div class="space-y-6">

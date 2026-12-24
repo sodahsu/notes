@@ -21,14 +21,13 @@ const steps03 = [
     <ScreenGuide no="03" title="模型與推理程度" :steps="steps03" href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" />
     <span id="frame-title"></span>
     <h3 id="ch2-s2" class="heading-2">1. 四種模型怎麼選？</h3>
-    <p class="normal">Claude 模型依工作難度選：</p>
+    <p class="normal">依工作難度選：</p>
     <ul>
       <li>短通知用 Haiku（低）。</li>
       <li>一般行政文件用 Sonnet（中）。</li>
-      <li>複雜文件用 Sonnet（高）或 Opus（中／高）。</li>
+      <li>複雜文件用 Sonnet（高），或 Opus（中或高）。</li>
       <li>極難的長程工作才考慮 Fable（高）。</li>
     </ul>
-    <p class="normal">括號是推理程度。</p>
     <LabTable>
       <table class="model-comparison">
         <thead>
@@ -67,16 +66,16 @@ const steps03 = [
         </tbody>
       </table>
     </LabTable>
-    <p class="normal">行政日常以 Sonnet 為主；官方一般知識工作建議可從 Opus 開始。依工作難度及結果品質選擇，不是模型越貴越好。用量為相對比較，實際消耗受任務、附件、推理程度及方案影響。</p>
+    <p class="normal">官方建議一般知識工作可以從 Opus 開始。依工作難度及結果品質選擇，不是模型越貴越好。用量為相對比較，實際消耗受任務、附件、推理程度及方案影響。</p>
     <h3 id="ch2-s3" class="heading-2">所有模型共同的能力界線</h3>
-    <p class="normal">事實與判斷：不能保證回答、金額、日期、法律或合約解讀正確；須查原文及經權責人員核准。</p>
-    <p class="normal">資料與工具：沒有授權、附件、搜尋或連接器，就不能取得相應的最新資訊或公司資料；選較強模型也不會增加權限。</p>
+    <p class="normal">事實與判斷：回答、金額、日期、法律和合約解讀都可能錯。查原文，再讓負責的人核准。</p>
+    <p class="normal">資料與工具：沒給授權、附件、搜尋或連接器，它就拿不到最新資訊和公司資料。選較強模型、調高推理程度也不會增加權限。</p>
     <p class="normal">圖片與檔案：可理解上傳圖片；不能像專用生圖工具直接產生照片或插畫。可用工具製作圖表、SVG、HTML 及辦公檔案，依功能開放情況而定。</p>
-    <p class="normal">自主工作：模型本身不會定時執行，也不能保證長程任務完成；須使用適當的交辦、Code 或排程功能、可用額度及授權，並檢查結果。</p>
+    <p class="normal">自主工作：模型自己不會定時做事，長工作也不一定做得完。要用交辦、Code 或排程，還要有額度和授權，做完要檢查。</p>
     <p class="small"><a href="https://academy.claude.com/zh-TW/tutorials/choosing-a-claude-model-for-work" rel="noopener noreferrer" target="_blank">官方模型比較</a></p>
     <p class="small"><a href="https://support.claude.com/en/articles/9002504" rel="noopener noreferrer" target="_blank">官方圖片能力說明</a></p>
     <h3 id="ch2-s4" class="heading-2">2. 推理程度（Effort）是什麼？</h3>
-    <p class="normal">模型決定能力上限；推理程度決定投入多少思考。較高等級通常更慢、耗額度，並不會新增工具權限，也不保證正確。</p>
+    <p class="normal">模型決定能力上限；推理程度決定投入多少思考。較高等級通常更慢、耗額度。</p>
     <LabTable>
       <table>
         <thead>
@@ -109,26 +108,16 @@ const steps03 = [
         </tbody>
       </table>
     </LabTable>
-    <h3 id="ch2-s5" class="heading-2">3. 如何調整與節省使用額度</h3>
-    <ol class="steps">
-      <li>在輸入框旁開啟模型選單，選擇模型，再開啟「努力程度」（即推理程度，Effort）。</li>
-      <li><p>選單的「預設」（Default）依模型、產品及帳號而定。</p><p>不要把 API 或 Claude Code 的預設值直接套用到 Claude App 的對話。</p></li>
-    </ol>
-    <p class="small">思考（Thinking）與推理程度是不同設定；部分新模型固定開啟思考。同一推理程度在不同模型上的實際運算量也可能不同。可用模型與等級依方案、版本及管理員設定。</p>
-    <h3 id="ch2-s6" class="heading-2">4. 選型自學練習</h3>
-    <p class="normal">實作：選本職務同一個案例及同一份素材，分別用 Haiku／低（若可用）和 Sonnet／中。逐項記錄兩次的遺漏、數字、來源與等待時間；若低階模型已符合參考解答，不需升級。</p>
-    <p class="normal">若需分析兩份制度的矛盾，改用 Sonnet＋高或 Opus，仍須逐項核對原文。</p>
-    <ol class="steps">
-      <li>選一件虛構任務，固定素材、需求、工具權限與驗收標準。</li>
-      <li>用兩種配置做，記下錯誤、返工、時間與用量。</li>
-      <li>選達標且成本最低的。</li>
-    </ol>
-    <p class="normal">未達標先釐清需求或補證據，必要時升級；大型任務拆小，保留人工審查與核准。</p>
+    <p class="normal">模型選單在輸入框旁邊。「努力程度」（即推理程度，Effort）也在裡面。</p>
+    <p class="normal">「預設」（Default）是哪一級，看模型、產品和帳號。API 和 Claude Code 的預設值不適用這裡。</p>
+    <p class="small">有些模型在 Claude App 關不掉 Thinking（思考）：Haiku 5.5、Sonnet 5.6、Opus 5.6、Fable 5.2。想控制它花多少力氣，改推理程度。這是 2026/12/22 查的<a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">官方模型設定</a>。</p>
+    <p class="small">同一級推理程度，不同模型實際花的運算量可能不同。xhigh、Max 和能選哪些模型，看方案、版本和管理員設定。先從選單的 Default 開始。</p>
+    <h3 id="ch2-s6" class="heading-2">3. 選型自學練習</h3>
+    <p class="normal">實作：拿本職務的同一個案例和素材，做兩次。一次用 Haiku／低（有的話），一次用 Sonnet／中。需求、工具權限和驗收標準都不變。</p>
+    <p class="normal">記下漏了什麼、數字和來源對不對、改了幾次、花多少時間和用量。選達標且成本最低的。低的那個已經對得上參考解答，就不用升級。</p>
+    <p class="normal">要找兩份制度的矛盾，改用 Sonnet＋高或 Opus，結果一樣逐項核對原文。</p>
+    <p class="normal">結果不達標，先把需求講清楚或補資料，需要才升級。大工作拆小，每份都由人審查和核准。</p>
     <p class="small"><a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">官方推理程度（Effort）設定說明</a></p>
-    <div class="v2-block">
-      <h3 id="ch2-s7">補充：模型、推理程度與思考的實際界線</h3>
-      <p>依 2026/12/22 查核的<a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">官方模型設定</a>，Haiku 5.5、Sonnet 5.6、Opus 5.6、Fable 5.2 在 Claude 介面中不能關閉 Thinking；改以可用的 Effort 控制投入。</p>
-      <p>xhigh 及 Max 等級並非每個模型或帳號都有。以選單 Default 為起點。</p>
-    </div><p class="small">給 IT 與工程人員：<a href="#claude-model-effort">API 規格、跑分、Claude Code 指令與工程分工（第 16 章）</a></p><RoleContext chapter="2" />
+    <p class="small">給 IT 與工程人員：<a href="#claude-model-effort">API 規格、跑分、Claude Code 指令與工程分工（第 16 章）</a></p><RoleContext chapter="2" />
   </Chapter>
 </template>

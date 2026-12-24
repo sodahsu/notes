@@ -1041,7 +1041,7 @@ for (const device of viewports) {
     assert.equal(await status.textContent(), '找到 1 章、0 個職務案例');
 
     // 每章都插入的職務練習文字不算內容
-    await search.fill('下載素材、操作、比對解答');
+    await search.fill('依職務練習');
     assert.deepEqual(await chapters(), []);
 
     await search.fill('附件 失敗');

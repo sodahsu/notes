@@ -41,8 +41,6 @@ const emit = defineEmits(["reveal"]);
         <article class="compare-card">
           <header><h3>提問</h3><span>舊版選 Chat</span></header>
           <dl>
-            <div class="flex gap-3"><dt class="w-20 shrink-0">適用目的</dt><dd class="mt-0!">提問、討論、起草、分析、反覆修改。</dd></div>
-            <div class="flex gap-3"><dt class="w-20 shrink-0">誰主導</dt><dd class="mt-0!">你控制每輪需求並檢查結果。</dd></div>
             <div class="flex gap-3"><dt class="w-20 shrink-0">資料與工具</dt><dd class="mt-0!">上傳核准附件，使用已授權連接器及支援的工具。</dd></div>
             <div class="flex gap-3"><dt class="w-20 shrink-0">交付方式</dt><dd class="mt-0!">回答、草稿、表格或下載檔案。</dd></div>
             <div class="flex gap-3"><dt class="w-20 shrink-0">額度與資安</dt><dd class="mt-0!">簡單問答通常較省用量；輸入前審查資料，核對來源。</dd></div>
@@ -51,8 +49,6 @@ const emit = defineEmits(["reveal"]);
         <article class="compare-card cowork">
           <header><h3>交辦</h3><span>舊版選 Cowork</span></header>
           <dl>
-            <div class="flex gap-3"><dt class="w-20 shrink-0">適用目的</dt><dd class="mt-0!">多份檔案、跨工具與需要多步驟的工作。</dd></div>
-            <div class="flex gap-3"><dt class="w-20 shrink-0">誰主導</dt><dd class="mt-0!">你訂目標、範圍及限制；AI 規劃、執行與回報。</dd></div>
             <div class="flex gap-3"><dt class="w-20 shrink-0">資料與工具</dt><dd class="mt-0!">在核准環境內讀寫指定資料夾、使用連接工具。</dd></div>
             <div class="flex gap-3"><dt class="w-20 shrink-0">交付方式</dt><dd class="mt-0!">完整工作成果及可供核對的活動紀錄。</dd></div>
             <div class="flex gap-3"><dt class="w-20 shrink-0">額度與資安</dt><dd class="mt-0!">複雜工作通常較耗量；限縮操作範圍，人工核准重要動作。</dd></div>

@@ -18,7 +18,6 @@ const items = [
 </script>
 <template>
   <div class="space-y-4">
-    <p>這個網站的測試項目。</p>
     <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
     <Card>
       <template #pic>

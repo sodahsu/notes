@@ -63,7 +63,6 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
       </template>
       <h3 class="mb-2 text-lead font-bold">Worktree 和分支差在哪</h3>
       <Worktrees />
-      <p>合併的是分支，資料夾用完就刪。</p>
       <p>Worktree 只隔開檔案，擋不住 AI 碰到電腦裡的其他資料。</p>
       <SiteLink class="inline-flex min-h-11 items-center underline" href="guide.html#safety">看安全設定 →</SiteLink>
       <div class="mt-3"><Chapters group="worktree" /></div>

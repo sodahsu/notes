@@ -90,7 +90,6 @@ const keywords = [
           <Disclosure class="lg:col-span-8" title="教什麼、怎麼練習">
             <Pic>
               <template #pic><Paths /></template>
-              <p>可把教材和 AI 工具並排開啟，跟著做再對照預期成果。</p>
               <p>頁內互動與虛構素材僅供練習，不會直接操作 Claude、Orca 或公司系統。</p>
               <p>模型能力、額度及功能依版本與帳號而異。</p>
             </Pic>

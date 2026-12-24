@@ -28,7 +28,7 @@ const prompt4 = '依已確認的內容製作一份正式行政報告，包含標
         <p class="path"><strong>介面對照：</strong>聊天 → ＋ → 選取核准附件</p>
         <div class="v2-block">
           <h3 id="ch7-s1">可下載的文件與試算表實作</h3>
-          <p>下載對應兩個版本／兩份 CSV，再複製提示詞；比對原文段落或欄位，查看參考答案。</p>
+          <p>先下載案例的兩份檔案，再複製提示詞。做完對照原文段落或欄位，然後看參考答案。</p>
         </div>
       </div>
       <ChapterPic><Ch07Pic /></ChapterPic>
@@ -40,7 +40,7 @@ const prompt4 = '依已確認的內容製作一份正式行政報告，包含標
       </div>
       <div>
         <PromptBox heading="情境 B｜整理 Excel 或 CSV 資料" level="h3" heading-id="ch7-s3" :text="prompt2" />
-        <p class="normal">驗收：在 Excel 開啟檔案，核對總筆數、合計、欄位及公式；注意日期格式、前導零與重複資料。不要直接覆蓋原檔。</p>
+        <p class="normal">驗收：用 Excel 打開，核對總筆數、合計、欄位和公式。也看日期格式、開頭的 0 和重複資料。不要直接蓋掉原檔。</p>
       </div>
       <div>
         <PromptBox heading="情境 C｜查詢公開規定與最新資訊" level="h3" heading-id="ch7-s4" :text="prompt3" />

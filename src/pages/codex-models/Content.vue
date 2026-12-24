@@ -20,7 +20,7 @@ const rows = [
   <main class="codex-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
     <Hero id="codex-title" href="#models" cta="選模型" art="codex" keep-backdrop title-class="max-w-[6em]">
       <template #title>Codex 模型<wbr>與派工</template>
-      <template #subtitle><span class="break-keep">Codex 是 OpenAI 的<span class="whitespace-nowrap">寫程式 AI。</span><wbr>這頁幫你照手上的工作選模型。</span></template>
+      <template #subtitle><span class="break-keep">Codex 是 OpenAI 的<span class="whitespace-nowrap">寫程式 AI。</span></span></template>
       資料核對日 2026-12-22
     </Hero>
 

@@ -24,25 +24,25 @@ const prompt1 = `請依以下虛構的週報筆記，整理主管版摘要與待
     <ChapterGrid kind="picFirst">
       <ChapterPic><Ch15Pic /></ChapterPic>
       <ChapterGrid kind="steps" tag="ol">
-        <li class="border-t border-line-soft py-2"><b>01 準備</b>｜確認資料可使用，檢查 MCP 與資料夾權限，移除不必要個資與機密。</li>
-        <li class="border-t border-line-soft py-2"><b>02 整理</b>｜依原始資料列出已完成、進行中、待協調工作。</li>
-        <li class="border-t border-line-soft py-2"><b>03 檢查</b>｜辨識缺少的期限、負責人與互相矛盾的資訊。</li>
-        <li class="border-t border-line-soft py-2"><b>04 產出</b>｜產出主管摘要、待辦表格及提醒 Email 草稿。</li>
-        <li class="border-t border-line-soft py-2"><b>05 確認</b>｜人工核對原始資料、修正錯誤、完成送審或發送。</li>
-        <li class="border-t border-line-soft py-2"><b>06 重複使用</b>｜將驗證過的流程整理成 Skill；必要時委派代理人，再設定週報草稿排程。</li>
+        <li class="border-t border-line-soft py-2"><b>01</b>｜確認資料可使用，檢查 MCP 與資料夾權限，移除不必要個資與機密。</li>
+        <li class="border-t border-line-soft py-2"><b>02</b>｜依原始資料列出已完成、進行中、待協調工作。</li>
+        <li class="border-t border-line-soft py-2"><b>03</b>｜辨識缺少的期限、負責人與互相矛盾的資訊。</li>
+        <li class="border-t border-line-soft py-2"><b>04</b>｜產出主管摘要、待辦表格及提醒 Email 草稿。</li>
+        <li class="border-t border-line-soft py-2"><b>05</b>｜人工核對原始資料、修正錯誤、完成送審或發送。</li>
+        <li class="border-t border-line-soft py-2"><b>06</b>｜將驗證過的流程整理成 Skill；必要時委派代理人，再設定週報草稿排程。</li>
       </ChapterGrid>
     </ChapterGrid>
     <PromptBox :text="prompt1" />
     <h3 id="ch15-s2" class="heading-2">2. 進階驗收標準</h3>
     <ChapterGrid kind="checks" tag="ul">
-      <li>能建立一個專案或固定提示詞範本。</li>
-      <li>能根據附件完成比對、整理或報告，並留下查核依據。</li>
-      <li>能說明哪些資訊是原文事實、哪些仍須確認。</li>
-      <li>能獨立完成從資料準備到人工驗收的流程。</li>
-      <li>能區分提問、交辦與 Code，並說明權限風險。</li>
-      <li>能以測試資料規劃交辦任務或 Code 小工具。</li>
-      <li>能說明 Skill、代理人與排程差異，試行週報技能及草稿排程。</li>
-      <li>能辨識 MCP 授權、唯讀測試與中斷連接方式，說明異常通報流程。</li>
+      <li>能建立專案或固定提示詞範本。</li>
+      <li>能依附件完成比對、整理或報告，留下查核依據。</li>
+      <li>能分清哪些是原文事實、哪些待確認。</li>
+      <li>能自己走完資料準備到人工驗收。</li>
+      <li>能分出提問、交辦與 Code，說明權限風險。</li>
+      <li>能用測試資料規劃交辦任務或 Code 小工具。</li>
+      <li>能說出 Skill、代理人與排程的差異，試行週報技能和草稿排程。</li>
+      <li>能辨認 MCP 授權，做唯讀測試和中斷連接，說明異常通報。</li>
     </ChapterGrid>
     <div class="v2-block">
       <h3 id="ch15-s3">三職務完整工作閉環</h3>

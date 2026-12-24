@@ -76,7 +76,6 @@ const listPrompt = `你負責：報名名單頁，要能搜尋、篩選、分頁
         <li>審核有哪幾種結果：通過、退回、候補。</li>
         <li>名單要有哪些欄位。</li>
       </ul>
-      <p>這三件寫進規格，每一張派工單都照它。</p>
     </Pic>
     <ol class="@container grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3" role="list">
       <li v-for="job in jobs" :key="job.name" :class="['m-0', job.ask && 'sm:col-span-2 lg:col-span-3']">

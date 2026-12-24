@@ -52,12 +52,11 @@ test("learning entry supports task-first reading and next actions",()=>{
 });
 
 test("model and orchestration guides provide a first-use example",()=>{
-  assert.match(codex,/Codex 是 OpenAI 的<span[^>]*>寫程式 AI。<\/span><wbr>這頁幫你照手上的工作選模型。/);
+  assert.match(codex,/Codex 是 OpenAI 的<span[^>]*>寫程式 AI。<\/span>/);
   assert.match(codex,/可選模型依方案而異。<\/p>[\s\S]*現在試一次<\/h3><ol[^>]*><li>[^<]*\/model。還沒裝？<a[^>]*href="https:\/\/learn\.chatgpt\.com\/docs\/codex\/cli"[^>]*>看官方安裝說明 ↗<\/a><\/li><li>選 GPT-6\.1 Terra 和 Low。<\/li><li>[^<]*只改這個檔案[^<]*<\/li><li>打開 README，確認只多了那一句。<\/li><\/ol>[\s\S]*id="effort"/);
   assert.doesNotMatch(codex,/主代理/);
   assert.match(stripSlotBoundaries(hub),/<a[^>]*href="claude-guide\.html#guide"[^>]*>(<!--[^>]*-->)*<span[^>]*>第一次用 AI？<\/span><span[^>]*>先請 Claude 幫你寫一封信 →<\/span>/);
   assert.equal((hub.match(/<p class="what [^"]*">[^<]+<\/p>/g)||[]).length,rows.filter(path=>path!=="workflow.html").length);
-  assert.match(codex,/找你的工作，照右欄選。/);
   assert.match(codex,/第一次試用/);
 });
 

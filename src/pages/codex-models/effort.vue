@@ -12,7 +12,6 @@ import CostPic from './CostPic.vue';
 <PicRow>
 <template #pic><Ladder /></template>
 <p>Codex 的 Max 是一個 AI 想更久，適合要反覆找原因的難題。</p>
-<p>記下有沒有完成、重做幾次、花了多少時間和額度。</p>
 </PicRow>
 <PicRow class="mt-8">
 <template #pic><UltraPic /></template>

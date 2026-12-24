@@ -41,7 +41,7 @@ const prompt5 = '請把以下資料整理成表格，欄位為物品、數量、
       <PromptBox heading="情境 D｜資料整理" :text="prompt5" />
     </ChapterGrid>
     <h3 id="ch4-s3" class="heading-2">3. 回答不理想時，直接追問</h3>
-    <p class="normal">「改成主管閱讀的版本」、「縮短到 5 個重點」、「列出仍需確認的資訊」、「保留日期及金額，重新整理成表格」。不必重打一遍全部需求。</p>
+    <p class="normal">「改成主管閱讀的版本」、「縮短到 5 個重點」、「列出仍需確認的資訊」、「保留日期及金額，重新整理成表格」。</p>
     <RoleContext chapter="4" />
   </Chapter>
 </template>

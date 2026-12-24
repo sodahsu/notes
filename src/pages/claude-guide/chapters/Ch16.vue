@@ -79,10 +79,9 @@ import Ch16Pic from '../art/Ch16Pic.vue';
         </tbody>
       </table>
     </LabTable>
-    <p class="small">查核：2026/12/12。中文術語為近期桌面版實測與官方繁中教學對照；未必所有按鈕皆已翻譯。</p>
+    <p class="small">查核：2026/12/12；資料核對：2026/12/01。中文術語為近期桌面版實測與官方繁中教學對照；未必所有按鈕皆已翻譯。</p>
     <div class="v2-block">
       <h3 id="ch16-s3">查核範圍</h3>
-      <p>資料核對日期：2026/12/01。</p>
       <p><a href="https://support.claude.com/en/articles/16761823" rel="noopener noreferrer" target="_blank">新版整合介面</a> · <a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">模型設定</a> · <a href="https://support.claude.com/en/articles/11647753" rel="noopener noreferrer" target="_blank">額度與長度</a></p>
     </div>
 <div class="v2-block" id="claude-model-effort"><h3 id="ch2-s8">給 IT 與工程人員：API 規格、跑分、Claude Code 指令與工程分工</h3><p class="small">官方資料查核：2026-12-22。規格為當日版本；矩陣與派工策略是教材建議，不是官方評分。</p><h4 id="claude-model-api">API 規格與基本價格</h4><LabTable labelledby="claude-model-api">
