@@ -147,7 +147,7 @@ defineExpose({ openChapter });
       <template #summary><h2>16 章完整教材（可搜尋）</h2><span>依需要查</span></template>
 
       <section class="section" id="lessons">
-        <p class="mb-4">共 15 張操作圖、18 組實作案例。操作圖依官方文件重繪，位置及外觀非實機截圖。</p>
+        <p class="mb-4">15 張操作圖、18 組案例。圖依官方文件重繪，非實機截圖。</p>
 
         <div class="reader scroll-mt-6 lg:grid lg:grid-cols-[216px_minmax(0,1fr)] lg:items-start lg:gap-6" id="chapter-index">
           <aside aria-label="章節索引" class="reader-nav border-t border-ink py-4 max-lg:mb-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-auto">

@@ -31,9 +31,9 @@ const prompt1 = `你是行政文書助手。請使用台灣繁體中文，語氣
     <h3 id="ch6-s1" class="heading-2">1. 使用專案（Projects）整理同類工作</h3>
     <ol class="steps">
       <li>打開專案（Projects）頁：<a href="https://claude.ai/projects" rel="noopener noreferrer" target="_blank">https://claude.ai/projects</a></li>
-      <li>命名為「行政通知與會議紀錄」，先確認可見性與分享權限。</li>
-      <li>下方規則放進專案指示；沒有該功能就貼在每次新對話的第一則訊息。</li>
-      <li><p>上傳公司已核准的範本。</p><p>日後在專案中開新對話處理同類任務。</p></li>
+      <li>命名「行政通知與會議紀錄」，確認可見性與分享權限。</li>
+      <li>把下方規則放進專案指示；沒有這功能就貼在新對話第一則。</li>
+      <li>上傳核准的範本，之後同類工作在專案裡開新對話。</li>
     </ol>
     <PromptBox :text="prompt1" />
     <p class="small">放進專案不等於取得上傳或分享授權。</p>
@@ -67,22 +67,21 @@ const prompt1 = `你是行政文書助手。請使用台灣繁體中文，語氣
       </table>
     </LabTable>
     <h3 id="ch6-s3" class="heading-2">3. 多步驟工作，不要只要求「幫我完成」</h3>
-    <p class="normal">先請 Claude 整理事實，再產出草稿，最後檢查結果。若第一步就有錯誤，先修正再繼續。</p>
+    <p class="normal">依序做：整理事實 → 草稿 → 檢查。有錯先改再往下。</p>
     <div class="v2-block">
       <h3 id="ch6-s4">新版 Projects、記憶與分享</h3>
       <ul>
-        <li><b>新版專案（Beta）</b>逐步開放。一個主對話可以拆成幾條同時做的工作，共用專案指示。在雲端做的那幾條，也能用專案的記憶和檔案。</li>
-        <li>新版專案目前為建立者私人使用；舊版專案的分享能力依方案而異。</li>
-        <li>舊版可以關掉記憶：到專案頁的 Memory，關閉 Use account memory（使用帳號記憶）。或在新對話送第一則訊息前，從「＋」關閉 Memory（有的話）。</li>
-        <li>開新任務前確認實際專案知識、指示與記憶設定。</li>
+        <li><b>新版專案（Beta）</b>逐步開放。主對話可拆成幾條同時做、共用專案指示；雲端那幾條也能用專案記憶和檔案。</li>
+        <li>新版目前只有建立者能用；舊版分享依方案。</li>
+        <li>舊版關記憶：專案頁 Memory 關閉 Use account memory（使用帳號記憶），或送第一則訊息前從「＋」關 Memory（有的話）。</li>
+        <li>開新任務前查專案知識、指示和記憶設定。</li>
         <li>不得將機密放在未核准的共享區。</li>
       </ul>
       <p><a href="https://support.claude.com/en/articles/9517075" rel="noopener noreferrer" target="_blank">官方 Projects</a> · <a href="https://support.claude.com/en/articles/9519177" rel="noopener noreferrer" target="_blank">記憶與管理</a>。</p>
       <p>練習：</p>
       <ol class="steps">
-        <li>以本職務一個案例建立專案，加入虛構附件與固定輸出規則。</li>
-        <li>舊版開兩個新對話，新版則交辦兩項獨立任務。</li>
-        <li>檢查是否都使用指定規則。</li>
+        <li>用本職務一個案例建專案，加虛構附件和輸出規則。</li>
+        <li>舊版開兩個新對話（新版交辦兩項任務），檢查是否都照規則。</li>
       </ol>
     </div>
     <RoleContext chapter="6" />

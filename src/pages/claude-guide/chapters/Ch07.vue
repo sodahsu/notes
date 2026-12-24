@@ -28,7 +28,7 @@ const prompt4 = '依已確認的內容製作一份正式行政報告，包含標
         <p class="path"><strong>介面對照：</strong>聊天 → ＋ → 選取核准附件</p>
         <div class="v2-block">
           <h3 id="ch7-s1">可下載的文件與試算表實作</h3>
-          <p>先下載案例的兩份檔案，再複製提示詞。做完對照原文段落或欄位，然後看參考答案。</p>
+          <p>下載案例的兩份檔案，貼提示詞；對照原文後再看參考答案。</p>
         </div>
       </div>
       <ChapterPic><Ch07Pic /></ChapterPic>
@@ -36,19 +36,19 @@ const prompt4 = '依已確認的內容製作一份正式行政報告，包含標
     <ChapterGrid kind="scenes">
       <div>
         <PromptBox heading="情境 A｜比對兩份文件" level="h3" heading-id="ch7-s2" :text="prompt1" />
-        <p class="normal">驗收：抽查變更前後的原文，確認頁碼、條款與差異方向。不要把 AI 的解讀當成主管決議。</p>
+        <p class="normal">驗收：抽查前後原文的頁碼、條款、差異方向。AI 解讀不是主管決議。</p>
       </div>
       <div>
         <PromptBox heading="情境 B｜整理 Excel 或 CSV 資料" level="h3" heading-id="ch7-s3" :text="prompt2" />
-        <p class="normal">驗收：用 Excel 打開，核對總筆數、合計、欄位和公式。也看日期格式、開頭的 0 和重複資料。不要直接蓋掉原檔。</p>
+        <p class="normal">驗收：用 Excel 核對筆數、合計、欄位、公式、日期格式、開頭的 0、重複資料。不蓋原檔。</p>
       </div>
       <div>
         <PromptBox heading="情境 C｜查詢公開規定與最新資訊" level="h3" heading-id="ch7-s4" :text="prompt3" />
-        <p class="normal">驗收：點開官方來源，確認生效日期及適用範圍。若無法啟用網路搜尋，請自行提供官方資料，不讓 Claude 猜測最新規定。</p>
+        <p class="normal">驗收：點開官方來源，查生效日期和適用範圍。不能搜尋就自己提供官方資料，別讓 Claude 猜。</p>
       </div>
       <div>
         <PromptBox heading="情境 D｜產出 Word、Excel、簡報或 PDF" level="h3" heading-id="ch7-s5" :text="prompt4" />
-        <p class="normal">驗收：下載後用原生軟體開啟，檢查版面、資料完整性與公式。依公司規定儲存、命名及送審。</p>
+        <p class="normal">驗收：用原生軟體開啟，查版面、資料、公式；照公司規定命名、儲存、送審。</p>
       </div>
     </ChapterGrid>
     <p class="small">功能不能用時，改用純文字、CSV 或手動整理。</p>

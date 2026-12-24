@@ -198,7 +198,7 @@ defineExpose({ setStep });
               </div>
               <div class="case-body pt-5">
                 <div class="practice-substep" id="practice-download" :hidden="state.guideStep !== 7">
-                  <p class="guide-instruction mb-4">先下載本次練習的虛構資料，存到方便找到的位置，例如「下載」資料夾。</p>
+                  <p class="guide-instruction mb-4">下載練習資料，存到「下載」資料夾。</p>
                   <div class="guide-assets mb-4">
                     <div class="data-buttons">
                       <span class="data-buttons" id="case-downloads" :hidden="state.mode === 'cowork'">
@@ -235,14 +235,14 @@ defineExpose({ setStep });
                         </select>
                         <p class="small" id="case-recommend">{{ currentCase.stage }} · 建議 {{ currentCase.model }} · 完成後比對參考解答</p>
                       </div>
-                      <p class="small">第一次練習先上傳附件、逐步提問。熟悉後想試著交辦整件工作，再下載完整練習資料夾。</p>
+                      <p class="small">第一次用提問；熟了再試交辦。</p>
                       <div aria-label="練習工作方式" class="segmented inline-grid grid-cols-2 border border-ink [&>button]:min-h-11 [&>button]:px-4 [&>button]:text-note [&>button]:font-semibold [&>button[aria-pressed=true]]:bg-ink [&>button[aria-pressed=true]]:text-white">
                         <button type="button" data-mode="chat" :aria-pressed="String(state.mode === 'chat')" @click="selectMode('chat')">提問（上傳附件）</button>
                         <button type="button" data-mode="cowork" :aria-pressed="String(state.mode === 'cowork')" @click="selectMode('cowork')">交辦（授權資料夾）</button>
                       </div>
                       <div id="cowork-notes" :hidden="state.mode !== 'cowork'">
                           <div class="callout warning">
-                            交辦（舊版選 Cowork）：解壓 ZIP，僅授權該 <strong>claude-practice-…</strong> 父資料夾。input 為來源副本（不得修改）；output 為成果。先用手動核准、確認計畫，禁止讀取其他位置及正式系統。提問則上傳 input 內相同素材。安全指示和 Skill 只是提醒，不是強制阻擋。
+                            交辦（舊版選 Cowork）：解壓 ZIP，僅授權 <strong>claude-practice-…</strong> 父資料夾。input 是原檔（不得修改），output 放成果。用手動核准、先確認計畫，不讀其他位置和正式系統。提問就上傳 input 裡的檔案。安全指示和 Skill 只是提醒，不是強制阻擋。
                           </div>
                           <div aria-label="可重複工作流程" class="flex flex-wrap items-center gap-2 text-note [&>span]:border [&>span]:border-line-soft [&>span]:bg-surface [&>span]:px-3 [&>span]:py-1 [&>i]:not-italic">
                             <span>核准資料</span><i aria-hidden="true">→</i><span id="role-skill">{{ currentRole.skill }}</span><i aria-hidden="true">→</i><span>人工驗收</span><i aria-hidden="true">→</i><span id="role-schedule">{{ currentRole.schedule }}</span>
@@ -254,8 +254,8 @@ defineExpose({ setStep });
                 <div class="practice-substep" id="practice-prompt" :hidden="state.guideStep !== 8">
                   <p class="guide-instruction mb-4" id="mode-help">
                     {{ state.mode === 'chat'
-                      ? '打開 Claude 新對話，按 ＋ 傳上剛下載的檔案，貼上提示詞，送出。'
-                      : '解壓縮 ZIP，只授權練習資料夾。先看 Claude 列的計畫，再確認成果；不要改 input 資料夾裡的原檔。' }}
+                      ? '開新對話，按 ＋ 上傳檔案，貼上提示詞送出。'
+                      : '解壓 ZIP，只授權練習資料夾。先看計畫再驗成果；不改 input 原檔。' }}
                   </p>
                   <div class="prompt">
                     <div class="prompt-head">
@@ -291,21 +291,20 @@ defineExpose({ setStep });
           <div id="guide-instructions" :hidden="!showInstructions">
             <template v-if="state.guideStep === 1">
               <ol class="guide-actions-list list-decimal space-y-3 pl-6">
-                <li>使用官方安裝程式，依公司規定安裝 Claude Desktop。</li>
-                <li>開啟程式，以公司核准的帳號登入。</li>
-                <li>若介面提供繁體中文：點左下角帳號 → 語言 → 中文（繁體）。</li>
+                <li>依公司規定，用官方安裝程式裝 Claude Desktop。</li>
+                <li>用公司核准的帳號登入。</li>
+                <li>有繁體中文的話：點左下角帳號 → 語言 → 中文（繁體）。</li>
               </ol>
               <a class="btn mt-4" href="https://claude.com/download" target="_blank" rel="noopener noreferrer">官方下載 ↗</a>
-              <p class="small mt-4">Windows 可用 Win + 方向鍵將本頁與 Claude 並排。若公司禁止安裝，先依 IT 指示使用網頁版；部分進階功能可能不同。</p>
+              <p class="small mt-4">Windows 按 Win + 方向鍵可並排視窗。公司禁止安裝就照 IT 指示用網頁版，部分功能不同。</p>
             </template>
 
             <template v-else-if="state.guideStep === 2">
               <div class="guide-safety">
-                <strong>練習用：本頁虛構資料</strong>
                 <p>正式文件先確認公司核准範圍；個資、薪資、未公開財務或合約不得自行上傳。密碼、API Key（讓程式登入用的金鑰）、登入憑證不可貼入對話。</p>
                 <p id="guide-role-risk">{{ currentRole.risks }}</p>
               </div>
-              <p class="small">能用 Claude，不代表公司同意你放資料。就算不拿資料訓練 AI，資料一樣傳到了公司外面的服務。</p>
+              <p class="small">能用 Claude，不代表公司同意你放資料；資料會傳到公司外面的服務。</p>
             </template>
 
             <template v-else-if="state.guideStep === 3">
@@ -331,7 +330,7 @@ defineExpose({ setStep });
                 <div><strong>Opus</strong><span>複雜比對、深度分析</span></div>
                 <div><strong>Fable</strong><span>特別複雜、要做很久的工作（如可用）</span></div>
               </div>
-              <p class="mt-4">在對話輸入框附近的模型選單，若可選擇，先選 Sonnet；「推理程度（Effort，Claude 花多少心力思考）」先使用預設值（介面上標示為「努力程度」）。不是每個方案都有所有模型或程度。</p>
+              <p class="mt-4">輸入框旁的模型選單先選 Sonnet；「推理程度（Effort，Claude 花多少心力思考）」用預設值（介面上標示為「努力程度」）。各方案能選的不同。</p>
             </template>
 
             <template v-else-if="state.guideStep === 6">
@@ -339,11 +338,11 @@ defineExpose({ setStep });
                 <div><strong>5 小時額度</strong><p>短時間內的使用量，依帳號顯示的時間重設。</p></div>
                 <div><strong>每週額度</strong><p>整週累積用量；短期額度恢復，不代表每週額度也恢復。</p></div>
               </div>
-              <p class="mt-4">打開設定 → 使用量（Usage），查看剩餘用量與重設時間。提問、交辦與 Code（寫程式的功能）可能共用訂閱用量；不同方案另有例外。</p>
+              <p class="mt-4">打開設定 → 使用量（Usage）看剩餘量和重設時間。提問、交辦與 Code（寫程式的功能）可能共用；方案另有例外。</p>
             </template>
 
             <template v-else-if="state.guideStep === 10">
-              <p>接下來依工作需要，挑一個進階功能，不必一次學完。</p>
+              <p>依工作挑一個進階功能。</p>
               <a href="#advanced" class="btn mt-4" @click="emit('reveal', 'advanced')">直接查看進階選學 →</a>
             </template>
           </div>

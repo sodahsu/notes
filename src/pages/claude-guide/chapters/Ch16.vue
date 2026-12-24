@@ -13,7 +13,7 @@ import Ch16Pic from '../art/Ch16Pic.vue';
     stage="參考"
     title="官方操作參考與速查"
   >
-    <p class="subtitle">模型、權限及介面會更新，請以官方文件與實際帳號設定為準。</p>
+    <p class="subtitle">介面和權限會變，以官方文件和帳號畫面為準。</p>
     <ChapterGrid kind="picFirst">
       <ChapterPic small><Ch16Pic /></ChapterPic>
       <div>
@@ -64,27 +64,15 @@ import Ch16Pic from '../art/Ch16Pic.vue';
             <td data-label="我要做什麼">處理多份檔案並交付報表</td>
             <td data-label="建議使用">交辦＋手動核准，先確認計畫與資料權限</td>
           </tr>
-          <tr>
-            <td data-label="我要做什麼">建立可重複使用的小工具</td>
-            <td data-label="建議使用">Code＋規劃／手動核准，須經 IT 核准與驗證</td>
-          </tr>
-          <tr>
-            <td data-label="我要做什麼">固定行政作業與週報</td>
-            <td data-label="建議使用">Skill＋交辦；必要時委派子代理人</td>
-          </tr>
-          <tr>
-            <td data-label="我要做什麼">定期產出草稿</td>
-            <td data-label="建議使用">排程任務；先手動測試並確認額度及權限</td>
-          </tr>
         </tbody>
       </table>
     </LabTable>
-    <p class="small">查核：2026/12/12；資料核對：2026/12/01。中文術語為近期桌面版實測與官方繁中教學對照；未必所有按鈕皆已翻譯。</p>
+    <p class="small">查核：2026/12/12；資料核對：2026/12/01。中文名稱對照桌面版與官方繁中教學，部分按鈕仍是英文。</p>
     <div class="v2-block">
       <h3 id="ch16-s3">查核範圍</h3>
       <p><a href="https://support.claude.com/en/articles/16761823" rel="noopener noreferrer" target="_blank">新版整合介面</a> · <a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">模型設定</a> · <a href="https://support.claude.com/en/articles/11647753" rel="noopener noreferrer" target="_blank">額度與長度</a></p>
     </div>
-<div class="v2-block" id="claude-model-effort"><h3 id="ch2-s8">給 IT 與工程人員：API 規格、跑分、Claude Code 指令與工程分工</h3><p class="small">官方資料查核：2026-12-22。規格為當日版本；矩陣與派工策略是教材建議，不是官方評分。</p><h4 id="claude-model-api">API 規格與基本價格</h4><LabTable labelledby="claude-model-api">
+<div class="v2-block" id="claude-model-effort"><h3 id="ch2-s8">給 IT 與工程人員：API 規格、跑分、Claude Code 指令與工程分工</h3><p class="small">官方資料查核：2026-12-22。矩陣與派工是教材建議，不是官方評分。</p><h4 id="claude-model-api">API 規格與基本價格</h4><LabTable labelledby="claude-model-api">
       <table>
         <thead>
           <tr>
@@ -127,12 +115,12 @@ import Ch16Pic from '../art/Ch16Pic.vue';
         </tbody>
       </table>
     </LabTable><ul>
-      <li>四款主力在 Claude API 均有 1M Token 上下文及 128K Token 最大輸出，支援文字與圖片輸入、文字輸出及工具。實際 App／Code 功能依版本與帳號。</li>
+      <li>四款在 Claude API 都是 1M Token 上下文、128K 最大輸出，可輸入文字與圖片、用工具。App／Code 依版本與帳號。</li>
       <li>Haiku 是起價；供應商、快取、快模式及用量條件可能影響費率。</li>
       <li>Mythos 5.2 限通過 Anthropic 驗證的組織，不是訂閱選項。</li>
       <li>舊型號須查退役時間。</li>
     </ul><p class="small">來源：<a href="https://platform.claude.com/docs/en/models/overview" rel="noopener noreferrer" target="_blank">模型規格與價格</a>、<a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview" rel="noopener noreferrer" target="_blank">Haiku 價格細節</a>、<a href="https://support.claude.com/en/articles/15425695-covered-models" rel="noopener noreferrer" target="_blank">受限模型</a>、<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" rel="noopener noreferrer" target="_blank">模型退役資訊</a>。</p><h4>Code 與 API 的設定差異</h4><ul>
-      <li><strong>Claude Code：</strong>四款預設皆為 Medium（可被設定覆寫），用 /model、/effort 檢查。</li>
+      <li><strong>Claude Code：</strong>預設可被設定覆寫，用 /model、/effort 檢查。</li>
       <li><b>最低版本：</b>Fable 5.2 為 v2.1.321，Opus／Sonnet 5.6 為 v2.1.354。</li>
       <li><code>haiku</code> 別名自 v2.1.293 指向 Haiku 5.5。別名因供應商及版本而異。</li>
     </ul><p><strong>Claude API：</strong>四款皆支援 Low、Medium、High、XHigh、Max，以 <code>output_config.effort</code> 指定。</p>
@@ -230,10 +218,9 @@ import Ch16Pic from '../art/Ch16Pic.vue';
         </tbody>
       </table>
     </LabTable><ul>
-      <li>FrontierCode 2.0 衡量程式變更是否達維護者合併標準；官方報告中 Fable 5.2 High 與 Opus 5.5 Max 得分接近，前者每題約一半成本。</li>
-      <li>CursorBench 評估多檔案工程題；Opus 5.5 Medium 在該測試優於較早的 Fable 5.1 Max。</li>
-      <li>兩個測試不可混成同一排名，也不等同專案成功率或訂閱額度。</li>
-      <li>缺少同條件數據時，不宣稱 Sonnet Max 與 Opus Medium 的固定勝負。</li>
+      <li>FrontierCode 2.0 測程式變更能否達合併標準；Fable 5.2 High 與 Opus 5.5 Max 得分接近，前者每題約一半成本。</li>
+      <li>CursorBench 測多檔案工程題。</li>
+      <li>兩個測試不能混排，也不代表專案成功率或訂閱額度；沒有同條件數據就不比勝負。</li>
     </ul><p class="small">來源：<a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener noreferrer" target="_blank">Fable 5.2 發布報告</a>、<a href="https://www.anthropic.com/claude-opus-5-5" rel="noopener noreferrer" target="_blank">Opus 5.5 發布報告</a>。</p><h4>訂閱與 API 費用不要混算</h4><ul>
       <li>API 依 Token 及適用費率計價；App 與 Code 訂閱用量依方案、工作負載及帳號限制。</li>
       <li>Fable 不含在 Pro／標準 Team 方案額度，走 Usage Credits。</li>
@@ -246,7 +233,7 @@ import Ch16Pic from '../art/Ch16Pic.vue';
 claude --model sonnet --effort high
 claude --model opus --effort medium
 claude --model opus --effort high
-claude --model opus --effort ultracode</code></pre><p>工作階段中用 <code>/effort ultracode</code> 或 <code>/effort ultracode off</code> 切換協作，新版也可用 <code>/effort</code> 選單切換。</p>
+claude --model opus --effort ultracode</code></pre><p>工作中用 <code>/effort ultracode</code>、<code>/effort ultracode off</code> 或 <code>/effort</code> 選單切換。</p>
 <p>執行前確認版本、模型與權限；多代理不等於自動批准或更高權限。指令為文件核對，未實機執行。</p><p class="small">來源：<a href="https://code.claude.com/docs/en/model-config#adjust-effort-level" rel="noopener noreferrer" target="_blank">Code Effort 與 Ultracode 官方說明</a>。</p><h4 id="claude-dispatch-matrix">工程團隊調度範例（非產品內建分工）</h4><LabTable labelledby="claude-dispatch-matrix">
       <table>
         <thead>
@@ -295,7 +282,6 @@ claude --model opus --effort ultracode</code></pre><p>工作階段中用 <code>/
         </tbody>
       </table>
     </LabTable><p><strong>調度升級順序：</strong>Sonnet Medium → Sonnet High → Opus Medium → Opus High → Opus XHigh → Fable High。</p>
-    <p>這是節約用量的建議路徑，不是絕對能力排名。</p>
-    <p>官方建議多數工作從 Opus 5.6 開始；團隊若另有 Codex 執行者，可先採上述 Sonnet 派工策略。</p></div>
+    <p>這是省用量的建議，不是絕對能力排名。官方建議多數工作從 Opus 5.6 開始；另有 Codex 執行者可先用 Sonnet 派工。</p></div>
   </Chapter>
 </template>

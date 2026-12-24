@@ -33,27 +33,27 @@ export const FIRST_PROMPTS = {
 };
 
 export const GUIDE_STEPS = [
-  { title: '先選擇你的職務', desc: '選一個職務，接下來的示範和實作會跟著調整。', help: '選錯也沒關係，回到這一步就能切換。', ref: 'ch1', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖', title: '第一次對話畫面' } },
-  { title: '開啟 Claude 桌面版', desc: '先安裝並登入，Claude 才能接你交代的工作。', image: { src: './claude-guide-assets/screen-01.png', alt: '切換繁體中文介面：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到中文選項時，先更新官方版本；不要安裝第三方漢化工具。若登入或安裝失敗，請公司 IT 協助。', ref: 'ch1' },
-  { title: '先確認哪些資料可以使用', desc: '第一次練習不需要任何公司真實資料。', help: '不確定文件能否上傳，就不要先貼給 AI 判斷；請詢問資料權責人員或 IT。', ref: 'ch14' },
-  { title: '送出你的第一個提示詞', desc: '「提示詞」就是你要交代的工作。貼給 Claude。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '如果畫面出現工具或權限要求，這次練習不需要額外工具。先取消，回到一般對話。若無法送出，查看網路、登入及用量。', ref: 'ch4' },
-  { title: '不用重來，直接請 Claude 修改', desc: '留在原本的對話，像跟同事溝通一樣，提出更明確的修改要求。', prompt: 'follow', help: '若結果不符合需求，直接指出哪一段不對，再要求重新調整。不要因為回答看起來有自信就直接採用。', ref: 'ch4' },
-  { title: '選擇適合的模型', desc: 'Claude 有幾種「模型」可選，不必每次用最強的。簡單工作先用比較省額度的。', image: { src: './claude-guide-assets/screen-03.png', alt: '模型與推理程度：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到選單可能與版本、方案或公司管理員設定有關。不必為了練習升級方案；使用帳號可用模型即可。模型也不能取代人工查核。', ref: 'ch2' },
-  { title: '查看使用量，不要等到額度用完', desc: '一般付費方案可能同時有 5 小時與每週的用量限制。', image: { src: './claude-guide-assets/screen-04.png', alt: '額度查看：依官方說明重繪的操作介面，非實機截圖' }, help: '額度用完時，先保留草稿，依實際重設時間再使用。不要為了練習自行購買額外用量。方案例外與模型額度詳見完整教材。', ref: 'ch3' },
-  { title: '下載一份職務練習資料', desc: '接下來做一個完整的職務練習。第一次用預設的案例，把檔案傳給 Claude 再提問。', help: '若下載失敗，檢查瀏覽器下載權限或下載資料夾。請勿以正式公司資料取代練習檔。想改成交辦整件工作時，先讀進階授權說明。', ref: 'ch5' },
-  { title: '加入附件，請 Claude 處理', desc: '使用剛下載的虛構素材，讓 Claude 依照資料完成工作。', image: { src: './claude-guide-assets/screen-05.png', alt: '上傳檔案與查核：依官方說明重繪的操作介面，非實機截圖' }, help: '上傳失敗時確認檔案格式、大小與帳號權限。若不能授權資料夾，可返回上一步改用上傳附件提問。先確認實際成果。', ref: 'ch5' },
-  { title: '對照參考答案，確認成果', desc: 'AI 可能答錯。先確認資料、數字和有沒有漏掉，才算完成練習。', help: '若不符合參考答案，回到 Claude 指出錯誤、要求修正，再核對一次。仍有疑問時請同事協助，不要直接拿去正式作業。', ref: 'ch15' },
-  { title: '初階學習告一段落', desc: '想再練一次，可以回到前面的步驟。', help: '進階不是必修。若要回顧，使用上一步或完整教材。未核准的工具、程式或連接器先不要啟用。', ref: 'ch8' },
+  { title: '先選擇你的職務', desc: '示範和實作會跟著職務換。', help: '選錯了，回到這一步換。', ref: 'ch1', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖', title: '第一次對話畫面' } },
+  { title: '開啟 Claude 桌面版', desc: '安裝並登入。', image: { src: './claude-guide-assets/screen-01.png', alt: '切換繁體中文介面：依官方說明重繪的操作介面，非實機截圖' }, help: '沒有中文選項就更新官方版本，不裝第三方漢化工具。登入或安裝失敗找 IT。', ref: 'ch1' },
+  { title: '先確認哪些資料可以使用', desc: '第一次練習不用公司真實資料。', help: '不確定能不能上傳，先問資料負責人或 IT，不要貼給 AI 判斷。', ref: 'ch14' },
+  { title: '送出你的第一個提示詞', desc: '「提示詞」就是你要交代的工作。貼給 Claude。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '跳出工具或權限要求就取消。送不出去，查網路、登入和用量。', ref: 'ch4' },
+  { title: '不用重來，直接請 Claude 修改', desc: '留在同一個對話，說清楚要改什麼。', prompt: 'follow', help: '指出哪一段不對，請它再改。語氣有把握不代表正確。', ref: 'ch4' },
+  { title: '選擇適合的模型', desc: '簡單工作先用省額度的模型。', image: { src: './claude-guide-assets/screen-03.png', alt: '模型與推理程度：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到選單，和版本、方案或管理員設定有關。用帳號可用的模型，不必升級。模型不能代替人工查核。', ref: 'ch2' },
+  { title: '查看使用量，不要等到額度用完', desc: '一般付費方案可能同時有 5 小時與每週的用量限制。', image: { src: './claude-guide-assets/screen-04.png', alt: '額度查看：依官方說明重繪的操作介面，非實機截圖' }, help: '用完先存草稿，等重設。不要自行加購用量。', ref: 'ch3' },
+  { title: '下載一份職務練習資料', desc: '第一次用預設案例。', help: '下載失敗，查瀏覽器下載權限。不要拿公司正式資料代替。', ref: 'ch5' },
+  { title: '加入附件，請 Claude 處理', desc: '用剛下載的虛構素材。', image: { src: './claude-guide-assets/screen-05.png', alt: '上傳檔案與查核：依官方說明重繪的操作介面，非實機截圖' }, help: '上傳失敗，查格式、大小和帳號權限。不能授權資料夾就改用上傳附件。', ref: 'ch5' },
+  { title: '對照參考答案，確認成果', desc: 'AI 可能答錯：查資料、數字、漏項。', help: '不符就請 Claude 改，再核對。還有疑問先問同事，不要拿去正式作業。', ref: 'ch15' },
+  { title: '初階學習告一段落', desc: '可回前面步驟再練。', help: '進階不是必修。未核准的工具、程式或連接器不要啟用。', ref: 'ch8' },
 ];
 
 export const ADVANCED_TOPICS = [
-  { task: '多份文件一起整理', name: '交辦工作', desc: '讓 AI 規劃並執行多步驟工作（舊版叫 Cowork）。', id: 'ch8' },
-  { task: '固定主題與背景', name: 'Projects 專案', desc: '將核准資料與規則放在同一工作區。', id: 'ch6' },
-  { task: '每次用相同格式', name: 'Skills 技能', desc: '保存可重複使用的工作步驟。', id: 'ch10' },
-  { task: '需要分工與審查', name: 'Agent 代理人', desc: '將複雜工作拆成可核對的子任務。', id: 'ch11' },
-  { task: '每週固定處理', name: '排程', desc: '先手動成功一次，再設定頻率。', id: 'ch12' },
-  { task: '連接郵件與行事曆', name: 'MCP／連接器', desc: '只連接經公司核准的工具。', id: 'ch13' },
-  { task: '想做專用小工具', name: 'Claude Code', desc: '由 IT 審查程式與執行權限。', id: 'ch9' },
+  { task: '多份文件一起整理', name: '交辦工作', id: 'ch8' },
+  { task: '固定主題與背景', name: 'Projects 專案', id: 'ch6' },
+  { task: '每次用相同格式', name: 'Skills 技能', id: 'ch10' },
+  { task: '需要分工與審查', name: 'Agent 代理人', id: 'ch11' },
+  { task: '每週固定處理', name: '排程', id: 'ch12' },
+  { task: '連接郵件與行事曆', name: 'MCP／連接器', id: 'ch13' },
+  { task: '想做專用小工具', name: 'Claude Code', id: 'ch9' },
 ];
 
 // label 裡的 | 是章節索引可以斷行的位置，顯示時拿掉；中文沒有標示就會把詞拆開。

@@ -22,12 +22,11 @@ const emit = defineEmits(['reveal']);
           <span class="flex min-w-0 flex-1 flex-col gap-1">
             <span class="text-note text-ink-2">{{ topic.task }}</span>
             <strong class="text-lead font-bold underline-offset-4 group-hover:underline">{{ topic.name }}</strong>
-            <span class="text-note text-ink-2">{{ topic.desc }}</span>
             <span class="text-note">跟著做 →</span>
           </span>
         </a>
         <div class="callout warning m-0! self-center">
-          進階功能可能讀寫資料、執行程式或操作外部工具。使用前先確認公司授權與手動核准方式；未通過測試，不要直接處理正式資料。
+          進階功能可能讀寫資料、執行程式。先取得公司授權、用手動核准；沒測過不碰正式資料。程式工具要 IT 審查。
         </div>
       </div>
     </div>
