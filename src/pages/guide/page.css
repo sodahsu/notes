@@ -42,6 +42,9 @@
 }
 
 /* 章首與卡片的示意圖。art/ 不在 Tailwind 掃描範圍，圖的尺寸寫在這裡 */
+/* 章節裡的收合目標跳過去時上方留一點空；貼齊視窗最上緣，字體換上後的小數位移會讓它跑出畫面 */
+.guide-page .lab-accordion[id] {scroll-margin-top:16px}
+
 .guide-page .art {display:block;width:100%;height:auto;margin-inline:auto}
 .guide-page .art-mid {max-width:19.5rem}
 .guide-page .glyph {height:auto;flex-shrink:0}
