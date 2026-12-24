@@ -18,12 +18,12 @@ const emit = defineEmits(['reveal']);
           class="advanced-choice group flex min-w-0 items-center gap-3 border border-ink bg-bg p-3 max-[359px]:flex-col max-[359px]:items-stretch md:flex-col md:items-stretch md:gap-2"
           @click="emit('reveal', topic.id)"
         >
-          <AdvancedPic :id="topic.id" class="w-[55%] shrink-0 max-[359px]:w-full md:w-full md:max-w-60" />
+          <AdvancedPic :id="topic.id" class="w-[55%] shrink-0 max-[359px]:w-full md:w-full md:max-w-52" />
           <span class="flex min-w-0 flex-1 flex-col gap-1">
-            <span class="text-note font-semibold text-ink-2">{{ topic.task }}</span>
+            <span class="text-note text-ink-2">{{ topic.task }}</span>
             <strong class="text-lead font-bold underline-offset-4 group-hover:underline">{{ topic.name }}</strong>
             <span class="text-note text-ink-2">{{ topic.desc }}</span>
-            <span class="text-note font-semibold">跟著做 →</span>
+            <span class="text-note">跟著做 →</span>
           </span>
         </a>
         <div class="callout warning m-0! self-center">

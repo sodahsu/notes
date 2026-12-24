@@ -21,16 +21,16 @@ const options = [
       <h4 class="font-bold xl:col-span-2">{{ option.title }}</h4>
       <!-- 寬度跟著 viewBox 走：兩張圖的縮放比例一樣，字和機器人才會一樣大 -->
       <svg :viewBox="`${option.left} 0 ${option.width} 200`" :style="{ '--w': option.width }" role="img" :aria-label="option.label" class="h-auto w-[calc(var(--w)*0.85px)] max-w-full md:w-[calc(var(--w)*0.9375px)]" font-size="15" fill="#111">
-        <path v-for="f in option.folders" :key="f.x" :d="`M${f.x} 8h36v12h${f.width - 36}v80h-${f.width}z`" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+        <path v-for="f in option.folders" :key="f.x" :d="`M${f.x} 8h36v12h${f.width - 36}v80h-${f.width}z`" fill="#f4f4f2" stroke="#111" stroke-width="2" />
         <Robot v-for="x in option.robots" :key="x" :x="x" :y="64" />
         <template v-if="i === 0">
-          <path d="M80 100V160" stroke="#111" stroke-width="6" />
-          <path d="M160 120V160M240 120V160" stroke="#4a4a48" stroke-width="4" stroke-dasharray="6 5" />
+          <path d="M80 100V160" stroke="#111" stroke-width="3" />
+          <path d="M160 120V160M240 120V160" stroke="#4a4a48" stroke-width="2" stroke-dasharray="6 5" />
           <g text-anchor="middle"><text x="80" y="178">分支 A</text><text x="80" y="196">使用中</text></g>
           <g fill="#4a4a48" text-anchor="middle"><text x="160" y="178">分支 B</text><text x="240" y="178">分支 C</text><text x="160" y="196">沒在用</text><text x="240" y="196">沒在用</text></g>
         </template>
         <template v-else>
-          <path d="M56 100V134L160 164L264 134V100M160 100V188" fill="none" stroke="#111" stroke-width="6" stroke-linejoin="round" />
+          <path d="M56 100V134L160 164L264 134V100M160 100V188" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" />
           <text x="62" y="122">分支 A</text><text x="166" y="122">分支 B</text><text x="270" y="122">分支 C</text>
           <text x="172" y="188">合併</text>
         </template>

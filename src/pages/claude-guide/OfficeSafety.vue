@@ -23,7 +23,7 @@ function onDownload() {
         <!-- 圖緊貼著字；手機依序是標題、圖、四條 -->
         <div class="mb-4 md:grid md:grid-cols-[minmax(0,36em)_22.5rem] md:grid-rows-[auto_1fr] md:gap-x-8">
           <SectionTitle id="office-safety-title" title="使用前先記住" class="mb-3! md:mb-6!" />
-          <SafetyPic class="mx-auto mb-3 block h-auto w-full max-w-140 md:max-w-90 md:col-start-2 md:row-span-2 md:row-start-1 md:mb-0 md:self-center" />
+          <SafetyPic class="mx-auto mb-3 block h-auto w-full max-w-85 md:max-w-85 md:col-start-2 md:row-span-2 md:row-start-1 md:mb-0 md:self-center" />
           <ol class="list-decimal space-y-2 pl-6 [&>li]:text-pretty">
             <li>不要貼、不要上傳圖中六種資料。送出後收不回。</li>
             <li>只用公司核准的帳號和服務。桌面版「設定 → 功能（或系統）→ 電腦控制」看得到就關掉。</li>

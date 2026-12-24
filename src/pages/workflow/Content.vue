@@ -18,7 +18,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
 </script>
 <template>
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
-  <main class="workflow-main [&_li]:text-pretty [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
+  <main class="workflow-main [&_li]:text-pretty [body:has(&)]:bg-bg [body:has(&)]:text-body">
     <Hero id="workflow-title" href="#flow" cta="看真實的一次" art="workflow">
       <template #title>我的 AI <wbr>工作流程</template>
       <template #subtitle>一個人帶多個 AI，<wbr>從一句話做到上線。</template>
@@ -37,13 +37,13 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
         <div class="space-y-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-6 lg:space-y-0">
           <p>OpenSpec 管做成什麼樣，Orca 管誰去做，分開裝。</p>
           <svg viewBox="0 0 320 196" role="img" aria-label="示意圖：左邊一大張規格，換架構、改資料格式、刪功能、改權限、跨專案要寫。右邊一張小紙條，錯字、文件、小修不用寫，三行說清楚就好。" class="h-auto w-full max-w-68 lg:w-75 lg:max-w-75" font-size="15" fill="#111" text-anchor="middle">
-          <path d="M3 3h132l24 24v166H3z" fill="#f4f4f2" stroke="#111" stroke-width="4" />
-          <path d="M170 3h147v124H170z" fill="#f4f4f2" stroke="#111" stroke-width="3" stroke-dasharray="8 5" />
+          <path d="M3 3h132l24 24v166H3z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+          <path d="M170 3h147v124H170z" fill="#f4f4f2" stroke="#111" stroke-width="2" stroke-dasharray="8 5" />
           <g font-weight="700"><text x="78" y="30">要寫規格</text><text x="244" y="30">不用寫</text></g>
-          <path d="M16 42h130M183 42h121" stroke="#111" stroke-width="3" />
+          <path d="M16 42h130M183 42h121" stroke="#111" stroke-width="2" />
           <text x="81" y="68">換架構</text><text x="81" y="94">改資料格式</text><text x="81" y="120">刪功能</text><text x="81" y="146">改權限</text><text x="81" y="172">跨專案</text>
           <text x="244" y="68">錯字</text><text x="244" y="90">文件</text><text x="244" y="112">小修</text>
-          <path d="M196 142h96M196 154h96M196 166h60" stroke="#4a4a48" stroke-width="4" />
+          <path d="M196 142h96M196 154h96M196 166h60" stroke="#4a4a48" stroke-width="2" />
           <text x="244" y="185">三行說清楚</text>
         </svg>
         </div>

@@ -12,16 +12,16 @@ const review = ['人事', '財務', '稅務', '法律'];
       <path :d="`M${(i % 3) * 79} ${22 + Math.floor(i / 3) * 28}h75v25h-75z`" fill="#f4f4f2" />
       <text :x="(i % 3) * 79 + 37.5" :y="40 + Math.floor(i / 3) * 28">{{ item }}</text>
     </g>
-    <path d="M241 38l20 20M261 38l-20 20" stroke="#fff" stroke-width="6" />
+    <path d="M241 38l20 20M261 38l-20 20" stroke="#fff" stroke-width="3" />
     <path d="M268 22h52v53h-52z" fill="#f4f4f2" />
     <Robot :x="294" :y="53" :size="0.95" />
-    <path d="M0 83h236" stroke="#4a4a48" stroke-width="2" />
+    <path d="M0 83h236" stroke="#4a4a48" stroke-width="1.5" />
     <text x="0" y="104" fill="#fff" font-weight="700" text-anchor="start">這些結果要人覆核</text>
     <g v-for="(item, i) in review" :key="item">
       <path :d="`M${i * 59} 114h55v27h-55z`" fill="#f4f4f2" />
       <text :x="i * 59 + 27.5" y="133">{{ item }}</text>
     </g>
-    <path d="M238 127h24m-9-9l9 9-9 9" fill="none" stroke="#ff4a1c" stroke-width="5" />
+    <path d="M238 127h24m-9-9l9 9-9 9" fill="none" stroke="#ff4a1c" stroke-width="3" />
     <path d="M268 84h52v68h-52z" fill="#ff4a1c" />
     <Person :x="294" :y="111" color="#111" />
     <text x="294" y="147" font-weight="700">你覆核</text>

@@ -12,8 +12,8 @@ const happened = [
 <template>
   <!-- 桌機兩欄，五步才不會拖成一長條 -->
   <ol class="steps max-md:[&>li+li]:mt-3! lg:grid lg:grid-cols-2 lg:gap-x-12 lg:gap-y-4 lg:[&>li]:mt-0!">
-    <li v-for="(step, i) in steps" :key="step.id" class="marker:text-lg">
-      <p class="text-lg font-bold">{{ step.name }}<span :class="['ml-2 inline-block border px-1.5 text-xs font-bold', step.mine ? 'border-accent bg-accent' : 'border-ink']">{{ step.mine ? '由我決定' : 'AI 做' }}</span></p>
+    <li v-for="(step, i) in steps" :key="step.id" class="marker:text-lead">
+      <p class="text-lead font-bold">{{ step.name }}<span :class="['ml-2 inline-block border px-1.5 text-note', step.mine ? 'border-accent bg-accent' : 'border-ink']">{{ step.mine ? '由我決定' : 'AI 做' }}</span></p>
       <p class="mt-1">{{ happened[i] }}</p>
     </li>
   </ol>

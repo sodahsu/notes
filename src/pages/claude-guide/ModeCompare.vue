@@ -10,8 +10,8 @@ const emit = defineEmits(["reveal"]);
   <Disclosure id="compare" class="chapter-row">
     <template #summary><h2><span id="compare-title">什麼時候提問，什麼時候交辦？</span></h2><span>一問一答用提問；檔案多、步驟多用交辦</span></template>
     <div class="grid gap-4 lg:grid-cols-[22.5rem_25rem] lg:items-center lg:justify-center lg:gap-8">
-      <ComparePic class="mx-auto block h-auto w-full max-w-120 md:max-w-90" />
-      <div class="[&_.flow-map]:mx-auto [&_.flow-map]:my-0! [&_.flow-map]:max-w-100!">
+      <ComparePic class="mx-auto block h-auto w-full max-w-85 md:max-w-85" />
+      <div class="[&_.flow-map]:mx-auto [&_.flow-map]:my-0!">
         <FlowMap
           label="先看工作：一問一答，直接提問；檔案多、步驟多，交辦整件工作；要寫程式，交給 IT 評估 Claude Code"
           from="先看工作"

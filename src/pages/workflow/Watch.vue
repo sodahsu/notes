@@ -14,13 +14,13 @@ const thenLabel = '示意圖：叫了之後，主調度先看 Worker 畫面的�
       <template #pic>
         <svg viewBox="0 0 320 200" role="img" :aria-label="label" font-size="15" fill="#111">
           <Robot :x="28" :y="60" />
-          <path d="M52 60H176" stroke="#111" stroke-width="6" />
-          <path d="M176 60H312" stroke="#111" stroke-width="6" stroke-dasharray="10 8" />
-          <path d="M72 50l6-10l6 10M104 50l6-10l6 10M136 50l6-10l6 10" fill="none" stroke="#111" stroke-width="3" />
-          <path d="M78 68v14M126 68v14M174 68v14M222 68v14M270 68v14" stroke="#4a4a48" stroke-width="3" />
-          <path d="M168 118L262 86" stroke="#4a4a48" stroke-width="2" stroke-dasharray="5 4" />
-          <path d="M176 146H254" stroke="#111" stroke-width="4" />
-          <path d="M248 138l14 8l-14 8z" />
+          <path d="M52 60H176" stroke="#111" stroke-width="3" />
+          <path d="M176 60H312" stroke="#111" stroke-width="3" stroke-dasharray="10 8" />
+          <path d="M72 50l6-10l6 10M104 50l6-10l6 10M136 50l6-10l6 10" fill="none" stroke="#111" stroke-width="2" />
+          <path d="M78 68v14M126 68v14M174 68v14M222 68v14M270 68v14" stroke="#4a4a48" stroke-width="2" />
+          <path d="M168 118L262 86" stroke="#4a4a48" stroke-width="1.5" stroke-dasharray="5 4" />
+          <path d="M176 146H254" stroke="#111" stroke-width="2" />
+          <path d="M248 140 L258.5 146 L248 152z" />
           <!-- 看門狗：機器人的臉，加垂下來的耳朵和鼻子 -->
           <g transform="translate(136 146)">
             <rect x="-24" y="-18" width="48" height="40" rx="8" />
@@ -46,21 +46,21 @@ const thenLabel = '示意圖：叫了之後，主調度先看 Worker 畫面的�
     <Card>
       <template #pic>
         <svg viewBox="0 0 320 272" role="img" :aria-label="whenLabel" font-size="15" fill="#111">
-          <path d="M2 2H318V270H2zM160 2V270M2 136H318" fill="none" stroke="#111" stroke-width="3" />
+          <path d="M2 2H318V270H2zM160 2V270M2 136H318" fill="none" stroke="#111" stroke-width="2" />
           <!-- 15 分鐘：機器人停在那裡 -->
           <Robot :x="56" :y="66" />
-          <path d="M94 44h16l-16 18h16M120 26h12l-12 14h12" fill="none" stroke="#111" stroke-width="3" />
+          <path d="M94 44h16l-16 18h16M120 26h12l-12 14h12" fill="none" stroke="#111" stroke-width="2" />
           <!-- 45 分鐘：時鐘走過四分之三 -->
-          <circle cx="240" cy="55" r="34" fill="#f4f4f2" stroke="#111" stroke-width="4" />
+          <circle cx="240" cy="55" r="34" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <path d="M240 55V21A34 34 0 1 1 206 55z" fill="#4a4a48" />
           <!-- 關了沒回報：視窗打叉、沒有信 -->
-          <path d="M36 156h88v60H36zM36 172h88" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-          <path d="M66 181l28 28M94 181l-28 28" stroke="#111" stroke-width="7" />
+          <path d="M36 156h88v60H36zM36 172h88" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+          <path d="M66 181l28 28M94 181l-28 28" stroke="#111" stroke-width="3" />
           <!-- 說做完卻沒存檔 -->
           <Robot :x="200" :y="200" />
-          <path d="M234 152h70v30h-52l-10 12v-12h-8z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+          <path d="M234 152h70v30h-52l-10 12v-12h-8z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <text x="269" y="172" text-anchor="middle">做完了</text>
-          <path d="M248 202h28l8 8v24h-36z" fill="none" stroke="#4a4a48" stroke-width="3" stroke-dasharray="6 4" />
+          <path d="M248 202h28l8 8v24h-36z" fill="none" stroke="#4a4a48" stroke-width="2" stroke-dasharray="6 4" />
           <g text-anchor="middle" font-weight="700">
             <text x="80" y="118">15 分鐘沒動靜</text><text x="240" y="118">超過 45 分鐘</text>
             <text x="80" y="254">關了沒回報</text><text x="240" y="254">做完卻沒存檔</text>
@@ -74,11 +74,11 @@ const thenLabel = '示意圖：叫了之後，主調度先看 Worker 畫面的�
       <template #pic>
         <svg viewBox="0 0 320 300" role="img" :aria-label="thenLabel" font-size="15" fill="#111">
           <Robot :x="36" :y="38" />
-          <path d="M76 8h180v52H76z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+          <path d="M76 8h180v52H76z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <g text-anchor="middle" font-weight="700"><text x="166" y="30">主調度看畫面</text><text x="166" y="50">最後幾行</text></g>
-          <path d="M166 60V78M18 78H166M18 78V268M18 108H60M18 162H60M18 216H60M18 268H60" fill="none" stroke="#111" stroke-width="4" />
-          <path d="M54 100l12 8l-12 8zM54 154l12 8l-12 8zM54 208l12 8l-12 8zM54 260l12 8l-12 8z" />
-          <g fill="#f4f4f2" stroke="#111" stroke-width="3"><path d="M68 90h160v36H68zM68 144h160v36H68zM68 198h160v36H68zM68 250h160v36H68z" /></g>
+          <path d="M166 60V78M18 78H166M18 78V268M18 108H60M18 162H60M18 216H60M18 268H60" fill="none" stroke="#111" stroke-width="2" />
+          <path d="M54 102 L63 108 L54 114zM54 156 L63 162 L54 168zM54 210 L63 216 L54 222zM54 262 L63 268 L54 274z" />
+          <g fill="#f4f4f2" stroke="#111" stroke-width="2"><path d="M68 90h160v36H68zM68 144h160v36H68zM68 198h160v36H68zM68 250h160v36H68z" /></g>
           <g text-anchor="middle"><text x="148" y="113">在跑很久的測試</text><text x="148" y="167">在等我：回答</text><text x="148" y="221">派工單沒送出：補送</text><text x="148" y="273">確定停了：重派</text></g>
           <Person :x="272" :y="162" />
         </svg>

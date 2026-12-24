@@ -16,7 +16,7 @@ const steps = [
 <Chapter id="designer" title="設計師工作法" description="從打開預覽到手機檢查的七步">
       <Steps label="設計師的七個步驟，橘色要由你判斷" :steps="steps">
         <p><b>橘色三步自己做，別交給 AI。</b></p>
-        <p><a class="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href="#mobile">手機與裝置測試指南 →</a></p>
+        <p><a class="inline-flex min-h-11 items-center underline underline-offset-4" href="#mobile">手機與裝置測試指南 →</a></p>
       </Steps>
       </Chapter>
 </template>

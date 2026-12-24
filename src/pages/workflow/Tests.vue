@@ -22,12 +22,12 @@ const items = [
     <Card>
       <template #pic>
         <svg viewBox="0 0 320 260" role="img" aria-label="示意圖：機器人拿著改好的檔案，依序穿過建置、規則、操作、換頁、手機、套件六道門，再過橘色的我看這道門，最後上線。" font-size="15" fill="#111">
-          <path d="M58 82H302V214H74" fill="none" stroke="#111" stroke-width="6" />
-          <path d="M294 140L302 154L310 140zM78 204L62 214L78 224z" />
+          <path d="M58 82H302V214H74" fill="none" stroke="#111" stroke-width="3" />
+          <path d="M296 140 L302 150.5 L308 140zM78 206.5 L66 214 L78 221.5z" />
           <Robot :x="30" :y="86" />
-          <path d="M16 116h22l10 10v28H16z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+          <path d="M16 116h22l10 10v28H16z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <g v-for="gate in gates" :key="gate.text" text-anchor="middle">
-            <path :d="`M${gate.x - 17} ${gate.y + 34}V${gate.y - 32}h34v66`" fill="none" :stroke="gate.mine ? '#ff4a1c' : '#111'" stroke-width="7" />
+            <path :d="`M${gate.x - 17} ${gate.y + 34}V${gate.y - 32}h34v66`" fill="none" :stroke="gate.mine ? '#ff4a1c' : '#111'" stroke-width="3" />
             <text :x="gate.x" :y="gate.y - 43">{{ gate.text }}</text>
           </g>
           <path d="M4 194h56v40H4z" />
@@ -53,11 +53,11 @@ const items = [
     <Card>
       <template #pic>
         <svg viewBox="0 0 320 110" role="img" aria-label="示意圖：故意把檔案弄壞一次，測試燈要變成紅燈。" font-size="15" fill="#111">
-          <path d="M26 8h46l20 20v54H26z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-          <path d="M64 10L50 36l16 12-18 34" fill="none" stroke="#111" stroke-width="5" />
-          <path d="M112 46h84M184 34l14 12-14 12" fill="none" stroke="#111" stroke-width="6" />
+          <path d="M26 8h46l20 20v54H26z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+          <path d="M64 10L50 36l16 12-18 34" fill="none" stroke="#111" stroke-width="3" />
+          <path d="M112 46h84M184 34l14 12-14 12" fill="none" stroke="#111" stroke-width="3" />
           <path d="M218 10h72v72h-72z" />
-          <path d="M236 28l36 36M272 28l-36 36" stroke="#fff" stroke-width="8" />
+          <path d="M236 28l36 36M272 28l-36 36" stroke="#fff" stroke-width="3" />
           <g text-anchor="middle"><text x="59" y="104">故意弄壞</text><text x="254" y="104">變紅燈</text></g>
         </svg>
       </template>
@@ -69,7 +69,7 @@ const items = [
     <div class="lg:[&>ul]:columns-2 lg:[&>ul]:gap-x-8">
       <ul>
         <li v-for="item in items" :key="item.term">
-          <strong>{{ item.term }}</strong><span v-if="item.mine" class="ml-2 inline-block border border-accent bg-accent px-1.5 text-xs font-bold">由我決定</span>：{{ item.text }}
+          <strong>{{ item.term }}</strong><span v-if="item.mine" class="ml-2 inline-block border border-accent bg-accent px-1.5 text-note">由我決定</span>：{{ item.text }}
         </li>
       </ul>
     </div>

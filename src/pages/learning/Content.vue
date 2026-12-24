@@ -46,7 +46,7 @@ const keywords = [
 <template>
   <PageHeader title="AI 實務學習中心" subtitle="AI Learning Hub" href="learning.html" :links="[{label:'學習專題',href:'#topics'},{label:'依關鍵字找',href:'#keywords'},{label:'使用說明',href:'#how'},{label:'GitHub',href:'https://github.com/sodahsu/notes'}]" />
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
-  <main class="learning-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
+  <main class="learning-main [body:has(&)]:bg-bg [body:has(&)]:text-body">
     <Hero id="hub-title" href="#topics" cta="瀏覽學習專題" art="learning">
       <template #title>AI 實務<wbr>學習中心</template>
       <template #subtitle>從手上的工作，選一套教材開始。</template>
@@ -65,7 +65,7 @@ const keywords = [
           </section>
           <section class="topic-group min-w-0 lg:col-span-3" aria-labelledby="group-example">
             <h3 id="group-example" class="mb-3 text-body font-bold">完整示範</h3>
-            <SiteLink class="topic-link group flex min-h-14 items-center justify-between gap-3 bg-ink px-5 py-2 text-body text-white md:px-6" href="workflow.html"><span class="flex min-w-0 flex-wrap items-baseline gap-x-4"><span class="font-bold">我的 AI 工作流程</span><span>從一句話做到上線</span></span><span class="shrink-0 text-2xl font-bold transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></SiteLink>
+            <SiteLink class="topic-link group flex min-h-14 items-center justify-between gap-3 bg-ink px-5 py-2 text-body text-white md:px-6" href="workflow.html"><span class="flex min-w-0 flex-wrap items-baseline gap-x-4"><span class="font-bold">我的 AI 工作流程</span><span>從一句話做到上線</span></span><span class="shrink-0 text-lead transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></SiteLink>
           </section>
         </div>
       </Container>
@@ -76,7 +76,7 @@ const keywords = [
         <SectionTitle title="依關鍵字找" />
         <ul class="grid md:grid-cols-2 md:gap-x-6 lg:grid-cols-4">
           <li v-for="item in keywords" :key="item.term" class="min-w-0 border-t border-ink">
-            <SiteLink class="keyword-link flex h-full min-h-11 items-center py-2 font-bold underline underline-offset-4 hover:decoration-accent-ink" :href="item.href">{{ item.term }}</SiteLink>
+            <SiteLink class="keyword-link flex h-full min-h-11 items-center py-2 underline underline-offset-4 hover:decoration-accent-ink" :href="item.href">{{ item.term }}</SiteLink>
           </li>
         </ul>
       </Container>

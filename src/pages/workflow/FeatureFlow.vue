@@ -14,11 +14,11 @@ const points = [
   <Card>
     <template #pic>
     <svg viewBox="0 0 320 196" role="img" :aria-label="label" font-size="15" fill="#111">
-      <path d="M72 82h32v8h48v28H72zM72 152h32v8h48v28H72z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-      <path d="M4 40H312M40 40V174H72M40 104H72M152 104H180V40M152 174H292V40" fill="none" stroke="#111" stroke-width="6" />
-      <path d="M308 31L320 40L308 49z" />
-      <path d="M208 43V164" stroke="#111" stroke-width="2" stroke-dasharray="6 5" />
-      <path d="M202 161L208 171L214 161z" />
+      <path d="M72 82h32v8h48v28H72zM72 152h32v8h48v28H72z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+      <path d="M4 40H312M40 40V174H72M40 104H72M152 104H180V40M152 174H292V40" fill="none" stroke="#111" stroke-width="3" />
+      <path d="M308 33.2 L317 40 L308 46.8z" />
+      <path d="M208 43V164" stroke="#111" stroke-width="1.5" stroke-dasharray="6 5" />
+      <path d="M203.5 161 L208 168.5 L212.5 161z" />
       <text x="4" y="18">整合分支</text>
       <g text-anchor="middle"><text x="112" y="109">功能 A</text><text x="112" y="179">功能 B</text></g>
       <text x="216" y="142">拿最新的</text>

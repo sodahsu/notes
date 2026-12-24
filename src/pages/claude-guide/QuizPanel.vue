@@ -44,7 +44,7 @@ function onReset() {
           <div class="quiz-actions mt-6 flex flex-wrap items-center gap-3">
             <button class="btn primary" type="submit">查看參考答案</button>
             <button class="btn" type="reset">清除選項</button>
-            <span aria-live="polite" class="quiz-result text-note font-semibold" id="quiz-result">{{ resultMessage }}</span>
+            <span aria-live="polite" class="quiz-result text-note" id="quiz-result">{{ resultMessage }}</span>
           </div>
         </form>
       </section>

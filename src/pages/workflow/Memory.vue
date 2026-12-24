@@ -13,7 +13,7 @@ const files = [
     <template #pic>
       <svg viewBox="0 0 320 286" role="img" aria-label="示意圖：四樣東西。規則檔：共同規則只寫一份，每家 AI 開工都讀。Obsidian 筆記：放決定、原因、踩過的坑，開工只讀目錄，用到哪篇再打開。交接檔：換 AI 或換電腦時寫做到哪、下一步、還沒確定的事。固定做法：會重複的步驟寫成 Skill 給 AI 看。" font-size="15" fill="#111">
         <g v-for="(file, i) in files" :key="file.name" :transform="`translate(0 ${i * 72})`">
-          <path d="M4 4H80L96 20V66H4z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+          <path d="M4 4H80L96 20V66H4z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <text x="50" y="42" text-anchor="middle" font-weight="700">{{ file.name }}</text>
           <text x="112" y="28">{{ file.what }}</text>
           <text x="112" y="54" fill="#4a4a48">{{ file.when }}</text>

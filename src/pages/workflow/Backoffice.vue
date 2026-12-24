@@ -32,11 +32,11 @@ const listPrompt = `你負責：報名名單頁，要能搜尋、篩選、分頁
     <Pic>
       <template #pic>
       <svg viewBox="0 0 320 258" role="img" aria-label="示意圖：活動報名後台的畫面分成五塊，1 是左邊選單的登入和共用，2 是名單，3 是通過和退回的審核按鈕，4 是三個統計方塊，5 是右上的匯出按鈕。" font-size="15" fill="#111">
-        <g fill="none" stroke="#111" stroke-width="3">
+        <g fill="none" stroke="#111" stroke-width="2">
           <path d="M3 3H317V255H3zM3 35H317M74 35V255" />
-          <path d="M14 90H62M14 112H62M14 134H62" stroke-width="6" />
+          <path d="M14 90H62M14 112H62M14 134H62" stroke-width="3" />
           <g fill="#f4f4f2"><path d="M94 82H156V130H94zM168 82H230V130H168zM242 82H304V130H242zM94 140H304V214H94z" /></g>
-          <path d="M94 166H304M94 190H304" stroke="#4a4a48" stroke-width="2" />
+          <path d="M94 166H304M94 190H304" stroke="#4a4a48" stroke-width="1.5" />
           <path d="M234 44H304V70H234zM168 222H230V248H168zM242 222H304V248H242z" />
         </g>
         <text x="14" y="25" font-weight="700">活動報名後台</text>
@@ -59,9 +59,9 @@ const listPrompt = `你負責：報名名單頁，要能搜尋、篩選、分頁
     <Pic>
       <template #pic>
       <svg viewBox="0 0 320 406" role="img" aria-label="示意圖：一個代理人先做 1 共用，接著三個代理人同時做 2 名單、3 審核、4 統計，合併後一個代理人做 5 匯出和 6 收尾，最後由我看預覽。" font-size="15" fill="#111">
-        <path v-for="f in folders" :key="`${f.x}-${f.y}`" :d="`M${f.x} ${f.y}h36v12h44v62h-80z`" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+        <path v-for="f in folders" :key="`${f.x}-${f.y}`" :d="`M${f.x} ${f.y}h36v12h44v62h-80z`" fill="#f4f4f2" stroke="#111" stroke-width="2" />
         <Robot v-for="f in folders" :key="`${f.x}-${f.y}`" :x="f.x + 40" :y="f.y + 49" :size="0.85" />
-        <path d="M160 82V116M56 116V100H264V116M56 216V232H264V216M160 216V260M160 334V354" fill="none" stroke="#111" stroke-width="6" stroke-linejoin="round" />
+        <path d="M160 82V116M56 116V100H264V116M56 216V232H264V216M160 216V260M160 334V354" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" />
         <text x="208" y="56">1 共用</text>
         <g text-anchor="middle"><text x="56" y="210">2 名單</text><text x="160" y="210">3 審核</text><text x="264" y="210">4 統計</text></g>
         <text x="172" y="252">合併</text>
@@ -87,71 +87,71 @@ const listPrompt = `你負責：報名名單頁，要能搜尋、篩選、分頁
               <text x="23" y="29" fill="#fff" font-weight="700" text-anchor="middle">{{ job.n }}</text>
             </template>
             <text :x="job.n ? 44 : 12" y="29" font-size="16" font-weight="700">{{ job.name }}</text>
-            <path :d="job.ask ? 'M224 10h86v26h-86z' : 'M284 10h26v26h-26z'" :fill="job.ask ? '#ff4a1c' : '#f4f4f2'" stroke="#111" stroke-width="2" />
+            <path :d="job.ask ? 'M224 10h86v26h-86z' : 'M284 10h26v26h-26z'" :fill="job.ask ? '#ff4a1c' : '#f4f4f2'" stroke="#111" stroke-width="1.5" />
             <text :x="job.ask ? 267 : 297" y="29" font-weight="700" text-anchor="middle">{{ job.ask ? 'XL 先問我' : job.level }}</text>
             <!-- 1：主管頁面的門鎖著，承辦人被擋在外面 -->
             <template v-if="job.n === 1">
               <Person :x="56" :y="92" color="#4a4a48" />
-              <path d="M88 96H150" stroke="#111" stroke-width="5" />
-              <path d="M154 80l28 28M182 80l-28 28" stroke="#111" stroke-width="7" />
-              <path d="M208 52h70v92h-70z" fill="#f4f4f2" stroke="#111" stroke-width="4" />
-              <path d="M231 96v-9a12 12 0 0 1 24 0v9" fill="none" stroke="#111" stroke-width="5" />
+              <path d="M88 96H150" stroke="#111" stroke-width="3" />
+              <path d="M154 80l28 28M182 80l-28 28" stroke="#111" stroke-width="3" />
+              <path d="M208 52h70v92h-70z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+              <path d="M231 96v-9a12 12 0 0 1 24 0v9" fill="none" stroke="#111" stroke-width="3" />
               <path d="M225 96h36v26h-36z" />
               <g text-anchor="middle"><text x="56" y="138">承辦人</text><text x="243" y="163">主管的頁面</text></g>
             </template>
             <!-- 2：空的搜尋結果有提示，電話遮住 -->
             <template v-else-if="job.n === 2">
-              <path d="M16 56h132v32H16zM16 96h132v52H16z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-              <circle cx="34" cy="71" r="7" fill="none" stroke="#111" stroke-width="3" /><path d="M39 77l7 7" stroke="#111" stroke-width="4" />
+              <path d="M16 56h132v32H16zM16 96h132v52H16z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+              <circle cx="34" cy="71" r="7" fill="none" stroke="#111" stroke-width="2" /><path d="M39 77l7 7" stroke="#111" stroke-width="2" />
               <text x="82" y="127" text-anchor="middle">找不到</text>
-              <path d="M166 76h138v56H166z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+              <path d="M166 76h138v56H166z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
               <text x="176" y="98">電話</text><text x="176" y="121" font-weight="700">09●●-●●●-●●●</text>
             </template>
             <!-- 3：同一筆，先審的通過，後到的被擋 -->
             <template v-else-if="job.n === 3">
               <Person :x="44" :y="92" color="#4a4a48" /><Person :x="276" :y="92" color="#4a4a48" />
-              <path d="M126 60h68v76h-68z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-              <path d="M138 78h44M138 94h44" stroke="#4a4a48" stroke-width="4" />
-              <path d="M68 96H124" stroke="#111" stroke-width="5" />
-              <path d="M142 116l12 11l23-23" fill="none" stroke="#111" stroke-width="6" />
-              <path d="M252 96H228" stroke="#111" stroke-width="5" />
-              <path d="M200 84l24 24M224 84l-24 24" stroke="#111" stroke-width="7" />
+              <path d="M126 60h68v76h-68z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+              <path d="M138 78h44M138 94h44" stroke="#4a4a48" stroke-width="2" />
+              <path d="M68 96H124" stroke="#111" stroke-width="3" />
+              <path d="M142 116l12 11l23-23" fill="none" stroke="#111" stroke-width="3" />
+              <path d="M252 96H228" stroke="#111" stroke-width="3" />
+              <path d="M200 84l24 24M224 84l-24 24" stroke="#111" stroke-width="3" />
               <text x="160" y="158" text-anchor="middle">{{ job.note }}</text>
             </template>
             <!-- 4：名單五列、三列打勾，和兩個數字對得上 -->
             <template v-else-if="job.n === 4">
-              <path d="M24 46h86v96H24z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-              <path d="M34 60h44M34 77h44M34 94h44M34 111h44M34 128h44" stroke="#4a4a48" stroke-width="4" />
-              <path d="M86 60l5 5l10-10M86 77l5 5l10-10M86 94l5 5l10-10" fill="none" stroke="#111" stroke-width="4" />
-              <path d="M126 86h28M126 100h28" stroke="#111" stroke-width="6" />
-              <path d="M172 50h124v40H172zM172 100h124v40H172z" fill="none" stroke="#111" stroke-width="3" />
+              <path d="M24 46h86v96H24z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+              <path d="M34 60h44M34 77h44M34 94h44M34 111h44M34 128h44" stroke="#4a4a48" stroke-width="2" />
+              <path d="M86 60l5 5l10-10M86 77l5 5l10-10M86 94l5 5l10-10" fill="none" stroke="#111" stroke-width="2" />
+              <path d="M126 86h28M126 100h28" stroke="#111" stroke-width="3" />
+              <path d="M172 50h124v40H172zM172 100h124v40H172z" fill="none" stroke="#111" stroke-width="2" />
               <g text-anchor="middle" font-weight="700"><text x="234" y="76">報名 5 人</text><text x="234" y="126">通過 3 人</text></g>
               <text x="160" y="161" text-anchor="middle">{{ job.note }}</text>
             </template>
             <!-- 5：按按鈕、打網址兩條路都被擋在個資檔案外 -->
             <template v-else-if="job.n === 5">
-              <path d="M20 52h96v34H20zM20 104h96v34H20z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+              <path d="M20 52h96v34H20zM20 104h96v34H20z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
               <g text-anchor="middle"><text x="68" y="74">按匯出</text><text x="68" y="126">打網址</text></g>
-              <path d="M122 69l52 18M122 121l52-18" stroke="#111" stroke-width="5" />
-              <path d="M182 82l26 26M208 82l-26 26" stroke="#111" stroke-width="7" />
-              <path d="M230 50h44l24 24v70h-68z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+              <path d="M122 69l52 18M122 121l52-18" stroke="#111" stroke-width="3" />
+              <path d="M182 82l26 26M208 82l-26 26" stroke="#111" stroke-width="3" />
+              <path d="M230 50h44l24 24v70h-68z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
               <text x="264" y="112" text-anchor="middle" font-weight="700">個資</text>
               <text x="68" y="160" text-anchor="middle">{{ job.note }}</text>
             </template>
             <!-- 6：每一頁都打勾 -->
             <template v-else-if="job.n === 6">
               <g v-for="x in [22, 96, 170, 244]" :key="x">
-                <path :d="`M${x} 56h56v80h-56z`" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-                <path :d="`M${x} 72h56M${x + 10} 88h36M${x + 10} 100h26`" stroke="#4a4a48" stroke-width="3" />
-                <path :d="`M${x + 14} 118l10 10l20-20`" fill="none" stroke="#111" stroke-width="6" />
+                <path :d="`M${x} 56h56v80h-56z`" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+                <path :d="`M${x} 72h56M${x + 10} 88h36M${x + 10} 100h26`" stroke="#4a4a48" stroke-width="2" />
+                <path :d="`M${x + 14} 118l10 10l20-20`" fill="none" stroke="#111" stroke-width="3" />
               </g>
             </template>
             <!-- 搬資料：舊資料先備份，副本試搬，對了才搬真的 -->
             <template v-else>
-              <path d="M14 58h68v48H14zM126 58h68v48h-68zM238 58h68v48h-68z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+              <path d="M14 58h68v48H14zM126 58h68v48h-68zM238 58h68v48h-68z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
               <g text-anchor="middle"><text x="48" y="88">舊資料</text><text x="160" y="88">副本</text><text x="272" y="88">真的搬</text></g>
-              <path d="M86 82h32M198 82h32" stroke="#111" stroke-width="5" />
-              <path d="M112 74l10 8l-10 8zM224 74l10 8l-10 8z" />
+              <path d="M86 82h32M198 82h32" stroke="#111" stroke-width="3" />
+              <path d="M112 76 L119.5 82 L112 88zM224 76 L231.5 82 L224 88z" />
               <g text-anchor="middle"><text x="102" y="122">先備份</text><text x="214" y="122">筆數對了</text></g>
               <text x="160" y="146" text-anchor="middle">{{ job.note }}</text>
             </template>

@@ -15,7 +15,7 @@ const step = steps[number - 1];
             <h2 class="flex items-center gap-3 text-title font-bold">
               <span :class="['shrink-0 text-center', step.mine ? 'bg-accent' : 'bg-ink text-white']" style="width:44px;line-height:44px">{{ number }}</span> {{ step.name }}
             </h2>
-            <span v-if="step.mine" class="bg-accent px-2 text-note font-bold">由我決定</span>
+            <span v-if="step.mine" class="bg-accent px-2 text-note">由我決定</span>
           </div>
           <div class="mt-3 space-y-3 md:mt-0">
             <slot name="lead" />

@@ -23,8 +23,8 @@ const pictures = {
           <span class="flex flex-wrap items-center gap-x-2 xl:contents">
             <span class="text-lead font-bold">{{ step.name }}</span>
             <span class="contents xl:flex xl:basis-full xl:flex-wrap xl:items-center xl:gap-x-2">
-              <span class="bg-ink px-2 text-note font-bold text-white">{{ step.tool }}</span>
-              <span v-if="step.mine" class="bg-accent px-1.5 text-xs font-bold">由我決定</span>
+              <span class="bg-ink px-2 text-note text-white">{{ step.tool }}</span>
+              <span v-if="step.mine" class="bg-accent px-1.5 text-note">由我決定</span>
             </span>
           </span>
           <span class="mt-1 block xl:mt-0 xl:basis-full">{{ step.text }}</span>
@@ -32,37 +32,37 @@ const pictures = {
         <svg viewBox="0 0 160 96" role="img" :aria-label="pictures[step.id]" class="h-auto w-20 shrink-0 self-center fill-ink xl:order-first xl:h-12 xl:w-full xl:basis-full">
           <template v-if="step.id === 'spec'">
             <Person :x="40" :y="52" :size="1.7" />
-            <path d="M84 6h46l18 18v66H84z" fill="#f4f4f2" stroke="#111" stroke-width="5" />
-            <path d="M96 36h40M96 52h40M96 68h26" stroke="#111" stroke-width="6" />
+            <path d="M84 6h46l18 18v66H84z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+            <path d="M96 36h40M96 52h40M96 68h26" stroke="#111" stroke-width="3" />
           </template>
           <template v-else-if="step.id === 'dispatch'">
             <Robot :x="36" :y="56" :size="1.3" />
-            <path d="M70 52L112 18M70 52H112M70 52L112 82" stroke="#111" stroke-width="4" />
+            <path d="M70 52L112 18M70 52H112M70 52L112 82" stroke="#111" stroke-width="2" />
             <g v-for="y in [4, 37, 68]" :key="y">
-              <path :d="`M112 ${y}h38v26h-38z`" fill="#f4f4f2" stroke="#111" stroke-width="4" />
-              <path :d="`M120 ${y + 9}h22M120 ${y + 17}h14`" stroke="#111" stroke-width="3" />
+              <path :d="`M112 ${y}h38v26h-38z`" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+              <path :d="`M120 ${y + 9}h22M120 ${y + 17}h14`" stroke="#111" stroke-width="2" />
             </g>
           </template>
           <template v-else-if="step.id === 'worktree'">
             <g v-for="x in [3, 57, 111]" :key="x">
-              <path :d="`M${x} 18h20v10h26v52h-46z`" fill="#f4f4f2" stroke="#111" stroke-width="4" />
+              <path :d="`M${x} 18h20v10h26v52h-46z`" fill="#f4f4f2" stroke="#111" stroke-width="2" />
               <Robot :x="x + 23" :y="60" :size="0.68" />
             </g>
           </template>
           <template v-else-if="step.id === 'check'">
-            <path d="M6 14H34L66 48H6M6 82H34L66 48H92" fill="none" stroke="#111" stroke-width="6" />
-            <path d="M92 18h60v60H92z" fill="#f4f4f2" stroke="#111" stroke-width="5" />
-            <path d="M106 48l12 13 22-26" fill="none" stroke="#111" stroke-width="8" />
+            <path d="M6 14H34L66 48H6M6 82H34L66 48H92" fill="none" stroke="#111" stroke-width="3" />
+            <path d="M92 18h60v60H92z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+            <path d="M106 48l12 13 22-26" fill="none" stroke="#111" stroke-width="3" />
           </template>
           <template v-else>
             <Person :x="36" :y="52" :size="1.7" />
-            <path d="M56 46L116 46V56" fill="none" stroke="#ff4a1c" stroke-width="10" />
+            <path d="M56 46L116 46V56" fill="none" stroke="#ff4a1c" stroke-width="3" />
             <path d="M94 56h44v18H94z" fill="#ff4a1c" />
             <path d="M82 74h68v16H82z" />
           </template>
         </svg>
       </a>
-      <span :class="['hidden shrink-0 self-center text-center text-2xl xl:block', { invisible: i === steps.length - 1 }]" style="width:28px" aria-hidden="true">→</span>
+      <span :class="['hidden shrink-0 self-center text-center text-lead xl:block', { invisible: i === steps.length - 1 }]" style="width:28px" aria-hidden="true">→</span>
     </li>
   </ol>
 </template>

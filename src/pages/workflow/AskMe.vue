@@ -14,7 +14,7 @@ const ask = ['放上正式站', '刪資料', '花錢', '對外送出', '放寬�
         <g text-anchor="middle">
           <text x="78" y="76" font-size="15">AI 自己決定</text><text x="242" y="76" font-size="15">一定先問我</text>
           <g v-for="(item, i) in auto" :key="item">
-            <path :d="`M6 ${86 + i * 29}h144v25H6z`" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+            <path :d="`M6 ${86 + i * 29}h144v25H6z`" fill="#f4f4f2" stroke="#111" stroke-width="1.5" />
             <text x="78" :y="103 + i * 29">{{ item }}</text>
           </g>
           <g v-for="(item, i) in ask" :key="item">

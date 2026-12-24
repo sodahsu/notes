@@ -30,12 +30,12 @@ const links = [
         <template #pic>
           <svg viewBox="0 0 320 250" role="img" aria-label="示意圖：怎麼判等級。照步驟做是 S，一百個檔案照同一條規則改也還是 S。要讀懂內容才能做是 M。跨好幾個檔案或原因難找是 L，一個檔案但原因很難找也是 L。做了很難退回來是 XL，先問我。" font-size="15" fill="#111">
         <g v-for="pick in picks" :key="pick.level">
-          <rect x="3" :y="pick.y" width="204" height="56" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+          <rect x="3" :y="pick.y" width="204" height="56" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <text x="13" :y="pick.y + (pick.more ? 24 : 34)" font-weight="700">{{ pick.when[0] }}</text>
           <text v-if="pick.more" x="13" :y="pick.y + 46">{{ pick.more }}</text>
-          <path :d="`M207 ${pick.y + 28}h14`" stroke="#111" stroke-width="4" />
+          <path :d="`M207 ${pick.y + 28}h14`" stroke="#111" stroke-width="2" />
           <path :d="`M218 ${pick.y + 21}l8 7-8 7z`" />
-          <rect x="228" :y="pick.y" width="89" height="56" :fill="pick.ask ? '#ff4a1c' : '#fff'" stroke="#111" stroke-width="3" />
+          <rect x="228" :y="pick.y" width="89" height="56" :fill="pick.ask ? '#ff4a1c' : '#fff'" stroke="#111" stroke-width="2" />
           <text x="236" :y="pick.y + (pick.ask ? 24 : 34)" font-weight="700">{{ pick.level }}</text>
           <template v-if="pick.ask">
             <text x="236" :y="pick.y + 46">先問我</text>
@@ -51,17 +51,17 @@ const links = [
       <Card>
         <template #pic>
           <svg viewBox="0 0 320 210" role="img" aria-label="示意圖：做錯了，先看派工單有沒有寫清楚。沒寫清楚就補寫。寫清楚了還是錯，升一級重派。兩次不行，停下來問我。" font-size="15" fill="#111">
-        <rect x="30" y="3" width="260" height="44" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+        <rect x="30" y="3" width="260" height="44" fill="#f4f4f2" stroke="#111" stroke-width="2" />
         <text x="160" y="30" text-anchor="middle" font-weight="700">做錯了：派工單寫清楚了嗎？</text>
-        <path d="M80 47V84M240 47V84M240 130V152" stroke="#111" stroke-width="4" />
-        <path d="M73 80h14l-7 8zM233 80h14l-7 8zM233 148h14l-7 8z" />
+        <path d="M80 47V84M240 47V84M240 130V152" stroke="#111" stroke-width="2" />
+        <path d="M75 80h10l-5 6zM235 80h10l-5 6zM235 148h10l-5 6z" />
         <text x="90" y="72">沒有</text>
         <text x="232" y="72" text-anchor="end">寫清楚了</text>
         <text x="232" y="146" text-anchor="end">兩次不行</text>
-        <rect x="10" y="88" width="140" height="42" fill="#fff" stroke="#111" stroke-width="3" />
-        <rect x="170" y="88" width="140" height="42" fill="#fff" stroke="#111" stroke-width="3" />
+        <rect x="10" y="88" width="140" height="42" fill="#fff" stroke="#111" stroke-width="2" />
+        <rect x="170" y="88" width="140" height="42" fill="#fff" stroke="#111" stroke-width="2" />
         <g text-anchor="middle"><text x="80" y="114">補寫派工單</text><text x="240" y="114">升一級重派</text></g>
-        <rect x="150" y="156" width="167" height="52" fill="#ff4a1c" stroke="#111" stroke-width="3" />
+        <rect x="150" y="156" width="167" height="52" fill="#ff4a1c" stroke="#111" stroke-width="2" />
         <circle cx="175" cy="171" r="8" /><path d="M161 200v-6a14 11 0 0 1 28 0v6z" />
         <text x="252" y="187" text-anchor="middle" font-weight="700">停下來問我</text>
       </svg>
@@ -74,7 +74,7 @@ const links = [
       <template #pic>
       <svg viewBox="0 0 320 206" role="img" aria-label="示意圖：先派自家的，例如主調度是 Claude 就派 Claude。自家額度不夠或我點名，才換 Codex，換了告訴我。Codex 和 ChatGPT 共用額度，留四成給做圖。" font-size="15" fill="#111">
         <Robot :x="44" :y="44" /><Robot :x="276" :y="44" />
-        <path d="M80 44H232" stroke="#111" stroke-width="4" />
+        <path d="M80 44H232" stroke="#111" stroke-width="2" />
         <path d="M228 36l12 8-12 8z" />
         <g text-anchor="middle">
           <text x="156" y="18">額度不夠</text><text x="156" y="36">或我點名</text>
@@ -83,7 +83,7 @@ const links = [
         </g>
         <Person :x="112" :y="66" :size="0.5" />
         <text x="3" y="132">Codex 額度（和 ChatGPT 共用）</text>
-        <rect x="3" y="142" width="314" height="44" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+        <rect x="3" y="142" width="314" height="44" fill="#f4f4f2" stroke="#111" stroke-width="2" />
         <rect x="191" y="142" width="126" height="44" />
         <g text-anchor="middle"><text x="97" y="169">派工用</text><text x="254" y="169" fill="#fff">四成做圖</text></g>
       </svg>
@@ -101,7 +101,7 @@ const links = [
         <thead><tr><th scope="col">等級</th><th scope="col">什麼樣的工作</th><th scope="col">例子</th><th scope="col">Claude</th><th scope="col">Codex</th></tr></thead>
         <tbody>
           <tr v-for="row in rows" :key="row.level">
-            <td data-label="等級">{{ row.level }}<span v-if="row.ask" class="ml-2 inline-block border border-accent bg-accent px-1.5 text-xs font-bold whitespace-nowrap">先問我</span></td>
+            <td data-label="等級">{{ row.level }}<span v-if="row.ask" class="ml-2 inline-block border border-accent bg-accent px-1.5 text-note whitespace-nowrap">先問我</span></td>
             <td data-label="什麼樣的工作">{{ row.work }}</td>
             <td data-label="例子">{{ row.example }}</td>
             <td data-label="Claude">{{ row.claude }}</td>

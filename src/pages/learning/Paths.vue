@@ -14,10 +14,10 @@ const boxes = [1, 109, 217].map(x => ({ x, w: 101 }));
       <text x="2" y="16" font-weight="700">{{ row.name }}</text>
       <text v-if="row.note" x="267.5" y="16" text-anchor="middle">{{ row.note }}</text>
       <template v-for="(lines, i) in row.steps" :key="i">
-        <rect :x="boxes[i].x" y="24" :width="boxes[i].w" height="80" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+        <rect :x="boxes[i].x" y="24" :width="boxes[i].w" height="80" fill="#f4f4f2" stroke="#111" stroke-width="1.5" />
         <text text-anchor="middle"><tspan v-for="(line, n) in lines" :key="line" :x="boxes[i].x + boxes[i].w / 2" :y="69 - (lines.length - 1) * 9 + n * 18">{{ line }}</tspan></text>
       </template>
-      <path d="M103 58l5 6l-5 6zM211 58l5 6l-5 6z" />
+      <path d="M103 59.5 L106.8 64 L103 68.5zM211 59.5 L214.8 64 L211 68.5z" />
     </g>
   </svg>
 </template>

@@ -17,7 +17,7 @@ const rows = [
 </script>
 <template>
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
-  <main class="codex-main [body:has(&)]:bg-bg [body:has(&)]:text-body [body:has(&)]:text-ink">
+  <main class="codex-main [body:has(&)]:bg-bg [body:has(&)]:text-body">
     <Hero id="codex-title" href="#models" cta="選模型" art="codex" keep-backdrop title-class="max-w-[6em]">
       <template #title>Codex 模型<wbr>與派工</template>
       <template #subtitle><span class="break-keep">Codex 是 OpenAI 的<span class="whitespace-nowrap">寫程式 AI。</span></span></template>
@@ -41,5 +41,5 @@ const rows = [
       </Disclosure>
     </Container>
   </main>
-  <Container class="py-4 md:py-16"><NextTopic :links="next" /></Container>
+  <Container class="py-4 md:pt-0 md:pb-16"><NextTopic :links="next" /></Container>
 </template>

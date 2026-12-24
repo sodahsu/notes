@@ -10,18 +10,18 @@ import Robot from './Robot.vue';
       <svg viewBox="0 0 320 290" role="img" aria-label="示意圖：三步。第一步裝 Orca 和 Claude Code 兩個程式；第二步在終端機打一行指令；第三步我把開工的話貼給機器人。" font-size="15" fill="#111">
         <g text-anchor="middle">
           <text x="160" y="16">1. 裝兩個程式</text>
-          <path d="M24 28H146V80H24zM166 28H296V80H166z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+          <path d="M24 28H146V80H24zM166 28H296V80H166z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <text x="85" y="60">Orca</text><text x="231" y="60">Claude Code</text>
           <text x="160" y="110">2. 終端機一行指令</text>
           <rect x="24" y="120" width="272" height="54" />
-          <path d="M44 137l12 10l-12 10M66 158H86" fill="none" stroke="#fff" stroke-width="4" />
-          <path d="M98 147H270" stroke="#fff" stroke-width="6" />
+          <path d="M44 137l12 10l-12 10M66 158H86" fill="none" stroke="#fff" stroke-width="2" />
+          <path d="M98 147H270" stroke="#fff" stroke-width="3" />
           <text x="160" y="204">3. 貼上開工的話</text>
         </g>
         <Person :x="48" :y="250" :size="1.5" />
-        <path d="M82 222H212V268H82z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-        <path d="M98 238H196M98 252H170" stroke="#4a4a48" stroke-width="4" />
-        <path d="M216 245H232" stroke="#111" stroke-width="6" /><path d="M230 235L244 245L230 255z" />
+        <path d="M82 222H212V268H82z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+        <path d="M98 238H196M98 252H170" stroke="#4a4a48" stroke-width="2" />
+        <path d="M216 245H232" stroke="#111" stroke-width="3" /><path d="M230 237.5 L240.5 245 L230 252.5z" />
         <Robot :x="282" :y="250" />
       </svg>
     </template>

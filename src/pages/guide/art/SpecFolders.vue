@@ -11,11 +11,11 @@ import Folder from './Folder.vue';
       <text x="58" y="140">想改的</text><text x="262" y="140">現在的規定</text>
       <text x="160" y="116">做完驗過</text><text x="160" y="137">才搬</text>
     </g>
-    <path d="M32 66h52v54H32z" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="7 5" />
-    <path d="M42 80h32M42 94h32M42 108h20" stroke="#4a4a48" stroke-width="4" />
-    <path d="M236 66h52v54h-52z" fill="#fff" stroke="#111" stroke-width="3" />
-    <path d="M246 80h32M246 94h32M246 108h20" stroke="#111" stroke-width="4" />
-    <path d="M122 88h66M174 76l14 12-14 12" fill="none" stroke="#111" stroke-width="6" />
+    <path d="M32 66h52v54H32z" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="7 5" />
+    <path d="M42 80h32M42 94h32M42 108h20" stroke="#4a4a48" stroke-width="2" />
+    <path d="M236 66h52v54h-52z" fill="#fff" stroke="#111" stroke-width="2" />
+    <path d="M246 80h32M246 94h32M246 108h20" stroke="#111" stroke-width="2" />
+    <path d="M122 88h66M174 76l14 12-14 12" fill="none" stroke="#111" stroke-width="3" />
     <Person :x="156" :y="45" :size="1.1" />
   </svg>
 </template>

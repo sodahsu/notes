@@ -18,11 +18,11 @@ const at = i => ({ x: i < 4 ? 20 : 166, y: 48 + (i % 4) * 48 });
     <Pic>
       <template #pic>
       <svg viewBox="0 0 320 248" role="img" aria-label="示意圖：一張派工單要寫七件事。1 負責什麼、為什麼要做。2 同時還有誰、在改什麼。3 只能改哪些檔案。4 哪些已經定案，不能改。5 怎樣算完成，要跑哪些檢查。6 什麼情況停下來問。7 回報要寫什麼。" font-size="15" fill="#111">
-        <path d="M6 4H290L314 28V244H6z" fill="#f4f4f2" stroke="#111" stroke-width="4" />
-        <path d="M290 4V28H314" fill="none" stroke="#111" stroke-width="3" />
+        <path d="M6 4H290L314 28V244H6z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+        <path d="M290 4V28H314" fill="none" stroke="#111" stroke-width="2" />
         <text x="20" y="30" font-weight="700">派工單</text>
         <g v-for="(cell, i) in cells" :key="cell">
-          <rect :x="at(i).x" :y="at(i).y" width="138" height="40" fill="#fff" stroke="#111" stroke-width="3" />
+          <rect :x="at(i).x" :y="at(i).y" width="138" height="40" fill="#fff" stroke="#111" stroke-width="2" />
           <rect :x="at(i).x" :y="at(i).y" width="28" height="40" />
           <text :x="at(i).x + 14" :y="at(i).y + 25" text-anchor="middle" fill="#fff" font-weight="700">{{ i + 1 }}</text>
           <text :x="at(i).x + 36" :y="at(i).y + 25">{{ cell }}</text>

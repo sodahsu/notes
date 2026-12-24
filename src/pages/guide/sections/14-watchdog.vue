@@ -10,7 +10,7 @@ import FlowMap from "../../../components/FlowMap.vue";
 <template>
 <Chapter id="watchdog" title="心跳與故障處理" description="AI 沒回應時先查什麼、什麼時候才能重試">
       <Lead>
-        <template #pic><FlowMap class="mx-auto my-0! max-w-140!" label="AI 沒回話時先看狀態：還在跑就等它做完；確定停了才能重試；不確定就繼續查，不要停掉或重派" from="AI 沒回話|先看狀態" :items="['還在跑|等它做完','確定停了|才能重試','不確定|繼續查，不要停掉或重派']" /></template>
+        <template #pic><FlowMap class="mx-auto my-0!" label="AI 沒回話時先看狀態：還在跑就等它做完；確定停了才能重試；不確定就繼續查，不要停掉或重派" from="AI 沒回話|先看狀態" :items="['還在跑|等它做完','確定停了|才能重試','不確定|繼續查，不要停掉或重派']" /></template>
         <h3 id="watchdog-triage-title">看到什麼，先做什麼</h3>
       <div class="lab-table watchdog-triage [&_table]:w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top [&_td_code]:text-note [&_code.cmd]:block [&_code.cmd+code.cmd]:mt-2 [&_code_span]:whitespace-nowrap" role="region" tabindex="0" aria-labelledby="watchdog-triage-title"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table>
         <thead><tr><th scope="col">看到什麼</th><th scope="col">先做什麼</th></tr></thead>

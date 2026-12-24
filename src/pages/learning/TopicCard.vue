@@ -13,12 +13,12 @@ defineProps({ art: String, title: String, what: String, question: String, audien
       <h4 class="col-span-2 row-start-1 mb-2 text-balance break-keep text-card font-bold underline-offset-4 group-hover:underline lg:order-first lg:mb-3">{{ title }}</h4>
       <p class="what col-start-2 row-start-2 text-body text-ink-2">{{ what }}</p>
       <!-- 每個頓號段落各自成塊，換行才落在頓號後面。不用 break-keep：WebKit 在 keep-all 下不會在全形標點後換行，會撐出卡片 -->
-      <p class="question col-start-2 row-start-3 mt-2 text-body font-bold lg:mb-4 lg:text-lg/relaxed"><span v-for="part in question.split(/(?<=、)/)" :key="part" class="inline-block">{{ part }}</span></p>
+      <p class="question col-start-2 row-start-3 mt-2 text-body lg:mb-4"><span v-for="part in question.split(/(?<=、)/)" :key="part" class="inline-block">{{ part }}</span></p>
       <!-- 分隔線放外層：段落有 36em 行長上限，線掛在段落上會拉不滿 -->
       <div class="col-span-2 row-start-4 mt-2 border-t border-line-soft pt-3 text-body text-ink-2 lg:mt-auto">
         <p class="audience">{{ audience }}</p>
       </div>
     </div>
-    <SiteLink class="topic-link flex min-h-14 items-center justify-between gap-3 bg-ink px-5 text-body font-bold text-white after:absolute after:inset-0" :href="href">{{ action }}<span class="text-2xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></SiteLink>
+    <SiteLink class="topic-link flex min-h-14 items-center justify-between gap-3 bg-ink px-5 text-body text-white after:absolute after:inset-0" :href="href">{{ action }}<span class="text-lead transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></SiteLink>
   </article>
 </template>

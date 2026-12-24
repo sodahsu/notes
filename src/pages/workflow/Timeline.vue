@@ -38,7 +38,7 @@ const columns = 'md:grid md:grid-cols-[18rem_minmax(0,1fr)] md:gap-x-4 lg:grid-c
         </div>
         <div class="space-y-2">
           <div v-for="batch in batches" :key="batch.name" class="space-y-1 md:space-y-2">
-            <p class="relative w-fit bg-bg pr-2 text-note font-bold">{{ batch.name }}</p>
+            <p class="relative w-fit bg-bg pr-2 text-note">{{ batch.name }}</p>
             <div v-for="row in batch.rows" :key="row.name" :class="[columns, 'md:items-center', { 'pb-6': row.retry }]">
               <!-- 手機的名稱在線條上方，用底色蓋掉穿過文字的直線 -->
               <p class="relative w-fit bg-bg pr-2 text-note">{{ row.name }}</p>

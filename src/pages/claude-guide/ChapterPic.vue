@@ -3,5 +3,5 @@
 defineProps({ small: Boolean });
 </script>
 <template>
-  <div :class="['min-w-0 [&>svg]:mx-auto [&>svg]:block [&>svg]:h-auto [&>svg]:w-full', 'md:[&>svg]:max-w-90', small ? '[&>svg]:max-w-105' : '[&>svg]:max-w-130']"><slot /></div>
+  <div :class="['min-w-0 [&>svg]:mx-auto [&>svg]:block [&>svg]:h-auto [&>svg]:w-full', 'md:[&>svg]:max-w-85', small ? '[&>svg]:max-w-105' : '[&>svg]:max-w-130']"><slot /></div>
 </template>

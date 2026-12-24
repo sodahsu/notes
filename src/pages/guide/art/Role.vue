@@ -27,8 +27,8 @@ defineProps({ id: { type: String, required: true } });
 </script>
 <template>
   <svg viewBox="0 0 160 90" aria-hidden="true" class="art" font-size="14" fill="#111">
-    <g stroke="#111" stroke-width="3" fill="#f4f4f2"><path :d="paths[roles[id][1]]" transform="translate(14 2)" /><path :d="paths[roles[id][3]]" transform="translate(94 2)" /></g>
-    <path d="M70 32h18M82 24l9 8-9 8" fill="none" stroke="#111" stroke-width="5" />
+    <g stroke="#111" stroke-width="2" fill="#f4f4f2"><path :d="paths[roles[id][1]]" transform="translate(14 2)" /><path :d="paths[roles[id][3]]" transform="translate(94 2)" /></g>
+    <path d="M70 32h18M82 24l9 8-9 8" fill="none" stroke="#111" stroke-width="3" />
     <g text-anchor="middle"><text x="40" y="82">{{ roles[id][0] }}</text><text x="120" y="82">{{ roles[id][2] }}</text></g>
   </svg>
 </template>

@@ -17,7 +17,7 @@ const legs = [
       <div class="min-w-0 flex-1 space-y-1">
         <p class="flex items-center gap-2 md:justify-center"><b class="bg-ink px-2 text-white">{{ i + 1 }}</b><b>{{ leg.name }}</b></p>
         <p class="flex items-center gap-2 text-note md:flex-col md:gap-0"><svg viewBox="-20 -26 40 48" class="h-8 w-7 shrink-0" aria-hidden="true"><Person color="#4a4a48" /></svg><span><span class="md:sr-only">執行：</span>{{ leg.doer }}</span></p>
-        <p class="flex items-center gap-2 text-note md:flex-col md:gap-0"><svg viewBox="-20 -26 40 48" class="h-8 w-7 shrink-0" aria-hidden="true"><Person /></svg><span class="bg-accent px-1.5 font-bold"><span class="md:sr-only">批准：</span>{{ leg.owner }}</span></p>
+        <p class="flex items-center gap-2 text-note md:flex-col md:gap-0"><svg viewBox="-20 -26 40 48" class="h-8 w-7 shrink-0" aria-hidden="true"><Person /></svg><span class="bg-accent px-1.5"><span class="md:sr-only">批准：</span>{{ leg.owner }}</span></p>
       </div>
     </li>
   </ol>

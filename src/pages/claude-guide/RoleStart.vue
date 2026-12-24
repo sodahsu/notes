@@ -16,14 +16,14 @@ const emit = defineEmits(['start']);
         <li v-for="key in ROLE_KEYS" :key="key" class="min-w-0">
           <a href="#guide" class="group flex h-full items-stretch border border-ink bg-surface md:flex-col" :data-start-role="key" @click.prevent="emit('start', key)">
             <span class="flex min-w-0 flex-1 items-center gap-3 p-2 max-[359px]:flex-col max-[359px]:items-start md:p-4 md:max-lg:flex-col md:max-lg:items-start md:max-lg:p-3">
-              <RolePic :role="key" class="w-1/2 shrink-0 max-[359px]:w-full md:w-3/5 md:max-w-46 md:max-lg:w-full" />
+              <RolePic :role="key" class="w-1/2 shrink-0 max-[359px]:w-full md:w-3/5 md:max-w-42 md:max-lg:w-full" />
               <span class="min-w-0">
                 <strong class="block text-card font-bold underline-offset-4 group-hover:underline">我是{{ ROLES[key].name }}</strong>
                 <span class="block text-body text-ink-2 md:hidden">{{ FIRST_PROMPTS[key].cta }}</span>
               </span>
             </span>
             <span class="flex w-11 shrink-0 items-center justify-center bg-ink text-white md:min-h-14 md:w-auto md:justify-between md:px-6">
-              <span class="font-bold max-md:hidden">{{ FIRST_PROMPTS[key].cta }}</span><span class="text-2xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+              <span class="max-md:hidden">{{ FIRST_PROMPTS[key].cta }}</span><span class="text-lead transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
             </span>
           </a>
         </li>

@@ -21,13 +21,13 @@ import Together from './Together.vue';
     <Pic>
       <template #pic>
       <svg viewBox="0 0 320 200" role="img" aria-label="示意圖：兩種代理人的對照。左邊是子代理，用來查資料，只讀不改，查完帶結論回來。右邊是 Worker，用來改檔案，有自己的資料夾（worktree），做到一半能發問，做完會回報。" font-size="15" fill="#111">
-        <path d="M160 6V194" stroke="#4a4a48" stroke-width="3" />
+        <path d="M160 6V194" stroke="#4a4a48" stroke-width="2" />
         <g text-anchor="middle" font-weight="700"><text x="78" y="20">子代理</text><text x="242" y="20">Worker</text></g>
         <!-- 左：放大鏡代表只看不改 -->
         <Robot :x="50" :y="78" />
-        <circle cx="112" cy="68" r="15" fill="#f4f4f2" stroke="#111" stroke-width="4" />
-        <path d="M122 80L136 96" stroke="#111" stroke-width="6" />
-        <path d="M184 52h36v12h80v50H184z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+        <circle cx="112" cy="68" r="15" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+        <path d="M122 80L136 96" stroke="#111" stroke-width="3" />
+        <path d="M184 52h36v12h80v50H184z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
         <Robot :x="242" :y="88" />
         <g text-anchor="middle">
           <text x="78" y="138">查資料、只讀</text><text x="78" y="160">查完帶結論回來</text>

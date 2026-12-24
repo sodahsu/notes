@@ -16,14 +16,14 @@ const label = `示意圖：左邊一個資料夾是一個 worktree，裝著一�
     <Card>
       <template #pic>
         <svg viewBox="0 0 320 224" role="img" :aria-label="label" font-size="15" fill="#111">
-          <path d="M4 26h44v12h82v178H4z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
-          <g fill="#fff" stroke="#111" stroke-width="3"><path d="M18 54h98v38H18zM18 106h98v38H18zM18 158h98v38H18z" /></g>
+          <path d="M4 26h44v12h82v178H4z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
+          <g fill="#fff" stroke="#111" stroke-width="2"><path d="M18 54h98v38H18zM18 106h98v38H18zM18 158h98v38H18z" /></g>
           <g text-anchor="middle"><text x="67" y="78">畫面</text><text x="67" y="130">假資料</text><text x="67" y="182">操作</text></g>
           <text x="4" y="16" font-weight="700">一個 worktree</text>
           <text x="148" y="16" font-weight="700">四項都成立才拆</text>
-          <path d="M150 28h26v8h40v40h-66zM240 28h26v8h40v40h-66z" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+          <path d="M150 28h26v8h40v40h-66zM240 28h26v8h40v40h-66z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <g v-for="(condition, i) in conditions" :key="condition">
-            <path :d="`M148 ${107 + i * 32}l6 6l11-13`" fill="none" stroke="#111" stroke-width="4" />
+            <path :d="`M148 ${107 + i * 32}l6 6l11-13`" fill="none" stroke="#111" stroke-width="2" />
             <text x="172" :y="112 + i * 32">{{ condition }}</text>
           </g>
         </svg>

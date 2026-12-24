@@ -8,7 +8,7 @@ defineProps({ label: { type: String, required: true }, steps: { type: Array, req
     <ol class="contents list-none!" :aria-label="label">
       <li v-for="(step, i) in steps" :key="step.text" :class="['flex min-w-0 flex-col items-center gap-1 border-2 p-2 text-center', step.human ? 'border-accent' : 'border-line-soft']">
         <Glyph :name="step.pic" :label="`示意圖：${step.alt}`" class="w-20 md:w-36" />
-        <p class="text-note"><span :class="['mr-1 inline-block px-1.5 font-bold', step.human ? 'bg-accent' : 'bg-ink text-white']">{{ i + 1 }}</span>{{ step.text }}</p>
+        <p class="text-note"><span :class="['mr-1 inline-block px-1.5', step.human ? 'bg-accent' : 'bg-ink text-white']">{{ i + 1 }}</span>{{ step.text }}</p>
       </li>
     </ol>
     <div class="flex min-w-0 flex-col justify-center gap-2 p-2 text-note md:text-body"><slot /></div>
