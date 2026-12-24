@@ -157,3 +157,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 /* 1024px 起標題字級到 22px 以上，18rem 放不下最長的標題（14 字） */
 @media(min-width:1024px) {.chapter-row>summary {grid-template-columns:22rem minmax(0,1fr) auto}}
 .chapter-row>div {padding-bottom:32px}
+/* 攤開的章節：一條細線分開，上下留白讓標題貼著自己的內容 */
+.chapter {scroll-margin-top:24px;border-top:1px solid #c4c4c1;padding-block:24px}
+.chapter-row+.chapter {border-top:0}
+@media(min-width:768px){.chapter{padding-block:32px}}

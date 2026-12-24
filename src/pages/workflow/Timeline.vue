@@ -21,7 +21,7 @@ const before = minutes => ({ left: at(minutes), transform: 'translateX(-100%)' }
 const columns = 'md:grid md:grid-cols-[18rem_minmax(0,1fr)] md:gap-x-4 lg:grid-cols-[22rem_minmax(0,1fr)]';
 </script>
 <template>
-  <figure class="my-6">
+  <figure class="my-3">
     <div role="img" aria-label="時間圖：第一批三個 worktree 同時開工，最久的做了 63 分鐘；合併、測試後，第 65 分鐘開第二批四個，手冊那份退件補改一次，第 122 分鐘全部做完。">
       <div class="relative">
         <!-- 刻度線和合併標記排在線條前面，線條才蓋得住它們 -->
@@ -36,8 +36,8 @@ const columns = 'md:grid md:grid-cols-[18rem_minmax(0,1fr)] md:gap-x-4 lg:grid-c
             <span v-for="mark in marks" :key="mark" class="absolute whitespace-nowrap bg-bg px-1" :style="before(mark)">合併、測試</span>
           </div>
         </div>
-        <div class="space-y-4">
-          <div v-for="batch in batches" :key="batch.name" class="space-y-2">
+        <div class="space-y-2">
+          <div v-for="batch in batches" :key="batch.name" class="space-y-1 md:space-y-2">
             <p class="relative w-fit bg-bg pr-2 text-note font-bold">{{ batch.name }}</p>
             <div v-for="row in batch.rows" :key="row.name" :class="[columns, 'md:items-center', { 'pb-6': row.retry }]">
               <!-- 手機的名稱在線條上方，用底色蓋掉穿過文字的直線 -->
@@ -59,6 +59,6 @@ const columns = 'md:grid md:grid-cols-[18rem_minmax(0,1fr)] md:gap-x-4 lg:grid-c
         </div>
       </div>
     </div>
-    <figcaption class="mt-3 text-note text-ink-2">加起來 264 分鐘，同時做只花 122 分鐘。</figcaption>
+    <figcaption class="mt-2 text-note text-ink-2">加起來 264 分鐘，同時做只花 122 分鐘。</figcaption>
   </figure>
 </template>

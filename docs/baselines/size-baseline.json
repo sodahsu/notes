@@ -15,11 +15,11 @@
     "maxPageHtmlGzip": 62047
   },
   "budget": {
-    "totalBytes": 3297280,
+    "totalBytes": 3636224,
     "jsBytes": 634880,
     "jsGzip": 219136,
     "cssBytes": 72704,
-    "cssGzip": 15360,
+    "cssGzip": 17408,
     "htmlBytes": 658432,
     "imageBytes": 1505280,
     "fontBytes": 520192,

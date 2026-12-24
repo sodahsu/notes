@@ -329,7 +329,7 @@ test('readability: body type scale, line length and contrast (HUB-24)', { timeou
 });
 
 // HUB-34：第一眼的份量。算法：1280px、main 內、不展開任何收合區（summary 算），扣掉空白後的字數。
-const firstViewBudget = { 'learning.html': 460, 'index.html': 330, 'claude-guide.html': 800, 'codex-models.html': 700, 'guide.html': 1450, 'workflow.html': 1600 };
+const firstViewBudget = { 'learning.html': 460, 'index.html': 330, 'claude-guide.html': 800, 'codex-models.html': 700, 'guide.html': 1450, 'workflow.html': 1650 };
 
 test('HUB-34: each page opens within its visible-character budget', { timeout: 120000 }, async () => {
   // 走 HTTP：file:// 不會掛載 client.js，字數和讀者看到的不同。

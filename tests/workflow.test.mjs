@@ -13,8 +13,14 @@ const text = part => part.replace(/<[^>]+>/g, '').trim();
 // 編號方塊和步驟名稱是分開的元素，中間的空白不影響讀者看到的內容
 const squash = part => text(part).replace(/\s/g, '');
 const headings = level => [...main.matchAll(new RegExp(`<h${level}\\b[^>]*>([\\s\\S]*?)</h${level}>`, 'g'))].map(([, inner]) => squash(inner));
-// 章節列沒有巢狀的 details，所以取到第一個結束標籤就是整列
-const chapter = id => main.match(new RegExp(`<details\\b[^>]*\\sid="${id}"[\\s\\S]*?</details>`))?.[0] ?? '';
+// 章節列沒有巢狀的 details，所以取到第一個結束標籤就是整列；攤開的章節取到下一章或這一段結束
+const chapter = (id, source = main) => {
+  const row = source.match(new RegExp(`<details\\b[^>]*\\sid="${id}"[\\s\\S]*?</details>`))?.[0];
+  if (row) return row;
+  const rest = source.slice(source.search(new RegExp(`<div\\b[^>]*\\sid="${id}"`)));
+  const end = rest.slice(1).search(/<(?:div|details)\b[^>]*class="(?:[^"]* )?chapter(?:-row)?[ "]|<\/section>/);
+  return rest.startsWith('<div') ? rest.slice(0, end + 1) : '';
+};
 const caseSteps = () => {
   const flow = main.match(/<section\b[^>]*\sid="flow"[\s\S]*?<\/section>/)?.[0] ?? '';
   const lists = [...flow.matchAll(/<ol\b[^>]*class="(?:[^"]* )?steps(?: [^"]*)?"[^>]*>([\s\S]*?)<\/ol>/g)];
@@ -26,14 +32,49 @@ test('段落的 id、標題、順序與開合依 workflow-section-contract', asy
   const { updated } = await import('../src/pages/workflow/steps.js');
   assert.ok(rows.length > 0 && main, 'contract and <main class="workflow-main">');
   let last = -1;
-  for (const [id, title, summary] of rows) {
+  for (const [id, title, summary, fold] of rows) {
     const at = main.indexOf(` id="${id}"`);
     assert.ok(at > last, `#${id} missing or out of order`);
     last = at;
     assert.equal(squash(main.slice(at).match(/<h([23])\b[^>]*>([\s\S]*?)<\/h\1>/)?.[2] ?? ''), title.replace(/\s/g, ''), id);
     const row = main.match(new RegExp(`<details\\b[^>]*\\sid="${id}"[^>]*>\\s*<summary[\\s\\S]*?</summary>`))?.[0];
-    if (summary === '（直接攤開）') assert.equal(row, undefined, `#${id} stays open`);
-    else assert.ok(row && text(row).endsWith(summary.replace('{updated}', updated)), `#${id} row: ${summary}`);
+    assert.ok(fold === '攤開' || fold === '收合', `#${id} 開合欄：${fold}`);
+    if (fold === '收合') assert.ok(row && text(row).endsWith(summary.replace('{updated}', updated)), `#${id} row: ${summary}`);
+    else {
+      assert.equal(row, undefined, `#${id} stays open`);
+      if (summary !== '（直接攤開）') assert.ok(text(chapter(id)).includes(summary), `#${id} 說明：${summary}`);
+    }
+  }
+});
+
+// 開合寫死一份：SPEC 和頁面一起改錯方向時，這一條仍會失敗
+const openChapters = ['ask-me'];
+const foldedChapters = ['spec-flow', 'spec-how', 'setup', 'split', 'levels', 'brief', 'backoffice', 'feature-flow', 'watch', 'review', 'tests', 'merge', 'trouble', 'memory', 'sources'];
+const inDetails = (source, id) => new RegExp(`<details\\b[^>]*\\sid="${id}"`).test(source);
+const assertFolding = source => {
+  for (const id of openChapters) assert.ok(source.includes(` id="${id}"`) && !inDetails(source, id), `#${id} 要攤開`);
+  for (const id of foldedChapters) assert.ok(inDetails(source, id), `#${id} 要收合`);
+};
+
+test('只有「哪些事先問我」直接攤開，其他章節收合', () => {
+  assertFolding(main);
+  // 弄反任何一章都要失敗
+  for (const id of openChapters) assert.throws(() => assertFolding(main.replace(new RegExp(`<div\\b([^>]*\\sid="${id}")`), '<details$1')), new RegExp(`#${id} 要攤開`));
+  for (const id of foldedChapters) assert.throws(() => assertFolding(main.replace(new RegExp(`<details\\b([^>]*\\sid="${id}")`), '<div$1')), new RegExp(`#${id} 要收合`));
+});
+
+// 這八章以前只有字
+const assertPictured = source => {
+  for (const id of ['spec-how', 'setup', 'brief', 'review', 'merge', 'ask-me', 'trouble', 'memory'])
+    assert.match(chapter(id, source), /<svg\b[^>]*\srole="img"/, `#${id} 至少一張圖`);
+};
+
+test('以前沒圖的章節每章至少一張圖', () => {
+  assertPictured(main);
+  // 拿掉那一章的圖要失敗
+  for (const id of ['spec-how', 'trouble', 'memory']) {
+    const body = chapter(id);
+    assert.throws(() => assertPictured(main.replace(body, body.replace(/<svg\b[\s\S]*?<\/svg>/g, ''))), new RegExp(`#${id} 至少一張圖`));
   }
 });
 

@@ -1423,3 +1423,24 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
     } finally { await browser.close(); }
   });
 }
+
+// HUB-36：工作流程頁剛打開的高度上限。全部展開後必定超過，用來證明量得出超標
+test('HUB-36: workflow page stays short when it opens', { timeout: 60000 }, async () => {
+  const browser = await chromium.launch(browserOptions({ headless: true }));
+  try {
+    for (const [width, limit] of [[1280, 5200], [390, 7450]]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      await page.goto(getPageUrl('workflow.html'), { waitUntil: 'networkidle' });
+      const assertShort = async () => {
+        const height = await page.evaluate(() => document.fonts.ready.then(() => document.documentElement.scrollHeight));
+        assert.ok(height <= limit, `${width}px 剛打開 ${height}px，上限 ${limit}px`);
+      };
+      await assertShort();
+      await page.evaluate(() => document.querySelectorAll('main details').forEach(details => { details.open = true; }));
+      await assert.rejects(assertShort, /上限/);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});

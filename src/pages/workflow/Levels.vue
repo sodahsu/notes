@@ -1,14 +1,14 @@
 <script setup>
 import SiteLink from '../../components/SiteLink.vue';
-import Part from './Part.vue';
 import Person from './Person.vue';
+import Card from './Card.vue';
 import Robot from './Robot.vue';
-// 樓梯由左到右：x 是階的左緣、top 是階面，機器人跟著階變大
-const stairs = [
-  { level: 'S', x: 4, top: 170, size: 0.65 },
-  { level: 'M', x: 68, top: 145, size: 0.8 },
-  { level: 'L', x: 132, top: 120, size: 0.95 },
-  { level: 'XL', x: 196, top: 95, size: 1.15 },
+// 選擇圖的四列，機器人跟著等級變大
+const picks = [
+  { level: 'S', y: 4, when: ['照步驟做'], more: '一百個檔案同一條規則也算', size: 0.55 },
+  { level: 'M', y: 66, when: ['要讀懂內容才能做'], size: 0.7 },
+  { level: 'L', y: 128, when: ['跨好幾個檔案，或原因難找'], more: '難找的話，一個檔案也算', size: 0.85 },
+  { level: 'XL', y: 190, when: ['做了很難退回來'], ask: true },
 ];
 const rows = [
   { level: '主調度', work: '拆工作、驗收、解衝突', example: '從頭跟到尾，只判斷、不改檔案', claude: 'Opus，推理高', codex: 'Sol，推理中' },
@@ -24,26 +24,76 @@ const links = [
 ];
 </script>
 <template>
-  <div class="space-y-8">
-    <p>等級看的是難不難、做錯能不能救，不看檔案多不多。</p>
-    <div class="space-y-4 md:grid md:grid-cols-[18rem_minmax(0,1fr)] md:items-start md:gap-x-4 md:space-y-0 lg:grid-cols-[22rem_minmax(0,1fr)]">
-      <svg viewBox="0 0 320 204" width="320" role="img" aria-label="示意圖：S、M、L、XL 四階樓梯越來越高，每一階的機器人越來越大，最高的 XL 是橘色，旁邊站著一個人，表示要先問我。" style="max-width:100%;height:auto" font-size="15" fill="#111">
-        <g v-for="stair in stairs" :key="stair.level">
-          <rect :x="stair.x" :y="stair.top" width="64" :height="200 - stair.top" :fill="stair.level === 'XL' ? '#ff4a1c' : '#f4f4f2'" stroke="#111" stroke-width="3" />
-          <text :x="stair.x + 32" :y="stair.top + 20" text-anchor="middle" font-weight="700">{{ stair.level }}</text>
-          <Robot :x="stair.x + 32" :y="stair.top - 1.5 - 18 * stair.size" :size="stair.size" />
+  <div class="space-y-4">
+    <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
+      <Card>
+        <template #pic>
+          <svg viewBox="0 0 320 250" role="img" aria-label="示意圖：怎麼判等級。照步驟做是 S，一百個檔案照同一條規則改也還是 S。要讀懂內容才能做是 M。跨好幾個檔案或原因難找是 L，一個檔案但原因很難找也是 L。做了很難退回來是 XL，先問我。" font-size="15" fill="#111">
+        <g v-for="pick in picks" :key="pick.level">
+          <rect x="3" :y="pick.y" width="204" height="56" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+          <text x="13" :y="pick.y + (pick.more ? 24 : 34)" font-weight="700">{{ pick.when[0] }}</text>
+          <text v-if="pick.more" x="13" :y="pick.y + 46">{{ pick.more }}</text>
+          <path :d="`M207 ${pick.y + 28}h14`" stroke="#111" stroke-width="4" />
+          <path :d="`M218 ${pick.y + 21}l8 7-8 7z`" />
+          <rect x="228" :y="pick.y" width="89" height="56" :fill="pick.ask ? '#ff4a1c' : '#fff'" stroke="#111" stroke-width="3" />
+          <text x="236" :y="pick.y + (pick.ask ? 24 : 34)" font-weight="700">{{ pick.level }}</text>
+          <template v-if="pick.ask">
+            <text x="236" :y="pick.y + 46">先問我</text>
+            <circle cx="299" :cy="pick.y + 13" r="7" /><path :d="`M287 ${pick.y + 35}v-5a12 10 0 0 1 24 0v5z`" />
+          </template>
+          <Robot v-else :x="288" :y="pick.y + 34" :size="pick.size" />
         </g>
-        <Person :x="291" :y="176" :size="1.2" />
-        <text x="291" y="136" text-anchor="middle">先問我</text>
       </svg>
-      <div>
-        <h4 class="mb-2 font-bold">怎麼判等級</h4>
-        <ul>
-          <li>一百個檔案照同一條規則改，還是 S。一個檔案但原因很難找，就是 L。</li>
-          <li>選做得到的最低一級。拿不準，先派一個只讀不改的去看。</li>
-          <li>做錯了，先看派工單有沒有寫清楚。寫清楚了還是錯，才升一級重派。兩次不行，就停下來問我。</li>
-        </ul>
-      </div>
+        </template>
+        <h4 class="font-bold">怎麼判等級</h4>
+      <p>選做得到的最低一級。拿不準，先派一個只讀不改的去看。</p>
+      </Card>
+      <Card>
+        <template #pic>
+          <svg viewBox="0 0 320 210" role="img" aria-label="示意圖：做錯了，先看派工單有沒有寫清楚。沒寫清楚就補寫。寫清楚了還是錯，升一級重派。兩次不行，停下來問我。" font-size="15" fill="#111">
+        <rect x="30" y="3" width="260" height="44" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+        <text x="160" y="30" text-anchor="middle" font-weight="700">做錯了：派工單寫清楚了嗎？</text>
+        <path d="M80 47V84M240 47V84M240 130V152" stroke="#111" stroke-width="4" />
+        <path d="M73 80h14l-7 8zM233 80h14l-7 8zM233 148h14l-7 8z" />
+        <text x="90" y="72">沒有</text>
+        <text x="232" y="72" text-anchor="end">寫清楚了</text>
+        <text x="232" y="146" text-anchor="end">兩次不行</text>
+        <rect x="10" y="88" width="140" height="42" fill="#fff" stroke="#111" stroke-width="3" />
+        <rect x="170" y="88" width="140" height="42" fill="#fff" stroke="#111" stroke-width="3" />
+        <g text-anchor="middle"><text x="80" y="114">補寫派工單</text><text x="240" y="114">升一級重派</text></g>
+        <rect x="150" y="156" width="167" height="52" fill="#ff4a1c" stroke="#111" stroke-width="3" />
+        <circle cx="175" cy="171" r="8" /><path d="M161 200v-6a14 11 0 0 1 28 0v6z" />
+        <text x="252" y="187" text-anchor="middle" font-weight="700">停下來問我</text>
+      </svg>
+        </template>
+        <h4 class="font-bold">派出去之前</h4>
+      <p>寫明等級、模型、推理。沒寫就用預設的，可能太貴或不夠用。</p>
+      <p>推理是要它想多久，選高比較花額度。</p>
+      </Card>
+    <Card>
+      <template #pic>
+      <svg viewBox="0 0 320 206" role="img" aria-label="示意圖：先派自家的，例如主調度是 Claude 就派 Claude。自家額度不夠或我點名，才換 Codex，換了告訴我。Codex 和 ChatGPT 共用額度，留四成給做圖。" font-size="15" fill="#111">
+        <Robot :x="44" :y="44" /><Robot :x="276" :y="44" />
+        <path d="M80 44H232" stroke="#111" stroke-width="4" />
+        <path d="M228 36l12 8-12 8z" />
+        <g text-anchor="middle">
+          <text x="156" y="18">額度不夠</text><text x="156" y="36">或我點名</text>
+          <text x="164" y="70">換了告訴我</text>
+          <text x="44" y="84" font-weight="700">先派自家</text><text x="276" y="84" font-weight="700">才換 Codex</text>
+        </g>
+        <Person :x="112" :y="66" :size="0.5" />
+        <text x="3" y="132">Codex 額度（和 ChatGPT 共用）</text>
+        <rect x="3" y="142" width="314" height="44" fill="#f4f4f2" stroke="#111" stroke-width="3" />
+        <rect x="191" y="142" width="126" height="44" />
+        <g text-anchor="middle"><text x="97" y="169">派工用</text><text x="254" y="169" fill="#fff">四成做圖</text></g>
+      </svg>
+      </template>
+      <h4 class="font-bold">派給誰</h4>
+      <p>主調度是 Claude，就先派 Claude。換別家時，等級不變。</p>
+      <h4 class="font-bold">主調度用哪一級</h4>
+      <p>最會判斷的那一級。拆錯、驗錯，後面全部重來。</p>
+      <p>只派一兩個代理人的小案子，Sonnet 就夠。</p>
+    </Card>
     </div>
     <div class="lab-table" tabindex="0" role="region" aria-label="派工分級表">
       <span class="table-scroll-hint">← 左右滑動查看表格 →</span>
@@ -60,29 +110,7 @@ const links = [
         </tbody>
       </table>
     </div>
-    <Part title="這張表怎麼看">
-      <ul>
-        <li>Claude 和 Codex 是兩家，選一家就好。</li>
-        <li>推理是要它想多久。中是平常的量；高會多想幾步，也比較花額度。</li>
-        <li>派出去時，等級、模型、推理都寫明。沒寫就用預設的，可能太貴，也可能不夠用。</li>
-      </ul>
-    </Part>
-    <Part title="主調度用哪一級">
-      <ul>
-        <li>用最會判斷的那一級，Claude 是 Opus。拆錯、驗錯，後面全部要重來。</li>
-        <li>只派一兩個代理人的小案子，Sonnet 就夠。</li>
-        <li>它不自己改檔案，貴的模型只花在判斷上。</li>
-      </ul>
-    </Part>
-    <Part title="派給誰">
-      <ul>
-        <li>先派自家的：主調度是 Claude，就派 Claude。</li>
-        <li>我點名，或自家額度不夠，才換別家。等級不變，換了要告訴我。</li>
-        <li>Codex 留四成不動。它和 ChatGPT 共用額度，我還要用它做圖。</li>
-        <li>派之前先給我分工表。一分鐘沒回，就照表派；XL 一定等我回。</li>
-      </ul>
-    </Part>
-    <div class="flex flex-wrap gap-x-6 md:ml-[calc(18rem+16px)] lg:ml-[calc(22rem+16px)]">
+    <div class="flex flex-wrap gap-x-6">
       <SiteLink v-for="link in links" :key="link.href" class="inline-flex min-h-11 items-center underline" :href="link.href">{{ link.text }}</SiteLink>
     </div>
   </div>
