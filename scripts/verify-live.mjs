@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { resolve, join, sep } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const pages = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html', 'workflow.html'];
+const pages = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html', 'workflow.html', '404.html'];
 function arg(name, fallback) {
   const i = process.argv.indexOf(name);
   return i < 0 ? fallback : process.argv[i + 1];
@@ -62,7 +62,9 @@ async function checkRound() {
       const lab=/\bclass=["'][^"']*\blab-[\w-]+/i.test(html);
       const script = /<script\b[^>]*\bsrc=["']\.\/assets\/[^"']+\.js["']/i.test(html);
       if (!script || !lab) failures.push(`${url.href}: 缺少新版標記`);
-      if (!/<h1\b/i.test(html) || !/<main\b/i.test(html) || !/<link\b[^>]*rel=["']canonical["']/i.test(html)) failures.push(`${url.href}: 缺少 SSR 正文或 canonical；修正：確認 src/pages 該頁的元件有 <main>、<h1>，head.html 有 canonical，重新建置後再發布`);
+      // 404.html 直接開是 200，但它不可收錄，沒有 canonical。
+      const canonical = name === '404.html' || /<link\b[^>]*rel=["']canonical["']/i.test(html);
+      if (!/<h1\b/i.test(html) || !/<main\b/i.test(html) || !canonical) failures.push(`${url.href}: 缺少 SSR 正文或 canonical；修正：確認 src/pages 該頁的元件有 <main>、<h1>，head.html 有 canonical，重新建置後再發布`);
       if (distArg) {
         const expected = await readFile(join(resolve(distArg), filename));
         if (!bytes.equals(expected)) failures.push(`${url.href}: 與 dist/${filename} 逐位元組不符`);
@@ -72,6 +74,15 @@ async function checkRound() {
       for (const asset of assetReferences(html, url)) resources.add(asset);
     } catch (error) { failures.push(`${url.href}: ${error.message}`); }
   }
+  // 打錯的深層網址要回 404 狀態，內容是本站的 404.html 而不是 GitHub 預設頁。
+  const missing = pageUrl('verify-live/no-such-page').href;
+  if (Date.now() >= deadline) failures.push(`${missing}: 驗證時間到`);
+  else try {
+    const response = await request(missing);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (response.status !== 404) failures.push(`${missing}: 不存在的網址應回 404，實得 HTTP ${response.status}`);
+    else if (distArg && !bytes.equals(await readFile(join(resolve(distArg), '404.html')))) failures.push(`${missing}: 回應與 dist/404.html 逐位元組不符`);
+  } catch (error) { failures.push(`${missing}: ${error.message}`); }
   const index = htmlByPage.get('index.html')?.bytes;
   const mirror = htmlByPage.get('orca-openspec-designer-guide-with-ui.html')?.bytes;
   if (index && mirror && !index.equals(mirror)) failures.push(`${pageUrl('orca-openspec-designer-guide-with-ui.html').href}: 與 index.html 內容不同`);
