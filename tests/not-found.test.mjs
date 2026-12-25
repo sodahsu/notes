@@ -27,7 +27,7 @@ test('HUB-39: exits come from the site navigation and are readable without JavaS
   assert.match(main, /回學習中心/);
   // 預先產生的是待命狀態：結果要等讀者按下去，沒有 JavaScript 時整組控制項收起。
   assert.doesNotMatch(main, /我這邊沒有|這一頁不存在/);
-  assert.match(main, /<p class="nf-verdict" role="status" aria-live="polite"/);
+  assert.match(main, /<p class="nf-verdict [^"]*" role="status" aria-live="polite"/);
   assert.match(html, /<noscript><style>\.nf-dispatch,\.nf-verdict,\.nf-report\{display:none!important\}<\/style><\/noscript>/);
 });
 
