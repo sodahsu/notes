@@ -7,4 +7,5 @@ export const pages = [
   ['luna-ultracode-guide.html', '/src/pages/luna-ultracode/Page.vue', 'src/pages/luna-ultracode/head.html'],
   ['index.html', '/src/pages/index/Page.vue', 'src/pages/index/head.html'],
   ['workflow.html', '/src/pages/workflow/Page.vue', 'src/pages/workflow/head.html'],
+  ['404.html', '/src/pages/not-found/Page.vue', 'src/pages/not-found/head.html'],
 ];

@@ -19,13 +19,14 @@ export const browserGroups = {
   'navigation-chromium': suite('browser-navigation.mjs', only('^chromium')),
   'navigation-rest': suite('browser-navigation.mjs', except('^chromium')),
   mobile: suite('browser-mobile.mjs', serial),
+  'not-found': suite('browser-not-found.mjs'),
 };
 
 // CI 一個工作一台機器，組內逐一跑；換頁會量時間，一台只放一組。
 const job = (browsers, ...groups) => ({ browsers, groups });
 export const ciJobs = {
   'pages-1': job('chromium', 'smoke-1', 'readability'),
-  'pages-2': job('chromium', 'smoke-2', 'smoke-rest'),
+  'pages-2': job('chromium', 'smoke-2', 'smoke-rest', 'not-found'),
   'pages-3': job('chromium', 'smoke-3'),
   'navigation-chromium': job('chromium', 'navigation-chromium'),
   'navigation-webkit': job('webkit', 'navigation-rest'),

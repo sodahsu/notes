@@ -14,7 +14,11 @@ const server=createServer(async(req,res)=>{
     const body=await readFile(file);
     res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream'});
     res.end(req.method==='HEAD'?undefined:body);
-  }catch{if(!res.headersSent)res.writeHead(404);res.end()}
+  }catch{
+    // 照 GitHub Pages：找不到的路徑回 404 狀態，內容是 404.html。
+    const body=await readFile(resolve(root,'404.html')).catch(()=>'');
+    if(!res.headersSent)res.writeHead(404,{'content-type':mime['.html']});res.end(body);
+  }
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 try{

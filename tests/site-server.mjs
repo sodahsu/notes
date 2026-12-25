@@ -27,7 +27,12 @@ export async function serveSite({ delay = 0 } = {}) {
       if (delay) await new Promise(r => setTimeout(r, delay));
       response.writeHead(200, { 'content-type': mime[extname(file)] || 'application/octet-stream' });
       response.end(body);
-    } catch { if (!response.headersSent) response.writeHead(404); response.end(); }
+    } catch {
+      // 照 GitHub Pages：找不到的路徑回 404 狀態，內容是站台的 404.html。
+      const body = await readFile(join(dist, '404.html')).catch(() => '');
+      if (!response.headersSent) response.writeHead(404, { 'content-type': mime['.html'] });
+      response.end(body);
+    }
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   return {

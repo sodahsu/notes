@@ -56,7 +56,7 @@ test('reject missing dependency or permissive deployment condition',()=>{const k
 test('reject a second build outside the build job',()=>{const k=dir+'seo.yml';assert.ok(validate({...workflows,[k]:workflows[k]+'      - run: npm run build\n'}).some(e=>e.includes('rebuilds')));});
 test('reject removal of required verification',()=>{const k=dir+'baselines.yml';assert.ok(validate({...workflows,[k]:workflows[k].replace('node scripts/dependency-audit.mjs','echo skipped')}).length);});
 test('every browser suite has a group for CI and npm run test:all',()=>{
-  assert.equal(browserSuites.length,5);
+  assert.equal(browserSuites.length,6);
   const grouped=new Set(Object.values(browserGroups).map(args=>args.at(-1)));
   for(const n of browserSuites)assert.ok(grouped.has('tests/'+n),'no group for '+n);
 });

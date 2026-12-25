@@ -20,7 +20,7 @@ const stages = [
   [[['build', ['scripts/build.mjs']]]],
   [
     [['unit', suite('*.test.mjs')]],
-    ...['smoke-1', 'smoke-2', 'smoke-3', 'smoke-rest', 'readability'].map(name => [group(name)]),
+    ...['smoke-1', 'smoke-2', 'smoke-3', 'smoke-rest', 'readability', 'not-found'].map(name => [group(name)]),
     [['seo', suite('seo.test.mjs')]],
     [['candidate', ['tests/verify-candidate.mjs', 'dist']]],
     [['size', ['scripts/size-baseline.mjs']]],
