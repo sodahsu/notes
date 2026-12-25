@@ -22,9 +22,9 @@ const prompt1 = '請先規劃一個離線 HTML 小工具，讓我手動選取練
     check="能說明規劃、手動核准的用途；取得 IT 核准後才測試工具。"
   >
     <ScreenGuide no="08" title="Claude Code：先規劃再執行" :steps="steps08" href="https://code.claude.com/docs/en/desktop-quickstart" />
-    <p class="subtitle">不用會寫程式，但它會執行程式、動本機檔案，控管要更嚴。</p>
+    <p class="subtitle">你不用會寫程式。但 Code 會執行程式、改動本機檔案，所以要管得更嚴。</p>
     <h3 id="ch9-s1" class="heading-2">1. 什麼時候才需要 Code？</h3>
-    <p class="normal">重複的檔案處理、交辦和 Excel 不夠用時才考慮。</p>
+    <p class="normal">有重複的檔案處理工作，而且交辦和 Excel 都不夠用時，才考慮 Code。</p>
     <p class="normal">可做 CSV 欄位檢查、檔名格式檢查、離線 HTML 清單等小工具。</p>
     <h3 id="ch9-s2" class="heading-2">2. 第一次使用桌面版 Code</h3>
     <ol class="steps">
@@ -36,8 +36,8 @@ const prompt1 = '請先規劃一個離線 HTML 小工具，讓我手動選取練
     </ol>
     <h3 id="ch9-s3" class="heading-2">3. 實作｜製作 CSV 欄位檢查小工具</h3>
     <PromptBox :text="prompt1" />
-    <p class="normal">驗收：技術同仁看程式碼，用下面四份素材測。確認沒有外部連線、改原檔或不明套件。</p>
-    <p class="small">不選整顆磁碟、正式資料夾或系統專案；看不懂的命令不核准。</p>
+    <p class="normal">驗收：請技術同仁看程式碼，再用下面四份素材測試。要確認它沒有連到外部、沒有改原檔，也沒有不明套件。</p>
+    <p class="small">不要選整顆磁碟、正式資料夾或系統專案；看不懂的命令，不要核准。</p>
     <div class="v2-block">
       <h3 id="ch9-s4">Code 專用四份驗收素材</h3>
       <p>解壓到專用資料夾，IT 審查工具後逐一測：</p>
@@ -47,7 +47,7 @@ const prompt1 = '請先規劃一個離線 HTML 小工具，讓我手動選取練
         <li>blank-value.csv 第 2 列 qty 空白。</li>
         <li>bad-format.csv 第 2 列 qty 為 abc、非數字。</li>
       </ul>
-      <p>不能默默略過錯誤。Code 不能用就停在規劃。</p>
+      <p>工具遇到錯誤要講出來，不能默默略過。如果 Code 不能用，做到規劃就好。</p>
     </div>
   </Chapter>
 </template>

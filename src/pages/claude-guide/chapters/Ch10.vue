@@ -62,12 +62,12 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
     <ol class="steps">
       <li><p>確認公司允許 Skills。</p><p>設定 → 功能：開啟程式碼執行和檔案建立（可能由管理員設定）。</p></li>
       <li>部分版本可從「外掛程式」篩選技能。</li>
-      <li>內建 Word、Excel、PowerPoint、PDF 技能會自動用，也可指定。</li>
+      <li>Word、Excel、PowerPoint、PDF 是內建技能，Claude 會自動使用，你也可以指定。</li>
       <li>要自訂就用下方提示詞，請 Claude 整理規則和測試案例。</li>
     </ol>
     <h3 id="ch10-s3" class="heading-2">3. 實作｜行政週報技能</h3>
     <PromptBox :text="prompt1" />
-    <p class="small">技能可能含可執行程式。只用核准來源；不寫入機密或密碼。</p>
+    <p class="small">技能可能含可執行程式或引用資料。只用核准來源的技能，也不要把機密或密碼寫進去。</p>
     <div class="v2-block">
       <h3 id="ch10-s4">Skill 實際建立、安裝、測試與停用</h3>
       <ol class="steps">
@@ -75,13 +75,13 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
         <li><p>到自訂 → Skills → ＋ → 建立技能 → 上傳技能。</p><p class="small">路徑依版本可能不同。</p></li>
         <li>選 ZIP 上傳，確認開關打開。</li>
       </ol>
-      <p>不能用就把 SKILL.md 當提示詞練習，不自行改設定。</p>
+      <p>不能上傳的話，就把 SKILL.md 當提示詞來練習，不要自己改設定。</p>
       <div class="data-buttons" id="skill-downloads">
         <button class="btn asset-download" :data-asset="`${role}-skill`" type="button">下載{{ roleName }} Skill（ZIP）</button><button class="btn asset-download" :data-asset="`${role}-skill-tests`" type="button">下載三組 Skill 測試資料（TXT）</button>
       </div>
       <ol class="steps">
         <li>開新對話輸入「請使用剛啟用的本職務草稿檢查 Skill，依規則處理以下虛構資料」。</li>
-        <li><p>正常、缺漏、矛盾三組各測一次。</p><p>預期：列出已知事實；缺漏標待確認；矛盾兩值都留。</p></li>
+        <li><p>正常、缺漏、矛盾三組各測一次。</p><p>預期結果：它列出已知事實，缺的資料標「待確認」，互相矛盾的兩個數值都保留。</p></li>
         <li>核對輸出和技能使用紀錄（若有）。</li>
         <li>停用技能，確認新對話不再套用。</li>
       </ol>

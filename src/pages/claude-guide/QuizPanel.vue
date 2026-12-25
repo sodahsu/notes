@@ -21,7 +21,7 @@ function onReset() {
   <Disclosure class="library-panel chapter-row" id="quiz-panel">
       <template #summary><h2>確認自己是否學會</h2><span>13 題觀念測驗</span></template>
       <section class="section" id="quiz">
-        <p class="mb-4">不評分；答完不代表公司授權或實作通過。</p>
+        <p class="mb-4">這裡不評分。答完也不代表公司授權你使用，或實作已經通過。</p>
         <form class="quiz-card" id="quiz-form" @submit.prevent="onSubmit" @reset="onReset">
           <div class="quiz-grid grid gap-x-6 gap-y-5 lg:grid-cols-2">
             <fieldset

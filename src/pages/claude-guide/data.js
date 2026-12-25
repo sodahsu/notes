@@ -33,17 +33,17 @@ export const FIRST_PROMPTS = {
 };
 
 export const GUIDE_STEPS = [
-  { title: '先選擇你的職務', desc: '示範和實作會跟著職務換。', help: '選錯了，回到這一步換。', ref: 'ch1', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖', title: '第一次對話畫面' } },
-  { title: '開啟 Claude 桌面版', desc: '安裝並登入。', image: { src: './claude-guide-assets/screen-01.png', alt: '切換繁體中文介面：依官方說明重繪的操作介面，非實機截圖' }, help: '沒有中文選項就更新官方版本，不裝第三方漢化工具。登入或安裝失敗找 IT。', ref: 'ch1' },
-  { title: '先確認哪些資料可以使用', desc: '第一次練習不用公司真實資料。', help: '不確定能不能上傳，先問資料負責人或 IT，不要貼給 AI 判斷。', ref: 'ch14' },
-  { title: '送出你的第一個提示詞', desc: '「提示詞」就是你要交代的工作。貼給 Claude。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '跳出工具或權限要求就取消。送不出去，查網路、登入和用量。', ref: 'ch4' },
-  { title: '不用重來，直接請 Claude 修改', desc: '留在同一個對話，說清楚要改什麼。', prompt: 'follow', help: '指出哪一段不對，請它再改。語氣有把握不代表正確。', ref: 'ch4' },
-  { title: '選擇適合的模型', desc: '簡單工作先用省額度的模型。', image: { src: './claude-guide-assets/screen-03.png', alt: '模型與推理程度：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到選單，和版本、方案或管理員設定有關。用帳號可用的模型，不必升級。模型不能代替人工查核。', ref: 'ch2' },
-  { title: '查看使用量，不要等到額度用完', desc: '一般付費方案可能同時有 5 小時與每週的用量限制。', image: { src: './claude-guide-assets/screen-04.png', alt: '額度查看：依官方說明重繪的操作介面，非實機截圖' }, help: '用完先存草稿，等重設。不要自行加購用量。', ref: 'ch3' },
-  { title: '下載一份職務練習資料', desc: '第一次用預設案例。', help: '下載失敗，查瀏覽器下載權限。不要拿公司正式資料代替。', ref: 'ch5' },
-  { title: '加入附件，請 Claude 處理', desc: '用剛下載的虛構素材。', image: { src: './claude-guide-assets/screen-05.png', alt: '上傳檔案與查核：依官方說明重繪的操作介面，非實機截圖' }, help: '上傳失敗，查格式、大小和帳號權限。不能授權資料夾就改用上傳附件。', ref: 'ch5' },
-  { title: '對照參考答案，確認成果', desc: 'AI 可能答錯：查資料、數字、漏項。', help: '不符就請 Claude 改，再核對。還有疑問先問同事，不要拿去正式作業。', ref: 'ch15' },
-  { title: '初階學習告一段落', desc: '可回前面步驟再練。', help: '進階不是必修。未核准的工具、程式或連接器不要啟用。', ref: 'ch8' },
+  { title: '先選擇你的職務', desc: '下面的示範和實作，會跟著你選的職務換。', help: '選錯了沒關係，回到這一步重選就好。', ref: 'ch1', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖', title: '第一次對話畫面' } },
+  { title: '開啟 Claude 桌面版', desc: '先裝好 Claude，再登入帳號。', image: { src: './claude-guide-assets/screen-01.png', alt: '切換繁體中文介面：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到中文選項，就先更新官方版本；不要裝第三方漢化工具。登入或安裝失敗，請找 IT。', ref: 'ch1' },
+  { title: '先確認哪些資料可以使用', desc: '第一次練習，不要用公司的真實資料。', help: '不確定能不能上傳時，先問資料負責人或 IT，不要貼給 AI 讓它判斷。', ref: 'ch14' },
+  { title: '送出你的第一個提示詞', desc: '「提示詞」就是你交代 Claude 做事的那段話。', prompt: 'first', image: { src: './claude-guide-assets/screen-02.png', alt: '首頁與第一個對話：依官方說明重繪的操作介面，非實機截圖' }, help: '如果跳出工具或權限要求，先按取消。送不出去時，檢查網路、登入狀態和用量。', ref: 'ch4' },
+  { title: '不用重來，直接請 Claude 修改', desc: '留在同一個對話，直接說清楚要改什麼。', prompt: 'follow', help: '指出哪一段不對，請它再改。它講得很肯定，不代表內容正確。', ref: 'ch4' },
+  { title: '選擇適合的模型', desc: '簡單的工作，先用比較省額度的模型。', image: { src: './claude-guide-assets/screen-03.png', alt: '模型與推理程度：依官方說明重繪的操作介面，非實機截圖' }, help: '找不到模型選單，可能和版本、方案或管理員設定有關。用帳號裡有的模型就好，不必升級。換再強的模型，結果還是要人工查核。', ref: 'ch2' },
+  { title: '查看使用量，不要等到額度用完', desc: '一般付費方案可能同時有 5 小時與每週的用量限制。', image: { src: './claude-guide-assets/screen-04.png', alt: '額度查看：依官方說明重繪的操作介面，非實機截圖' }, help: '額度用完時，先把草稿存起來，等它重設。不要自己加購用量。', ref: 'ch3' },
+  { title: '下載一份職務練習資料', desc: '第一次練習，直接用預設的案例。', help: '下載失敗時，檢查瀏覽器的下載權限。不要改拿公司的正式資料代替。', ref: 'ch5' },
+  { title: '加入附件，請 Claude 處理', desc: '用剛剛下載的虛構素材。', image: { src: './claude-guide-assets/screen-05.png', alt: '上傳檔案與查核：依官方說明重繪的操作介面，非實機截圖' }, help: '上傳失敗時，檢查檔案格式、大小和帳號權限。如果不能授權資料夾，就改用上傳附件。', ref: 'ch5' },
+  { title: '對照參考答案，確認成果', desc: 'AI 可能答錯，記得檢查資料和數字，也看有沒有漏掉的項目。', help: '和參考答案不一樣，就請 Claude 修改，改完再核對一次。還有疑問先問同事，不要直接用在正式工作。', ref: 'ch15' },
+  { title: '初階學習告一段落', desc: '想多練習，可以回前面的步驟再做一次。', help: '進階內容不是必修。沒經過核准的工具、程式或連接器，不要啟用。', ref: 'ch8' },
 ];
 
 export const ADVANCED_TOPICS = [

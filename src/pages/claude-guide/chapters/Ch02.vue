@@ -49,7 +49,7 @@ const steps03 = [
             <td data-label="模型／用量">Sonnet 5.6 ｜ 用量：<br />中</td>
             <td data-label="主要優勢">品質、速度、用量平衡；日常主力。</td>
             <td data-label="適合的行政工作">Email、公告、會議紀錄、一般 Excel、文件及簡報草稿。</td>
-            <td data-label="限制／不適合的工作">例外多或大量文件交叉比對可能漏項；要升級或人工核對。</td>
+            <td data-label="限制／不適合的工作">例外很多或要大量交叉比對文件時，可能漏掉項目；這時要升級模型或人工核對。</td>
           </tr>
           <tr>
             <td data-label="模型／用量">Opus 5.6 ｜ 用量：<br />高</td>
@@ -68,14 +68,14 @@ const steps03 = [
     </LabTable>
     <p class="normal">官方建議一般知識工作從 Opus 開始。依工作難度及結果品質選擇，不是模型越貴越好。用量是相對值。</p>
     <h3 id="ch2-s3" class="heading-2">所有模型共同的能力界線</h3>
-    <p class="normal">事實：回答、金額、日期、法律和合約解讀都可能錯。查原文，再由負責的人核准。</p>
-    <p class="normal">資料：沒給附件、搜尋或連接器，就拿不到最新和公司資料。選較強模型、調高推理程度也不會增加權限。</p>
-    <p class="normal">圖片與檔案：看得懂上傳的圖，不能直接生照片或插畫；可做圖表、SVG、HTML、辦公檔案（依開放功能）。</p>
-    <p class="normal">自主工作：定時或長工作要用交辦、Code 或排程，需額度和授權，未必做得完，做完要檢查。</p>
+    <p class="normal">它的回答、金額、日期、法律和合約解讀都可能錯。請回去查原文，再交給負責的人核准。</p>
+    <p class="normal">沒給附件、搜尋或連接器，它就拿不到最新資訊和公司資料。選較強模型、調高推理程度也不會增加權限。</p>
+    <p class="normal">它看得懂你上傳的圖，但不能直接生成照片或插畫。它可以做圖表、SVG、HTML 和辦公檔案，實際要看帳號開放哪些功能。</p>
+    <p class="normal">定時或很長的工作，要用交辦、Code 或排程，也需要額度和授權。它不一定做得完，做完要自己檢查。</p>
     <p class="small"><a href="https://academy.claude.com/zh-TW/tutorials/choosing-a-claude-model-for-work" rel="noopener noreferrer" target="_blank">官方模型比較</a></p>
     <p class="small"><a href="https://support.claude.com/en/articles/9002504" rel="noopener noreferrer" target="_blank">官方圖片能力說明</a></p>
     <h3 id="ch2-s4" class="heading-2">2. 推理程度（Effort）是什麼？</h3>
-    <p class="normal">模型決定能力上限；推理程度決定投入多少思考。越高越慢、越耗額度。</p>
+    <p class="normal">模型決定能力上限；推理程度決定投入多少思考。調得越高，回答越慢，也越耗額度。</p>
     <LabTable>
       <table>
         <thead>
@@ -108,14 +108,14 @@ const steps03 = [
         </tbody>
       </table>
     </LabTable>
-    <p class="normal">在輸入框旁的模型選單選「努力程度」（即推理程度，Effort）。「預設」（Default）是哪一級，看模型和帳號；API、Claude Code 的預設值不適用。</p>
-    <p class="small">Claude App 裡 Haiku 5.5、Sonnet 5.6、Opus 5.6、Fable 5.2 關不掉 Thinking（思考），改調推理程度。2026/12/22 查<a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">官方模型設定</a>。</p>
-    <p class="small">同一級在不同模型的運算量可能不同。xhigh、Max 和可選模型看方案、版本、管理員設定。</p>
+    <p class="normal">在輸入框旁的模型選單選「努力程度」（即推理程度，Effort）。「預設」（Default）實際是哪一級，要看模型和帳號；API、Claude Code 的預設值不能套用到這裡。</p>
+    <p class="small">Claude App 裡 Haiku 5.5、Sonnet 5.6、Opus 5.6、Fable 5.2 關不掉 Thinking（思考），想調整請改推理程度。2026/12/22 查<a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">官方模型設定</a>。</p>
+    <p class="small">同一級在不同模型的運算量可能不同。能不能選 xhigh、Max，以及有哪些模型可選，要看方案、版本和管理員設定。</p>
     <h3 id="ch2-s6" class="heading-2">3. 選型自學練習</h3>
-    <p class="normal">本職務同一案例做兩次：Haiku／低（有的話）和 Sonnet／中，需求、權限、驗收標準不變。</p>
-    <p class="normal">記下漏項、數字和來源錯誤、修改次數、時間與用量。選達標且成本最低的。</p>
-    <p class="normal">找兩份制度的矛盾用 Sonnet＋高或 Opus，逐項核對原文。</p>
-    <p class="normal">不達標先講清需求或補資料，才升級。大工作拆小，每份由人審查核准。</p>
+    <p class="normal">拿你職務的同一個案例做兩次：一次用 Haiku／低（有的話），一次用 Sonnet／中。需求、權限和驗收標準都不變。</p>
+    <p class="normal">記下兩次的漏項、數字和來源錯誤、改了幾次、花了多少時間和用量。最後選達標且成本最低的。</p>
+    <p class="normal">要找兩份制度互相矛盾的地方，用 Sonnet＋高或 Opus，再逐項核對原文。</p>
+    <p class="normal">結果不達標時，先把需求講清楚或補資料，還不行才升級模型。大工作拆成小份，每一份都由人審查核准。</p>
     <p class="small"><a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">官方推理程度（Effort）設定說明</a></p>
     <p class="small">給 IT 與工程人員：<a href="#claude-model-effort">API 規格、跑分、Claude Code 指令與工程分工（第 16 章）</a></p><RoleContext chapter="2" />
   </Chapter>

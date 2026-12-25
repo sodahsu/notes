@@ -26,7 +26,7 @@ const emit = defineEmits(['reveal']);
           </span>
         </a>
         <div class="callout warning m-0! self-center">
-          進階功能可能讀寫資料、執行程式。先取得公司授權、用手動核准；沒測過不碰正式資料。程式工具要 IT 審查。
+          進階功能可能讀寫資料、執行程式。使用前先取得公司授權，並用手動核准；還沒測過，不要碰正式資料。程式工具要先給 IT 審查。
         </div>
       </div>
     </div>

@@ -66,17 +66,17 @@ const prompt1 = '每週五下午 3 點（台灣時間）整理已授權的本週
     <h3 id="ch12-s4" class="heading-2">4. 關機時會執行嗎？</h3>
     <p>雲端排程可在電腦關閉時執行。</p>
     <ul>
-      <li>用到電腦資料夾且開了「需要此電腦（Require this computer）」：電腦要醒著、Claude Desktop 開著。</li>
-      <li>要每次核准的連接器，任務可能等待或略過。</li>
+      <li>排程用到電腦資料夾，而且開了「需要此電腦（Require this computer）」時，電腦要醒著，Claude Desktop 也要開著。</li>
+      <li>用到每次都要核准的連接器時，任務可能停著等你，或直接略過。</li>
     </ul>
-    <p class="small">限付費方案，受組織設定限制、會耗額度。定期看失敗紀錄；草稿不等於完成的正式作業。</p>
+    <p class="small">排程只有付費方案能用，會受組織設定限制，也會耗額度。記得定期看失敗紀錄。它產出的是草稿，不代表正式作業已經完成。</p>
     <div class="v2-block">
       <h3 id="ch12-s5">排程試跑與頻率例外</h3>
       <ul>
         <li>手動建立目前有每小時、每日、每週、平日、手動。</li>
-        <li>沒有「每月」就設每週提醒由人判斷月結日，或到期自己執行；不能說每月排程已設好。</li>
+        <li>沒有「每月」選項時，可以設每週提醒、由人判斷月結日，或到期自己執行。這樣不能說每月排程已經設好。</li>
       </ul>
-      <p>失敗查額度、資料來源、連接器是否等核准、電腦是否睡著，修好手動重跑。正式文件不准自動寄出。<a href="https://support.claude.com/en/articles/13854387" rel="noopener noreferrer" target="_blank">官方排程說明</a></p>
+      <p>執行失敗時，檢查額度和資料來源，也看連接器是不是在等核准、電腦是不是睡著了。修好後手動重跑。正式文件不准自動寄出。<a href="https://support.claude.com/en/articles/13854387" rel="noopener noreferrer" target="_blank">官方排程說明</a></p>
     </div>
     <RoleContext chapter="12" />
   </Chapter>

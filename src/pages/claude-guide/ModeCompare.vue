@@ -32,7 +32,7 @@ const emit = defineEmits(["reveal"]);
         </ul>
       </div>
       <div class="min-w-0">
-        <p>兩種都可能用工具、產出檔案。<strong>先從提問開始。</strong></p>
+        <p>兩種都可能用到工具、產出檔案。<strong>建議先從提問開始。</strong></p>
       </div>
     </div>
     <div id="compare-table">

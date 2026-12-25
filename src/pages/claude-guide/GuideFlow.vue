@@ -198,7 +198,7 @@ defineExpose({ setStep });
               </div>
               <div class="case-body pt-5">
                 <div class="practice-substep" id="practice-download" :hidden="state.guideStep !== 7">
-                  <p class="guide-instruction mb-4">下載練習資料，存到「下載」資料夾。</p>
+                  <p class="guide-instruction mb-4">下載練習資料，存到電腦的「下載」資料夾。</p>
                   <div class="guide-assets mb-4">
                     <div class="data-buttons">
                       <span class="data-buttons" id="case-downloads" :hidden="state.mode === 'cowork'">
@@ -242,7 +242,7 @@ defineExpose({ setStep });
                       </div>
                       <div id="cowork-notes" :hidden="state.mode !== 'cowork'">
                           <div class="callout warning">
-                            交辦（舊版選 Cowork）：解壓 ZIP，僅授權 <strong>claude-practice-…</strong> 父資料夾。input 是原檔（不得修改），output 放成果。用手動核准、先確認計畫，不讀其他位置和正式系統。提問就上傳 input 裡的檔案。安全指示和 Skill 只是提醒，不是強制阻擋。
+                            交辦（舊版選 Cowork）時，先解壓縮 ZIP，僅授權 <strong>claude-practice-…</strong> 父資料夾。input 放原檔，不得修改；成果放在 output。權限用手動核准，先確認計畫再讓它做，不讓它讀其他位置或正式系統。如果改用提問，上傳 input 裡的檔案就好。安全指示和 Skill 只是提醒，不是強制阻擋。
                           </div>
                           <div aria-label="可重複工作流程" class="flex flex-wrap items-center gap-2 text-note [&>span]:border [&>span]:border-line-soft [&>span]:bg-surface [&>span]:px-3 [&>span]:py-1 [&>i]:not-italic">
                             <span>核准資料</span><i aria-hidden="true">→</i><span id="role-skill">{{ currentRole.skill }}</span><i aria-hidden="true">→</i><span>人工驗收</span><i aria-hidden="true">→</i><span id="role-schedule">{{ currentRole.schedule }}</span>
@@ -254,8 +254,8 @@ defineExpose({ setStep });
                 <div class="practice-substep" id="practice-prompt" :hidden="state.guideStep !== 8">
                   <p class="guide-instruction mb-4" id="mode-help">
                     {{ state.mode === 'chat'
-                      ? '開新對話，按 ＋ 上傳檔案，貼上提示詞送出。'
-                      : '解壓 ZIP，只授權練習資料夾。先看計畫再驗成果；不改 input 原檔。' }}
+                      ? '開一個新對話，按「＋」上傳檔案，再貼上提示詞送出。'
+                      : '解壓縮 ZIP，只授權練習資料夾。先看 Claude 的計畫，做完再檢查成果；input 裡的原檔不要改。' }}
                   </p>
                   <div class="prompt">
                     <div class="prompt-head">
@@ -338,11 +338,11 @@ defineExpose({ setStep });
                 <div><strong>5 小時額度</strong><p>短時間內的使用量，依帳號顯示的時間重設。</p></div>
                 <div><strong>每週額度</strong><p>整週累積用量；短期額度恢復，不代表每週額度也恢復。</p></div>
               </div>
-              <p class="mt-4">打開設定 → 使用量（Usage）看剩餘量和重設時間。提問、交辦與 Code（寫程式的功能）可能共用；方案另有例外。</p>
+              <p class="mt-4">打開設定 → 使用量（Usage）看剩餘量和重設時間。提問、交辦和 Code（寫程式的功能）可能共用同一份額度，有些方案例外。</p>
             </template>
 
             <template v-else-if="state.guideStep === 10">
-              <p>依工作挑一個進階功能。</p>
+              <p>依你的工作需要，挑一個進階功能。</p>
               <a href="#advanced" class="btn mt-4" @click="emit('reveal', 'advanced')">直接查看進階選學 →</a>
             </template>
           </div>
