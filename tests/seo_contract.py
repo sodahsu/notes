@@ -67,6 +67,8 @@ class Page(HTMLParser):
                     self.record(key, a.get("content"))
             if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
                 self.record("canonical", a.get("href"))
+        if tag == "base":
+            self.record("base", a.get("href"))
         if tag == "h1":
             self.h1 += 1
         if a.get("id"):
@@ -119,6 +121,30 @@ def check_page(path, page, target):
     for value in page.values.get("robots", []) + page.values.get("googlebot", []):
         if set(re.split(r"[\s,;:]+", value.lower())) & {"noindex", "none"}:
             errors.append(f"{path}: indexable page has noindex directive；修正：移除 head.html 中 robots／googlebot 的 noindex、none")
+    if page.h1 != 1:
+        errors.append(f"{path}: expected one H1, found {page.h1}；修正：讓 src/pages 中該頁的元件只輸出一個 <h1>")
+    return errors
+
+def check_noindex_page(path, page):
+    """不收錄的頁（404.html）：要有 noindex、不得宣傳，且任何深度的網址都載得到資源。"""
+    errors = []
+    for field in ("title", "description", "lang"):
+        try:
+            page.one(field)
+        except ValueError as e:
+            errors.append(f"{path}: {e}{FIX_HEAD}")
+    if not any("noindex" in re.split(r"[\s,;:]+", value.lower()) for value in page.values.get("robots", [])):
+        errors.append(f"{path}: must carry a noindex directive{FIX_HEAD}")
+    for field in ("canonical", "og:url", "og:image"):
+        if field in page.values:
+            errors.append(f"{path}: must not declare {field}{FIX_HEAD}")
+    if page.json_ld:
+        errors.append(f"{path}: must not carry JSON-LD；修正：不要在 seo-pages.json 的 meta 列它")
+    if page.values.get("base") != [urlsplit(BASE).path]:
+        errors.append(f"{path}: needs <base href=\"{urlsplit(BASE).path}\">；修正：檢查 scripts/build.mjs")
+    # <base> 會讓 "#x" 指到首頁而不是本頁。
+    if any(href.startswith("#") for href in page.links):
+        errors.append(f"{path}: fragment-only link resolves against <base>；修正：改用含頁名的連結")
     if page.h1 != 1:
         errors.append(f"{path}: expected one H1, found {page.h1}；修正：讓 src/pages 中該頁的元件只輸出一個 <h1>")
     return errors
@@ -264,19 +290,23 @@ def validate(root):
     aliases = manifest["aliases"]
     # 舊網址轉址頁：canonical 指向目標頁、不進 sitemap、不參與 title／description 重複檢查（SEO-01）。
     redirects = manifest.get("redirects", {})
-    all_paths = canonical_pages + list(aliases) + list(redirects)
+    noindex = manifest.get("noindex", [])
+    all_paths = canonical_pages + list(aliases) + list(redirects) + noindex
     errors = []
     if (manifest["base"] != BASE or len(all_paths) != len(set(all_paths))
             or "index.html" not in canonical_pages
             or any(target not in canonical_pages for target in aliases.values())
             or any(target not in canonical_pages for target in redirects.values())
             or set(all_paths) != {p.name for p in root.glob("*.html")}):
-        return ["seo-pages.json: incorrect base, duplicate/invalid entry or untracked root HTML；修正：讓 seo-pages.json 的 base、pages、aliases、redirects 與建置輸出的 HTML 一一對應"]
+        return ["seo-pages.json: incorrect base, duplicate/invalid entry or untracked root HTML；修正：讓 seo-pages.json 的 base、pages、aliases、redirects、noindex 與建置輸出的 HTML 一一對應"]
     pages = {}
     seen = {"title": {}, "description": {}}
     for path in all_paths:
         source = (root / path).read_text(encoding="utf-8")
         page = pages[path] = Page(source)
+        if path in noindex:
+            errors.extend(check_noindex_page(path, page))
+            continue
         errors.extend(check_page(path, page, aliases.get(path, redirects.get(path, path))))
         if path in canonical_pages:
             for field in seen:
@@ -449,7 +479,7 @@ class Fixtures(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             self.assert_hint(validate(root), "seo-pages.json", "untracked root HTML", "pages")
-            for name in manifest["pages"] + list(manifest["aliases"]) + list(manifest["redirects"]):
+            for name in manifest["pages"] + list(manifest["aliases"]) + list(manifest["redirects"]) + manifest["noindex"]:
                 (root / name).write_text('<head><title>T</title><meta name="description" content="D"><script type="application/ld+json">{}</script></head>' + name, encoding="utf-8")
             (root / "sitemap.xml").touch()
             (root / "robots.txt").touch()
@@ -460,6 +490,16 @@ class Fixtures(unittest.TestCase):
             self.assert_hint(errors, "orca-openspec-designer-guide-with-ui.html", "mirror differs", "scripts/build.mjs")
             self.assert_hint(errors, "luna-ultracode-guide.html", "must not be promoted", "seo-pages.json")
             self.assert_hint(errors, "llms.txt", "missing", "scripts/build.mjs")
+
+    def test_noindex_page(self):
+        def page(head='<meta name="robots" content="noindex"><base href="/notes/">', body='<a href="learning.html">x</a>'):
+            return Page(f'<html lang="zh-Hant"><head>{head}<title>T</title><meta name="description" content="D"></head><body><h1>T</h1>{body}</body></html>')
+        self.assertEqual(check_noindex_page("404.html", page()), [])
+        base, robots = '<base href="/notes/">', '<meta name="robots" content="noindex">'
+        for bad, rule in ((page(head=base), "noindex directive"), (page(head=robots), "needs <base"),
+                          (page(head=robots + base + f'<link rel="canonical" href="{BASE}404.html">'), "must not declare canonical"),
+                          (page(body='<a href="#top">x</a>'), "fragment-only")):
+            self.assert_hint(check_noindex_page("404.html", bad), "404.html", rule, "")
 
     def test_noindex(self):
         page = self.page()

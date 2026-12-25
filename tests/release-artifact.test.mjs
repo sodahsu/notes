@@ -38,7 +38,9 @@ test('every entry is pre-rendered with canonical, and every referenced bundle ex
     const html = read(name);
     assert.match(html, /<main\b/, name);
     assert.match(html, /<h1\b/, name);
-    assert.ok(html.includes(`<link rel="canonical" href="${canonicalOf(name)}">`), name + ' canonical');
+    // 404.html 不是可收錄的網址：標 noindex、不給 canonical（HUB-39）。
+    if (name === '404.html') assert.doesNotMatch(html, /rel="canonical"/, name);
+    else assert.ok(html.includes(`<link rel="canonical" href="${canonicalOf(name)}">`), name + ' canonical');
     const refs = [...html.matchAll(/(?:src|href)="\.\/((?:assets|fonts)\/[^"]+)"/g)].map(m => m[1]);
     assert.ok(refs.some(ref => ref.endsWith('.js')), name + ' has no bundle');
     assert.equal(refs.filter(ref => ref.endsWith('.woff2')).length, 2, name + ' preloads the two site fonts');

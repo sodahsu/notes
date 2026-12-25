@@ -1,0 +1,43 @@
+.nf-search {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"button" "crew" "verdict";gap:12px;padding-block:16px 32px}
+.nf-dispatch {grid-area:button;background:#111;color:#fff}
+.nf-dispatch[aria-disabled=true] {cursor:default}
+.nf-verdict {grid-area:verdict;display:flex;align-items:center;gap:12px;font-weight:600;color:#111}
+.nf-verdict span {text-wrap:balance}
+.nf-crew {grid-area:crew}
+.nf-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nf-post {display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;column-gap:8px;height:100%;min-height:64px;padding:8px;background:#f4f4f2;border:1px solid #111;color:#111;text-decoration:none}
+.nf-post:hover .nf-name {text-decoration:underline}
+.nf-robot {width:36px;height:37px;flex:none;fill:#111}
+.nf-post .nf-robot {grid-row:span 2}
+.nf-name {line-height:1.4;white-space:nowrap}
+.nf-report {font-size:var(--lab-text-min);line-height:1.4;color:#4a4a48;white-space:nowrap}
+.nf-post[data-state=done] .nf-report {color:#111}
+/* 正在找的那一台反白；圖示留在淺色底上，臉才看得見 */
+.nf-post[data-state=searching] {background:#111;color:#fff}
+.nf-post[data-state=searching] .nf-report {color:#fff}
+.nf-post[data-state=searching] .nf-robot {background:#f4f4f2}
+@media(prefers-reduced-motion:no-preference) {
+ .nf-post[data-state=searching] .nf-robot {animation:nf-look .45s ease-in-out infinite alternate}
+}
+@keyframes nf-look {from {transform:translateX(-2px)} to {transform:translateX(2px)}}
+/* 減少動態時結果直接列出，沒有東西可以重播 */
+@media(prefers-reduced-motion:reduce) {.nf-dispatch {display:none}}
+@media(min-width:640px) {
+ .nf-search {grid-template-columns:auto minmax(0,1fr);grid-template-areas:"button verdict" "crew crew";column-gap:24px;align-items:center}
+ .nf-list {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:640px) and (prefers-reduced-motion:reduce) {.nf-search {grid-template-areas:"verdict verdict" "crew crew"}}
+@media(min-width:1024px) {
+ .nf-search {padding-block:32px 64px;row-gap:24px}
+ .nf-post {column-gap:16px;min-height:88px;padding:12px 16px}
+ .nf-robot {width:48px;height:50px}
+}
+/* 手機橫放：首屏只有三百多像素高，橘帶和插畫縮小，出口才不會掉到畫面外 */
+@media(max-height:500px) and (min-width:568px) {
+ .nf-main h1 {max-width:none;font-size:2rem;line-height:1.3}
+ .nf-main h1+p {margin-top:0}
+ .nf-main>section>.ui-page {padding-block:8px}
+ .nf-main [data-hero-band] {min-height:60px}
+ .nf-main .hero-art {width:120px;margin-left:auto}
+ .nf-search {padding-block:8px 24px;row-gap:8px}
+}
