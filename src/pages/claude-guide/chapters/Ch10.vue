@@ -41,7 +41,7 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
         <tbody>
           <tr>
             <td data-label="工具">提示詞（Prompt）</td>
-            <td data-label="適用情境">當次交代需求，例如寫一封公告。</td>
+            <td data-label="適用情境">這一次的需求，例如寫公告。</td>
           </tr>
           <tr>
             <td data-label="工具">專案（Projects）</td>
@@ -49,7 +49,7 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
           </tr>
           <tr>
             <td data-label="工具">技能（Skill）</td>
-            <td data-label="適用情境">保存一套可重複執行的作業步驟、格式與檢查規則。</td>
+            <td data-label="適用情境">可重複用的步驟、格式、檢查規則。</td>
           </tr>
           <tr>
             <td data-label="工具">外掛程式（Plugin）</td>
@@ -60,31 +60,30 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
     </LabTable>
     <h3 id="ch10-s2" class="heading-2">2. 啟用與使用技能</h3>
     <ol class="steps">
-      <li><p>先確認公司允許使用 Skills。</p><p>再到設定 → 功能，確認程式碼執行和檔案建立有開。有些公司由管理員設定。</p></li>
+      <li><p>確認公司允許 Skills。</p><p>設定 → 功能：開啟程式碼執行和檔案建立（可能由管理員設定）。</p></li>
       <li>部分版本可從「外掛程式」篩選技能。</li>
-      <li>內建的 Word、Excel、PowerPoint、PDF 技能，需要時會自動用。你也可以直接指定。</li>
-      <li><p>需要自訂技能時，先請 Claude 協助整理規則、範例與測試案例。</p></li>
+      <li>Word、Excel、PowerPoint、PDF 是內建技能，Claude 會自動使用，你也可以指定。</li>
+      <li>要自訂就用下方提示詞，請 Claude 整理規則和測試案例。</li>
     </ol>
     <h3 id="ch10-s3" class="heading-2">3. 實作｜行政週報技能</h3>
     <PromptBox :text="prompt1" />
-    <p class="small">自訂技能可能包含可執行程式或引用資料。只使用經核准的來源，不把機密或密碼寫進技能。</p>
+    <p class="small">技能可能含可執行程式或引用資料。只用核准來源的技能，也不要把機密或密碼寫進去。</p>
     <div class="v2-block">
       <h3 id="ch10-s4">Skill 實際建立、安裝、測試與停用</h3>
-      <p>本頁提供三職務的無程式碼示範 Skill ZIP 與三組測試文字。</p>
       <ol class="steps">
-        <li>先請 IT 核准 ZIP，裡面只有 SKILL.md。</li>
+        <li>請 IT 核准下方 ZIP（只有 SKILL.md，無程式碼）。</li>
         <li><p>到自訂 → Skills → ＋ → 建立技能 → 上傳技能。</p><p class="small">路徑依版本可能不同。</p></li>
         <li>選 ZIP 上傳，確認開關打開。</li>
       </ol>
-      <p>若公司禁用或找不到入口，將 SKILL.md 的文字當一般提示詞練習，不自行更改設定。</p>
+      <p>不能上傳的話，就把 SKILL.md 當提示詞來練習，不要自己改設定。</p>
       <div class="data-buttons" id="skill-downloads">
         <button class="btn asset-download" :data-asset="`${role}-skill`" type="button">下載{{ roleName }} Skill（ZIP）</button><button class="btn asset-download" :data-asset="`${role}-skill-tests`" type="button">下載三組 Skill 測試資料（TXT）</button>
       </div>
       <ol class="steps">
-        <li>開新對話，輸入「請使用剛啟用的本職務草稿檢查 Skill，依規則處理以下虛構資料」。</li>
-        <li><p>貼上正常、缺漏、矛盾三組資料各測一次。</p><p>預期：正常列出已知事實；缺漏標待確認；矛盾兩值保留、不自行選值。</p></li>
-        <li>核對活動／技能使用資訊（若有）及輸出。</li>
-        <li>測完停用技能並確認新對話不再主動套用。</li>
+        <li>開新對話輸入「請使用剛啟用的本職務草稿檢查 Skill，依規則處理以下虛構資料」。</li>
+        <li><p>正常、缺漏、矛盾三組各測一次。</p><p>預期結果：它列出已知事實，缺的資料標「待確認」，互相矛盾的兩個數值都保留。</p></li>
+        <li>核對輸出和技能使用紀錄（若有）。</li>
+        <li>停用技能，確認新對話不再套用。</li>
       </ol>
       <p><a href="https://support.claude.com/en/articles/12512198" rel="noopener noreferrer" target="_blank">官方建立 Skill</a> · <a href="https://support.claude.com/en/articles/12512180" rel="noopener noreferrer" target="_blank">官方安裝與啟用</a>。</p>
     </div>

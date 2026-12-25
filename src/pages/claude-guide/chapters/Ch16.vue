@@ -13,7 +13,7 @@ import Ch16Pic from '../art/Ch16Pic.vue';
     stage="參考"
     title="官方操作參考與速查"
   >
-    <p class="subtitle">模型、權限及介面會更新，請以官方文件與實際帳號設定為準。</p>
+    <p class="subtitle">介面和權限會變，以官方文件和帳號畫面為準。</p>
     <ChapterGrid kind="picFirst">
       <ChapterPic small><Ch16Pic /></ChapterPic>
       <div>
@@ -64,27 +64,15 @@ import Ch16Pic from '../art/Ch16Pic.vue';
             <td data-label="我要做什麼">處理多份檔案並交付報表</td>
             <td data-label="建議使用">交辦＋手動核准，先確認計畫與資料權限</td>
           </tr>
-          <tr>
-            <td data-label="我要做什麼">建立可重複使用的小工具</td>
-            <td data-label="建議使用">Code＋規劃／手動核准，須經 IT 核准與驗證</td>
-          </tr>
-          <tr>
-            <td data-label="我要做什麼">固定行政作業與週報</td>
-            <td data-label="建議使用">Skill＋交辦；必要時委派子代理人</td>
-          </tr>
-          <tr>
-            <td data-label="我要做什麼">定期產出草稿</td>
-            <td data-label="建議使用">排程任務；先手動測試並確認額度及權限</td>
-          </tr>
         </tbody>
       </table>
     </LabTable>
-    <p class="small">查核：2026/12/12；資料核對：2026/12/01。中文術語為近期桌面版實測與官方繁中教學對照；未必所有按鈕皆已翻譯。</p>
+    <p class="small">查核：2026/12/12；資料核對：2026/12/01。中文名稱對照桌面版與官方繁中教學，部分按鈕仍是英文。</p>
     <div class="v2-block">
       <h3 id="ch16-s3">查核範圍</h3>
       <p><a href="https://support.claude.com/en/articles/16761823" rel="noopener noreferrer" target="_blank">新版整合介面</a> · <a href="https://support.claude.com/en/articles/8664678" rel="noopener noreferrer" target="_blank">模型設定</a> · <a href="https://support.claude.com/en/articles/11647753" rel="noopener noreferrer" target="_blank">額度與長度</a></p>
     </div>
-<div class="v2-block" id="claude-model-effort"><h3 id="ch2-s8">給 IT 與工程人員：API 規格、跑分、Claude Code 指令與工程分工</h3><p class="small">官方資料查核：2026-12-22。規格為當日版本；矩陣與派工策略是教材建議，不是官方評分。</p><h4 id="claude-model-api">API 規格與基本價格</h4><LabTable labelledby="claude-model-api">
+<div class="v2-block" id="claude-model-effort"><h3 id="ch2-s8">給 IT 與工程人員：API 規格、跑分、Claude Code 指令與工程分工</h3><p class="small">官方資料查核：2026-12-22。矩陣與派工是教材建議，不是官方評分。</p><h4 id="claude-model-api">API 規格與基本價格</h4><LabTable labelledby="claude-model-api">
       <table>
         <thead>
           <tr>
@@ -127,19 +115,19 @@ import Ch16Pic from '../art/Ch16Pic.vue';
         </tbody>
       </table>
     </LabTable><ul>
-      <li>四款主力在 Claude API 均有 1M Token 上下文及 128K Token 最大輸出，支援文字與圖片輸入、文字輸出及工具。實際 App／Code 功能依版本與帳號。</li>
-      <li>Haiku 是起價；供應商、快取、快模式及用量條件可能影響費率。</li>
-      <li>Mythos 5.2 限通過 Anthropic 驗證的組織，不是訂閱選項。</li>
-      <li>舊型號須查退役時間。</li>
+      <li>四款在 Claude API 都是 1M Token 上下文、128K 最大輸出，可以輸入文字與圖片，也能用工具。App 和 Code 實際能用什麼，要看版本與帳號。</li>
+      <li>Haiku 列的是起價；供應商、快取、快模式和用量條件，都可能影響實際費率。</li>
+      <li>Mythos 5.2 只開放給通過 Anthropic 驗證的組織，不是訂閱方案的選項。</li>
+      <li>還在用舊型號的話，要查它的退役時間。</li>
     </ul><p class="small">來源：<a href="https://platform.claude.com/docs/en/models/overview" rel="noopener noreferrer" target="_blank">模型規格與價格</a>、<a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview" rel="noopener noreferrer" target="_blank">Haiku 價格細節</a>、<a href="https://support.claude.com/en/articles/15425695-covered-models" rel="noopener noreferrer" target="_blank">受限模型</a>、<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" rel="noopener noreferrer" target="_blank">模型退役資訊</a>。</p><h4>Code 與 API 的設定差異</h4><ul>
-      <li><strong>Claude Code：</strong>四款預設皆為 Medium（可被設定覆寫），用 /model、/effort 檢查。</li>
+      <li><strong>Claude Code：</strong>四款預設都是 Medium，但可能被設定覆寫；用 /model、/effort 檢查。</li>
       <li><b>最低版本：</b>Fable 5.2 為 v2.1.321，Opus／Sonnet 5.6 為 v2.1.354。</li>
       <li><code>haiku</code> 別名自 v2.1.293 指向 Haiku 5.5。別名因供應商及版本而異。</li>
     </ul><p><strong>Claude API：</strong>四款皆支援 Low、Medium、High、XHigh、Max，以 <code>output_config.effort</code> 指定。</p>
     <ul>
-      <li>Adaptive Thinking 依任務調整思考。</li>
-      <li>Opus 5.6、Sonnet 5.6、Fable 5.2 不可停用 thinking，<code>between_tools</code> 也回 400；Haiku 5.5 在 High 以下可停用。</li>
-      <li>Max 不是無限輸出，思考也占 <code>max_tokens</code>；Effort 並非固定 Token 預算。</li>
+      <li>Adaptive Thinking 會依任務調整思考量。</li>
+      <li>Opus 5.6、Sonnet 5.6、Fable 5.2 不可停用 thinking，設 <code>between_tools</code> 也會回 400；Haiku 5.5 在 High 以下可停用。</li>
+      <li>Max 不代表能無限輸出，思考也算在 <code>max_tokens</code> 裡；Effort 也不是固定的 Token 預算。</li>
     </ul><p class="small">來源：<a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" rel="noopener noreferrer" target="_blank">App 設定</a>、<a href="https://code.claude.com/docs/en/model-config" rel="noopener noreferrer" target="_blank">Code 模型與 Effort</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/effort" rel="noopener noreferrer" target="_blank">API Effort</a>。</p><h4 id="claude-effort-matrix">模型 × Effort 建議選擇矩陣</h4><LabTable labelledby="claude-effort-matrix">
       <table>
         <thead>
@@ -187,7 +175,7 @@ import Ch16Pic from '../art/Ch16Pic.vue';
           </tr>
         </tbody>
       </table>
-    </LabTable><p>提高模型等級、改善指令與提高 Effort 都值得比較。</p><h4 id="claude-effort-benchmarks">前代模型官方測試（不是通用排名）</h4><LabTable labelledby="claude-effort-benchmarks">
+    </LabTable><p>想要更好的結果，換高一級模型、改善指令、提高 Effort，都值得比較。</p><h4 id="claude-effort-benchmarks">前代模型官方測試（不是通用排名）</h4><LabTable labelledby="claude-effort-benchmarks">
       <table>
         <thead>
           <tr>
@@ -230,12 +218,11 @@ import Ch16Pic from '../art/Ch16Pic.vue';
         </tbody>
       </table>
     </LabTable><ul>
-      <li>FrontierCode 2.0 衡量程式變更是否達維護者合併標準；官方報告中 Fable 5.2 High 與 Opus 5.5 Max 得分接近，前者每題約一半成本。</li>
-      <li>CursorBench 評估多檔案工程題；Opus 5.5 Medium 在該測試優於較早的 Fable 5.1 Max。</li>
-      <li>兩個測試不可混成同一排名，也不等同專案成功率或訂閱額度。</li>
-      <li>缺少同條件數據時，不宣稱 Sonnet Max 與 Opus Medium 的固定勝負。</li>
+      <li>FrontierCode 2.0 測程式變更能否達到合併標準。官方報告中，Fable 5.2 High 與 Opus 5.5 Max 得分接近，前者每題約一半成本。</li>
+      <li>CursorBench 測多檔案工程題；Opus 5.5 Medium 在該測試優於較早的 Fable 5.1 Max。</li>
+      <li>兩個測試不能混在一起排名，也不代表專案成功率或訂閱額度。沒有同條件數據時，不能說 Sonnet Max 和 Opus Medium 誰一定比較強。</li>
     </ul><p class="small">來源：<a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener noreferrer" target="_blank">Fable 5.2 發布報告</a>、<a href="https://www.anthropic.com/claude-opus-5-5" rel="noopener noreferrer" target="_blank">Opus 5.5 發布報告</a>。</p><h4>訂閱與 API 費用不要混算</h4><ul>
-      <li>API 依 Token 及適用費率計價；App 與 Code 訂閱用量依方案、工作負載及帳號限制。</li>
+      <li>API 按 Token 和適用費率計價；App 與 Code 的訂閱用量，看方案、工作量和帳號限制。</li>
       <li>Fable 不含在 Pro／標準 Team 方案額度，走 Usage Credits。</li>
       <li>Max、Ultra、進階席次可用既有每週額度最多 50%（非額外增加）。組織限制另查。</li>
     </ul><p class="small">來源：<a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan" rel="noopener noreferrer" target="_blank">Fable 方案用量</a>。</p><h4>Ultracode 是協作，不是第六個 Effort</h4><ul>
@@ -246,8 +233,8 @@ import Ch16Pic from '../art/Ch16Pic.vue';
 claude --model sonnet --effort high
 claude --model opus --effort medium
 claude --model opus --effort high
-claude --model opus --effort ultracode</code></pre><p>工作階段中用 <code>/effort ultracode</code> 或 <code>/effort ultracode off</code> 切換協作，新版也可用 <code>/effort</code> 選單切換。</p>
-<p>執行前確認版本、模型與權限；多代理不等於自動批准或更高權限。指令為文件核對，未實機執行。</p><p class="small">來源：<a href="https://code.claude.com/docs/en/model-config#adjust-effort-level" rel="noopener noreferrer" target="_blank">Code Effort 與 Ultracode 官方說明</a>。</p><h4 id="claude-dispatch-matrix">工程團隊調度範例（非產品內建分工）</h4><LabTable labelledby="claude-dispatch-matrix">
+claude --model opus --effort ultracode</code></pre><p>工作中用 <code>/effort ultracode</code>、<code>/effort ultracode off</code> 或 <code>/effort</code> 選單切換。</p>
+<p>執行前確認版本、模型與權限；多代理不等於自動批准或更高權限。這些指令只照文件核對過，沒有實機執行。</p><p class="small">來源：<a href="https://code.claude.com/docs/en/model-config#adjust-effort-level" rel="noopener noreferrer" target="_blank">Code Effort 與 Ultracode 官方說明</a>。</p><h4 id="claude-dispatch-matrix">工程團隊調度範例（非產品內建分工）</h4><LabTable labelledby="claude-dispatch-matrix">
       <table>
         <thead>
           <tr>
@@ -295,7 +282,6 @@ claude --model opus --effort ultracode</code></pre><p>工作階段中用 <code>/
         </tbody>
       </table>
     </LabTable><p><strong>調度升級順序：</strong>Sonnet Medium → Sonnet High → Opus Medium → Opus High → Opus XHigh → Fable High。</p>
-    <p>這是節約用量的建議路徑，不是絕對能力排名。</p>
-    <p>官方建議多數工作從 Opus 5.6 開始；團隊若另有 Codex 執行者，可先採上述 Sonnet 派工策略。</p></div>
+    <p>這是省用量的建議，不是絕對能力排名。官方建議多數工作從 Opus 5.6 開始；如果另外有 Codex 負責執行，派工可以先用 Sonnet。</p></div>
   </Chapter>
 </template>

@@ -22,32 +22,32 @@ const prompt1 = '請先規劃一個離線 HTML 小工具，讓我手動選取練
     check="能說明規劃、手動核准的用途；取得 IT 核准後才測試工具。"
   >
     <ScreenGuide no="08" title="Claude Code：先規劃再執行" :steps="steps08" href="https://code.claude.com/docs/en/desktop-quickstart" />
-    <p class="subtitle">不必先會寫程式；但涉及執行程式與本機檔案，須比一般對話更嚴格地控管。</p>
+    <p class="subtitle">你不用會寫程式。但 Code 會執行程式、改動本機檔案，所以要管得更嚴。</p>
     <h3 id="ch9-s1" class="heading-2">1. 什麼時候才需要 Code？</h3>
-    <p class="normal">同樣的檔案處理要一做再做，交辦和 Excel 又不夠用時，才考慮 Claude Code。</p>
-    <p class="normal">它能做出可以重複用的小工具，例如檢查 CSV 欄位、檢查檔名格式，或離線 HTML 清單。</p>
+    <p class="normal">有重複的檔案處理工作，而且交辦和 Excel 都不夠用時，才考慮 Code。</p>
+    <p class="normal">可做 CSV 欄位檢查、檔名格式檢查、離線 HTML 清單等小工具。</p>
     <h3 id="ch9-s2" class="heading-2">2. 第一次使用桌面版 Code</h3>
     <ol class="steps">
-      <li><p>確認公司 IT 核准與付費方案。</p><p>打開 Claude Desktop 的 Code 分頁，不用另外安裝 CLI。</p><p class="data-buttons"><strong>先下載測試用 CSV</strong> <button class="btn asset-download" data-asset="code-zip" type="button">下載 Code CSV 測試包（ZIP）</button></p></li>
-      <li>建立獨立的練習資料夾，只放虛構的 CSV 測試資料。</li>
+      <li><p>確認 IT 核准與付費方案，開 Claude Desktop 的 Code 分頁（不用裝 CLI）。</p><p class="data-buttons"><strong>先下載測試用 CSV</strong> <button class="btn asset-download" data-asset="code-zip" type="button">下載 Code CSV 測試包（ZIP）</button></p></li>
+      <li>開獨立練習資料夾，只放虛構 CSV。</li>
       <li>模型選 Sonnet，推理程度先用中。權限用<b>規劃（Plan）</b>或<b>手動核准（Manual）</b>。</li>
-      <li><p>要求 Claude 說明計畫、將新增的檔案、執行命令及測試方法。</p><p>先由 IT 或技術同仁確認，再核准執行。</p></li>
-      <li>檢查檔案差異與測試結果，使用測試資料確認，正式導入前須取得核准。</li>
+      <li>請 Claude 說明計畫、新增檔案、命令和測試方法；IT 或技術同仁確認後才核准。</li>
+      <li>查檔案差異和測試結果；正式導入前要核准。</li>
     </ol>
     <h3 id="ch9-s3" class="heading-2">3. 實作｜製作 CSV 欄位檢查小工具</h3>
     <PromptBox :text="prompt1" />
-    <p class="normal">驗收：請技術同仁檢視程式碼；以正常、缺欄位、空值與異常格式資料測試。確定沒有外部連線、原檔改動或不明套件。</p>
-    <p class="small">不要選取整個磁碟、公司正式資料夾或正式系統專案，也不要自行核准不理解的命令。</p>
+    <p class="normal">驗收：請技術同仁看程式碼，再用下面四份素材測試。要確認它沒有連到外部、沒有改原檔，也沒有不明套件。</p>
+    <p class="small">不要選整顆磁碟、正式資料夾或系統專案；看不懂的命令，不要核准。</p>
     <div class="v2-block">
       <h3 id="ch9-s4">Code 專用四份驗收素材</h3>
-      <p>解壓到專用資料夾。由 IT 審查工具，逐一測試：</p>
+      <p>解壓到專用資料夾，IT 審查工具後逐一測：</p>
       <ul>
         <li>normal.csv 應無錯。</li>
         <li>missing-column.csv 缺 qty。</li>
         <li>blank-value.csv 第 2 列 qty 空白。</li>
         <li>bad-format.csv 第 2 列 qty 為 abc、非數字。</li>
       </ul>
-      <p>不能接受靜默略過錯誤。若 Code 不可用，請停止在規劃階段。</p>
+      <p>工具遇到錯誤要講出來，不能默默略過。如果 Code 不能用，做到規劃就好。</p>
     </div>
   </Chapter>
 </template>
