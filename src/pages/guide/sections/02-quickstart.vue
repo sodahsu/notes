@@ -37,21 +37,21 @@ import Container from "../../../components/ui/Container.vue";
         </Tile>
       </ol>
 
-      <div id="git-worktree" class="scroll-mt-4 space-y-4 pt-6 md:pt-8">
+      <div id="git-worktree" class="scroll-mt-4 space-y-4 pt-6 md:pt-4 lg:pt-8">
         <h3 class="text-lead">先懂兩個詞：Git 和工作樹</h3>
         <div class="duo max-md:[&>.flow-map]:my-2! md:flex md:items-center md:gap-12 md:[&>.flow-map]:w-1/2! md:[&>.flow-map]:shrink-0">
           <FlowMap label="原本的版本先不動，兩個 AI 各在自己的工作樹裡改，你看過才併回去" from="原本的版本|先不動" :items="['AI 一號|工作樹 A 改畫面','AI 二號|工作樹 B 改文件']" to="你|看過才併回去" by-you roomy />
           <div>
-            <Term name="Git" class="max-md:py-2!">把版本存下來（Commit），改壞了能回到存過的那一版。沒存的可能救不回。</Term>
-            <Term name="工作樹（Worktree）" class="max-md:py-2!">每個 AI 一個獨立資料夾，各改各的。同一份檔案不要交給兩個 AI，合併時會衝突。</Term>
+            <Term name="Git" class="max-lg:py-2!">把版本存下來（Commit），改壞了能回到存過的那一版。沒存的可能救不回。</Term>
+            <Term name="工作樹（Worktree）" class="max-lg:py-2!">每個 AI 一個獨立資料夾，各改各的。同一份檔案不要交給兩個 AI，合併時會衝突。</Term>
           </div>
         </div>
         <Callout>工作樹擋不住 AI 碰到電腦裡的其他資料。<Jump href="#safety">看安全與權限 →</Jump></Callout>
       </div>
 
-      <div id="orca-ui-first-loop" class="scroll-mt-4 space-y-4 pt-6 md:pt-8">
+      <div id="orca-ui-first-loop" class="scroll-mt-4 space-y-4 pt-6 md:pt-4 lg:pt-8">
         <h3 class="text-lead">第一個任務：請 AI 幫專案寫一段說明（15–20 分鐘）</h3>
-        <div class="md:grid md:grid-cols-[minmax(0,36em)_1fr] md:items-end md:gap-8">
+        <div class="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:space-y-0">
           <ol class="list-decimal space-y-3 pl-6">
             <li>按 <code>Add Repo</code>，選測試專案。裡面不能有密碼、金鑰、個資、客戶資料，也不能是正在使用的系統。</li>
             <li>按專案名稱旁的 <code>+</code>，開一個工作樹，取名 <code>orca-ui-practice</code>。</li>
@@ -61,15 +61,21 @@ import Container from "../../../components/ui/Container.vue";
                 <CopyPrompt />
               </div>
             </li>
-            <li>做完後打開修改對照（Diff），照圖檢查（README 是專案說明檔）。改到別的檔案就不要存，請它還原。</li>
-            <li>滿意再存檔（Commit）。修改還只在這個工作樹裡，原本的資料夾看不到，這是正常的。</li>
           </ol>
-          <DiffCheck class="mt-4 md:mb-8" />
+          <div class="space-y-4">
+            <ol start="4" class="list-decimal space-y-3 pl-6">
+            <li><div class="md:max-lg:flex md:max-lg:items-center md:max-lg:gap-4"><p>做完後打開修改對照（Diff），照圖檢查（README 是專案說明檔）。改到別的檔案就不要存，請它還原。</p><DiffCheck class="mt-3 md:max-lg:mt-0 md:max-lg:shrink-0" /></div></li>
+            <li>滿意再存檔（Commit）。修改還只在這個工作樹裡，原本的資料夾看不到，這是正常的。</li>
+            </ol>
+            <Callout>AI 說完成不算，你看過才算。部署、刪除、付款、對外寄送，都要由人核准。</Callout>
+          </div>
         </div>
-        <Callout>AI 說完成不算，你看過才算。部署、刪除、付款、對外寄送，都要由人核准。</Callout>
       </div>
 
-      <Fold title="每一步的細節與進階用法">
+      <Fold title="每一步的細節與進階用法" bare>
+        <div class="space-y-4">
+          <div class="space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-x-8 md:space-y-0 lg:grid-cols-3">
+          <div class="space-y-4">
           <h3>準備</h3>
           <ul>
             <li>Orca 有 Mac、Windows、Linux 版。第一次設定可能超過五分鐘。</li>
@@ -82,6 +88,8 @@ import Container from "../../../components/ui/Container.vue";
             </li>
           </ul>
 
+          </div>
+          <div class="space-y-4">
           <h3>做的時候</h3>
           <ul>
             <li>
@@ -99,6 +107,8 @@ import Container from "../../../components/ui/Container.vue";
             </li>
           </ul>
 
+          </div>
+          <div class="space-y-4 md:col-span-2 lg:col-span-1">
           <h3>做完之後</h3>
           <ul>
             <li>
@@ -113,6 +123,9 @@ import Container from "../../../components/ui/Container.vue";
               <p>還是找不到，請工程師用 <code>git worktree list</code> 和 <code>git status</code> 查實際狀態。</p>
             </li>
           </ul>
+
+          </div>
+          </div>
 
           <div class="grid gap-4 md:grid-cols-2 md:gap-8">
             <Card>
@@ -138,6 +151,7 @@ import Container from "../../../components/ui/Container.vue";
             </Card>
           </div>
 
+          <div class="space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-x-8 md:space-y-0 md:[&>.callout]:mt-0">
           <Callout>
             <p>三個介面位置先記住：</p>
             <ul>
@@ -156,8 +170,10 @@ import Container from "../../../components/ui/Container.vue";
               <li>Git working tree 的最後狀態符合預期。</li>
             </ul>
           </Callout>
-          <p>日常工作多半用桌面介面就夠。要 Coordinator／Worker 任務、跨 Agent 派工或自動化，再學多 Agent 協作章的 CLI 與原生 Orchestration。</p>
+          </div>
+          <p class="mb-3!">日常工作多半用桌面介面就夠。要 Coordinator／Worker 任務、跨 Agent 派工或自動化，再學多 Agent 協作章的 CLI 與原生 Orchestration。</p>
           <div class="cta-row mt-3 flex flex-wrap gap-4"><Btn href="#orchestration">學多 Agent 協作 →</Btn><Btn href="#watchdog">學心跳與故障恢復 →</Btn></div>
+        </div>
       </Fold>
   </Container>
 </section>
