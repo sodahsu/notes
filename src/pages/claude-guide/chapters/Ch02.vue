@@ -40,25 +40,25 @@ const steps03 = [
         </thead>
         <tbody>
           <tr>
-            <td data-label="模型／用量">Haiku 5.5 ｜ 用量：<br />低</td>
+            <td data-label="模型／用量">Haiku 5.5 ｜ 用量：<br class="max-md:hidden" />低</td>
             <td data-label="主要優勢">最快；適合大量、規則明確的資料。</td>
             <td data-label="適合的行政工作">短翻譯、錯字、分類、擷取欄位、短摘要。</td>
             <td data-label="限制／不適合的工作">複雜推理易漏細節；不宜獨自審合約或做長任務。</td>
           </tr>
           <tr>
-            <td data-label="模型／用量">Sonnet 5.6 ｜ 用量：<br />中</td>
+            <td data-label="模型／用量">Sonnet 5.6 ｜ 用量：<br class="max-md:hidden" />中</td>
             <td data-label="主要優勢">品質、速度、用量平衡；日常主力。</td>
             <td data-label="適合的行政工作">Email、公告、會議紀錄、一般 Excel、文件及簡報草稿。</td>
             <td data-label="限制／不適合的工作">例外很多或要大量交叉比對文件時，可能漏掉項目；這時要升級模型或人工核對。</td>
           </tr>
           <tr>
-            <td data-label="模型／用量">Opus 5.6 ｜ 用量：<br />高</td>
+            <td data-label="模型／用量">Opus 5.6 ｜ 用量：<br class="max-md:hidden" />高</td>
             <td data-label="主要優勢">判斷、規劃、多步驟推理較強。</td>
             <td data-label="適合的行政工作">採購方案比對、制度草案、複雜報表及交辦的多步驟任務。</td>
             <td data-label="限制／不適合的工作">較耗額度；簡單通知不值得，也不能取代專業審查。</td>
           </tr>
           <tr>
-            <td data-label="模型／用量">Fable 5.2 ｜ 用量：<br />很高</td>
+            <td data-label="模型／用量">Fable 5.2 ｜ 用量：<br class="max-md:hidden" />很高</td>
             <td data-label="主要優勢">開放式難題、深度研究、長程代理工作。</td>
             <td data-label="適合的行政工作">大型研究、跨部門流程規劃、複雜多步驟分析。</td>
             <td data-label="限制／不適合的工作">用量最高，部分方案另有限額或點數；一般文書不必用。</td>
