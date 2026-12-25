@@ -22,7 +22,19 @@ node scripts/size-baseline.mjs
 `test:navigation` 的截圖、畫格紀錄與影片預設寫到系統暫存目錄的 `notes-browser-artifacts/`，可用 `BROWSER_ARTIFACT_DIR` 指定。停止週期稽核後，未發布期間須手動執行 audit，避免忽略新漏洞。測試需真實執行，不能拿舊 commit 的結果充當新版證據。
 
 ## 正式發布
-唯一事件入口 `deploy-pages.yml`：`push branches:[main]`。整條流程只有 `build.yml` 建置一次：`npm run build`、`tests/*.test.mjs`、經 HTTP 驗證候選站，再上傳 `notes-static-candidate`。`guide`（瀏覽器，頁面、導覽、換頁三組各用一台機器同時跑）、`seo`、`baselines`（漏洞／授權／體積）與 `package` 一律下載這份產物，部署的就是驗證過的同一份。任何必要工作失敗、取消或略過都不得發布。僅 deploy job 取得 Pages 寫入及 OIDC 權限。停止 PR CI 前由管理者核對 required checks。
+唯一事件入口 `deploy-pages.yml`：`push branches:[main]`。整條流程只有 `build.yml` 建置一次：`npm run build`、`tests/*.test.mjs`、經 HTTP 驗證候選站，再上傳 `notes-static-candidate`。`guide`（瀏覽器，十個工作各用一台機器同時跑）、`seo`、`baselines`（漏洞／授權／體積）與 `package` 一律下載這份產物，部署的就是驗證過的同一份。任何必要工作失敗、取消或略過都不得發布。僅 deploy job 取得 Pages 寫入及 OIDC 權限。停止 PR CI 前由管理者核對 required checks。
+
+### 瀏覽器工作怎麼分
+分組只寫在 `scripts/test-groups.mjs`，CI 和 `npm run test:all` 共用。
+
+| 工作 | 內容 | 瀏覽器 |
+| --- | --- | --- |
+| `pages-1`～`pages-3` | 冒煙與可讀性 | Chromium |
+| `navigation-chromium`、`navigation-webkit` | 跨頁導覽 | 各一種 |
+| `mobile` | 手機寬度與效能 | 兩種 |
+| `transitions-*`（四個） | 換頁矩陣，一個引擎寬度一台 | 各一種 |
+
+本機跑單一工作：`node scripts/test-all.mjs pages-1`（先 `npm run build`）。新增測試會落進「其餘全部」那組；`tests/test-groups.test.mjs` 會檢查每個測試剛好跑一次。瀏覽器快取用 Playwright 版本當 key，快取沒中就照常下載，開不起來就強制重裝。
 
 部署後 `verify-live` 逐位元組比對根網址、全部頁面與首頁鏡像，檢查每頁有 SSR 正文與 canonical，並確認 `dist/assets/` 的每個檔案（含動態載入的 chunk）都能取得。
 
