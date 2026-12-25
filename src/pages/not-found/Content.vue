@@ -50,20 +50,23 @@ onBeforeUnmount(stop);
       <template #subtitle>網址可能打錯，或頁面已經搬走。</template>
     </Hero>
 
-    <Container class="nf-search">
-      <button type="button" class="nf-dispatch lab-button" :aria-disabled="phase === 'searching'" @click="dispatch">{{ button }}</button>
-      <p class="nf-verdict" role="status" aria-live="polite" :data-phase="phase">
+    <!-- 手機依序是按鈕、入口、結果；640px 起結果排在按鈕旁，出現時入口不會被往下推 -->
+    <Container class="nf-search grid gap-3 pt-4 pb-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center md:gap-x-6 md:gap-y-4 md:pt-8 md:pb-16">
+      <!-- 減少動態時結果直接列出，沒有東西可以重播 -->
+      <button type="button" class="nf-dispatch lab-button bg-ink text-white motion-reduce:hidden!" :aria-disabled="phase === 'searching'" @click="dispatch">{{ button }}</button>
+      <p class="nf-verdict order-last flex items-center gap-3 font-bold text-ink sm:order-none" role="status" aria-live="polite" :data-phase="phase">
         <!-- 最後一台機器人只在下結論時出現 -->
-        <svg v-if="phase === 'done'" class="nf-robot" viewBox="-28 -36 56 58" aria-hidden="true"><Robot /></svg>
-        <span>{{ message }}</span>
+        <svg v-if="phase === 'done'" class="shrink-0 fill-ink" width="36" height="37" viewBox="-28 -36 56 58" aria-hidden="true"><Robot /></svg>
+        <span class="text-balance">{{ message }}</span>
       </p>
-      <nav class="nf-crew" aria-label="站上的主要入口">
-        <ul class="nf-list">
+      <nav class="nf-crew sm:col-span-2" aria-label="站上的主要入口">
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <li v-for="(member, i) in crew" :key="member.id">
-            <SiteLink class="nf-post" :href="member.href" :data-state="stateOf(i)">
-              <svg class="nf-robot" viewBox="-28 -36 56 58" aria-hidden="true"><Robot /></svg>
-              <span class="nf-name">{{ member.label }} <span aria-hidden="true">→</span></span>
-              <span class="nf-report">{{ words[stateOf(i)] }}</span>
+            <SiteLink class="nf-post group grid h-full min-h-16 grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-x-2 border border-ink bg-surface p-2 text-ink data-[state=searching]:bg-ink data-[state=searching]:text-white md:min-h-24 md:p-4" :href="member.href" :data-state="stateOf(i)">
+              <!-- 反白時圖示留在淺色底上，臉才看得見 -->
+              <svg class="row-span-2 fill-ink group-data-[state=searching]:bg-surface" width="40" height="41" viewBox="-28 -36 56 58" aria-hidden="true"><Robot /></svg>
+              <span class="whitespace-nowrap group-hover:underline">{{ member.label }} <span aria-hidden="true">→</span></span>
+              <span class="nf-report whitespace-nowrap text-note text-ink-2 group-data-[state=done]:text-ink group-data-[state=searching]:text-white">{{ words[stateOf(i)] }}</span>
             </SiteLink>
           </li>
         </ul>

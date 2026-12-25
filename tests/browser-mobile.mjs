@@ -74,7 +74,8 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
             await ready(page); await settle(page);
             report.push({ filename, ...metrics, tapToSettledMs: Date.now() - before, errors });
             if (metrics.documentWidth > metrics.viewport + 2) failures.push(filename + ' horizontal overflow: ' + metrics.documentWidth + ' > ' + metrics.viewport);
-            if (metrics.mainText < 100 || errors.length) failures.push(filename + ' missing content or browser error');
+            // 404 頁本來就只有幾句話（HUB-39）。
+            if (metrics.mainText < (filename === '404.html' ? 50 : 100) || errors.length) failures.push(filename + ' missing content or browser error');
             if (metrics.orphans.length) failures.push(filename + ' next-topic orphan line: ' + metrics.orphans.join('、'));
             if (metrics.nav.length < 4) failures.push(filename + ' missing navigation');
           } catch (e) { failures.push(filename + ': ' + String(e.stack || e)); }
