@@ -114,3 +114,23 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
     } finally { await browser.close(); await server.close(); }
   });
 }
+
+// WCAG 1.4.12：讀者把行高、字距、詞距調大時，手冊大標不能撐出畫面。
+for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
+  test(engine + ' guide headline fits with WCAG text spacing', { timeout: 60000 }, async () => {
+    const server = await serveSite(), browser = await launcher.launch();
+    try {
+      for (const width of [320, 390]) {
+        const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+        await blockExternal(context, server.base);
+        const page = await context.newPage();
+        await page.goto(server.base + 'guide.html');
+        await page.addStyleTag({ content: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}' });
+        await page.evaluate(() => document.fonts.ready); await settle(page);
+        const [content, view] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+        assert.ok(content <= view, width + 'px overflows: ' + content + ' > ' + view);
+        await context.close();
+      }
+    } finally { await browser.close(); await server.close(); }
+  });
+}
