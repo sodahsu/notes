@@ -10,15 +10,19 @@ const step = steps[number - 1];
   <section :id="id" class="scroll-mt-6">
     <Container class="pb-4 md:pb-6">
       <div class="border-t-2 border-ink pt-4">
-        <div class="mb-3 md:grid md:grid-cols-[18rem_minmax(0,1fr)] md:items-start md:gap-x-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <!-- 有 side 時：說明排在標題下面，右欄整塊留給 side -->
+        <div :class="['mb-3 md:grid md:grid-cols-[18rem_minmax(0,1fr)] md:items-start md:gap-x-4 lg:grid-cols-[22rem_minmax(0,1fr)]', { 'md:grid-rows-[auto_1fr]': $slots.side }]">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h2 class="flex items-center gap-3 text-title font-bold">
               <span :class="['shrink-0 text-center', step.mine ? 'bg-accent' : 'bg-ink text-white']" style="width:44px;line-height:44px">{{ number }}</span> {{ step.name }}
             </h2>
             <span v-if="step.mine" class="bg-accent px-2 text-note">由我決定</span>
           </div>
-          <div class="mt-3 space-y-3 md:mt-0">
+          <div :class="['mt-3 space-y-3', { 'md:mt-0': !$slots.side }]">
             <slot name="lead" />
+          </div>
+          <div v-if="$slots.side" class="mt-4 min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
+            <slot name="side" />
           </div>
         </div>
         <slot />

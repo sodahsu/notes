@@ -57,7 +57,7 @@ defineProps({ group: { type: String, required: true } });
       <Worktrees />
     </Chapter>
 
-    <Chapter id="feature-flow" title="一個功能怎麼走完" summary="feature-worktree-flow：開、做、合、收">
+    <Chapter id="feature-flow" title="一個功能怎麼走完" summary="開、做、合、收">
       <FeatureWork />
     </Chapter>
 
