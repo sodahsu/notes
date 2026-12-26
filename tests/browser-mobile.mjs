@@ -120,8 +120,8 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
   test(engine + ' guide headline fits with WCAG text spacing', { timeout: 60000 }, async () => {
     const server = await serveSite(), browser = await launcher.launch();
     try {
-      for (const width of [320, 390]) {
-        const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+      for (const width of [320, 390, 768, 1280]) {
+        const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: width < 768, hasTouch: width < 768 });
         await blockExternal(context, server.base);
         const page = await context.newPage();
         await page.goto(server.base + 'guide.html');
@@ -130,6 +130,16 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
         const [content, view] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
         assert.ok(content <= view, width + 'px overflows: ' + content + ' > ' + view);
         await context.close();
+      }
+      // 沒調字距時大標維持兩行：不換行的範圍放寬，窄欄會多折出第三行。
+      const page = await browser.newPage();
+      await blockExternal(page.context(), server.base);
+      for (const width of [320, 768, 1024, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(server.base + 'guide.html');
+        await page.evaluate(() => document.fonts.ready); await settle(page);
+        const lines = await page.locator('h1').evaluate(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+        assert.equal(lines, 2, width + 'px headline lines');
       }
     } finally { await browser.close(); await server.close(); }
   });
