@@ -1,0 +1,58 @@
+/* 提示詞的標題、複製訊息、複製鈕排同一列，不另佔一列高度。擠不下時標題折行，訊息不會蓋到字 */
+.prompt-box {display:grid;grid-template:minmax(44px,auto) 1fr/minmax(0,1fr) auto auto;align-items:center;gap:4px 12px;min-width:0;max-width:36em}
+.prompt-box>:first-child {margin:0;font-weight:700;line-height:1.35}
+.prompt-box .lab-prompt {display:contents}
+.prompt-box textarea {grid-area:2/1/auto/-1;align-self:stretch}
+.prompt-box button {grid-area:1/3;margin-top:0}
+.prompt-box [role=status] {grid-area:1/2;max-width:6.5em;margin-left:0;line-height:1.35}
+/* 呼叫 skill 的互動圖（SkillPlay.vue）。每一塊高度固定，怎麼按頁面都不位移；讀者按了才動，只動 transform 和 opacity */
+.play {display:grid;gap:8px;max-width:36em;color:var(--color-ink);container-type:inline-size}
+.play :is(p,li) {max-width:none}
+.play-bar {display:grid;grid-template-columns:minmax(0,1fr) auto;border:2px solid var(--color-ink);background:var(--color-surface)}
+.play-bar p {display:grid;align-items:center;min-height:52px;padding:0 12px;line-height:1.35;text-wrap:wrap}
+/* 看圖自己的寬度：放得下一行就矮一點；太窄時縮字，指令才不會折成三行 */
+@container(min-width:460px) {.play-bar p {min-height:44px}}
+@container(max-width:304px) {.play-bar p {padding:0 8px;font-size:14px}}
+.play-bar button {min-width:64px;padding:0 14px;font-weight:700;cursor:pointer}
+.play-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+/* 資料夾：標籤蓋掉身體上緣那段線，看起來是一整個外形 */
+.play-folder {display:block;min-width:0;text-align:left;font-size:var(--text-note);line-height:20px}
+.play-tab {position:relative;z-index:1;display:block;width:max-content;margin-bottom:-2px;padding:0 10px;border:2px solid var(--color-ink);border-bottom:0;background:var(--color-surface);font-weight:700}
+.play-body {display:grid;grid-template-rows:40px 26px;justify-items:center;border:2px solid var(--color-ink);background:var(--color-surface);overflow:hidden}
+.play-plate {position:relative;grid-row:2;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:var(--color-line-soft)}
+.play-folder:is([data-state=fail],[data-state=pass]) {cursor:pointer}
+.play-folder:is([data-state=fail],[data-state=pass]) .play-plate,.play-chip {background:var(--color-ink);color:#fff;font-weight:700}
+/* 上緣留一道淺色，黑色的機器人才不會和黑底黏在一起 */
+.play-folder:is([data-state=fail],[data-state=pass]) .play-plate {border-top:2px solid var(--color-surface)}
+.play-folder:is([data-state=fail],[data-state=pass]):hover .play-plate {text-decoration:underline}
+/* 還沒開和收掉的：沒有外框的灰色資料夾 */
+.play-folder:is([data-state=wait],[data-state=merged]) :is(.play-tab,.play-body) {--fill:color-mix(in srgb,var(--color-line-soft) 55%,var(--color-bg));border-color:var(--fill);background:var(--fill);color:var(--color-ink-2)}
+.play-folder:is([data-state=wait],[data-state=merged]) .play-plate {background:none}
+.play-main {border:2px solid var(--color-ink);background:var(--color-surface);font-size:var(--text-note)}
+.play-title {display:flex;justify-content:space-between;padding-left:10px;background:var(--color-ink);color:#fff;font-weight:700;line-height:24px}
+.play-main ul {margin:0;padding:4px;list-style:none}
+.play-main li {position:relative;margin:0;line-height:28px;text-align:center}
+.play-empty {grid-column:1/-1;color:var(--color-ink-2)}
+/* 從資料夾的「合併」掉進整合分支 */
+.play-chip {display:flex;align-items:center;justify-content:center;gap:6px;animation:play-drop .45s cubic-bezier(.3,.8,.3,1)}
+.play-chip[data-checking=true] {background:var(--color-line-soft);color:var(--color-ink)}
+.play-me {display:flex;gap:4px}
+/* 測試進度 */
+.play-progress {position:absolute;inset:0 0 auto;height:4px;background:var(--color-ink);transform-origin:left;animation:play-fill var(--ms) linear}
+/* 結果出來時往左讓，機器人和打勾、打叉一起置中，窄螢幕才不會切掉記號 */
+.play-pic {overflow:visible;transition:transform .3s}
+.play-folder:is([data-state=fail],[data-state=pass]) .play-pic {transform:translateX(-12px)}
+/* 機器人：開工時從桌子後面冒出來，過了跳一下，沒過歪頭，合併後離開 */
+.play-bot {transition:transform .3s;animation:play-rise .3s ease-out}
+.play-folder[data-state=pass] .play-bot {animation:play-hop .2s ease-out 2 alternate}
+.play-folder[data-state=fail] .play-bot {transform:translateY(2px) rotate(-10deg)}
+.play-folder[data-state=merged] .play-bot {transform:translateY(70px)}
+.play-folder[data-state=merged] .play-plate {animation:play-show .2s .3s backwards}
+/* Robot.vue 最後兩個圓是眼睛：做事時左右看 */
+.play-folder:is([data-state=work],[data-state=test]) .play-bot circle:nth-last-of-type(-n+2) {animation:play-look .5s ease-in-out infinite alternate}
+@keyframes play-rise {from {transform:translateY(40px)}}
+@keyframes play-hop {to {transform:translateY(-5px)}}
+@keyframes play-look {from {transform:translateX(-5px)} to {transform:translateX(5px)}}
+@keyframes play-fill {from {transform:scaleX(0)}}
+@keyframes play-show {from {opacity:0}}
+@keyframes play-drop {from {transform:translateY(-66px)}}
