@@ -160,3 +160,33 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
     } finally { await browser.close(); await server.close(); }
   });
 }
+
+// 關掉 JavaScript 時，按了沒反應的控制項要藏起來，內容和操作圖不能跟著不見。
+for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
+  test(engine + ' without JavaScript shows no dead control and keeps the content', { timeout: 120000 }, async () => {
+    const server = await serveSite(), browser = await launcher.launch();
+    try {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+      await blockExternal(context, server.base);
+      const page = await context.newPage();
+      for (const filename of ['index.html', 'guide.html', 'claude-guide.html']) {
+        await page.goto(server.base + filename);
+        for (let round = 0; round < 3; round++) {
+          for (const summary of await page.locator('details:not([open]) > summary').all()) if (await summary.isVisible()) await summary.click();
+        }
+        const dead = await page.locator('button, input[type=search]').evaluateAll(list => list
+          .filter(e => e.checkVisibility() && e.getClientRects().length).map(e => e.id || e.className || e.textContent.trim()));
+        assert.deepEqual(dead, [], filename);
+      }
+      // 最後一頁是 Claude：兩種放大按鈕裡的操作圖都要看得到。
+      for (const selector of ['.zoom-image img', '.guide-image img']) {
+        const image = page.locator(selector).first();
+        // 章節裡的圖延遲載入，捲到才有尺寸。
+        await image.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await page.waitForFunction(e => e.complete && e.getBoundingClientRect().width > 200, await image.elementHandle(), { polling: 100 });
+      }
+      await page.goto(server.base + 'index.html');
+      for (const label of ['PM／SA', '設計師', '工程／主管']) assert.ok(await page.getByText(label, { exact: true }).locator('visible=true').count(), label);
+    } finally { await browser.close(); await server.close(); }
+  });
+}
