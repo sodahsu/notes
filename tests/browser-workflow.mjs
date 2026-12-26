@@ -56,7 +56,7 @@ async function play(page) {
 }
 
 for (const engine of ['chromium', 'webkit']) {
-  for (const width of [1280, 390, 320]) {
+  for (const width of [1280, 640, 390, 320]) {
     const touch = width < 768;
     test(`${engine} ${width} skill play: only tested work reaches the integration branch, one at a time`, { timeout: 60000 }, () => open(engine, { viewport: { width, height: 844 }, isMobile: touch, hasTouch: touch }, async page => {
       const { root, say, folder, heard, tick, states, merged } = await play(page);
