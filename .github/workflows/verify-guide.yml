@@ -8,17 +8,21 @@ permissions:
 
 jobs:
   browser:
-    # 三組各用一台機器同時跑；任何一組沒過，整關就不過。
+    # 一個工作一台機器同時跑；任何一個沒過，整關就不過。各工作跑哪些測試見 scripts/test-groups.mjs。
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - suite: pages
-            run: node --test --test-concurrency=1 tests/browser-smoke.mjs tests/browser-readability.mjs
-          - suite: navigation
-            run: node --test --test-concurrency=1 tests/browser-navigation.mjs tests/browser-mobile.mjs
-          - suite: transitions
-            run: node --test --test-concurrency=1 tests/browser-transitions.mjs
+        suite:
+          - pages-1
+          - pages-2
+          - pages-3
+          - navigation-chromium
+          - navigation-webkit
+          - mobile
+          - transitions-chromium-1280
+          - transitions-chromium-390
+          - transitions-webkit-1280
+          - transitions-webkit-390
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -38,8 +42,23 @@ jobs:
         with:
           name: notes-static-candidate
           path: dist
+      - name: Pick browser engines
+        id: browsers
+        run: |
+          echo "list=$(node scripts/test-all.mjs --browsers ${{ matrix.suite }})" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache browser engines
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.browsers.outputs.version }}-${{ steps.browsers.outputs.list }}
       - name: Install browser engines
-        run: npx playwright install --with-deps chromium webkit
+        env:
+          BROWSERS: ${{ steps.browsers.outputs.list }}
+        # 快取檔案壞掉時 install 只看完成標記、不會重抓，所以開不起來就強制重裝。
+        run: |
+          npx playwright install --with-deps $BROWSERS
+          node -e "for (const name of process.env.BROWSERS.split(' ')) require('playwright')[name].launch().then(browser => browser.close())" || npx playwright install --force $BROWSERS
       - name: Install Traditional Chinese fallback font
         run: |
           sudo apt-get update
@@ -49,7 +68,7 @@ jobs:
         env:
           BROWSER_ARTIFACT_DIR: artifacts/browser
           READABILITY_ARTIFACT_DIR: artifacts/browser/readability
-        run: ${{ matrix.run }}
+        run: node scripts/test-all.mjs ${{ matrix.suite }}
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4

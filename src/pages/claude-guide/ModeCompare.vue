@@ -25,15 +25,14 @@ const emit = defineEmits(["reveal"]);
         新版在同一個對話就能提問和交辦，不用選模式。還看到 Chat、Cowork 兩個選項？提問選 Chat，交辦選 Cowork。<a class="simple-link" href="#ch8" @click="emit('reveal', 'ch8')">學會交辦工作 →</a>
       </p>
       <div class="min-w-0">
-        <p>官方把 Chat 和 Cowork 合併，分批推出。畫面以自己的帳號為準。</p>
+        <p>官方分批合併 Chat 和 Cowork，不用自己啟用；畫面以自己帳號為準。</p>
         <ul>
           <li>Pro、Max、Ultra 換到新版後不能切回。</li>
           <li>Team、Enterprise 要看公司是否開啟。</li>
         </ul>
       </div>
       <div class="min-w-0">
-        <p>兩種做法都可能使用工具及產出檔案。</p>
-        <p><strong>選用原則：</strong>先從提問開始。若需建立可重複執行的程式工具，評估 Claude Code 並交 IT 審查。</p>
+        <p>兩種都可能用到工具、產出檔案。<strong>建議先從提問開始。</strong></p>
       </div>
     </div>
     <div id="compare-table">

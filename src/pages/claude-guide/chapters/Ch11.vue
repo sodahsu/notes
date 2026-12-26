@@ -1,6 +1,5 @@
 <script setup>
 import Chapter from './Chapter.vue';
-import LabTable from './LabTable.vue';
 import PromptBox from './PromptBox.vue';
 import RoleContext from './RoleContext.vue';
 import ScreenGuide from './ScreenGuide.vue';
@@ -22,55 +21,26 @@ const prompt1 = '請處理這份虛構週報資料。先規劃：資料整理者
     check="能核對代理人工作紀錄、來源、草稿與審查結果。"
   >
     <ScreenGuide no="10" title="代理人：任務與結果查核" :steps="steps10" href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" />
-    <p class="subtitle">代理人是一種 AI：你給目標，它自己規劃、用工具、分幾步做完。子代理人是幫它做其中一件事的助手。</p>
     <h3 id="ch11-s1" class="heading-2">1. 不同概念的分工</h3>
-    <LabTable>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">概念</th>
-            <th scope="col">工作方式</th>
-            <th scope="col">行政範例</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="概念">技能（Skill）</td>
-            <td data-label="工作方式">提供固定方法</td>
-            <td data-label="行政範例">套用會議紀錄或週報 SOP。</td>
-          </tr>
-          <tr>
-            <td data-label="概念">代理人（Agent）</td>
-            <td data-label="工作方式">依目標執行任務</td>
-            <td data-label="行政範例">讀取資料、彙整並產出草稿。</td>
-          </tr>
-          <tr>
-            <td data-label="概念">子代理人（Subagent）</td>
-            <td data-label="工作方式">處理被委派的子任務</td>
-            <td data-label="行政範例">分別檢查來源、數字與缺漏。</td>
-          </tr>
-          <tr>
-            <td data-label="概念">連接器（Connector）</td>
-            <td data-label="工作方式">存取核准的外部工具</td>
-            <td data-label="行政範例">讀取經授權的行事曆或雲端文件。</td>
-          </tr>
-        </tbody>
-      </table>
-    </LabTable>
+    <ul>
+      <li><strong>代理人（Agent）：</strong>你給目標，它自己規劃、用工具、分幾步做完。</li>
+      <li><strong>子代理人（Subagent）：</strong>代理人另外找的幫手，只做其中一件事，例如查來源、查數字或找缺漏。</li>
+      <li><a href="#ch10">技能</a>是固定的做事方法；<a href="#ch13">連接器</a>讓它接上核准的外部工具。</li>
+    </ul>
     <h3 id="ch11-s2" class="heading-2">2. 練習交辦分工</h3>
     <ol class="steps">
-      <li>從新對話交辦一個任務，限定資料範圍與交付物，用手動核准（Manual）。</li>
+      <li>開新對話交辦，限定資料和成果，用手動核准（Manual）。</li>
       <li>需要分工時，可要求 Claude 在功能支援時使用子代理人；由主代理人彙整結果。</li>
-      <li><p>查任務紀錄有沒有委派與回傳。</p><p>若沒有，只能稱為同一代理人的分步處理。</p></li>
+      <li>查任務紀錄，看它有沒有把工作派出去、又收回結果。沒有的話，它只是自己分步驟做。</li>
       <li><p>核對每個角色的輸出與來源。</p><p>未經核准不發信、刪檔、外傳或改正式系統。</p></li>
     </ol>
     <h3 id="ch11-s3" class="heading-2">3. 實作｜週報分工</h3>
     <PromptBox :text="prompt1" />
     <p class="normal">驗收：有來源、有草稿、有審查結果，且主代理人說明仍待確認的事項。</p>
-    <p class="small">子代理人能不能用，依帳號、版本與管理員設定；舊版只有 Cowork 與 Claude Code 可執行。簡單任務不必分工。Code 自訂子代理人由技術同仁協助。</p>
+    <p class="small">能不能用子代理人，要看帳號、版本和管理員設定；舊版只有 Cowork 和 Claude Code 能用。簡單任務不用分工。想在 Code 自訂子代理人，請找技術同仁。</p>
     <div class="v2-block">
       <h3 id="ch11-s4">代理人失敗處理與額度控制</h3>
-      <p>審查者失敗或額度不夠時，留下做完的結果，標出還沒驗證的。然後停下來，或改由一個代理人逐項查。不要一直重新派工。</p>
+      <p>如果審查者失敗或額度不夠，先保留已有的結果，並標明「未驗證」。接著停下來，或改用一個代理人逐項檢查，不要一直重派。</p>
     </div>
     <RoleContext chapter="11" />
   </Chapter>

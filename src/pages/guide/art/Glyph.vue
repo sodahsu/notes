@@ -84,5 +84,18 @@ defineProps({ name: { type: String, required: true }, label: { type: String, def
       <path d="M12 4h36v64H12z" fill="#f4f4f2" stroke="#111" stroke-width="2" /><path d="M20 18h20M20 30h20M24 58h12" stroke="#111" stroke-width="2" />
       <Person :x="76" :y="40" :size="1" />
     </template>
+    <!-- 多 Agent 章的入口與介面 -->
+    <template v-else-if="name === 'inbox'">
+      <path d="M12 36l10-28h52l10 28v28H12z" fill="#f4f4f2" stroke="#111" stroke-width="2" /><path d="M12 36h22l6 12h16l6-12h22" fill="none" stroke="#111" stroke-width="3" />
+    </template>
+    <template v-else-if="name === 'bell'">
+      <path d="M24 54c8-8 8-16 8-24a16 16 0 0 1 32 0c0 8 0 16 8 24z" fill="#f4f4f2" stroke="#111" stroke-width="2" /><path d="M42 62h12M48 8v6" stroke="#111" stroke-width="3" />
+    </template>
+    <template v-else-if="name === 'chat'">
+      <path d="M8 6h60v28H24L12 44V34H8z" fill="#f4f4f2" stroke="#111" stroke-width="2" /><path d="M34 42h54v22H34z" /><path d="M18 16h38M18 24h24" stroke="#111" stroke-width="2" />
+    </template>
+    <template v-else-if="name === 'terminal'">
+      <path d="M8 8h80v56H8z" /><path d="M20 24l12 10-12 10M40 48h28" fill="none" stroke="#fff" stroke-width="3" />
+    </template>
   </svg>
 </template>

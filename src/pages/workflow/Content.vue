@@ -3,13 +3,14 @@ import NextTopic from '../../components/NextTopic.vue';
 import SiteLink from '../../components/SiteLink.vue';
 import Container from '../../components/ui/Container.vue';
 import Hero from '../../components/ui/Hero.vue';
+import Disclosure from '../../components/ui/Disclosure.vue';
 import SectionTitle from '../../components/ui/SectionTitle.vue';
 import Steps from './Steps.vue';
 import TryIt from './TryIt.vue';
 import Chapters from './Chapters.vue';
 import Timeline from './Timeline.vue';
 import Overview from './Overview.vue';
-import Worktrees from './Worktrees.vue';
+import FirstTry from './FirstTry.vue';
 import Step from './Step.vue';
 import Stations from './Stations.vue';
 import Checks from './Checks.vue';
@@ -19,7 +20,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
 <template>
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
   <main class="workflow-main [&_li]:text-pretty [body:has(&)]:bg-bg [body:has(&)]:text-body">
-    <Hero id="workflow-title" href="#flow" cta="看真實的一次" art="workflow">
+    <Hero id="workflow-title" href="#first" cta="第一次照著做" art="workflow">
       <template #title>我的 AI <wbr>工作流程</template>
       <template #subtitle>一個人帶多個 AI，<wbr>從一句話做到上線。</template>
       橘色由我決定。<span class="whitespace-nowrap">資料更新：{{ updated }}</span>
@@ -30,6 +31,14 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
         <SectionTitle title="整個流程" />
         <Overview class="mb-3" />
         <p>主調度是跟我說話的 AI；代理人（Worker）照派工單做事。<SiteLink class="inline-flex min-h-11 items-center underline" href="guide.html#reference">查名詞 →</SiteLink></p>
+      </Container>
+    </section>
+    <section id="first" class="scroll-mt-6">
+      <Container class="pb-4 md:pb-6">
+        <div class="border-t-2 border-ink pt-4">
+          <SectionTitle title="第一次照著做">用一個 AI 改順報名頁（虛構）。橘色你自己做。</SectionTitle>
+          <FirstTry />
+        </div>
       </Container>
     </section>
     <Step id="spec">
@@ -61,10 +70,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
       <template #lead>
         <p>分支是一條版本線；worktree 是電腦裡真的資料夾，一次放一條分支。</p>
       </template>
-      <h3 class="mb-2 text-lead font-bold">Worktree 和分支差在哪</h3>
-      <Worktrees />
-      <p>Worktree 只隔開檔案，擋不住 AI 碰到電腦裡的其他資料。</p>
-      <SiteLink class="inline-flex min-h-11 items-center underline" href="guide.html#safety">看安全設定 →</SiteLink>
+      <p>Worktree 只隔開檔案，擋不住 AI 碰到電腦裡的其他資料。<SiteLink class="inline-flex min-h-11 items-center underline" href="guide.html#safety">看安全設定 →</SiteLink></p>
       <div class="mt-3"><Chapters group="worktree" /></div>
     </Step>
     <Step id="check">
@@ -84,7 +90,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
           <SectionTitle title="真實的一次">七個 worktree，122 分鐘</SectionTitle>
           <p class="mb-3">兩批代理人換掉整個網站的版面。</p>
           <Timeline />
-          <Steps />
+          <Disclosure class="mt-4" title="五步的經過"><Steps /></Disclosure>
         </div>
       </Container>
     </section>

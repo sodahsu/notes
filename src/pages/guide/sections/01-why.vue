@@ -15,15 +15,15 @@ import Glyph from "../art/Glyph.vue";
         <Callout><b>Orca 不會替你</b>核准需求、保證品質，或救回每個停掉的 AI。</Callout>
       </Lead>
       <ul class="grid list-none! gap-4 pl-0! md:grid-cols-3 md:gap-6">
-        <li class="flex gap-3 border-t border-line-soft pt-4 md:flex-col">
+        <li class="flex gap-3 pt-4 md:flex-col">
           <Glyph name="folders" label="示意圖：三個資料夾各有一個 AI，檔案分開。" class="w-20 self-start md:w-36" />
           <div><strong>各做各的，不踩檔案</strong><p class="mt-1">能單獨驗收的功能，各開一個工作樹（Worktree）。裡面的 AI 有自己的終端機和瀏覽器。</p></div>
         </li>
-        <li class="flex gap-3 border-t border-line-soft pt-4 md:flex-col">
+        <li class="flex gap-3 pt-4 md:flex-col">
           <Glyph name="review" label="示意圖：你看修改對照。" class="w-20 self-start md:w-36" />
           <div><strong>AI 說 Done，你看過才算</strong><p class="mt-1">看修改對照（Diff）、跑測試、用瀏覽器點一遍。沒問題的修改才提交。</p></div>
         </li>
-        <li class="flex gap-3 border-t border-line-soft pt-4 md:flex-col">
+        <li class="flex gap-3 pt-4 md:flex-col">
           <Glyph name="board" label="示意圖：看板上三個 AI，各有自己的狀態。" class="w-20 self-start md:w-36" />
           <div><strong>誰在做什麼，看得到</strong><p class="mt-1">看得到哪個 AI 在做、在等、做完或卡住。用 worker-show 指令或 Agent Dashboard 查（實驗功能，你的版本不一定有）。</p></div>
         </li>

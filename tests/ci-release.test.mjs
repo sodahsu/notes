@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { browserGroups } from '../scripts/test-groups.mjs';
 const dir='.github/workflows/';
 const browserSuites=readdirSync('tests').filter(n=>/^browser-.*\.mjs$/.test(n));
 const workflows=Object.fromEntries(readdirSync(dir).filter(n=>/\.ya?ml$/.test(n)).map(n=>[dir+n,readFileSync(dir+n,'utf8')]));
@@ -41,7 +42,7 @@ function validate(files){
   const candidate="name: notes-static-candidate";
   for(const n of ["build.yml","verify-guide.yml","seo.yml","baselines.yml"])if(!(files[base+n]||"").includes(candidate))errors.push(n+" missing shared candidate");
   if(!(j.package||"").includes(candidate))errors.push("package missing shared candidate");
-  const commands={"build.yml":["npm run build","node --test tests/*.test.mjs","node tests/verify-candidate.mjs","include-hidden-files: true","if-no-files-found: error"],"verify-guide.yml":["run: ${{ matrix.run }}","playwright install --with-deps chromium webkit",...browserSuites.map(n=>"tests/"+n)],"seo.yml":["node --test tests/seo.test.mjs","SEO_REQUIRED: '1'"],"baselines.yml":["node scripts/dependency-audit.mjs","node scripts/size-baseline.mjs","node --test tests/baselines.test.mjs"]};
+  const commands={"build.yml":["npm run build","node --test tests/*.test.mjs","node tests/verify-candidate.mjs","include-hidden-files: true","if-no-files-found: error"],"verify-guide.yml":["run: node scripts/test-all.mjs ${{ matrix.suite }}","playwright install --with-deps $BROWSERS"],"seo.yml":["node --test tests/seo.test.mjs","SEO_REQUIRED: '1'"],"baselines.yml":["node scripts/dependency-audit.mjs","node scripts/size-baseline.mjs","node --test tests/baselines.test.mjs"]};
   for(const [n,cmds] of Object.entries(commands))for(const cmd of cmds)if(!(files[base+n]||"").includes(cmd))errors.push(n+" missing "+cmd);
   // 部署的必須是驗證過的同一份產物：只有 build 可以建置。
   for(const n of names.filter(n=>n!=="build.yml"))if(/npm run build|npm test/.test(files[base+n]||""))errors.push(n+" rebuilds the candidate");
@@ -54,8 +55,8 @@ test('reject accidental PR or schedule triggers',()=>{for(const event of ['pull_
 test('reject missing dependency or permissive deployment condition',()=>{const k=dir+'deploy-pages.yml';for(const changed of [workflows[k].replace('needs: [guide, build, seo, baselines, package]','needs: package'),workflows[k].replace('  deploy:\n','  deploy:\n    if: always()\n'),workflows[k].replace('needs: [guide, build, seo, baselines]','needs: build')])assert.ok(validate({...workflows,[k]:changed}).length);});
 test('reject a second build outside the build job',()=>{const k=dir+'seo.yml';assert.ok(validate({...workflows,[k]:workflows[k]+'      - run: npm run build\n'}).some(e=>e.includes('rebuilds')));});
 test('reject removal of required verification',()=>{const k=dir+'baselines.yml';assert.ok(validate({...workflows,[k]:workflows[k].replace('node scripts/dependency-audit.mjs','echo skipped')}).length);});
-test('every browser suite runs in CI and in npm run test:all',()=>{
-  const all=readFileSync('scripts/test-all.mjs','utf8');assert.equal(browserSuites.length,5);
-  for(const n of browserSuites)assert.ok(all.includes(`'${n}'`),'test:all missing '+n);
-  const k=dir+'verify-guide.yml';for(const n of browserSuites)assert.ok(validate({...workflows,[k]:workflows[k].replace('tests/'+n,'')}).some(e=>e.includes(n)),n);
+test('every browser suite has a group for CI and npm run test:all',()=>{
+  assert.equal(browserSuites.length,6);
+  const grouped=new Set(Object.values(browserGroups).map(args=>args.at(-1)));
+  for(const n of browserSuites)assert.ok(grouped.has('tests/'+n),'no group for '+n);
 });

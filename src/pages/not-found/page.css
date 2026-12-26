@@ -1,0 +1,14 @@
+/* 版面用工具類別寫在 Content.vue，這裡只放工具類別表達不了的部分。 */
+@media(prefers-reduced-motion:no-preference) {
+ .nf-post[data-state=searching] svg {animation:nf-look .45s ease-in-out infinite alternate}
+}
+@keyframes nf-look {from {transform:translateX(-2px)} to {transform:translateX(2px)}}
+/* 手機橫放：首屏只有三百多像素高，橘帶和插畫縮小，出口才不會掉到畫面外 */
+@media(max-height:500px) and (min-width:568px) {
+ .nf-main h1 {max-width:none;font-size:2rem;line-height:1.3}
+ .nf-main h1+p {margin-top:0}
+ .nf-main>section>.ui-page {padding-block:8px}
+ .nf-main [data-hero-band] {min-height:60px}
+ .nf-main .hero-art {width:120px;margin-left:auto}
+ .nf-main .nf-search {gap:8px 24px;padding-block:8px 24px}
+}

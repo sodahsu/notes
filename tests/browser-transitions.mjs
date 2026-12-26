@@ -8,8 +8,8 @@ import { pages } from '../src/pages.js';
 import { artifacts, blockExternal, ready, serveSite, settle } from './site-server.mjs';
 
 const out = await artifacts('transitions');
-// 轉址頁（HUB-23）載入即離開，不參與矩陣。
-const routes = pages.map(([name]) => name).filter(name => name !== 'luna-ultracode-guide.html');
+// 轉址頁（HUB-23）載入即離開；404.html 沒有站內連結會通往它（HUB-39），兩者都不參與矩陣。
+const routes = pages.map(([name]) => name).filter(name => !['luna-ultracode-guide.html', '404.html'].includes(name));
 const pairCount = routes.length * (routes.length - 1);
 
 async function headings(browser, base) {

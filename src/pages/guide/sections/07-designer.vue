@@ -17,6 +17,7 @@ const steps = [
       <Steps label="設計師的七個步驟，橘色要由你判斷" :steps="steps">
         <p><b>橘色三步自己做，別交給 AI。</b></p>
         <p><a class="inline-flex min-h-11 items-center underline underline-offset-4" href="#mobile">手機與裝置測試指南 →</a></p>
+        <p><a class="inline-flex min-h-11 items-center underline underline-offset-4" href="workflow.html#first">照著做一次，附兩段提示詞 →</a></p>
       </Steps>
       </Chapter>
 </template>

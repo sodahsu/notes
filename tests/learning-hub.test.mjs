@@ -13,7 +13,7 @@ test("topic entries follow contract and preserve original entry",()=>{assert.equ
 test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html","workflow.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-effort","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
 
 test("shared palette, self-hosted font and unified introduction",()=>{
-  for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html","workflow.html"]){
+  for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html","workflow.html","404.html"]){
     const html=read(path);
     const styles = [
       ...[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(([, css]) => css),
@@ -203,6 +203,6 @@ test("HUB-03 HUB-13: keywords follow the topic cards and Codex states its check 
 test("README、授權檔和每頁頁尾一致：文字和圖 CC BY 4.0、程式 MIT",()=>{
   const readme=read("README.md");assert.match(readme,/\]\(LICENSE\)/);assert.match(readme,/\]\(LICENSE-MIT\)/);assert.doesNotMatch(readme,/保留一切權利/);
   assert.match(read("LICENSE"),/^Attribution 4\.0 International/);assert.match(read("LICENSE-MIT"),/^MIT License/);
-  const pages=["learning.html","index.html","orca-openspec-designer-guide-with-ui.html","guide.html","claude-guide.html","codex-models.html","luna-ultracode-guide.html","workflow.html"];
+  const pages=["learning.html","index.html","orca-openspec-designer-guide-with-ui.html","guide.html","claude-guide.html","codex-models.html","luna-ultracode-guide.html","workflow.html","404.html"];
   for(const page of pages)assert.match(read(page).match(/<footer[\s\S]*?<\/footer>/)?.[0]??"",/<a\b[^>]*rel="license"/,page);
 });

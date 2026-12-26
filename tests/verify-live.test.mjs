@@ -8,10 +8,10 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const script = fileURLToPath(new URL('../scripts/verify-live.mjs', import.meta.url));
-const names = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html', 'workflow.html'];
+const names = ['index.html', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'luna-ultracode-guide.html', 'orca-openspec-designer-guide-with-ui.html', 'workflow.html', '404.html'];
 const good = '<html><head><link rel="canonical" href="https://example.test/notes/"><script src="./assets/site.js"></script><link href="./claude-guide-assets/font.css"></head><body class="lab-page"><main><h1>教材</h1></main></body></html>';
 
-async function setup({ missingAsset = false, mirrorDiff = false, initial404 = 0, pageDiff = false } = {}) {
+async function setup({ missingAsset = false, mirrorDiff = false, initial404 = 0, pageDiff = false, missingStatus = 404, missingBody = good } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'verify-live-'));
   await mkdir(join(dir, 'assets'));
   await mkdir(join(dir, 'claude-guide-assets'));
@@ -26,6 +26,7 @@ async function setup({ missingAsset = false, mirrorDiff = false, initial404 = 0,
     const name = req.url?.split('/').at(-1) || 'index.html';
     const n = (counts.get(name) ?? 0) + 1; counts.set(name, n);
     if (n <= initial404) { res.writeHead(404); res.end('not ready'); return; }
+    if (!names.includes(name)) { res.writeHead(missingStatus); res.end(missingBody); return; }
     const file = join(dir, name);
     try { const { readFile } = await import('node:fs/promises'); res.writeHead(200, { 'content-type': 'text/html' }); res.end((await readFile(file)).toString() + (pageDiff && name === 'guide.html' ? 'online-change' : '')); }
     catch { res.writeHead(404); res.end(); }
@@ -71,6 +72,13 @@ test('verify-live rejects a differing index mirror', async () => {
   assert.equal(result.code, 1); assert.match(result.output, /與 index.html 內容不同/);
 });
 
+test('verify-live rejects a missing URL that does not answer with the site 404 page', async () => {
+  const soft = await scenario({ missingStatus: 200 });
+  assert.equal(soft.code, 1); assert.match(soft.output, /不存在的網址應回 404/);
+  const fallback = await scenario({ missingBody: 'GitHub default page' });
+  assert.equal(fallback.code, 1); assert.match(fallback.output, /與 dist\/404\.html 逐位元組不符/);
+});
+
 test('verify-live retries initial 404 responses until the site is ready', async () => {
   const result = await scenario({ initial404: 2 });
   assert.equal(result.code, 0, result.output);
@@ -90,7 +98,7 @@ async function shellFixture({ missingChunk = false, empty = false, wrongRoot = f
     if (pathname.startsWith('/notes/assets/') || pathname.startsWith('/notes/claude-guide-assets/')) { res.writeHead(200); res.end('asset'); return; }
     if (pathname === '/notes/' || names.includes(pathname.split('/').at(-1))) {
       res.writeHead(200); res.end(html + (wrongRoot && pathname === '/notes/' ? 'different' : ''));
-    } else { res.writeHead(404); res.end(); }
+    } else { res.writeHead(404); res.end(html); }
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   try { return await run('http://127.0.0.1:' + server.address().port + '/notes/', dir, 3, 5); }

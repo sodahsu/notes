@@ -170,7 +170,7 @@ onUnmounted(() => {
 
       <Container><noscript v-html="fallbackHtml" /></Container>
 
-      <Container class="py-2 md:py-10 [&>details+details]:border-t-0">
+      <Container class="py-2 md:py-10">
         <ModeCompare @reveal="reveal" />
 
         <AdvancedPanel @reveal="reveal" />

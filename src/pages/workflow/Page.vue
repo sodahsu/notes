@@ -4,6 +4,7 @@ import SiteFooter from '../../components/SiteFooter.vue';
 import PageHeader from '../../components/PageHeader.vue';
 import Content from './Content.vue';
 const menu = [
+  { label: '第一次', href: '#first' },
   { label: '寫規格', href: '#spec' }, { label: '派工', href: '#dispatch' }, { label: '同時做', href: '#worktree' },
   { label: '驗收合併', href: '#check' }, { label: '上線', href: '#launch' }, { label: '真實的一次', href: '#flow' },
 ];

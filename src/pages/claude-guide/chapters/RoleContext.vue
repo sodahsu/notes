@@ -16,7 +16,7 @@ const summary = computed(() => {
 
 <template>
   <div class="role-context" :data-context="chapter">
-    <h4>依職務練習（行政／財務／人資）</h4>
+    <h4>依職務練習</h4>
     <p class="small context-text">{{ summary }}</p>
     <button class="btn context-go" :data-case="caseKey" type="button">前往本職務案例 →</button>
   </div>

@@ -49,7 +49,7 @@ test('段落的 id、標題、順序與開合依 workflow-section-contract', asy
 
 // 開合寫死一份：SPEC 和頁面一起改錯方向時，這一條仍會失敗
 const openChapters = ['ask-me'];
-const foldedChapters = ['spec-flow', 'spec-how', 'setup', 'split', 'levels', 'brief', 'backoffice', 'feature-flow', 'watch', 'review', 'tests', 'merge', 'trouble', 'memory', 'sources'];
+const foldedChapters = ['spec-flow', 'spec-how', 'setup', 'split', 'levels', 'brief', 'backoffice', 'compare', 'feature-flow', 'watch', 'review', 'tests', 'merge', 'trouble', 'memory', 'sources'];
 const inDetails = (source, id) => new RegExp(`<details\\b[^>]*\\sid="${id}"`).test(source);
 const assertFolding = source => {
   for (const id of openChapters) assert.ok(source.includes(` id="${id}"`) && !inDetails(source, id), `#${id} 要攤開`);
@@ -101,6 +101,16 @@ test('流程圖、五個大段、真實案例的步驟名稱與順序一致', as
   const names = caseSteps().map(step => step.replace(/\s/g, '').replace(/^\d+[.、]?/, ''));
   assert.equal(names.length, labels.length);
   names.forEach((step, i) => assert.ok(step.startsWith(steps[i].name.replace(/\s/g, '')), `真實案例第 ${i + 1} 步：${step}`));
+});
+
+test('第一次照著做：五步、兩段提示詞、標明虛構，不出現多代理的術語', () => {
+  const first = main.match(/<section\b[^>]*\sid="first"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.equal((first.match(/<li\b/g) ?? []).length, 5);
+  assert.equal((first.match(/<textarea\b/g) ?? []).length, 2);
+  assert.match(text(first), /虛構/);
+  for (const word of ['Annotate', 'Send', 'Commit']) assert.ok(text(first).includes(word), word);
+  assert.doesNotMatch(text(first), /OpenSpec|worktree|派工|代理人/i);
+  assert.match(main, /href="#first"/, 'Hero 連到第一次照著做');
 });
 
 test('站內連結的頁面與錨點都存在', () => {

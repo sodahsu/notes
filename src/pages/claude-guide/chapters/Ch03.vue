@@ -52,23 +52,23 @@ const steps04 = [
     </LabTable>
     <p class="normal">例如：上午 09:00 開始使用，12:00 用完 5 小時額度，14:00 才會重設。</p>
     <h3 id="ch3-s2" class="heading-2">2. 查看自己的使用量</h3>
-    <p class="normal">打開<b>設定（Settings）→ 使用量（Usage）</b>。兩種額度用了百分之幾、何時重設，都在這裡。</p>
-    <p class="normal">有些方案的 Fable 另有每週上限。只有它用完時，其他模型還能用剩下的總額度。</p>
-    <p class="normal">提問、交辦與 Claude Code 在同一訂閱下共用使用額度，不是各自獨立。不同方案與席位的額度不同，也沒有固定可發送的訊息數。</p>
+    <p class="normal"><b>設定（Settings）→ 使用量（Usage）</b>：這裡看得到兩種額度各用了百分之幾、什麼時候重設。</p>
+    <p class="normal">有些方案的 Fable 另外有每週上限。如果只有 Fable 的額度用完，其他模型還能用總額度。</p>
+    <p class="normal">提問、交辦、Claude Code 共用訂閱額度。額度多少看方案與席位，沒有固定可以傳幾則訊息。</p>
     <h3 id="ch3-s3" class="heading-2">3. 行政人員如何避免額度不足</h3>
     <ul>
-      <li>一般文書使用 Sonnet＋中，簡單任務使用 Haiku 或較低推理程度。</li>
-      <li>不同主題另開新對話；只提供必要附件與資料，避免長對話及重複要求。</li>
-      <li>多步驟任務和多代理較耗額度。交辦長任務或使用 Code 前先查看額度；先用小量測試資料，確認後再執行完整任務。</li>
-      <li>額度不足時依畫面顯示的重設時間安排工作；額外付費使用額度須先經公司核准。</li>
+      <li>簡單任務用 Haiku 或較低推理程度。</li>
+      <li>換主題開新對話，只附必要資料。</li>
+      <li>多步驟和多代理的工作比較耗量。交辦長任務或用 Code 前先查額度，用少量資料試過再跑全部。</li>
+      <li>額度不夠就等重設；要加購得先經公司核准。</li>
     </ul>
     <p class="small">節省額度：<a href="https://support.claude.com/en/articles/9797557" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/9797557</a></p>
     <div class="v2-block">
       <h3 id="ch3-s4">特殊方案與長度限制</h3>
       <ul>
-        <li><b>已驗證的 Ultra 帳號（Verified Ultra）</b>沒有 5 小時限制，但每週限制還在。沒驗證的帳號可能有暫時限制。</li>
-        <li><b>使用量點數（Usage credits）</b>若由帳號啟用，超額可能另計費，不會改變原本重設時間。</li>
-        <li><p><b>對話長度限制</b>指一次對話裝得下多少內容，和 5 小時、每週額度是兩回事。對話太長、附件和工具結果都會占空間。</p><p>整理已確認事實後開新對話或使用專案。</p></li>
+        <li><b>已驗證的 Ultra 帳號（Verified Ultra）</b>沒有 5 小時限制，仍有每週限制；未驗證帳號可能有暫時限制。</li>
+        <li><b>使用量點數（Usage credits）</b>啟用後，超過額度的部分可能另外收費；重設時間不會改變。</li>
+        <li><p><b>對話長度限制</b>是一次對話的容量，和上面兩種額度無關；附件和工具結果也占空間。</p><p>對話快裝不下時，先整理已確認的事實，再開新對話或改用專案。</p></li>
       </ul>
       <p><a href="https://support.claude.com/en/articles/11647753" rel="noopener noreferrer" target="_blank">官方使用量與長度限制</a> · <a href="https://support.claude.com/en/articles/12429409" rel="noopener noreferrer" target="_blank">使用量點數</a></p>
     </div>
