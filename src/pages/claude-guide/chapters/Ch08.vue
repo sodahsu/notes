@@ -25,7 +25,7 @@ const prompt1 = '請讀取已授權的練習資料夾內所有到貨 CSV。先�
     <ScreenGuide no="07" title="交辦多步驟工作" :steps="steps07" href="https://academy.claude.com/zh-TW/tutorials/get-started-in-claude-cowork-in-three-steps" />
     <p class="subtitle">交辦時說清楚三件事：要什麼成果、什麼格式、用哪些資料。</p>
     <h3 id="ch8-s1" class="heading-2">1. 提問與交辦有什麼不同？</h3>
-    <p class="normal">見<a href="#compare">提問或交辦</a>。</p>
+    <p class="normal">一問一答用提問；檔案多、步驟多就交辦。詳見<a href="#compare">提問或交辦</a>。</p>
     <h3 id="ch8-s2" class="heading-2">同一情境：整理本月到貨紀錄</h3>
     <p class="normal">提問：上傳一份練習 CSV，請它列未到貨清單，再追問「補上數量與狀態」。結果由你自己下載或複製。</p>
     <p class="normal">交辦：指定一個放了幾份練習 CSV 的資料夾，請它盤點、合併、查重複，再把報表和清單存到 output。</p>

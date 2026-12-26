@@ -65,7 +65,8 @@ for (const [page, owner] of owners) {
         expected,
       );
       const targets = expected.map(([href]) => {
-        const [target, id] = href.split('#');
+        const [path, id] = href.split('#');
+        const target = path === './' ? 'index.html' : path; // 入門頁的連結寫 ./（HUB-11）
         assert.ok(owners.has(target), `Unknown destination ${href}`);
         const targetHtml = read(target);
         if (id) assert.ok(targetHtml.includes(` id="${id}"`), `Missing anchor ${href}`);

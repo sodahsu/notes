@@ -269,7 +269,7 @@ defineExpose({ setStep });
 
                 <div class="practice-substep" id="practice-check" :hidden="state.guideStep !== 9">
                   <p class="guide-instruction mb-4">先看 Claude 的結果，再逐項核對。</p>
-                  <aside class="case-side">
+                  <aside class="case-side" aria-label="核對成果">
                     <h4 class="mb-2 font-bold">核對成果</h4>
                     <ul id="role-checks" class="mb-4 list-disc space-y-3 pl-5">
                       <li v-for="item in currentCase.checks" :key="item">{{ item }}</li>

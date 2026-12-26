@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { fontHead } from './scripts/fonts.mjs';
-import { navigationHead } from './scripts/navigation-head.mjs';
+import { markMain, navigationHead } from './scripts/navigation-head.mjs';
 
 // 指令裡的 --選項 包成不換行：瀏覽器會在兩個連字號中間斷行，照著打就打錯。
 const keepFlagsTogether = {
@@ -29,12 +29,12 @@ export default defineConfig({
     name: 'prerendered-pages-dev',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        const filename = decodeURIComponent((req.url || '').split('?')[0].replace(/^\//, ''));
+        const filename = decodeURIComponent((req.url || '').split('?')[0].replace(/^\//, '')) || 'index.html';
         const entry = pages.find(([name]) => name === filename);
         if (!entry) return next();
         try {
           const Page = (await server.ssrLoadModule(entry[1])).default;
-          const markup = await renderToString(createSSRApp(Page));
+          const markup = markMain(await renderToString(createSSRApp(Page)));
           const head = await readFile(entry[2], 'utf8');
           // 開發伺服器原本等 JavaScript 才注入樣式；先在 <head> 連結同一批 CSS，首次繪製就有樣式（HUB-06）。
           const css = ['/src/styles/main.css', entry[1].replace(/Page\.vue$/, 'page.css')]

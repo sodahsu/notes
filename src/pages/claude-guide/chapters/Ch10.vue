@@ -30,7 +30,7 @@ const prompt1 = '請協助規劃一個「行政週報整理」Skill：輸入為�
   >
     <ScreenGuide no="09" title="Skill：新增、啟用及停用" :steps="steps09" href="https://academy.claude.com/zh-TW/tutorials/teach-claude-your-way-of-working-using-skills" />
     <h3 id="ch10-s1" class="heading-2">1. Skill、提示詞與專案的差別</h3>
-    <LabTable>
+    <LabTable labelledby="ch10-s1">
       <table>
         <thead>
           <tr>

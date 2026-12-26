@@ -89,3 +89,120 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
     });
   }
 }
+
+// 收合區全部打開後，指令框不能超出畫面又捲不動。只量有 pre 的頁面。
+for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
+  test(engine + ' 320 expanded code blocks stay inside the screen or scroll', { timeout: 60000 }, async () => {
+    const server = await serveSite(), browser = await launcher.launch();
+    try {
+      const context = await browser.newContext({ viewport: { width: 320, height: 844 }, isMobile: true, hasTouch: true });
+      await blockExternal(context, server.base);
+      const page = await context.newPage();
+      for (const filename of ['claude-guide.html', 'guide.html']) {
+        await page.goto(server.base + filename);
+        await ready(page);
+        const { shown, clipped } = await page.evaluate(() => {
+          document.querySelectorAll('details').forEach(d => d.open = true);
+          const blocks = [...document.querySelectorAll('pre')].filter(pre => pre.getClientRects().length);
+          const scrolls = e => { for (; e && e !== document.body; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowX)) return true; return false; };
+          // 換行後行尾的空白會懸掛在框外、看不到，容許 3px。
+          return { shown: blocks.length, clipped: blocks.filter(pre => !scrolls(pre) && (pre.scrollWidth > pre.clientWidth + 3 || pre.getBoundingClientRect().right > innerWidth + 1)).map(pre => pre.textContent.trim().slice(0, 40)) };
+        });
+        assert.ok(shown > 0, filename + ' has no visible code block');
+        assert.deepEqual(clipped, [], filename);
+      }
+    } finally { await browser.close(); await server.close(); }
+  });
+}
+
+// WCAG 1.4.12：讀者把行高、字距、詞距調大時，手冊大標不能撐出畫面。
+for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
+  test(engine + ' guide headline fits with WCAG text spacing', { timeout: 60000 }, async () => {
+    const server = await serveSite(), browser = await launcher.launch();
+    try {
+      for (const width of [320, 390, 768, 1280]) {
+        const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: width < 768, hasTouch: width < 768 });
+        await blockExternal(context, server.base);
+        const page = await context.newPage();
+        await page.goto(server.base + 'guide.html');
+        await page.addStyleTag({ content: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}' });
+        await page.evaluate(() => document.fonts.ready); await settle(page);
+        const [content, view] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+        assert.ok(content <= view, width + 'px overflows: ' + content + ' > ' + view);
+        await context.close();
+      }
+      // 沒調字距時大標維持兩行：不換行的範圍放寬，窄欄會多折出第三行。
+      const page = await browser.newPage();
+      await blockExternal(page.context(), server.base);
+      for (const width of [320, 768, 1024, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(server.base + 'guide.html');
+        await page.evaluate(() => document.fonts.ready); await settle(page);
+        const lines = await page.locator('h1').evaluate(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+        assert.equal(lines, 2, width + 'px headline lines');
+      }
+    } finally { await browser.close(); await server.close(); }
+  });
+}
+
+// 鍵盤使用者第一次按 Tab 就能略過導覽（HUB-11）。404 用打錯的深層網址開，<base> 才會起作用。
+for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
+  test(engine + ' skip link is the first Tab stop and moves focus to main', { timeout: 60000 }, async () => {
+    const server = await serveSite(), browser = await launcher.launch();
+    try {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await blockExternal(context, server.base);
+      const page = await context.newPage();
+      for (const filename of [...pages.map(([name]) => name).filter(name => !['404.html', 'luna-ultracode-guide.html'].includes(name)), 'no/such/page']) {
+        await page.goto(server.base + filename);
+        await ready(page);
+        const address = page.url();
+        assert.equal(await page.locator('a.skip').count(), 1, filename);
+        assert.ok(await page.locator('a.skip').evaluate(e => e.getBoundingClientRect().bottom <= 0), filename + ' skip link stays off screen');
+        // WebKit 預設 Tab 不停在連結上，要按 Alt+Tab（和 macOS Safari 相同）。
+        await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.textContent), '跳至主要內容', filename);
+        assert.ok(await page.locator('a.skip').evaluate(e => e.getBoundingClientRect().top >= 0), filename + ' skip link shows on focus');
+        await page.keyboard.press('Enter');
+        assert.equal(await page.evaluate(() => document.activeElement.tagName), 'MAIN', filename);
+        assert.equal(page.url(), address, filename);
+      }
+    } finally { await browser.close(); await server.close(); }
+  });
+}
+
+// 關掉 JavaScript 時，按了沒反應的控制項要藏起來，內容和操作圖不能跟著不見。
+for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
+  test(engine + ' without JavaScript shows no dead control and keeps the content', { timeout: 120000 }, async () => {
+    const server = await serveSite(), browser = await launcher.launch();
+    try {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+      await blockExternal(context, server.base);
+      const page = await context.newPage();
+      for (const filename of ['learning.html', 'index.html', 'guide.html', 'codex-models.html', 'workflow.html', 'claude-guide.html']) {
+        await page.goto(server.base + filename);
+        for (let round = 0; round < 3; round++) {
+          for (const summary of await page.locator('details:not([open]) > summary').all()) if (await summary.isVisible()) await summary.click();
+        }
+        // popovertarget 是原生行為，沒有 JavaScript 也能開。
+        const dead = await page.locator('button:not([popovertarget]), input[type=search]').evaluateAll(list => list
+          .filter(e => e.checkVisibility() && e.getClientRects().length).map(e => e.id || e.className || e.textContent.trim()));
+        assert.deepEqual(dead, [], filename);
+        // 藏掉「複製」鈕之後，提示詞原文要留著、讀得到。
+        if (filename === 'workflow.html') {
+          const prompts = await page.locator('.lab-prompt textarea').evaluateAll(list => list.map(e => e.checkVisibility() && e.value.length > 0));
+          assert.ok(prompts.length > 0 && prompts.every(Boolean), 'workflow prompts stay readable');
+        }
+      }
+      // 最後一頁是 Claude：兩種放大按鈕裡的操作圖都要看得到。
+      for (const selector of ['.zoom-image img', '.guide-image img']) {
+        const image = page.locator(selector).first();
+        // 章節裡的圖延遲載入，捲到才有尺寸。
+        await image.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await page.waitForFunction(e => e.complete && e.getBoundingClientRect().width > 200, await image.elementHandle(), { polling: 100 });
+      }
+      await page.goto(server.base + 'index.html');
+      for (const label of ['PM／SA', '設計師', '工程／主管']) assert.ok(await page.getByText(label, { exact: true }).locator('visible=true').count(), label);
+    } finally { await browser.close(); await server.close(); }
+  });
+}

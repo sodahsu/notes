@@ -90,9 +90,9 @@ orca agent hooks on --json</pre></Card>
         <p>它只同步狀態，不會自己救回 Worker。</p></Card>
         <Card><Heart name="server" class="mb-2 w-28" /><strong>4. Runtime Supervisor｜Orca Server 程序監督</strong><p>用 <code>orca serve --supervise</code>，Orca Server 當掉會自己重開。它只看 Server，不是個別 Worker。</p></Card>
       </div>
-        <h3>Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
+        <h3 id="watchdog-supervision">Watchdog 建議監督表（團隊流程，不是 Orca 內建狀態名稱）</h3>
         <div class="table-scroll">
-        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top">
+        <div class="lab-table" role="region" tabindex="0" aria-labelledby="watchdog-supervision"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top">
           <thead><tr><th scope="col">判斷狀態</th><th scope="col">要看什麼證據</th><th scope="col">建議處理</th></tr></thead>
           <tbody>
             <tr><td data-label="判斷狀態"><b>Healthy｜正常</b></td><td data-label="要看什麼證據">收到要求的心跳或進度紀錄。任務、派工和程式狀態對得上。</td><td data-label="建議處理">讓它繼續。做完一段重要工作，更新工作樹的進度紀錄。</td></tr>

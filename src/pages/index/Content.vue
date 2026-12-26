@@ -66,7 +66,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
       <template #title><span class="md:whitespace-nowrap">Orca × OpenSpec</span> <br>開發協作入門</template>
       <template #subtitle><span class="break-keep">Orca 讓多個 AI 分頭做事，<wbr>OpenSpec 先講好怎樣算完成。</span></template>
       <!-- md 以上留一行的高度，Hero 插畫才不會蓋到標題（HUB-32） -->
-      <span class="block md:pb-7">點一個你遇過的狀況。</span>
+      <span class="js-hint block md:pb-7">點一個你遇過的狀況。</span>
     </Hero>
 
     <section id="journey" class="scroll-mt-6" aria-label="選擇工作情境">
@@ -103,7 +103,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', forwardLegacyAnch
             <div class="flex flex-wrap items-center gap-4"><button type="button" id="copyMission" class="min-h-11 cursor-pointer border border-ink px-4" @click="copyPrompt">複製這句話</button><span id="missionCopyStatus" class="text-note" role="status" aria-live="polite">{{ copyStatus }}</span></div>
           </Disclosure>
         </div>
-        <noscript data-allow-mismatch="children"><div class="mt-6"><section class="nojs-missions" aria-label="三個工作情境示範內容"><article v-for="mission in missions" :key="mission.id" class="space-y-2 border-t border-ink py-5"><h3 class="text-lead font-bold">{{ mission.title }}</h3><p>{{ mission.before }}</p><h4 v-if="mission.afterTitle" class="font-bold">{{ mission.afterTitle }}</h4><ul><li v-for="([label,text]) in mission.outputs" :key="label">{{ label }}：{{ text }}</li></ul><p>Prompt：{{ mission.prompt }}</p><p>{{ mission.expect }}</p><p>{{ mission.swap }}</p><a class="inline-flex min-h-11 items-center underline" :href="`guide.html?case=${mission.guide}#tutorialLab`">前往 {{ mission.steps }} 完整操作</a></article></section></div></noscript>
+        <noscript data-allow-mismatch="children"><div class="mt-6"><section class="nojs-missions" aria-label="三個工作情境示範內容"><article v-for="mission in missions" :key="mission.id" class="space-y-2 border-t border-ink py-5"><p class="text-note">{{ mission.label }}</p><h3 class="text-lead font-bold">{{ mission.title }}</h3><p>{{ mission.before }}</p><h4 v-if="mission.afterTitle" class="font-bold">{{ mission.afterTitle }}</h4><ul><li v-for="([label,text]) in mission.outputs" :key="label">{{ label }}：{{ text }}</li></ul><p>Prompt：{{ mission.prompt }}</p><p>{{ mission.expect }}</p><p>{{ mission.swap }}</p><a class="inline-flex min-h-11 items-center underline" :href="`guide.html?case=${mission.guide}#tutorialLab`">前往 {{ mission.steps }} 完整操作</a></article></section></div></noscript>
       </Container>
     </section>
 

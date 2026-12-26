@@ -39,7 +39,7 @@ import Ch16Pic from '../art/Ch16Pic.vue';
       </div>
     </ChapterGrid>
     <h3 id="ch16-s2" class="heading-2">2. 行政新人速查</h3>
-    <LabTable>
+    <LabTable labelledby="ch16-s2">
       <table>
         <thead>
           <tr>
