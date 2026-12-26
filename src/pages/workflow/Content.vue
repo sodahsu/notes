@@ -11,6 +11,7 @@ import Chapters from './Chapters.vue';
 import Timeline from './Timeline.vue';
 import Overview from './Overview.vue';
 import FirstTry from './FirstTry.vue';
+import SkillPlay from './SkillPlay.vue';
 import Step from './Step.vue';
 import Stations from './Stations.vue';
 import Checks from './Checks.vue';
@@ -36,7 +37,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
     <section id="first" class="scroll-mt-6">
       <Container class="pb-4 md:pb-6">
         <div class="border-t-2 border-ink pt-4">
-          <SectionTitle title="第一次照著做">用一個 AI 改順報名頁（虛構）。橘色你自己做。</SectionTitle>
+          <SectionTitle title="第一次照著做">先用一個 AI 改順報名頁（虛構）。<span class="inline-block">橘色你自己做。</span></SectionTitle>
           <FirstTry />
         </div>
       </Container>
@@ -61,7 +62,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
     </Step>
     <Step id="dispatch">
       <template #lead>
-        <p>Orca 是代理人的工作台。我貼這段開工：</p>
+        <p>Orca 是代理人的工作台。</p>
       </template>
       <TryIt class="mb-4" />
       <Chapters group="dispatch" />
@@ -69,9 +70,10 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
     <Step id="worktree">
       <template #lead>
         <p>分支是一條版本線；worktree 是電腦裡真的資料夾，一次放一條分支。</p>
+        <p>Worktree 只隔開檔案，擋不住 AI 碰到電腦裡的其他資料。<SiteLink class="-my-2 inline-flex min-h-11 items-center underline" href="guide.html#safety">看安全設定 →</SiteLink></p>
       </template>
-      <p>Worktree 只隔開檔案，擋不住 AI 碰到電腦裡的其他資料。<SiteLink class="inline-flex min-h-11 items-center underline" href="guide.html#safety">看安全設定 →</SiteLink></p>
-      <div class="mt-3"><Chapters group="worktree" /></div>
+      <template #side><SkillPlay /></template>
+      <Chapters group="worktree" />
     </Step>
     <Step id="check">
       <template #lead>

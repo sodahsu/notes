@@ -3,6 +3,7 @@ import SiteNav from '../../components/SiteNav.vue';
 import SiteFooter from '../../components/SiteFooter.vue';
 import PageHeader from '../../components/PageHeader.vue';
 import Content from './Content.vue';
+import './page.css';
 const menu = [
   { label: '第一次', href: '#first' },
   { label: '寫規格', href: '#spec' }, { label: '派工', href: '#dispatch' }, { label: '同時做', href: '#worktree' },
