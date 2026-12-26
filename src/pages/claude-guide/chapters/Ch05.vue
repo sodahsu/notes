@@ -32,7 +32,7 @@ const prompt1 = '請只依這份附件整理：① 文件目的；② 三個重�
     <PromptBox :text="prompt1" />
     <p class="normal">格式：PDF、DOCX、CSV、TXT、圖片等；XLSX 要帳號開啟程式碼執行與檔案建立才能讀。掃描檔和圖表可能讀不全，要回去看原檔。</p>
     <h3 id="ch5-s2" class="heading-2">2. 上傳前先判斷資料是否可以使用</h3>
-    <LabTable>
+    <LabTable labelledby="ch5-s2">
       <table>
         <thead>
           <tr>

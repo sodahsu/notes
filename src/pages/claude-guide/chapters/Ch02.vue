@@ -28,7 +28,7 @@ const steps03 = [
       <li>複雜文件用 Sonnet（高），或 Opus（中或高）。</li>
       <li>極難的長程工作才考慮 Fable（高）。</li>
     </ul>
-    <LabTable>
+    <LabTable labelledby="ch2-s2">
       <table class="model-comparison">
         <thead>
           <tr>
@@ -76,7 +76,7 @@ const steps03 = [
     <p class="small"><a href="https://support.claude.com/en/articles/9002504" rel="noopener noreferrer" target="_blank">官方圖片能力說明</a></p>
     <h3 id="ch2-s4" class="heading-2">2. 推理程度（Effort）是什麼？</h3>
     <p class="normal">模型決定能力上限；推理程度決定投入多少思考。調得越高，回答越慢，也越耗額度。</p>
-    <LabTable>
+    <LabTable labelledby="ch2-s4">
       <table>
         <thead>
           <tr>

@@ -38,7 +38,7 @@ const prompt1 = `你是行政文書助手。請使用台灣繁體中文，語氣
     <PromptBox :text="prompt1" />
     <p class="small">檔案放進專案，不代表你有權上傳或分享它。</p>
     <h3 id="ch6-s2" class="heading-2">2. 建立可重複使用的提示詞範本</h3>
-    <LabTable>
+    <LabTable labelledby="ch6-s2">
       <table>
         <thead>
           <tr>

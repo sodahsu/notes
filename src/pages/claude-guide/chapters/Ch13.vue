@@ -40,7 +40,7 @@ const prompt1 = '只使用已核准的測試行事曆，查找本週名稱為「
     <ScreenGuide no="14" title="MCP：桌面擴充功能（IT 管理）" :steps="steps14" href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop" />
     <p class="subtitle">MCP（Model Context Protocol）：AI 連外部工具和資料的共同規格。接得上不代表有權使用。</p>
     <h3 id="ch13-s1" class="heading-2">1. 先認識兩種連接方式</h3>
-    <LabTable class="table-tight">
+    <LabTable labelledby="ch13-s1" class="table-tight">
       <table>
         <thead>
           <tr>

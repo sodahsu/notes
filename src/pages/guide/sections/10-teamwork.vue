@@ -13,9 +13,9 @@ import Relay from "../Relay.vue";
       <Callout><b>AI 說做完，不代表驗收過了。</b></Callout>
       </div>
       <Fold title="各階段要交什麼證據" bare>
-        <h3>每一站要留下什麼</h3>
+        <h3 id="teamwork-handoff">每一站要留下什麼</h3>
       <div class="table-scroll">
-        <div class="lab-table" role="region" tabindex="0" aria-label="表格，可水平捲動"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top">
+        <div class="lab-table" role="region" tabindex="0" aria-labelledby="teamwork-handoff"><span class="table-scroll-hint" aria-hidden="true">← 左右滑動查看表格 →</span><table class="workflow-table w-full [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top">
           <thead><tr><th scope="col">階段</th><th scope="col">要留下什麼</th></tr></thead>
           <tbody>
             <tr><td data-label="階段">需求／變更</td><td data-label="要留下什麼">範圍、決定、Issue 和待確認的規則。新需求先寫進變更草稿（Change）。</td></tr>
