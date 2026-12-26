@@ -36,7 +36,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
     <section id="first" class="scroll-mt-6">
       <Container class="pb-4 md:pb-6">
         <div class="border-t-2 border-ink pt-4">
-          <SectionTitle title="第一次照著做">用一個 AI 改順報名頁（虛構）。橘色你自己做。</SectionTitle>
+          <SectionTitle title="第一次照著做">先用一個 AI 改順報名頁（虛構）。橘色你自己做。</SectionTitle>
           <FirstTry />
         </div>
       </Container>
@@ -61,7 +61,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
     </Step>
     <Step id="dispatch">
       <template #lead>
-        <p>Orca 是代理人的工作台。我貼這段開工：</p>
+        <p>Orca 是代理人的工作台。</p>
       </template>
       <TryIt class="mb-4" />
       <Chapters group="dispatch" />
