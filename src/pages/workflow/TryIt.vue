@@ -9,7 +9,8 @@ const prompt = `使用 /orchestration，把這件事拆成能同時做的幾份�
 </script>
 <template>
   <!-- 對齊章節列的右欄 -->
-  <div class="md:ml-[calc(18rem+16px)] lg:ml-[calc(22rem+16px)]">
+  <div class="prompt-box md:ml-[calc(18rem+16px)] lg:ml-[calc(22rem+16px)]">
+    <p>我貼這段開工：</p>
     <Prompt :text="prompt" class="not-supports-[field-sizing:content]:[&_textarea]:min-h-120 md:not-supports-[field-sizing:content]:[&_textarea]:min-h-88" />
   </div>
 </template>

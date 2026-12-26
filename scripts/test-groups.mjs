@@ -20,6 +20,7 @@ export const browserGroups = {
   'navigation-rest': suite('browser-navigation.mjs', except('^chromium')),
   mobile: suite('browser-mobile.mjs', serial),
   'not-found': suite('browser-not-found.mjs'),
+  workflow: suite('browser-workflow.mjs'),
 };
 
 // CI 一個工作一台機器，組內逐一跑；換頁會量時間，一台只放一組。
@@ -30,7 +31,7 @@ export const ciJobs = {
   'pages-3': job('chromium', 'smoke-3'),
   'navigation-chromium': job('chromium', 'navigation-chromium'),
   'navigation-webkit': job('webkit', 'navigation-rest'),
-  mobile: job('chromium webkit', 'mobile'),
+  mobile: job('chromium webkit', 'mobile', 'workflow'),
   'transitions-chromium-1280': job('chromium', 'transitions-chromium-1280'),
   'transitions-chromium-390': job('chromium', 'transitions-chromium-390'),
   'transitions-webkit-1280': job('webkit', 'transitions-webkit-1280'),
