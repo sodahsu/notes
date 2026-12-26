@@ -37,7 +37,7 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
     <section id="first" class="scroll-mt-6">
       <Container class="pb-4 md:pb-6">
         <div class="border-t-2 border-ink pt-4">
-          <SectionTitle title="第一次照著做">先用一個 AI 改順報名頁（虛構）。橘色你自己做。</SectionTitle>
+          <SectionTitle title="第一次照著做">先用一個 AI 改順報名頁（虛構）。<span class="inline-block">橘色你自己做。</span></SectionTitle>
           <FirstTry />
         </div>
       </Container>
