@@ -189,7 +189,7 @@ defineExpose({ setStep });
 
           <section class="guide-practice-panel" id="practice" :hidden="!isPracticeStep">
             <article class="case-box border-t-2 border-ink">
-              <div class="case-header flex flex-wrap items-start justify-between gap-3 border-b border-line-soft py-4">
+              <div class="case-header flex flex-wrap items-start justify-between gap-3 py-4">
                 <div class="min-w-0">
                   <p class="text-note text-ink-2" id="case-role">{{ currentRole.name }}實作</p>
                   <h3 id="case-title" class="text-lead font-bold">{{ currentCase.title }}</h3>
@@ -366,7 +366,7 @@ defineExpose({ setStep });
 
         </div>
 
-        <div class="guide-footer mt-6 flex justify-between gap-3 border-t border-line-soft pt-5 max-md:[&>button]:flex-1">
+        <div class="guide-footer mt-6 flex justify-between gap-3 max-md:[&>button]:flex-1">
           <button class="btn" id="guide-back" type="button" :disabled="state.guideStep === 0" @click="setStep(state.guideStep - 1, true)">← 上一步</button>
           <button class="btn primary" id="guide-next" type="button" @click="onNext">{{ state.guideStep === 10 ? '查看進階選學 →' : '下一步 →' }}</button>
         </div>

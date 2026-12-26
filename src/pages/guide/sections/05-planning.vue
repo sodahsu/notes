@@ -15,15 +15,15 @@ import Glyph from "../art/Glyph.vue";
       </Lead>
       <div class="grid gap-4 md:grid-cols-[3fr_2fr] md:items-start md:gap-x-8">
         <ul class="list-none! space-y-3 pl-0! md:order-2">
-          <li class="flex gap-3 border-t border-line-soft pt-3">
+          <li class="flex gap-3 pt-3">
             <Glyph name="solo" label="示意圖：一個 AI 看一份文件。" class="w-20 self-start md:w-28" />
             <div><strong>簡單任務｜Solo</strong><p class="mt-1">一個 AI 查完，列出怎麼改。適合小改文件、修一個畫面問題，不用硬多開 AI。</p></div>
           </li>
-          <li class="flex gap-3 border-t border-line-soft pt-3">
+          <li class="flex gap-3 pt-3">
             <Glyph name="recon" label="示意圖：三個 AI 只讀同一份文件。" class="w-20 self-start md:w-28" />
             <div><strong>複雜分析｜Recon Fleet</strong><p class="mt-1">幾個只讀不改的 AI，分頭看需求、流程、技術、測試。一個 AI 彙整，先不改檔。</p></div>
           </li>
-          <li class="flex gap-3 border-t border-line-soft pt-3">
+          <li class="flex gap-3 pt-3">
             <Glyph name="folders" label="示意圖：三個 AI 各在自己的工作樹。" class="w-20 self-start md:w-28" />
             <div><strong>獨立功能｜Worktree Fleet</strong><p class="mt-1">功能能分開驗收、檔案不重疊，才各開工作樹。同一功能的畫面、假資料、互動放一起。</p></div>
           </li>
