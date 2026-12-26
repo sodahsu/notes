@@ -279,7 +279,7 @@
 | `guide.html` | `codex-models.html#models` | 選 Codex 模型 | 查每種工作建議用哪個模型。 |
 | `guide.html` | `workflow.html#flow` | 我的 AI 工作流程 | 看 OpenSpec、Orca 和 worktree 實際怎麼搭在一起用。 |
 | `index.html` | `claude-guide.html` | Claude App | 工作以行政、財務、人資為主時，從這裡開始。 |
-| `workflow.html` | `index.html` | Orca × OpenSpec | 想自己試一次，先從一個工作情境開始。 |
+| `workflow.html` | `./` | Orca × OpenSpec | 想自己試一次，先從一個工作情境開始。 |
 <!-- hub-next-topic-contract:end -->
 
 - **HUB-11**：各教材頁、轉址頁與相容鏡像在頁首提供全站導覽，依 hub-site-nav-contract 列出專題與完整示範，並以唯一的 `aria-current="page"` 標示所在專題，目前頁各頁一律黑字加底線。返回學習中心由全站導覽的 `learn.` 字標與「學習中心」連結提供（本頁選單規則見 HUB-21），窄螢幕時導覽維持單行並可在導覽內橫向捲動，連結高度至少 44px，鍵盤焦點可見。全站導覽之前是「跳至主要內容」連結（同一元件提供，每頁一個）：平常在畫面外、不佔高度，是第一次按 Tab 的焦點，啟用後焦點移到 `main`（`id="main"` 由建置時補上）。404 頁的連結寫成 `404.html#main`（`<base>` 之下只寫 `#main` 會指到首頁）。404 頁有同一條全站導覽但不標示目前位置（HUB-39）。學習中心、轉址頁與 404 頁以外各頁在主內容結尾、頁尾之前依 hub-next-topic-contract 提供「接著學」，至少一個連結通往其他專題，相容鏡像沿用首頁契約。兩區塊採 HUB-06 色票：全站導覽為細高頂列，「接著學」為無框的一行式「NEXT」眉標加大字連結與黑方塊箭頭，遵循 HUB-10 自由閱讀。
