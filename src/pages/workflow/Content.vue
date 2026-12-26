@@ -11,6 +11,7 @@ import Chapters from './Chapters.vue';
 import Timeline from './Timeline.vue';
 import Overview from './Overview.vue';
 import FirstTry from './FirstTry.vue';
+import SkillPlay from './SkillPlay.vue';
 import Step from './Step.vue';
 import Stations from './Stations.vue';
 import Checks from './Checks.vue';
@@ -69,9 +70,10 @@ const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想
     <Step id="worktree">
       <template #lead>
         <p>分支是一條版本線；worktree 是電腦裡真的資料夾，一次放一條分支。</p>
+        <p>Worktree 只隔開檔案，擋不住 AI 碰到電腦裡的其他資料。<SiteLink class="-my-2 inline-flex min-h-11 items-center underline" href="guide.html#safety">看安全設定 →</SiteLink></p>
       </template>
-      <p>Worktree 只隔開檔案，擋不住 AI 碰到電腦裡的其他資料。<SiteLink class="inline-flex min-h-11 items-center underline" href="guide.html#safety">看安全設定 →</SiteLink></p>
-      <div class="mt-3"><Chapters group="worktree" /></div>
+      <template #side><SkillPlay /></template>
+      <Chapters group="worktree" />
     </Step>
     <Step id="check">
       <template #lead>
