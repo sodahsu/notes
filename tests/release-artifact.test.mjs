@@ -1,7 +1,7 @@
 // 發布產物檢查：dist/ 就是正式站的全部內容。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pages } from '../src/pages.js';
 
@@ -47,6 +47,27 @@ test('every entry is pre-rendered with canonical, and every referenced bundle ex
     for (const ref of refs) assert.ok(files.includes(ref), name + ' missing ' + ref);
   }
   assert.ok(readFileSync(join(root, 'index.html')).equals(readFileSync(join(root, mirror))), 'mirror differs');
+});
+
+test('each weight ships a preloaded first-screen font and a lazy rest font (HUB-06)', () => {
+  for (const name of all) {
+    const html = read(name);
+    const preloaded = [...html.matchAll(/<link rel="preload" href="\.\/(fonts\/[^"]+\.woff2)" as="font"/g)].map(m => m[1]);
+    const faces = [...html.matchAll(/@font-face\{font-family:"Notes Maple";font-weight:([^;]+);[^}]*?url\("\.\/([^"]+)"\) format\("woff2"\)(?:;unicode-range:([^}]+))?\}/g)]
+      .map(([, weight, file, range]) => ({ weight, file, range }));
+    assert.equal(faces.length, 4, name);
+    for (const face of faces) assert.ok(existsSync(join(root, face.file)), name + ' missing ' + face.file);
+    // 有範圍的那份要排在後面，才會蓋過同字重不限範圍的「其餘字」。
+    for (const weight of new Set(faces.map(face => face.weight))) {
+      const [rest, first] = faces.filter(face => face.weight === weight);
+      assert.ok(!rest.range && !preloaded.includes(rest.file), name + ' rest font must stay lazy');
+      assert.ok(first.range && preloaded.includes(first.file), name + ' first-screen font must be preloaded');
+    }
+    // 大標是最大的首屏文字：整句都要在預載的那份裡。
+    const spans = faces[1].range.split(',').map(span => span.slice(2).split('-').map(hex => parseInt(hex, 16)));
+    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]*>|&[a-z#0-9]+;|\s+/g, '');
+    assert.deepEqual([...heading].filter(char => !spans.some(([from, to = from]) => char.codePointAt(0) >= from && char.codePointAt(0) <= to)), [], name + ' h1');
+  }
 });
 
 test('each page loads the shared stylesheet and only its own page styles', () => {

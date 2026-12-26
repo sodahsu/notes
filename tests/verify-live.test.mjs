@@ -67,6 +67,13 @@ test('verify-live rejects a missing referenced resource', async () => {
   assert.equal(result.code, 1); assert.match(result.output, /HTTP 404/);
 });
 
+test('verify-live rejects a missing font that only @font-face references', async () => {
+  const result = await scenario({}, async dir => {
+    await writeFile(join(dir, 'guide.html'), good.replace('</head>', '<style>@font-face{src:url("./fonts/gone.woff2")}</style></head>'));
+  });
+  assert.equal(result.code, 1); assert.match(result.output, /fonts\/gone\.woff2: HTTP 404/);
+});
+
 test('verify-live rejects a differing index mirror', async () => {
   const result = await scenario({ mirrorDiff: true });
   assert.equal(result.code, 1); assert.match(result.output, /與 index.html 內容不同/);

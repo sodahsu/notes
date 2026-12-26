@@ -3,7 +3,7 @@ import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { copyFile, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../src/pages.js';
-import { fontHead, writeFonts } from './fonts.mjs';
+import { writeFonts } from './fonts.mjs';
 import { navigationHead } from './navigation-head.mjs';
 import { llmsText, seoHead } from './seo.mjs';
 
@@ -49,8 +49,7 @@ try {
 } finally { await server.close(); }
 // 點選後才出現的字在 JS、裝飾符號在 CSS，要跟頁面一起算，字體才不會缺字。
 const bundles = (await readdir('dist/assets')).filter(file => /\.(js|css)$/.test(file)).map(file => readFile(`dist/assets/${file}`, 'utf8'));
-const text = [...rendered.map(([, page]) => page('')), ...await Promise.all(bundles)].join('');
-const fonts = fontHead(await writeFonts(text, 'dist/fonts'));
+const fonts = await writeFonts(rendered.map(([, page]) => page('')), await Promise.all(bundles), 'dist/fonts');
 for (const [name, page] of rendered) await writeFile(`dist/${name}`, page(fonts));
 await copyFile('dist/index.html', 'dist/orca-openspec-designer-guide-with-ui.html');
 
