@@ -4,7 +4,7 @@ import { renderToString } from 'vue/server-renderer';
 import { copyFile, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../src/pages.js';
 import { writeFonts } from './fonts.mjs';
-import { navigationHead } from './navigation-head.mjs';
+import { markMain, navigationHead } from './navigation-head.mjs';
 import { llmsText, seoHead } from './seo.mjs';
 
 await build();
@@ -33,7 +33,7 @@ const server = await createServer({ server: { middlewareMode: true }, appType: '
 try {
   for (const [name, modulePath, headPath] of pages) {
     const Page = (await server.ssrLoadModule(modulePath)).default;
-    const markup = await renderToString(createSSRApp(Page));
+    const markup = markMain(await renderToString(createSSRApp(Page)));
     const head = await readFile(headPath, 'utf8');
     heads.set(name, head);
     const chunks = [...closure('src/client.js', closure(modulePath.replace(/^\//, '')))].map(key => manifest[key]);

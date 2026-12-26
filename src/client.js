@@ -37,6 +37,15 @@ document.addEventListener('click', event => {
   const link = event.target.closest?.('a[href]');
   if (link?.hash && link.href === location.href) setTimeout(openForHash);
 });
+// 跳至主要內容（HUB-11）：自己移焦點。404 頁有 <base>，照著網址走會重新載入別的位址。
+document.addEventListener('click', event => {
+  if (!event.target.closest?.('a.skip')) return;
+  const main = document.querySelector('main');
+  if (!main) return;
+  event.preventDefault();
+  main.scrollIntoView();
+  main.focus({ preventScroll: true });
+});
 // 打開章節列時網址換成那一章（不新增瀏覽紀錄）：重新整理、分享，或按上一頁卻整頁重新載入時，都回到打開的章節。
 document.addEventListener('click', event => {
   const row = event.target.closest?.('.chapter-row > summary')?.parentElement;

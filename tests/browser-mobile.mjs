@@ -134,3 +134,29 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
     } finally { await browser.close(); await server.close(); }
   });
 }
+
+// 鍵盤使用者第一次按 Tab 就能略過導覽（HUB-11）。404 用打錯的深層網址開，<base> 才會起作用。
+for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
+  test(engine + ' skip link is the first Tab stop and moves focus to main', { timeout: 60000 }, async () => {
+    const server = await serveSite(), browser = await launcher.launch();
+    try {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await blockExternal(context, server.base);
+      const page = await context.newPage();
+      for (const filename of [...pages.map(([name]) => name).filter(name => !['404.html', 'luna-ultracode-guide.html'].includes(name)), 'no/such/page']) {
+        await page.goto(server.base + filename);
+        await ready(page);
+        const address = page.url();
+        assert.equal(await page.locator('a.skip').count(), 1, filename);
+        assert.ok(await page.locator('a.skip').evaluate(e => e.getBoundingClientRect().bottom <= 0), filename + ' skip link stays off screen');
+        // WebKit 預設 Tab 不停在連結上，要按 Alt+Tab（和 macOS Safari 相同）。
+        await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.textContent), '跳至主要內容', filename);
+        assert.ok(await page.locator('a.skip').evaluate(e => e.getBoundingClientRect().top >= 0), filename + ' skip link shows on focus');
+        await page.keyboard.press('Enter');
+        assert.equal(await page.evaluate(() => document.activeElement.tagName), 'MAIN', filename);
+        assert.equal(page.url(), address, filename);
+      }
+    } finally { await browser.close(); await server.close(); }
+  });
+}
