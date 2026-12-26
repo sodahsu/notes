@@ -196,6 +196,9 @@ test("HUB-03 HUB-13: keywords follow the topic cards and Codex states its check 
   assert.match(spec,/資料核對日 2026-12-22/);
   assert.match(codex,/切版（把設計稿做成網頁）、畫面、介面操作、局部修正<\/td><td[^>]*><strong[^>]*>GPT-6\.1 Terra<\/strong>/);
   assert.match(codex,/UltraCode 是一種做法/);
+  // 表格前的結論要和表格列出的模型、起步推理一致（SEO-08）。
+  assert.match(codex,/寫功能和找錯誤用 GPT-6\.2 Sol（Medium）；切版用 GPT-6\.1 Terra、資料整理用 GPT-6 Luna，都從 Low 起步。[\s\S]*?GPT-6\.2 Sol<\/strong>Medium[\s\S]*?GPT-6\.1 Terra<\/strong>Low 起步[\s\S]*?GPT-6 Luna<\/strong>Low 起步/);
+  assert.match(hub,/從手上的工作，選一套教材開始。<\/span><span class="inline-block">免費閱讀，不用註冊。<\/span>/);
   assert.doesNotMatch(codex,/Commander/);assert.match(codex,/id="dispatch"[\s\S]*負責分派工作的 AI 用 GPT-6\.2 Sol · Medium；其他工作照<a[^>]*href="#models"/);
   assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');
 });

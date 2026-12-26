@@ -49,7 +49,7 @@ const keywords = [
   <main class="learning-main [body:has(&)]:bg-bg [body:has(&)]:text-body">
     <Hero id="hub-title" href="#topics" cta="瀏覽學習專題" art="learning">
       <template #title>AI 實務<wbr>學習中心</template>
-      <template #subtitle>從手上的工作，選一套教材開始。</template>
+      <template #subtitle><span class="inline-block">從手上的工作，選一套教材開始。</span><span class="inline-block">免費閱讀，不用註冊。</span></template>
       <SiteLink class="underline" href="claude-guide.html#guide"><span class="whitespace-nowrap">第一次用 AI？</span><span class="whitespace-nowrap">先請 Claude 幫你寫一封信 →</span></SiteLink>
     </Hero>
 
