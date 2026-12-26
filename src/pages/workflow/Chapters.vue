@@ -15,6 +15,7 @@ import Split from './Split.vue';
 import Tests from './Tests.vue';
 import Trouble from './Trouble.vue';
 import Watch from './Watch.vue';
+import Worktrees from './Worktrees.vue';
 import Part from './Part.vue';
 import { updated } from './steps.js';
 // 章節列分屬不同段落，由 Content.vue 指定要哪一組
@@ -52,6 +53,10 @@ defineProps({ group: { type: String, required: true } });
     </Chapter>
   </template>
   <template v-else-if="group === 'worktree'">
+    <Chapter id="compare" title="Worktree 和分支差在哪" summary="兩種做法的優缺點">
+      <Worktrees />
+    </Chapter>
+
     <Chapter id="feature-flow" title="一個功能怎麼走完" summary="feature-worktree-flow：開、做、合、收">
       <FeatureWork />
     </Chapter>
@@ -99,6 +104,7 @@ defineProps({ group: { type: String, required: true } });
           <ul class="break-words">
             <li><a class="underline" href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orca 多代理協作（v1.4.321）</a></li>
             <li><a class="underline" href="https://orca.dev/docs/cli/skills" target="_blank" rel="noopener noreferrer">Orca 的 Skill</a></li>
+            <li><a class="underline" href="https://orca.dev/docs/browser/design-mode" target="_blank" rel="noopener noreferrer">Orca 的 Design Mode（Annotate）</a></li>
             <li><a class="underline" href="https://github.com/Fission-AI/OpenSpec" target="_blank" rel="noopener noreferrer">OpenSpec（v2.4.2）</a></li>
             <li><a class="underline" href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer">Git worktree</a></li>
           </ul>
