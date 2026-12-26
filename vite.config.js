@@ -29,7 +29,7 @@ export default defineConfig({
     name: 'prerendered-pages-dev',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        const filename = decodeURIComponent((req.url || '').split('?')[0].replace(/^\//, ''));
+        const filename = decodeURIComponent((req.url || '').split('?')[0].replace(/^\//, '')) || 'index.html';
         const entry = pages.find(([name]) => name === filename);
         if (!entry) return next();
         try {

@@ -18,7 +18,7 @@ const groups = [
     { art: 'claude', title: 'Claude App', what: '聽得懂中文的 AI 助理', question: '比對兩版文件、整理會議紀錄、核對報表資料', audience: '適合：行政、財務、人資', action: '開始 Claude 入門', href: 'claude-guide.html' },
   ] },
   { id: 'dev', title: 'AI 開發', span: 'lg:col-span-2', columns: 'md:grid-cols-2', topics: [
-    { art: 'orca', title: 'Orca × OpenSpec', what: '讓多個 AI 分頭做事，再由你檢查', question: '需求一直改、畫面要調整、多個 AI 難管理', audience: '適合：PM、SA、設計、工程', action: '選擇工作情境', href: 'index.html' },
+    { art: 'orca', title: 'Orca × OpenSpec', what: '讓多個 AI 分頭做事，再由你檢查', question: '需求一直改、畫面要調整、多個 AI 難管理', audience: '適合：PM、SA、設計、工程', action: '選擇工作情境', href: './' },
     { art: 'codex', title: 'Codex 模型與派工', what: 'OpenAI 的寫程式 AI', question: '這個開發任務該用哪個模型？', audience: '適合：開發者、團隊主管', action: '比較模型與派工方式', href: 'codex-models.html' },
   ] },
 ];

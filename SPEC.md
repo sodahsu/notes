@@ -229,7 +229,7 @@
 | 路徑 | 專題 |
 | --- | --- |
 | claude-guide.html | Claude App 行政、財務、人資引導式自學 |
-| index.html | Orca × OpenSpec |
+| ./ | Orca × OpenSpec |
 | codex-models.html | Codex 模型與派工（含 Luna × UltraCode） |
 | workflow.html | 我的 AI 工作流程（完整示範） |
 <!-- hub-topic-contract:end -->
@@ -258,12 +258,14 @@
 
 - **HUB-09**：各教材頁的桌機主要可用版心上限為 1440px；保留適當外邊距及既有窄螢幕、手機與列印規則。Claude 的引導式操作、進階與參考區不得再限制為 1060px；示意圖保留比例，長文保留閱讀行長。Orca 入門鏡像須逐字一致。以 1440px、1920px 真實瀏覽器直接量測各主要容器的可用寬度，保留既有窄螢幕與互動回歸，並附桌機截圖（#19）。
 
+入門頁的正式網址是 `/notes/`：站內導覽與專題卡指到它時寫 `./`，不寫 `index.html`（輸出檔名不變）。
+
 <!-- hub-site-nav-contract:start -->
 | id | 導覽標籤 | 導覽目標 | 所屬頁面 |
 | --- | --- | --- | --- |
 | hub | 學習中心 | `learning.html` | `learning.html` |
 | claude | Claude | `claude-guide.html` | `claude-guide.html` |
-| orca | Orca | `index.html` | `index.html`、`orca-openspec-designer-guide-with-ui.html`、`guide.html` |
+| orca | Orca | `./` | `index.html`、`orca-openspec-designer-guide-with-ui.html`、`guide.html` |
 | codex | Codex | `codex-models.html` | `codex-models.html`、`luna-ultracode-guide.html` |
 | workflow | 工作流程 | `workflow.html` | `workflow.html` |
 <!-- hub-site-nav-contract:end -->
