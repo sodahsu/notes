@@ -32,7 +32,8 @@
   .claude-page .prompt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--lab-text-min); }
   .claude-page .prompt .copy { border-color: white; color: white; white-space: nowrap; }
   .claude-page .prompt .copy:hover { background: white; color: var(--color-ink); }
-  .claude-page .prompt pre { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--lab-text-body); line-height: 1.75; }
+  .claude-page pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .claude-page .prompt pre { margin-top: 12px; font-size: var(--lab-text-body); line-height: 1.75; }
   .claude-page .prompt :focus-visible, .claude-page .on-dark :focus-visible { outline-color: white; }
 
   /* 黑底段落裡的同一套元件要反白 */

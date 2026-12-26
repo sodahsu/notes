@@ -89,3 +89,28 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
     });
   }
 }
+
+// 收合區全部打開後，指令框不能超出畫面又捲不動。只量有 pre 的頁面。
+for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
+  test(engine + ' 320 expanded code blocks stay inside the screen or scroll', { timeout: 60000 }, async () => {
+    const server = await serveSite(), browser = await launcher.launch();
+    try {
+      const context = await browser.newContext({ viewport: { width: 320, height: 844 }, isMobile: true, hasTouch: true });
+      await blockExternal(context, server.base);
+      const page = await context.newPage();
+      for (const filename of ['claude-guide.html', 'guide.html']) {
+        await page.goto(server.base + filename);
+        await ready(page);
+        const { shown, clipped } = await page.evaluate(() => {
+          document.querySelectorAll('details').forEach(d => d.open = true);
+          const blocks = [...document.querySelectorAll('pre')].filter(pre => pre.getClientRects().length);
+          const scrolls = e => { for (; e && e !== document.body; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowX)) return true; return false; };
+          // 換行後行尾的空白會懸掛在框外、看不到，容許 3px。
+          return { shown: blocks.length, clipped: blocks.filter(pre => !scrolls(pre) && (pre.scrollWidth > pre.clientWidth + 3 || pre.getBoundingClientRect().right > innerWidth + 1)).map(pre => pre.textContent.trim().slice(0, 40)) };
+        });
+        assert.ok(shown > 0, filename + ' has no visible code block');
+        assert.deepEqual(clipped, [], filename);
+      }
+    } finally { await browser.close(); await server.close(); }
+  });
+}
