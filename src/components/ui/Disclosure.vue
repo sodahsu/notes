@@ -5,7 +5,7 @@ defineProps({ title: String, dark: Boolean });
 </script>
 
 <template>
-  <details :class="['group border-y', dark ? 'border-ink-2' : 'border-line-soft']">
+  <details :class="['group border-t', dark ? 'border-ink-2' : 'border-line-soft']">
     <summary :class="['ui-fold', dark && 'ui-fold-dark']"><slot name="summary">{{ title }}</slot></summary>
     <div class="space-y-4 pt-4 pb-4 text-body"><slot /></div>
   </details>

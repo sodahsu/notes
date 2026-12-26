@@ -79,7 +79,7 @@
   .claude-page .lab-table :is(th, td) { text-align: left; vertical-align: top; }
 
   /* 章節內文 */
-  .claude-page .lesson-body { min-width: 0; padding: 8px 0 24px; border-top: 1px solid var(--color-line-soft); }
+  .claude-page .lesson-body { min-width: 0; padding: 8px 0 24px; }
   .claude-page .lesson-body p { margin: 12px 0; overflow-wrap: anywhere; }
   .claude-page .lesson-body li { overflow-wrap: anywhere; }
   /* 儲存格裡的段落跟著儲存格走，不然英文單字會被拆開 */
@@ -92,10 +92,10 @@
   .claude-page .lesson-body :is(ul, ol) + p { margin-top: 20px; }
   .claude-page .path { padding: 10px 14px; border-left: 2px solid var(--color-ink); background: var(--color-surface); }
   .claude-page .subtitle { color: var(--color-ink-2); }
-  .claude-page :is(.v2-block, .role-context) { margin: 24px 0; padding: 16px; border-top: 1px solid var(--color-ink); background: var(--color-surface); overflow-wrap: anywhere; }
+  .claude-page :is(.v2-block, .role-context) { margin: 24px 0; padding: 16px; background: var(--color-surface); overflow-wrap: anywhere; }
   .claude-page :is(.v2-block, .role-context) > :is(h3, h4):first-child { margin-top: 0; }
   .claude-page .v2-pad { padding-top: 12px; }
-  .claude-page .check { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-line-soft); }
+  .claude-page .check { margin-top: 24px; }
   /* 章末返回章節索引（HUB-12） */
   .claude-page .chapter-back a { display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -106,7 +106,7 @@
   .claude-page .lesson h2 { font-size: var(--text-lead); font-weight: 700; line-height: 1.4; }
   .claude-page .lesson { scroll-margin-top: 24px; }
 
-  .claude-page .screen-guide { margin: 24px 0; padding-top: 16px; border-top: 1px solid var(--color-line-soft); }
+  .claude-page .screen-guide { margin: 24px 0; }
   .claude-page .screen-heading { margin-bottom: 12px; font-weight: 700; }
   .claude-page .zoom-label { font-weight: 400; }
   .claude-page .zoom-image { display: block; width: 100%; border: 1px solid var(--color-ink); background: var(--color-surface); cursor: zoom-in; }

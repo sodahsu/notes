@@ -150,7 +150,7 @@ defineExpose({ openChapter });
         <p class="mb-4">15 張操作圖、18 組案例。圖依官方文件重繪，非實機截圖。</p>
 
         <div class="reader scroll-mt-6 lg:grid lg:grid-cols-[216px_minmax(0,1fr)] lg:items-start lg:gap-6" id="chapter-index">
-          <aside aria-label="章節索引" class="reader-nav border-t border-ink py-4 max-lg:mb-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-auto">
+          <aside aria-label="章節索引" class="reader-nav py-4 max-lg:mb-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-auto">
             <h3 class="mb-2 font-bold">章節索引</h3>
             <label class="small mb-1 block" for="search">搜尋功能或關鍵字</label>
             <input class="search min-h-11 w-full border border-ink bg-bg px-3 text-body" id="search" ref="searchRef" v-model="searchQuery" placeholder="例如：財務、MCP、排程、Excel" type="search" autocomplete="off" />

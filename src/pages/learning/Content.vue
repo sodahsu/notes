@@ -75,7 +75,7 @@ const keywords = [
       <Container class="pt-6 pb-6 md:pb-10">
         <SectionTitle title="依關鍵字找" />
         <ul class="grid md:grid-cols-2 md:gap-x-6 lg:grid-cols-4">
-          <li v-for="item in keywords" :key="item.term" class="min-w-0 border-t border-ink">
+          <li v-for="item in keywords" :key="item.term" class="min-w-0">
             <SiteLink class="keyword-link flex h-full min-h-11 items-center py-2 underline underline-offset-4 hover:decoration-accent-ink" :href="item.href">{{ item.term }}</SiteLink>
           </li>
         </ul>
@@ -83,7 +83,7 @@ const keywords = [
     </section>
 
     <section id="how" class="scroll-mt-6" aria-label="教材使用說明">
-      <Container class="border-t border-ink pt-8 pb-12">
+      <Container class="pt-8 pb-12">
         <SectionTitle title="教材使用說明" />
         <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-6">
           <Callout class="lg:col-span-4"><Icon name="lock" class="m-0! shrink-0" /><p>正式資料、權限與執行結果，須由你或權責人員確認。</p></Callout>

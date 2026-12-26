@@ -24,12 +24,12 @@ const prompt1 = `請依以下虛構的週報筆記，整理主管版摘要與待
     <ChapterGrid kind="picFirst">
       <ChapterPic><Ch15Pic /></ChapterPic>
       <ChapterGrid kind="steps" tag="ol">
-        <li class="border-t border-line-soft py-2"><b>01</b>｜確認資料可以用、檢查權限，拿掉用不到的個資和機密。</li>
-        <li class="border-t border-line-soft py-2"><b>02</b>｜把工作分成已完成、進行中、待協調。</li>
-        <li class="border-t border-line-soft py-2"><b>03</b>｜找出缺期限、缺負責人，或互相矛盾的地方。</li>
-        <li class="border-t border-line-soft py-2"><b>04</b>｜請它寫出摘要、待辦表和提醒信草稿。</li>
-        <li class="border-t border-line-soft py-2"><b>05</b>｜人工對照原始資料，改正錯誤，再送審或發送。</li>
-        <li class="border-t border-line-soft py-2"><b>06</b>｜流程驗證過了，才做成 Skill；需要時再用代理人和排程產草稿。</li>
+        <li class="py-1"><b>01</b>｜確認資料可以用、檢查權限，拿掉用不到的個資和機密。</li>
+        <li class="py-1"><b>02</b>｜把工作分成已完成、進行中、待協調。</li>
+        <li class="py-1"><b>03</b>｜找出缺期限、缺負責人，或互相矛盾的地方。</li>
+        <li class="py-1"><b>04</b>｜請它寫出摘要、待辦表和提醒信草稿。</li>
+        <li class="py-1"><b>05</b>｜人工對照原始資料，改正錯誤，再送審或發送。</li>
+        <li class="py-1"><b>06</b>｜流程驗證過了，才做成 Skill；需要時再用代理人和排程產草稿。</li>
       </ChapterGrid>
     </ChapterGrid>
     <PromptBox :text="prompt1" />

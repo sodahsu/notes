@@ -11,8 +11,8 @@
  .guide-page .callout+.callout {@apply mt-4;}
  .guide-page .callout-pair>.callout {@apply md:mt-0;}
  .guide-page :is(.card,.lab-card,.icon-card)>strong+:is(p,ul,ol) {@apply mt-1;}
- .guide-page .card-line {@apply min-w-0 border-t border-line-soft pt-4;}
- .guide-page .term {@apply border-t border-line-soft py-4;}
+ .guide-page .card-line {@apply min-w-0 pt-4;}
+ .guide-page .term {@apply py-3;}
  .guide-page .term>b {@apply mb-1;}
  .guide-page .glossary .term {@apply py-2;}
  /* 名詞和說明接在同一段，25 個詞才放得下關係圖 */
@@ -62,7 +62,7 @@
 
 /* 12 種職能：收起來是一排排小圖；打開的那一格佔兩欄，圖和名稱並排 */
 .guide-page .roles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
-.guide-page .roles>.lab-accordion {min-width:0;border-bottom:0}
+.guide-page .roles>.lab-accordion {min-width:0}
 .guide-page .roles>.lab-accordion>summary {flex-wrap:wrap;column-gap:8px}
 .guide-page .roles>.lab-accordion>summary>svg {flex-basis:100%;max-width:10rem}
 .guide-page .roles>.lab-accordion>summary>span {flex:1;min-width:0}

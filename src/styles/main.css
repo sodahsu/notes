@@ -103,7 +103,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-page-header nav a {border:0;background:transparent;text-transform:uppercase}.lab-page-header nav a[href^="http"]::after {content:'↗';margin-left:.45em}
 .lab-arrow {display:grid;place-items:center;width:52px;height:52px;background:#111;color:white;font-size:var(--text-lead);text-decoration:none}.lab-arrow span,.lab-button span {transition:transform .2s}.lab-arrow:hover span,.lab-button:hover span {transform:translateX(5px)}
 .lab-button {display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:12px 16px;border:1px solid #111;text-decoration:none;cursor:pointer}.lab-button-secondary {background:transparent;color:#111}
-.lab-accordion {border-top:1px solid #c4c4c1}.lab-accordion:last-of-type {border-bottom:1px solid #c4c4c1}
+.lab-accordion {border-top:1px solid #c4c4c1}
 .lab-accordion>summary {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;color:#111;font-weight:600;cursor:pointer;list-style:none}
 .lab-accordion>summary::-webkit-details-marker {display:none}
 .lab-accordion>summary::after {content:'+';display:grid;place-items:center;flex:none;width:32px;height:32px;background:#111;color:#fff;font-size:20px;line-height:1}
@@ -112,7 +112,7 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .lab-code {background:#111;color:white;padding:16px;font-family:var(--font-mono)}
 .lab-table,.frame-table {position:relative;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;color:var(--color-text)}.lab-table:focus-visible {outline:2px solid #111;outline-offset:3px}.lab-table table {min-width:36rem;border-collapse:collapse}.lab-table :is(th,td) {background:transparent;border:0;border-bottom:1px solid #c4c4c1;padding:15px 12px;font-size:var(--lab-text-body);line-height:var(--lab-leading);font-variant-numeric:tabular-nums}.lab-table thead {border-top:1px solid #111}.lab-table th {color:#4a4a48;font-size:var(--lab-text-min);font-weight:400;letter-spacing:.04em;text-transform:uppercase}.lab-table :is(th,td) {overflow-wrap:normal}.lab-table td[data-numeric] {text-align:right}
 .table-scroll-hint {display:none;color:#4a4a48;font:600 12px/1.7 var(--font-sans);letter-spacing:.04em}
-.lab-next {padding:32px 0;border:0;border-top:1px solid #c4c4c1;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:700 var(--text-title)/var(--text-title--line-height) var(--font-sans);display:block;word-break:keep-all;overflow-wrap:anywhere}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;font-size:var(--text-lead);transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px;text-wrap:pretty}.lab-next a+a {margin-top:32px}
+.lab-next {padding:32px 0;border:0;background:transparent}.lab-next h2 {font-size:0;margin:0 0 16px}.lab-next h2::after {content:'NEXT';font-size:12px;color:#4a4a48;letter-spacing:.12em}.lab-next a {position:relative;display:block;padding:0 64px 0 0;border:0;color:#111}.lab-next a strong {font:700 var(--text-title)/var(--text-title--line-height) var(--font-sans);display:block;word-break:keep-all;overflow-wrap:anywhere}.lab-next a::after {content:'→';position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;color:white;background:#111;font-size:var(--text-lead);transition:transform .2s}.lab-next a:hover::after {transform:translateX(4px)}.lab-next a span {margin-top:12px;text-wrap:pretty}.lab-next a+a {margin-top:32px}
 .lab-footer {display:flex;justify-content:space-between;padding:48px;background:#111;color:white}.lab-footer strong {font:700 var(--text-title)/1 var(--font-sans)}
 @media(max-width:767px) {
  .lab-section {display:block;margin-top:72px}.lab-section-meta {margin-bottom:16px}
@@ -155,7 +155,6 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 
 /* 章節列（HUB-22、HUB-34），手冊、Claude、Codex 共用。細線分隔；手機標題在上、說明在下，768px 起標題左、說明右、「＋」在最右 */
 .chapter-row {scroll-margin-top:24px}
-.chapter-row+.chapter-row {border-top:0}
 .chapter-row>summary {display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 16px;text-wrap:pretty}
 .chapter-row>summary>:is(h2,h3) {grid-column:1;font-size:var(--text-lead);line-height:var(--text-lead--line-height);font-weight:700;color:var(--color-ink)}
 .chapter-row>summary>span {grid-column:1;font-weight:400;color:var(--color-ink-2);text-wrap:balance}
@@ -170,5 +169,4 @@ a {text-decoration-thickness:1px;text-underline-offset:4px} a:hover {text-decora
 .chapter-row>div {padding-bottom:32px}
 /* 攤開的章節：一條細線分開，上下留白讓標題貼著自己的內容 */
 .chapter {scroll-margin-top:24px;border-top:1px solid #c4c4c1;padding-block:24px}
-.chapter-row+.chapter {border-top:0}
 @media(min-width:768px){.chapter{padding-block:32px}}

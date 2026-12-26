@@ -15,7 +15,7 @@ defineProps({ art: String, title: String, what: String, question: String, audien
       <!-- 每個頓號段落各自成塊，換行才落在頓號後面。不用 break-keep：WebKit 在 keep-all 下不會在全形標點後換行，會撐出卡片 -->
       <p class="question col-start-2 row-start-3 mt-2 text-body lg:mb-4"><span v-for="part in question.split(/(?<=、)/)" :key="part" class="inline-block">{{ part }}</span></p>
       <!-- 分隔線放外層：段落有 36em 行長上限，線掛在段落上會拉不滿 -->
-      <div class="col-span-2 row-start-4 mt-2 border-t border-line-soft pt-3 text-body text-ink-2 lg:mt-auto">
+      <div class="col-span-2 row-start-4 mt-2 text-body text-ink-2 lg:mt-auto">
         <p class="audience">{{ audience }}</p>
       </div>
     </div>
