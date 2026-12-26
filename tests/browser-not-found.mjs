@@ -25,7 +25,10 @@ async function open(run, options = {}) {
 test('HUB-39 chromium deep path loads styles, scripts and fonts, and every link works', { timeout: 60000 }, () =>
   open(async ({ page, server, responses }) => {
     await ready(page);
-    assert.deepEqual(await page.evaluate(() => document.fonts.ready.then(all => [...all].map(font => font.status))), ['loaded', 'loaded']);
+    // 有範圍的是預載的首屏字，一定要到；「其餘字」這一頁用不到就不下載（HUB-06）。
+    const fonts = await page.evaluate(() => document.fonts.ready.then(all => [...all].map(font => [font.unicodeRange !== 'U+0-10FFFF', font.status])));
+    assert.deepEqual(fonts.filter(([first]) => first).map(([, status]) => status), ['loaded', 'loaded']);
+    assert.ok(fonts.every(([, status]) => status === 'loaded' || status === 'unloaded'), JSON.stringify(fonts));
     const kinds = responses.map(([url]) => url.split('.').pop());
     for (const kind of ['css', 'js', 'woff2']) assert.ok(kinds.includes(kind), kind + ' was not requested');
     assert.deepEqual(responses.filter(([url, status]) => status >= 400 && url !== server.base + 'a/b/c'), []);

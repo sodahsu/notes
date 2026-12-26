@@ -75,8 +75,10 @@ test('readability: six pages at seven widths with the site font', { timeout: 180
         try {
           await page.goto(server.base + path, { waitUntil: 'load', timeout: 5000 });
           Object.assign(result, await measurements(page));
-          assert.deepEqual(await page.evaluate(() => document.fonts.ready.then(all => [...all].map(font => font.status))), ['loaded', 'loaded'],
-            `${path}: site fonts must load before judging the layout`);
+          // 首屏字（有 unicode-range）一定要到；「其餘字」用到才下載，但不能下載失敗。
+          const fonts = await page.evaluate(() => document.fonts.ready.then(all => [...all].map(font => [font.unicodeRange !== 'U+0-10FFFF', font.status])));
+          assert.ok(fonts.filter(([first, status]) => first && status === 'loaded').length === 2 && fonts.every(([, status]) => status === 'loaded' || status === 'unloaded'),
+            `${path}: site fonts must load before judging the layout ${JSON.stringify(fonts)}`);
           assert.ok(result.scrollWidth <= result.width + 2, `${path} at ${width}px: page overflows (${result.scrollWidth})`);
           // Hero alignment: art sits 64px inside the content container's right edge and the band reaches the viewport edge.
           // The band enters with a scaleX animation; measure its settled geometry.
