@@ -13,10 +13,11 @@ const han = /\p{Script=Han}/u;
 
 // 不叫 Maple Mono：電腦裝過同名字體時，Safari 會混用電腦裡那份，字距和標點就變了。
 // fallback：最多等 0.1 秒，快取裡有字體時換頁不會先閃一次系統字；太慢就先用系統字，讓人看得到內容。
+// 其餘字用 swap：下載中的字體會讓同字重的整段字一起空白，首屏不能等它；晚到也照樣換上，同一頁才不會混兩種字體。
 // faces 不給時是一個字重一個完整檔（開發伺服器、分享圖）。
 export const fontHead = (url, faces = Object.entries(files).map(([name, weight]) => ({ name, weight, preload: true }))) =>
   faces.filter(face => face.preload).map(({ name }) => `<link rel="preload" href="${url(name)}" as="font" type="font/woff2" crossorigin>`).join('')
-  + `<style>${faces.map(({ name, weight, range }) => `@font-face{font-family:"Notes Maple";font-weight:${weight};font-display:fallback;src:url("${url(name)}") format("woff2")${range ? `;unicode-range:${range}` : ''}}`).join('')}</style>`;
+  + `<style>${faces.map(({ name, weight, range, preload }) => `@font-face{font-family:"Notes Maple";font-weight:${weight};font-display:${preload ? 'fallback' : 'swap'};src:url("${url(name)}") format("woff2")${range ? `;unicode-range:${range}` : ''}}`).join('')}</style>`;
 
 const opening = html => [...html.slice(html.indexOf('<body'))
   .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]*>|\s+/g, '')].slice(0, OPENING).join('');
