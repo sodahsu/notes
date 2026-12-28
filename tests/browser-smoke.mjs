@@ -26,7 +26,8 @@ const roles = contractIds('role-contract', /^role-[a-z0-9-]+$/);
 const problemCases = contractIds('problem-case-contract', /^(?!id$)[a-z][a-z0-9-]*$/);
 const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
 const server = createServer(async (req,res) => {
-  const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
+  // 網址結尾是 / 時回該資料夾的 index.html，和正式主機一樣（站內連到入門頁寫 ./）。
+  const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/\/$/, '/index.html'));
   if (!path.startsWith(root + sep)) { res.writeHead(403).end(); return; }
   try { const data=await readFile(path); const type={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png'}[extname(path)] || 'application/octet-stream'; res.writeHead(200,{'Content-Type':type}).end(data); } catch { res.writeHead(404).end(); }
 });
@@ -39,7 +40,7 @@ async function serveDist() {
   const root = resolve(process.env.TEST_HTML_ROOT || 'dist');
   const server = createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const file = resolve(root, '.' + pathname);
+    const file = resolve(root, '.' + pathname.replace(/\/$/, '/index.html'));
     if (!file.startsWith(root + sep) && file !== root) {
       response.writeHead(403).end();
       return;
@@ -455,7 +456,7 @@ for (const device of viewports) {
       for(const path of paths){
         await page.goto(local,{waitUntil:'domcontentloaded'});
         await page.locator('.topic-link[href="'+path+'"]').click();
-        await page.waitForURL(url=>url.pathname.endsWith('/'+path));
+        await page.waitForURL(url=>url.pathname.endsWith('/'+path.replace('./','')));
         const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,ink:getComputedStyle(document.body).color,font:getComputedStyle(document.body).fontFamily}));
         assert.equal(size.ink,'rgb(46, 46, 45)',path+' primary text');
         await assertReadableTypography(page,path);

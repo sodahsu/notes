@@ -29,6 +29,8 @@ function assetReferences(html, page) {
     const set = tag[0].match(/\bsrcset\s*=\s*(["'])(.*?)\1/i)?.[2];
     if (set) urls.push(...set.split(',').map(item => item.trim().split(/\s+/)[0]));
   }
+  // 沒預載的字體只寫在 @font-face 裡（HUB-06 的「其餘字」）。
+  urls.push(...[...html.matchAll(/url\("(\.\/fonts\/[^"]+)"\)/g)].map(m => m[1]));
   return [...new Set(urls.map(value => {
     try { return new URL(value, page); } catch { return null; }
   }).filter(url => url && url.origin===baseUrl.origin && assetDirs.some(dir=>url.pathname.startsWith(baseUrl.pathname+dir))).map(url => url.href))];

@@ -124,9 +124,6 @@ function onRootClick(event) {
   if (!link) return;
   const hash = link.getAttribute('href').slice(1);
   reveal(hash);
-  if (link.classList.contains('skip')) {
-    document.getElementById('main')?.focus({ preventScroll: true });
-  }
 }
 
 const onHashChange = () => reveal(location.hash.slice(1));

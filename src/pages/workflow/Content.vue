@@ -16,7 +16,7 @@ import Step from './Step.vue';
 import Stations from './Stations.vue';
 import Checks from './Checks.vue';
 import { updated } from './steps.js';
-const next = [{ href: 'index.html', title: 'Orca × OpenSpec', description: '想自己試一次，先從一個工作情境開始。' }];
+const next = [{ href: './', title: 'Orca × OpenSpec', description: '想自己試一次，先從一個工作情境開始。' }];
 </script>
 <template>
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->

@@ -8,8 +8,10 @@ const read=p=>readFileSync(p,"utf8");
 // 問題句在頓號處分成幾個 span 只為了換行，比對文字前先拿掉。
 const joinQuestions = html => html.replace(/<p class="question[^"]*">[\s\S]*?<\/p>/g, p => p.replace(/<!--[\s\S]*?-->|<span class="inline-block">|<\/span>/g, ''));
 const spec=read("SPEC.md"), hub=joinQuestions(read("learning.html")), home=read("index.html"), claude=read("claude-guide.html"), guide=read("guide.html"), codex=read("codex-models.html"), workflow=read("workflow.html");
-const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x?.endsWith(".html"));
-test("topic entries follow contract and preserve original entry",()=>{assert.equal(rows.length,(hub.match(/class="topic-link[ "]/g)||[]).length);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(path).length>1000);assert.ok(read("README.md").includes(path)||path==="index.html");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab[ "]/g)||[]).length,3);});
+const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x==="./"||x?.endsWith(".html"));
+// 專題表寫的是連結；入門頁的連結是 ./，對應的輸出檔是 index.html。
+const fileOf=path=>path==="./"?"index.html":path;
+test("topic entries follow contract and preserve original entry",()=>{assert.equal(rows.length,(hub.match(/class="topic-link[ "]/g)||[]).length);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(fileOf(path)).length>1000);assert.ok(read("README.md").includes(path)||path==="./");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab[ "]/g)||[]).length,3);});
 test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html","workflow.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-effort","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
 
 test("shared palette, self-hosted font and unified introduction",()=>{
@@ -69,7 +71,7 @@ test("Claude entrance and practice explain the first action and manual verificat
 
 test("topics and the worked example contain no completion tracking, storage, scoring, or gated answers",()=>{
   for(const path of rows){
-    const html=read(path);
+    const html=read(fileOf(path));
     assert.doesNotMatch(html,/<progress\b|role="progressbar"|type="checkbox"|data-done=/i,path);
     assert.doesNotMatch(html,/localStorage|sessionStorage|記錄學習進度|完成\s*\d+\s*\/\s*\d+\s*章|重設學習進度/i,path);
   }
@@ -196,6 +198,9 @@ test("HUB-03 HUB-13: keywords follow the topic cards and Codex states its check 
   assert.match(spec,/資料核對日 2026-12-22/);
   assert.match(codex,/切版（把設計稿做成網頁）、畫面、介面操作、局部修正<\/td><td[^>]*><strong[^>]*>GPT-6\.1 Terra<\/strong>/);
   assert.match(codex,/UltraCode 是一種做法/);
+  // 表格前的結論要和表格列出的模型、起步推理一致（SEO-08）。
+  assert.match(codex,/寫功能和找錯誤用 GPT-6\.2 Sol（Medium）；切版用 Terra、資料整理用 Luna，都從 Low 起步。[\s\S]*?GPT-6\.2 Sol<\/strong>Medium[\s\S]*?GPT-6\.1 Terra<\/strong>Low 起步[\s\S]*?GPT-6 Luna<\/strong>Low 起步/);
+  assert.match(hub,/從手上的工作，選一套教材開始。<\/span><span class="inline-block">免費閱讀，不用註冊。<\/span>/);
   assert.doesNotMatch(codex,/Commander/);assert.match(codex,/id="dispatch"[\s\S]*負責分派工作的 AI 用 GPT-6\.2 Sol · Medium；其他工作照<a[^>]*href="#models"/);
   assert.ok(codex.indexOf('Worker（接手子任務的子代理）')===codex.indexOf('Worker'),'first Worker is explained');
 });

@@ -11,3 +11,6 @@ export const siteLinks = 'a[href]:not([href*=":"],[href^="#"],[href^="/"],[targe
 const speculation = { prerender: [{ where: { selector_matches: siteLinks }, eagerness: 'moderate' }] };
 
 export const navigationHead = `<style>${transition}</style><script type="speculationrules">${JSON.stringify(speculation)}</script>`;
+
+// 「跳至主要內容」（HUB-11）的目標。在輸出時統一補上，各頁元件不必自己記得寫。
+export const markMain = markup => markup.replace(/<main\b(?![^>]*\sid=)/, '<main id="main" tabindex="-1"');

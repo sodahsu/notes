@@ -65,7 +65,7 @@ async function exerciseInternal(page, base, errors, label) {
   await ready(page);
   await page.screenshot({ path: resolve(out, label + '-learning.png') });
   await page.locator('.lab-nav a').filter({ hasText: /^Orca$/ }).click();
-  await page.waitForURL(base + names[1]);
+  await page.waitForURL(base);
   await page.locator('#journey').waitFor();
   await ready(page);
   await assertShell(page);
@@ -163,8 +163,10 @@ function sampleFirstFrames() {
   requestAnimationFrame(tick);
 }
 async function navigateAndSample(page, base, name, heading, label) {
-  await page.locator('.lab-nav a[href$="' + name + '"]').first().click();
-  await page.waitForURL(base + name);
+  // 入門頁的站內連結寫 ./（HUB-11），網址不帶 index.html。
+  const path = name === 'index.html' ? '' : name;
+  await page.locator('.lab-nav a[href$="' + (path || './') + '"]').first().click();
+  await page.waitForURL(base + path);
   await page.locator('h1').filter({ hasText: heading }).waitFor();
   await page.waitForFunction(() => window.__notesFrames.length >= 5);
   const { frames, viewTransition } = await page.evaluate(() => ({ frames: window.__notesFrames, viewTransition: window.__notesViewTransition }));
@@ -214,7 +216,7 @@ for (const [engine, launcher] of engines) {
         assert.deepEqual(await heroStyle(page, '[data-hero-band]'), ['none', orange]);
         await page.screenshot({ path: resolve(out, label + '.png') });
         await nav.locator('a').filter({ hasText: /^Orca$/ }).click();
-        await page.waitForURL(base + names[1]);
+        await page.waitForURL(base);
         await page.locator('#journey').waitFor();
         await ready(page);
         await assertShell(page);
@@ -245,7 +247,7 @@ for (const [engine, launcher] of engines) {
       withPage(browser, base, v, label + '-orca', async (page, errors) => {
         await page.goto(base + names[0]); await ready(page);
         await page.locator('nav[aria-label="全站導覽"] a').filter({ hasText: /^Orca$/ }).click();
-        await page.waitForURL(base + 'index.html'); await ready(page);
+        await page.waitForURL(base); await ready(page);
         await page.locator('#mission-design').click();
         assert.equal(await page.locator('#missionPanel').getAttribute('aria-labelledby'), 'mission-design');
         assert.equal(await page.locator('#missionResult').isVisible(), true);
@@ -363,8 +365,8 @@ for (const [engine, launcher] of engines) {
         const href = a => a.getAttribute('href');
         return { matched: all.filter(a => a.matches(selector)).map(href), skipped: all.filter(a => !a.matches(selector)).map(href) };
       }, siteLinks);
-      for (const nav of ['learning.html', 'claude-guide.html', 'index.html']) assert.ok(matched.includes(nav), nav + ' not preloadable');
-      assert.ok(matched.every(href => /^[\w-]+\.html([?#]|$)/.test(href)), JSON.stringify(matched));
+      for (const nav of ['learning.html', 'claude-guide.html', './']) assert.ok(matched.includes(nav), nav + ' not preloadable');
+      assert.ok(matched.every(href => /^(\.\/|[\w-]+\.html)([?#]|$)/.test(href)), JSON.stringify(matched));
       assert.ok(skipped.some(href => href.startsWith('https://')) && skipped.some(href => href.startsWith('#')), 'external and in-page links must be skipped');
     })));
 }

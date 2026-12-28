@@ -26,7 +26,7 @@ const prompt1 = '每週五下午 3 點（台灣時間）整理已授權的本週
   >
     <ScreenGuide no="11" title="建立與管理排程" :steps="steps11" href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" />
     <h3 id="ch12-s1" class="heading-2">1. 適合排程的行政工作</h3>
-    <LabTable>
+    <LabTable labelledby="ch12-s1">
       <table>
         <thead>
           <tr>
