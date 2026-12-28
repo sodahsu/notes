@@ -39,7 +39,7 @@ npm run test:navigation   # 跨頁導覽、手機寬度與換頁（Chromium＋We
 全站用同一套字體：[Maple Mono](https://font.subf.dev/en/) 8.0 beta 4 的繁體中文版（SIL OFL-1.1，授權文字在 `public/fonts/LICENSE.txt`）。
 
 - 原檔在 `src/fonts/`，由 `scripts/make-fonts.py` 產生；為了當內文做了哪些調整、怎麼重跑，寫在該檔開頭。8.0 正式版釋出後，換掉來源重跑一次即可。
-- 每個字重建置成兩個檔：首屏字預載，其餘字（檔名帶 `-rest`）用到才下載。首屏字由 `scripts/fonts.mjs` 從每頁開頭的可見字推算，字數由 `OPENING` 控制；兩份一起預載時，慢速手機上的大標要多等兩秒。
+- 每個字重建置成兩個檔：首屏字預載，其餘字（檔名帶 `-rest`）用到才下載。首屏字由 `scripts/fonts.mjs` 從每頁開頭的可見字推算，字數由 `OPENING` 控制；兩份一起預載時，慢速手機上的大標要多等兩秒。首屏字用 `font-display: fallback`，其餘字用 `swap`：其餘字若也用 `fallback`，它下載時同字重的首屏字會跟著空白，晚到超過 3 秒整次都停在系統字體。
 - 建置時 `scripts/fonts.mjs` 只留頁面用到的字，改文案不必另外處理字體。原檔沒有的字（例如表情符號）會用讀者電腦的字體顯示；其他字漏掉時，`tests/browser-readability.mjs` 會失敗。
 - 樣式裡的字體名稱是 `Notes Maple`，不叫 Maple Mono：電腦裝過同名字體時，Safari 會混用電腦裡那份。
 

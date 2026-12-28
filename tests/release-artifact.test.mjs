@@ -53,8 +53,8 @@ test('each weight ships a preloaded first-screen font and a lazy rest font (HUB-
   for (const name of all) {
     const html = read(name);
     const preloaded = [...html.matchAll(/<link rel="preload" href="\.\/(fonts\/[^"]+\.woff2)" as="font"/g)].map(m => m[1]);
-    const faces = [...html.matchAll(/@font-face\{font-family:"Notes Maple";font-weight:([^;]+);[^}]*?url\("\.\/([^"]+)"\) format\("woff2"\)(?:;unicode-range:([^}]+))?\}/g)]
-      .map(([, weight, file, range]) => ({ weight, file, range }));
+    const faces = [...html.matchAll(/@font-face\{font-family:"Notes Maple";font-weight:([^;]+);font-display:([^;]+);[^}]*?url\("\.\/([^"]+)"\) format\("woff2"\)(?:;unicode-range:([^}]+))?\}/g)]
+      .map(([, weight, display, file, range]) => ({ weight, display, file, range }));
     assert.equal(faces.length, 4, name);
     for (const face of faces) assert.ok(existsSync(join(root, face.file)), name + ' missing ' + face.file);
     // 有範圍的那份要排在後面，才會蓋過同字重不限範圍的「其餘字」。
@@ -62,6 +62,8 @@ test('each weight ships a preloaded first-screen font and a lazy rest font (HUB-
       const [rest, first] = faces.filter(face => face.weight === weight);
       assert.ok(!rest.range && !preloaded.includes(rest.file), name + ' rest font must stay lazy');
       assert.ok(first.range && preloaded.includes(first.file), name + ' first-screen font must be preloaded');
+      assert.equal(rest.display, 'swap', name + ' rest font must swap in when late');
+      assert.equal(first.display, 'fallback', name + ' first-screen font must use fallback');
     }
     // 大標是最大的首屏文字：整句都要在預載的那份裡。
     const spans = faces[1].range.split(',').map(span => span.slice(2).split('-').map(hex => parseInt(hex, 16)));
