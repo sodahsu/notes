@@ -4,7 +4,7 @@ import { GA_SCRIPT_URL, loadAnalytics, scheduleAnalytics, shouldLoadAnalytics } 
 
 const production = { hostname: 'sodahsu.github.io', pathname: '/notes/guide.html' };
 
-function env({ location = production, prerendering = false, readyState = 'complete', idle = true } = {}) {
+function env({ location = production, prerendering = false, readyState = 'complete', idle = true, webdriver = false } = {}) {
   const scripts = [], queued = [];
   const events = () => {
     const listeners = {};
@@ -13,7 +13,7 @@ function env({ location = production, prerendering = false, readyState = 'comple
       emit: type => (listeners[type] || []).splice(0).forEach(fn => fn()),
     };
   };
-  const win = { location, ...events(), setTimeout: fn => queued.push(fn) };
+  const win = { location, navigator: { webdriver }, ...events(), setTimeout: fn => queued.push(fn) };
   if (idle) win.requestIdleCallback = fn => queued.push(fn);
   const doc = { prerendering, readyState, ...events(), createElement: () => ({}), head: { appendChild: el => scripts.push(el) } };
   return { win, doc, scripts, flush: () => queued.splice(0).forEach(fn => fn()) };
@@ -33,6 +33,15 @@ test('GA4: only the production host under /notes loads', () => {
     assert.equal(scripts.length, 0, hostname + pathname);
     assert.equal(win.gtag, undefined, hostname + pathname);
   }
+});
+
+test('GA4: an automated browser on the production site is not counted', () => {
+  const { win, doc, scripts, flush } = env({ webdriver: true });
+  scheduleAnalytics(win, doc);
+  loadAnalytics(win, doc);
+  flush();
+  assert.equal(scripts.length, 0);
+  assert.equal(win.gtag, undefined);
 });
 
 test('GA4: loads one async script with advertising features off', () => {

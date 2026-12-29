@@ -64,9 +64,8 @@ async function serveDist() {
 test('HUB-06 real Chromium: the production URL loads GA4 and no other third party', async () => {
   const browser = await chromium.launch(browserOptions({ headless: true }));
   try {
-    const context = await browser.newContext();
     const external = [];
-    await context.route('**/*', async route => {
+    const serve = context => context.route('**/*', async route => {
       const url = new URL(route.request().url());
       if (url.origin === 'https://sodahsu.github.io' && url.pathname.startsWith('/notes/')) {
         const file = resolve(root, url.pathname.slice('/notes/'.length) || 'index.html');
@@ -76,6 +75,16 @@ test('HUB-06 real Chromium: the production URL loads GA4 and no other third part
       external.push(url.href);
       return route.fulfill({ body: '', contentType: 'text/javascript' });
     });
+    // 自動瀏覽器本來就不載入 GA4；要驗證讀者的情況，得先蓋掉自動化標記。
+    const robot = await browser.newContext();
+    await serve(robot);
+    const robotPage = await robot.newPage();
+    await robotPage.goto('https://sodahsu.github.io/notes/', { waitUntil: 'networkidle' });
+    await robotPage.waitForTimeout(1000);
+    assert.deepEqual(external, [], 'automated browser');
+    const context = await browser.newContext();
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+    await serve(context);
     const page = await context.newPage();
     for (const path of ['', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html']) {
       external.length = 0;
