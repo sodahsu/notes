@@ -259,3 +259,65 @@ test('學習中心、關鍵字與 workflow 規格段落都連得到本頁', () =
   const workflow = read('workflow.html');
   assert.match(workflow.slice(workflow.indexOf(' id="spec"'), workflow.indexOf(' id="dispatch"')), /href="system-analysis\.html"/);
 });
+
+const levels = ['L1 介面設計', 'L2 功能分析', 'L3 系統分析', 'L4 跨系統分析', 'L5 方案規劃'];
+const rows = part => [...part.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map(([, row]) => [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map(([, cell]) => text(cell).trim()));
+
+test('L1–L5 名稱照 SPEC，自訂框架、非業界認證，L4 談外部系統與失敗', () => {
+  assert.ok(read('SPEC.md').includes(levels.join('、')));
+  const table = rows(chapter('path')).filter(([level]) => /^L\d$/.test(level));
+  assert.deepEqual(table.map(([level, name]) => `${level} ${name}`), levels);
+  assert.match(table[3][2], /外部系統[\s\S]*API 介接[\s\S]*失敗情境/);
+  assert.match(text(chapter('path')), /不是業界認證/);
+  assert.match(rows(chapter('path')).find(([week]) => week === '第 7 週')[2], /確認過的 Mock/);
+});
+
+// 提到 Q 編號的那一列或那一項要寫「待確認」，也不能同時寫成已經確認或同意
+const assertUndecided = part => {
+  const mentioned = [...part.matchAll(/<(li|tr|p)\b[^>]*>[\s\S]*?<\/\1>/g)].map(([block]) => text(block)).filter(block => /Q\d/.test(block));
+  assert.ok(mentioned.length >= 2);
+  for (const block of mentioned) {
+    assert.match(block, /待確認/);
+    assert.doesNotMatch(block, /已確認|已同意/);
+  }
+};
+
+test('HUB-40：#spec 寫需求之前先用 Mock 確認，待確認的事沒寫成已確認', () => {
+  const body = chapter('spec');
+  const from = body.search(/<h4\b[^>]*>先看 Mock/), to = body.search(/<h4\b[^>]*>Use Case/);
+  assert.ok(from > 0 && to > from, 'Mock 段排在 Use Case 與需求之前');
+  const part = body.slice(from, to), visible = text(part);
+  for (const phrase of ['還沒接真資料的示意畫面', '要求補件', '看得到缺什麼', '沒權限時的樣子', '錯誤與空白狀態', '誰：', '何時：', '哪一版：', '畫面看起來對，不等於規則已經確認'])
+    assert.ok(visible.includes(phrase), phrase);
+  for (const q of data.questions) assert.ok(visible.includes(q.id), q.id);
+  assertUndecided(part);
+  assert.throws(() => assertUndecided(part.replaceAll('待確認', '已確認')));
+});
+
+test('HUB-40：分清系統分析、系統體驗設計與 AI 工作流程', () => {
+  const body = text(chapter('case'));
+  assert.match(body, /系統分析是[^；。]*規則與流程；系統體驗設計決定[^；。]*；AI 工作流程是[^。]*規格交給 AI 做/);
+  assert.match(chapter('case'), /href="workflow\.html"/);
+});
+
+test('HUB-40：需求範圍分三類，利害關係人不混進系統角色', () => {
+  assert.deepEqual(rows(chapter('explore')).map(([kind]) => kind).filter(kind => ['第一版做', '不做', '以後再談'].includes(kind)), ['第一版做', '不做', '以後再談']);
+  assert.match(text(chapter('explore')), /虛構案例的範圍/);
+  assert.match(text(chapter('explore')), /分得出第一版做、不做、以後再談/);
+  const body = text(chapter('process'));
+  assert.match(body, /利害關係人[\s\S]*受影響或要點頭的人[\s\S]*不是系統角色/);
+  for (const name of ['寄通知信的單位', '被打電話問進度的櫃台']) {
+    assert.ok(body.includes(name), name);
+    assert.ok(!data.roles.some(role => role.name.includes(name)), name);
+  }
+  assert.match(text(chapter('states')), /生命週期/);
+  assert.match(text(chapter('rules')), /包括限制/);
+});
+
+test('HUB-40：推理程度不把快速模式當選項，人工確認不能省，選項名稱有核對日期', () => {
+  const body = text(chapter('effort'));
+  assert.match(body, /規則和測試結果都還是要人確認，調高推理程度也不能省/);
+  assert.match(body, /快速模式（Fast）調的是速度，不是推理程度/);
+  assert.match(body, /選項名稱 2027-01-01 對照官方文件/);
+  for (const row of rows(chapter('effort'))) assert.doesNotMatch(row.at(-1) ?? '', /快速|Fast/);
+});
