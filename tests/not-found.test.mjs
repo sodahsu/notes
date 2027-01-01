@@ -23,7 +23,9 @@ test('HUB-39: resources and links resolve from the site root at any depth', () =
 test('HUB-39: exits come from the site navigation and are readable without JavaScript', () => {
   assert.match(main, /<h1[^>]*>找不到<wbr>這一頁<\/h1>/);
   assert.match(main, /網址可能打錯，或頁面已經搬走。/);
-  for (const [, , href] of topicLinks) assert.ok(main.includes(`href="${href}"`), href);
+  // 系統分析入門不另放卡：從學習中心進入，四張卡才能維持在第一屏（HUB-39）。
+  for (const [id, , href] of topicLinks) assert.equal(main.includes(`href="${href}"`), id !== 'system-analysis', href);
+  assert.equal((main.match(/class="nf-post /g) ?? []).length, 4);
   assert.match(main, /回學習中心/);
   // 預先產生的是待命狀態：結果要等讀者按下去，沒有 JavaScript 時整組控制項收起。
   assert.doesNotMatch(main, /我這邊沒有|這一頁不存在/);

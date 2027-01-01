@@ -17,6 +17,7 @@ const pages = [
   ['guide.html', '[data-hero-band] a[href="#quickstart"]'],
   ['codex-models.html', 'nav[aria-label="本頁選單"] a[href="#models"]'],
   ['workflow.html', '[data-hero-band] a'],
+  ['system-analysis.html', '[data-hero-band] a'],
 ];
 // Check usable width (border box minus horizontal padding), not just absence of overflow.
 const wideContainers = {
@@ -26,6 +27,7 @@ const wideContainers = {
   'guide.html': ['#why', '#quickstart > .ui-page'],
   'codex-models.html': ['main.codex-main #models > div'],
   'workflow.html': ['main.workflow-main #flow > div'],
+  'system-analysis.html': ['main.system-main #chapters > div'],
 };
 const report = { source: process.env.GITHUB_SHA || null, browser: null, layout: [], zoom: {}, font: {} };
 after(() => writeFileSync(join(output, 'readability-results.json'), JSON.stringify(report, null, 2) + '\n'));
@@ -58,7 +60,7 @@ async function drawnFonts(page, selector) {
   } finally { await cdp.detach(); }
 }
 
-test('readability: six pages at seven widths with the site font', { timeout: 180000 }, async () => {
+test('readability: seven pages at seven widths with the site font', { timeout: 180000 }, async () => {
   const server = await serveSite(), browser = await chromium.launch(browserOptions({ headless: true }));
   report.browser = browser.version();
   try {
@@ -109,7 +111,7 @@ test('readability: six pages at seven widths with the site font', { timeout: 180
               return { selector, usableWidth };
             }), wideContainers[path]);
             for (const container of result.contentWidths) {
-              // All six pages share the one 1200px max grid.
+              // All seven pages share the one 1200px max grid.
               const minimum = 1000;
               const maximum = 1200;
               assert.ok(container.usableWidth >= minimum && container.usableWidth <= maximum,
@@ -331,7 +333,7 @@ test('readability: body type scale, line length and contrast (HUB-24)', { timeou
 });
 
 // HUB-34：第一眼的份量。算法：1280px、main 內、不展開任何收合區（summary 算），扣掉空白後的字數。
-const firstViewBudget = { 'learning.html': 470, 'index.html': 330, 'claude-guide.html': 800, 'codex-models.html': 700, 'guide.html': 1450, 'workflow.html': 1650 };
+const firstViewBudget = { 'learning.html': 470, 'index.html': 330, 'claude-guide.html': 800, 'codex-models.html': 700, 'guide.html': 1450, 'workflow.html': 1650, 'system-analysis.html': 450 };
 
 test('HUB-34: each page opens within its visible-character budget', { timeout: 120000 }, async () => {
   // 走 HTTP：file:// 不會掛載 client.js，字數和讀者看到的不同。

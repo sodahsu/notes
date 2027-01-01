@@ -7,8 +7,9 @@ import Robot from '../workflow/Robot.vue';
 import { topicLinks } from '../../navigation.js';
 
 // 出口直接取自全站導覽：學習中心放在橘帶，其餘每個入口由一台機器人負責找。
+// 系統分析入門不另放卡，四張卡才能維持在第一屏（HUB-39）。
 const [, homeLabel, homeHref] = topicLinks.find(([id]) => id === 'hub');
-const crew = topicLinks.filter(([id]) => id !== 'hub').map(([id, label, href]) => ({ id, label, href }));
+const crew = topicLinks.filter(([id]) => !['hub', 'system-analysis'].includes(id)).map(([id, label, href]) => ({ id, label, href }));
 
 // 四台依序回報，最後一台隔同樣時間下結論，全程 4.5 秒。
 const STEP = 900;

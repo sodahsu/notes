@@ -86,7 +86,7 @@ test('HUB-06 real Chromium: the production URL loads GA4 and no other third part
     await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
     await serve(context);
     const page = await context.newPage();
-    for (const path of ['', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html']) {
+    for (const path of ['', 'learning.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html', 'system-analysis.html']) {
       external.length = 0;
       await page.goto('https://sodahsu.github.io/notes/' + path, { waitUntil: 'networkidle' });
       await page.waitForFunction(() => window.gtag);
@@ -442,7 +442,7 @@ for (const device of viewports) {
       const paths=hubEntries;
       assert.equal(await page.locator('.topic-link').count(),paths.length);
       assert.equal(await page.locator('.task-card').count(),0);
-      assert.deepEqual(await page.locator('.topic-group > h3').allInnerTexts(),['辦公應用','AI 開發','完整示範']);
+      assert.deepEqual(await page.locator('.topic-group > h3').allInnerTexts(),['辦公應用','AI 開發','寫規格之前','完整示範']);
       assert.equal(await page.locator('.lab-nav a[aria-current="page"]').count(),1);
       const useAccordion=page.locator('#how details');
       const accordionSummary=useAccordion.locator('summary');
@@ -1360,7 +1360,7 @@ test('HUB-30 768: learning hero art stays clear of the call to action', () => on
 // HUB-32：插畫是裝飾，不可蓋住任何文字，也不可被裁掉或撐出水平捲動。
 for (const [width, height] of [[320, 700], [390, 844], [768, 900], [1024, 768], [1280, 800]]) {
   test('HUB-32 ' + width + ': hero art covers no text on any page', () => onGuide({viewport: {width, height}}, {}, async page => {
-    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html']) {
+    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html', 'system-analysis.html']) {
       await page.goto(getPageUrl(path), {waitUntil: 'load'});
       await page.evaluate(() => document.fonts.ready);
       await page.addStyleTag({content: '*,*::before,*::after{animation:none!important}'});
@@ -1406,7 +1406,7 @@ for (const device of viewports) {
       requestAnimationFrame(tick);
     });
     const flashes = [];
-    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html']) {
+    for (const path of ['learning.html', 'index.html', 'guide.html', 'claude-guide.html', 'codex-models.html', 'workflow.html', 'system-analysis.html']) {
       await page.goto(getPageUrl(path), {waitUntil: 'load'});
       // 沒記到影格代表沒有觀察到任何事，不能當成通過。
       await page.waitForFunction(() => window.__frames.length >= 5);
@@ -1418,7 +1418,7 @@ for (const device of viewports) {
 }
 
 // 介面一致性（HUB-11、HUB-15、HUB-21）：以下各項改壞時必須失敗
-const consistencyPages = ['learning.html', 'claude-guide.html', 'index.html', 'guide.html', 'codex-models.html', 'workflow.html'];
+const consistencyPages = ['learning.html', 'claude-guide.html', 'index.html', 'guide.html', 'codex-models.html', 'workflow.html', 'system-analysis.html'];
 for (const width of [1280, 768, 390]) {
   const device = {viewport: {width, height: width < 768 ? 844 : 900}};
   test('HUB-21 HUB-11 ' + width + ': only off-site menu links show an arrow and the current topic looks the same', () => onGuide(device, {}, async page => {
@@ -1550,6 +1550,7 @@ const openingHeights = [
   ['claude-guide.html', 3105, 3833],
   ['workflow.html', 5200, 7450],
   ['guide.html', 3755, 5026],
+  ['system-analysis.html', 2200, 2560],
 ];
 test('HUB-38: pages stay short when they open', { timeout: 120000 }, async () => {
   const browser = await chromium.launch(browserOptions({ headless: true }));

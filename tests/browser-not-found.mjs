@@ -36,7 +36,7 @@ test('HUB-39 chromium deep path loads styles, scripts and fonts, and every link 
     assert.equal(await page.locator('.nf-post').first().evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(244, 244, 242)');
     const links = await page.$$eval('a[href]', anchors => anchors.map(a => a.href));
     const internal = [...new Set(links.filter(href => href.startsWith(new URL(server.base).origin)))];
-    for (const name of ['learning.html', 'claude-guide.html', '', 'codex-models.html', 'workflow.html']) assert.ok(internal.includes(server.base + name), name);
+    for (const name of ['learning.html', 'claude-guide.html', '', 'codex-models.html', 'system-analysis.html', 'workflow.html']) assert.ok(internal.includes(server.base + name), name);
     for (const href of internal) assert.equal((await page.request.get(href)).status(), 200, href);
     await page.locator('[data-hero-band] a').click();
     await page.waitForURL(server.base + 'learning.html');

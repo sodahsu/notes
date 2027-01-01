@@ -45,7 +45,7 @@ const next = [{ href: './', title: 'Orca × OpenSpec', description: '想自己�
     <Step id="spec">
       <template #lead>
         <div class="space-y-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-6 lg:space-y-0">
-          <p>OpenSpec 管做成什麼樣，Orca 管誰去做，分開裝。</p>
+          <p>OpenSpec 管做成什麼樣，Orca 管誰去做，分開裝。<SiteLink class="-my-2 inline-flex min-h-11 items-center underline" href="system-analysis.html">先分析需求 →</SiteLink></p>
           <svg viewBox="0 0 320 196" role="img" aria-label="示意圖：左邊一大張規格，換架構、改資料格式、刪功能、改權限、跨專案要寫。右邊一張小紙條，錯字、文件、小修不用寫，三行說清楚就好。" class="h-auto w-full max-w-68 lg:w-75 lg:max-w-75" font-size="15" fill="#111" text-anchor="middle">
           <path d="M3 3h132l24 24v166H3z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
           <path d="M170 3h147v124H170z" fill="#f4f4f2" stroke="#111" stroke-width="2" stroke-dasharray="8 5" />
