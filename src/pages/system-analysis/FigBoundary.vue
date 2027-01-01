@@ -1,5 +1,5 @@
 <template>
-  <svg viewBox="0 0 320 250" role="img" aria-label="示意圖：系統邊界。框內是我們做的：報名、審核、附件儲存。框外的通知信服務用 API 介接。報名者和審核人員從框外使用系統。" class="mx-auto block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
+  <svg viewBox="0 0 320 250" role="img" aria-label="示意圖：系統邊界。框內是我們做的：報名、審核、附件儲存。框外的通知信服務用 API 介接。報名者和審核人員從框外使用系統。" class="block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
     <path d="M2 2h196v186H2z" fill="none" stroke="#111" stroke-width="3" />
     <text x="100" y="24" font-weight="700">我們做的</text>
     <path d="M18 38h164v36H18zM18 88h164v36H18zM18 138h164v36H18z" fill="#f4f4f2" stroke="#111" stroke-width="2" />

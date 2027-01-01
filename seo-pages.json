@@ -6,6 +6,7 @@
     "guide.html",
     "claude-guide.html",
     "codex-models.html",
+    "system-analysis.html",
     "workflow.html"
   ],
   "aliases": {
@@ -96,6 +97,20 @@
         "團隊"
       ]
     },
+    "system-analysis.html": {
+      "name": "系統分析入門",
+      "type": "LearningResource",
+      "parent": "learning.html",
+      "ogLines": [
+        "系統分析",
+        "入門"
+      ],
+      "ogNote": "寫規格之前，先把需求問清楚",
+      "art": "analysis",
+      "audience": [
+        "設計師"
+      ]
+    },
     "workflow.html": {
       "name": "我的 AI 工作流程",
       "type": "LearningResource",
@@ -134,6 +149,13 @@
         "audience": "用 Codex 開發的人與團隊主管",
         "pages": [
           "codex-models.html"
+        ]
+      },
+      {
+        "name": "系統分析入門",
+        "audience": "沒有工程背景、要把需求寫清楚的設計師",
+        "pages": [
+          "system-analysis.html"
         ]
       },
       {

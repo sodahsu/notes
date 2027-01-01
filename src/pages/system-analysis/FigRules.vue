@@ -3,7 +3,7 @@ import { submitTable } from './case.js';
 const [period, proof] = submitTable.conditions;
 </script>
 <template>
-  <svg viewBox="0 0 320 236" role="img" :aria-label="`示意圖：按下送出時先問${period}嗎，否就擋下；是的話再問${proof}嗎，否就擋下；兩個都是才可以送出。`" class="mx-auto block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
+  <svg viewBox="0 0 320 236" role="img" :aria-label="`示意圖：按下送出時先問${period}嗎，否就擋下；是的話再問${proof}嗎，否就擋下；兩個都是才可以送出。`" class="block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
     <path d="M2 2h182v48H2zM2 94h182v48H2z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
     <path d="M226 2h92v48h-92zM226 94h92v48h-92z" fill="#fff" stroke="#111" stroke-width="2" />
     <path d="M2 188h182v44H2z" fill="#fff" stroke="#111" stroke-width="3" />

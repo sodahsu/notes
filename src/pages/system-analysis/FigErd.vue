@@ -16,7 +16,7 @@ const edges = relations.map(r => {
 const label = '示意圖：概念 ERD。' + relations.map(r => `${r.one}對${r.many}是一對多`).join('；') + '。';
 </script>
 <template>
-  <svg viewBox="0 0 320 236" role="img" :aria-label="label" class="mx-auto block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
+  <svg viewBox="0 0 320 236" role="img" :aria-label="label" class="block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
     <g v-for="edge in edges" :key="edge.d">
       <path :d="edge.d" fill="none" stroke="#111" stroke-width="2" />
       <text :x="edge.one[0]" :y="edge.one[1]">1</text><text :x="edge.many[0]" :y="edge.many[1]">多</text>

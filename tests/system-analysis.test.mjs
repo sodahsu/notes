@@ -11,8 +11,11 @@ const html = read('system-analysis.html').replace(/<!--[\s\S]*?-->/g, '');
 const main = html.match(/<main\b[^>]*\bsystem-main\b[\s\S]*<\/main>/)?.[0] ?? '';
 const text = part => part.replace(/<[^>]+>/g, '');
 
-const ids = ['case', 'explore', 'process', 'rules', 'states', 'data', 'access', 'spec', 'boundary', 'effort', 'path'];
-const lessons = ['explore', 'process', 'rules', 'states', 'data', 'access', 'spec'];
+// 章節順序、名稱與哪幾章是完整一課，以 SPEC 的 system-analysis-chapter-contract 為準。
+const contract = read('SPEC.md').match(/<!-- system-analysis-chapter-contract:start -->([\s\S]*?)<!-- system-analysis-chapter-contract:end -->/)[1]
+  .trim().split('\n').slice(2).map(row => row.split('|').slice(1, -1).map(cell => cell.trim()));
+const ids = contract.map(([id]) => id);
+const lessons = contract.filter(([, , kind]) => kind === '完整一課').map(([id]) => id);
 const parts = ['學習目的', '白話解釋', '看圖', '練習', '常見錯誤', '驗收條件', '可以複製給 AI'];
 
 // 章節列裡還有「看參考解答」的 details，所以切到下一個章節列為止
@@ -218,4 +221,41 @@ test('自由閱讀：沒有勾選、進度或瀏覽器儲存；不用 v-html；�
 test('沒有 email 與作者中繼資料', () => {
   assert.doesNotMatch(html, /[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
   assert.doesNotMatch(html, /name="author"|rel="author"|article:author|"author"\s*:/i);
+});
+
+test('章節名稱與 SPEC 契約一致', () => {
+  assert.equal(lessons.length, 7);
+  assert.deepEqual(ids.map(id => text(chapter(id).match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/)[1])), contract.map(([, title]) => title));
+});
+
+// HUB-21：標題不得同名，只有各章共用的欄位小標例外
+const duplicates = source => {
+  const names = [...source.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map(([, , body]) => text(body).trim());
+  return [...new Set(names.filter((name, i) => names.indexOf(name) !== i && !parts.some(part => name.startsWith(part))))];
+};
+test('HUB-21：除了各章共用的欄位小標，同一頁的標題不同名', () => {
+  assert.deepEqual(duplicates(html), []);
+  assert.deepEqual(duplicates(`${html}<h3>認識案例</h3>`), ['認識案例']);
+});
+
+test('HUB-40：圖靠左和文字對齊；Given／When／Then 寫法一致', () => {
+  const figures = [...main.matchAll(/<svg\b[^>]*aria-label="示意圖：[^>]*>/g)];
+  assert.ok(figures.length >= lessons.length);
+  for (const [tag] of figures) assert.doesNotMatch(tag, /\bmx-auto\b/);
+  assert.doesNotMatch(html, /Given／When\/Then|Given\/When/);
+});
+
+test('補件後重新送出受不受報名期間限制，還沒有人決定', () => {
+  const resend = data.transitions.find(item => item.event === '重新送出');
+  assert.match(resend.guard, /要不要在報名期間內也待確認/);
+  assert.doesNotMatch(resend.guard, /R1/);
+  assert.ok(text(chapter('states')).includes(resend.guard));
+});
+
+test('學習中心、關鍵字與 workflow 規格段落都連得到本頁', () => {
+  const hub = read('learning.html');
+  assert.match(hub, /<a href="system-analysis\.html" class="topic-link/);
+  assert.match(hub, /href="system-analysis\.html#explore"/);
+  const workflow = read('workflow.html');
+  assert.match(workflow.slice(workflow.indexOf(' id="spec"'), workflow.indexOf(' id="dispatch"')), /href="system-analysis\.html"/);
 });

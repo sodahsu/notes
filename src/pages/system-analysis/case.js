@@ -38,7 +38,7 @@ export const finalStates = ['通過', '不通過', '已取消'];
 export const transitions = [
   { from: '草稿', event: '送出', by: 'applicant', to: '待審核', guard: '符合 R1、R2' },
   { from: '待審核', event: '要求補件', by: 'reviewer', to: '待補件', guard: '寫明缺什麼（R4）；不是自己的報名（R3）' },
-  { from: '待補件', event: '重新送出', by: 'applicant', to: '待審核', guard: '補上缺的資料；次數與期限待確認（Q1、Q2）' },
+  { from: '待補件', event: '重新送出', by: 'applicant', to: '待審核', guard: '補上缺的資料；次數與期限待確認（Q1、Q2）；要不要在報名期間內也待確認（Q2）' },
   { from: '待審核', event: '核准', by: 'reviewer', to: '通過', guard: '不是自己的報名（R3）' },
   { from: '待審核', event: '不核准', by: 'reviewer', to: '不通過', guard: '不是自己的報名（R3）' },
   { from: '草稿', event: '取消', by: 'applicant', to: '已取消', guard: 'R5' },

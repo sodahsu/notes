@@ -4,7 +4,7 @@ const rule = rules.find(item => item.id === 'R4');
 const req = requirements.find(item => item.id === 'REQ-3');
 </script>
 <template>
-  <svg viewBox="0 0 320 276" role="img" :aria-label="`示意圖：追溯。規則 ${rule.id} 對到需求 ${req.id}，需求再對到測試 ${req.tests.map(t => t.id).join('、')}。${questions[0].id} 待確認，不寫成需求。`" class="mx-auto block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
+  <svg viewBox="0 0 320 276" role="img" :aria-label="`示意圖：追溯。規則 ${rule.id} 對到需求 ${req.id}，需求再對到測試 ${req.tests.map(t => t.id).join('、')}。${questions[0].id} 待確認，不寫成需求。`" class="block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
     <path d="M2 2h316v52H2zM2 82h316v52H2z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
     <text x="160" y="23" font-weight="700">規則 {{ rule.id }}</text><text x="160" y="44">{{ rule.text }}</text>
     <text x="160" y="103" font-weight="700">需求 {{ req.id }}</text><text x="160" y="124">{{ req.text }}</text>

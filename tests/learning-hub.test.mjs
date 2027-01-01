@@ -11,11 +11,13 @@ const spec=read("SPEC.md"), hub=joinQuestions(read("learning.html")), home=read(
 const rows=spec.split("<!-- hub-topic-contract:start -->")[1].split("<!-- hub-topic-contract:end -->")[0].split("\n").map(line=>line.split("|")[1]?.trim()).filter(x=>x==="./"||x?.endsWith(".html"));
 // 專題表寫的是連結；入門頁的連結是 ./，對應的輸出檔是 index.html。
 const fileOf=path=>path==="./"?"index.html":path;
+// 寫規格之前與完整示範不算第四套教材：只放一列連結，不做卡片（HUB-13）。
+const linkRows=["workflow.html","system-analysis.html"];
 test("topic entries follow contract and preserve original entry",()=>{assert.equal(rows.length,(hub.match(/class="topic-link[ "]/g)||[]).length);for(const path of rows){assert.ok(hub.includes('href="'+path+'"'),path);assert.ok(read(fileOf(path)).length>1000);assert.ok(read("README.md").includes(path)||path==="./");}assert.equal(home,read("orca-openspec-designer-guide-with-ui.html"));assert.ok(home.includes('href="learning.html"'));assert.equal((home.match(/class="mission-tab[ "]/g)||[]).length,3);});
-test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html","workflow.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-effort","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
+test("supplemental pages retain return routes, canonical and inline content",()=>{for(const path of ["learning.html","claude-guide.html","codex-models.html","workflow.html","system-analysis.html"]){const html=read(path);assert.ok(html.includes('https://sodahsu.github.io/notes/'+path));assert.ok(!/<script[^>]+src\s*=\s*["'](?:https?:)?\/\//i.test(html));if(path!=="learning.html")assert.ok(html.includes('href="learning.html"'));}const screens=claude.match(/src="\.\/claude-guide-assets\/screen-\d+\.png"/g)||[];assert.equal(new Set(screens).size,15);assert.equal(screens.length,16,"15 lesson figures plus the first-step figure");assert.match(claude,/<img id="guide-image-src" src="\.\/claude-guide-assets\/screen-02\.png"/);for(const id of ["guide","guide-next","guide-back","step-title","case-bundle","library","search"])assert.ok(claude.includes('id="'+id+'"'),id);assert.doesNotMatch(claude,/id="(?:guide-check|case-done|reset-progress|top-progress)"/);for(const section of ["models","effort","ultra","cost","dispatch","luna","luna-tasks","luna-effort","luna-fleet","luna-rules","sources"])assert.ok(codex.includes('id="'+section+'"'));assert.match(codex,/Ultra 不等於 Ultrafast/);assert.match(codex,/不是官方 benchmark/);});
 
 test("shared palette, self-hosted font and unified introduction",()=>{
-  for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html","workflow.html","404.html"]){
+  for(const path of ["learning.html","claude-guide.html","index.html","guide.html","codex-models.html","luna-ultracode-guide.html","orca-openspec-designer-guide-with-ui.html","workflow.html","system-analysis.html","404.html"]){
     const html=read(path);
     const styles = [
       ...[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(([, css]) => css),
@@ -44,11 +46,12 @@ test("shared palette, self-hosted font and unified introduction",()=>{
 // Every entry card explains a concrete task, its result, and the next action.
 test("learning entry supports task-first reading and next actions",()=>{
   const cards=[...hub.matchAll(/<article class="topic-card[^"]*">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
-  assert.equal(cards.length,rows.filter(path=>path!=="workflow.html").length);
+  assert.equal(cards.length,rows.filter(path=>!linkRows.includes(path)).length);
+  const cardPaths=rows.filter(path=>!linkRows.includes(path));
   for(const [i,card] of cards.entries()){
     assert.match(card,/<p class="question[^"]*">[^<]+<\/p>/);
     assert.match(card,/<p class="audience[^"]*">適合：[^<]+<\/p>/);
-    assert.ok(card.includes('href="'+rows[i]+'"'),rows[i]);
+    assert.ok(card.includes('href="'+cardPaths[i]+'"'),cardPaths[i]);
   }
   assert.match(spec,/HUB-08/);
 });
@@ -58,7 +61,7 @@ test("model and orchestration guides provide a first-use example",()=>{
   assert.match(codex,/可選模型依方案而異。<\/p>[\s\S]*現在試一次<\/h3><ol[^>]*><li>[^<]*\/model。還沒裝？<a[^>]*href="https:\/\/learn\.chatgpt\.com\/docs\/codex\/cli"[^>]*>看官方安裝說明 ↗<\/a><\/li><li>選 GPT-6\.1 Terra 和 Low。<\/li><li>[^<]*只改這個檔案[^<]*<\/li><li>打開 README，確認只多了那一句。<\/li><\/ol>[\s\S]*id="effort"/);
   assert.doesNotMatch(codex,/主代理/);
   assert.match(stripSlotBoundaries(hub),/<a[^>]*href="claude-guide\.html#guide"[^>]*>(<!--[^>]*-->)*<span[^>]*>第一次用 AI？<\/span><span[^>]*>先請 Claude 幫你寫一封信 →<\/span>/);
-  assert.equal((hub.match(/<p class="what [^"]*">[^<]+<\/p>/g)||[]).length,rows.filter(path=>path!=="workflow.html").length);
+  assert.equal((hub.match(/<p class="what [^"]*">[^<]+<\/p>/g)||[]).length,rows.filter(path=>!linkRows.includes(path)).length);
   assert.match(codex,/第一次試用/);
 });
 
@@ -208,6 +211,6 @@ test("HUB-03 HUB-13: keywords follow the topic cards and Codex states its check 
 test("README、授權檔和每頁頁尾一致：文字和圖 CC BY 4.0、程式 MIT",()=>{
   const readme=read("README.md");assert.match(readme,/\]\(LICENSE\)/);assert.match(readme,/\]\(LICENSE-MIT\)/);assert.doesNotMatch(readme,/保留一切權利/);
   assert.match(read("LICENSE"),/^Attribution 4\.0 International/);assert.match(read("LICENSE-MIT"),/^MIT License/);
-  const pages=["learning.html","index.html","orca-openspec-designer-guide-with-ui.html","guide.html","claude-guide.html","codex-models.html","luna-ultracode-guide.html","workflow.html","404.html"];
+  const pages=["learning.html","index.html","orca-openspec-designer-guide-with-ui.html","guide.html","claude-guide.html","codex-models.html","luna-ultracode-guide.html","workflow.html","system-analysis.html","404.html"];
   for(const page of pages)assert.match(read(page).match(/<footer[\s\S]*?<\/footer>/)?.[0]??"",/<a\b[^>]*rel="license"/,page);
 });

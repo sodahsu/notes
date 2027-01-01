@@ -9,7 +9,7 @@ const boxes = [
 ];
 </script>
 <template>
-  <svg viewBox="0 0 320 434" role="img" aria-label="示意圖：三個泳道，改完的流程。報名者填寫送出，系統檢查期間和附件；不符合就擋下，報名者補齊資料再送。符合就改成待審核，審核人員看資料做決定。要求補件時，報名者補件後重新送出，回到待審核。通過或不通過時，系統記下結果，報名者看到結果。" class="mx-auto block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
+  <svg viewBox="0 0 320 434" role="img" aria-label="示意圖：三個泳道，改完的流程。報名者填寫送出，系統檢查期間和附件；不符合就擋下，報名者補齊資料再送。符合就改成待審核，審核人員看資料做決定。要求補件時，報名者補件後重新送出，回到待審核。通過或不通過時，系統記下結果，報名者看到結果。" class="block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
     <path d="M106 4V364M214 4V364" stroke="#c4c4c1" stroke-width="1.5" />
     <text v-for="lane in lanes" :key="lane.text" :x="lane.x" y="20" font-weight="700">{{ lane.text }}</text>
     <g v-for="box in boxes" :key="box.lines.join()">

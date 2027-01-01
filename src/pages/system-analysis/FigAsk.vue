@@ -2,7 +2,7 @@
 const solutions = [{ x: 2, text: '送出時檢查' }, { x: 111, text: '寄提醒信' }, { x: 220, text: '附件清單' }];
 </script>
 <template>
-  <svg viewBox="0 0 320 244" role="img" aria-label="示意圖：聽到的要求是加一個提醒按鈕，這是解法。追問為什麼要，才知道問題是截止日才發現缺附件。同一個問題可以有三種解法：送出時檢查、寄提醒信、附件清單。" class="mx-auto block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
+  <svg viewBox="0 0 320 244" role="img" aria-label="示意圖：聽到的要求是加一個提醒按鈕，這是解法。追問為什麼要，才知道問題是截止日才發現缺附件。同一個問題可以有三種解法：送出時檢查、寄提醒信、附件清單。" class="block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
     <path d="M60 2h200v48H60z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
     <text x="160" y="22">加一個提醒按鈕</text><text x="160" y="42" fill="#4a4a48">聽到的（解法）</text>
     <path d="M160 50V86m-4 -6l4 6l4 -6" fill="none" stroke="#111" stroke-width="2" />

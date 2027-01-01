@@ -17,7 +17,7 @@ const edges = transitions.filter(t => t.to !== '已取消').map(t => {
 const label = '示意圖：狀態轉換。' + transitions.map(t => `${t.from}按${t.event}到${t.to}`).join('；') + `。${finalStates.join('、')}是結束狀態。`;
 </script>
 <template>
-  <svg viewBox="0 0 320 308" role="img" :aria-label="label" class="mx-auto block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
+  <svg viewBox="0 0 320 308" role="img" :aria-label="label" class="block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
     <path d="M2 2h316v188H2z" fill="none" stroke="#4a4a48" stroke-width="1.5" stroke-dasharray="6 5" />
     <text x="308" y="24" text-anchor="end" fill="#4a4a48">還沒有結果</text>
     <g v-for="([x, y], name) in at" :key="name">

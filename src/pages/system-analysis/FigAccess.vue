@@ -1,5 +1,5 @@
 <template>
-  <svg viewBox="0 0 320 180" role="img" aria-label="示意圖：使用者經過畫面到後端。畫面把按鈕藏起來只是看不到；使用者可以繞過畫面直接呼叫後端，所以後端要檢查身分和資料範圍，在這裡真正擋下。" class="mx-auto block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
+  <svg viewBox="0 0 320 180" role="img" aria-label="示意圖：使用者經過畫面到後端。畫面把按鈕藏起來只是看不到；使用者可以繞過畫面直接呼叫後端，所以後端要檢查身分和資料範圍，在這裡真正擋下。" class="block h-auto w-full max-w-80" font-size="15" fill="#111" text-anchor="middle">
     <path d="M2 74h80v48H2zM116 74h84v48h-84z" fill="#f4f4f2" stroke="#111" stroke-width="2" />
     <path d="M236 74h82v48h-82z" fill="#fff" stroke="#111" stroke-width="3" />
     <path d="M82 98H116m-6 -4l6 4l-6 4M200 98H236m-6 -4l6 4l-6 4" fill="none" stroke="#111" stroke-width="2" />

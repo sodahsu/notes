@@ -179,7 +179,7 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
       await blockExternal(context, server.base);
       const page = await context.newPage();
-      for (const filename of ['learning.html', 'index.html', 'guide.html', 'codex-models.html', 'workflow.html', 'claude-guide.html']) {
+      for (const filename of ['learning.html', 'index.html', 'guide.html', 'codex-models.html', 'workflow.html', 'system-analysis.html', 'claude-guide.html']) {
         await page.goto(server.base + filename);
         for (let round = 0; round < 3; round++) {
           for (const summary of await page.locator('details:not([open]) > summary').all()) if (await summary.isVisible()) await summary.click();
@@ -189,9 +189,9 @@ for (const [engine, launcher] of [['chromium', chromium], ['webkit', webkit]]) {
           .filter(e => e.checkVisibility() && e.getClientRects().length).map(e => e.id || e.className || e.textContent.trim()));
         assert.deepEqual(dead, [], filename);
         // 藏掉「複製」鈕之後，提示詞原文要留著、讀得到。
-        if (filename === 'workflow.html') {
+        if (['workflow.html', 'system-analysis.html'].includes(filename)) {
           const prompts = await page.locator('.lab-prompt textarea').evaluateAll(list => list.map(e => e.checkVisibility() && e.value.length > 0));
-          assert.ok(prompts.length > 0 && prompts.every(Boolean), 'workflow prompts stay readable');
+          assert.ok(prompts.length > 0 && prompts.every(Boolean), filename + ' prompts stay readable');
         }
       }
       // 最後一頁是 Claude：兩種放大按鈕裡的操作圖都要看得到。

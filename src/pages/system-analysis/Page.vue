@@ -20,7 +20,7 @@ const next = [{ href: 'workflow.html#spec', title: '我的 AI 工作流程', des
   <PageHeader title="系統分析入門" subtitle="虛構報名案例" href="system-analysis.html" :links="menu" />
   <!-- body 在 Vue 樹外，用 :has 變體從這裡設定整頁底色與字級 -->
   <main class="system-main [&_li]:text-pretty [body:has(&)]:bg-bg [body:has(&)]:text-body">
-    <Hero id="system-title" href="#first" cta="先做一個練習" art="claude">
+    <Hero id="system-title" href="#first" cta="先做一個練習" art="analysis">
       <template #title>系統分析<wbr>入門</template>
       <template #subtitle>畫畫面之前，<wbr>先弄清楚誰能做什麼。</template>
       給設計師，不用會寫程式。用一個虛構的報名案例練一次。
