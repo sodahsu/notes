@@ -293,3 +293,31 @@ test('HUB-40：#spec 寫需求之前先用 Mock 確認，待確認的事沒寫�
   assertUndecided(part);
   assert.throws(() => assertUndecided(part.replaceAll('待確認', '已確認')));
 });
+
+test('HUB-40：分清系統分析、系統體驗設計與 AI 工作流程', () => {
+  const body = text(chapter('case'));
+  assert.match(body, /系統分析是[^；。]*規則與流程；系統體驗設計決定[^；。]*；AI 工作流程是[^。]*規格交給 AI 做/);
+  assert.match(chapter('case'), /href="workflow\.html"/);
+});
+
+test('HUB-40：需求範圍分三類，利害關係人不混進系統角色', () => {
+  assert.deepEqual(rows(chapter('explore')).map(([kind]) => kind).filter(kind => ['第一版做', '不做', '以後再談'].includes(kind)), ['第一版做', '不做', '以後再談']);
+  assert.match(text(chapter('explore')), /虛構案例的範圍/);
+  assert.match(text(chapter('explore')), /分得出第一版做、不做、以後再談/);
+  const body = text(chapter('process'));
+  assert.match(body, /利害關係人[\s\S]*受影響或要點頭的人[\s\S]*不是系統角色/);
+  for (const name of ['寄通知信的單位', '被打電話問進度的櫃台']) {
+    assert.ok(body.includes(name), name);
+    assert.ok(!data.roles.some(role => role.name.includes(name)), name);
+  }
+  assert.match(text(chapter('states')), /生命週期/);
+  assert.match(text(chapter('rules')), /包括限制/);
+});
+
+test('HUB-40：推理程度不把快速模式當選項，人工確認不能省，選項名稱有核對日期', () => {
+  const body = text(chapter('effort'));
+  assert.match(body, /規則和測試結果都還是要人確認，調高推理程度也不能省/);
+  assert.match(body, /快速模式（Fast）調的是速度，不是推理程度/);
+  assert.match(body, /選項名稱 2027-01-01 對照官方文件/);
+  for (const row of rows(chapter('effort'))) assert.doesNotMatch(row.at(-1) ?? '', /快速|Fast/);
+});
